@@ -775,6 +775,37 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
               <div style="font-size:10px;color:var(--muted);margin-top:8px;">Switch <strong>Skin</strong> in top bar (<span class="kbd">Alt+S</span>) to verify automatic DOM translation.</div>
             </div>
           </div>
+
+          <!-- 5. Pull-Out Spring Docs (initSelfDocSpring) Edge-Alignment & Tooltip Torture Bench -->
+          <div class="sub" style="border-color:#22d3ee66;">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">
+              <span class="mono" style="font-size:10px;font-weight:700;color:var(--cyan);">5. PULL-OUT SPRING DOCS STRESS BENCH (HOVER L1 • DRAG ⫶▸ • ALIGNMENT &amp; 0-TOOLTIP AUDIT)</span>
+              <span id="widSpringDiagBadge" class="badge mono b-em">Native Titles: 0 ✓</span>
+            </div>
+            <div class="row-2" style="margin-bottom:8px;">
+              <div style="padding:8px;border:1px dashed var(--border);border-radius:8px;">
+                <span class="mono" style="font-size:11px;color:var(--strong);" data-doc="spring_left" title="Legacy title migrated to aria-label">A. Left Anchor Specimen</span>
+              </div>
+              <div style="padding:8px;border:1px dashed var(--border);border-radius:8px;display:flex;justify-content:flex-end;">
+                <span class="mono" style="font-size:11px;color:var(--amber);" data-doc="spring_right">B. Right-Edge Clamp</span>
+              </div>
+            </div>
+            <div style="padding:10px;min-height:74px;border:1px dashed var(--border);border-radius:8px;margin-bottom:8px;display:flex;flex-direction:column;justify-content:space-between;" data-doc="spring_wide">
+              <div class="mono" style="font-size:11px;color:var(--emerald);">C. Wide &amp; Tall Host Block (Card anchors to ⫶▸ grip, not container bottom)</div>
+              <div class="mono" style="font-size:10px;color:var(--muted);">Try hovering, dragging right past 135 px, folding L2, or scrolling while latched.</div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;">
+              <button type="button" id="btnSpringTestWhisper" class="btn-sec mono" style="padding:5px 9px;font-size:11px;">Test L1 Whisper</button>
+              <button type="button" id="btnSpringTestL2" class="btn-sec mono" style="padding:5px 9px;font-size:11px;">Open L2 (80px)</button>
+              <button type="button" id="btnSpringTestRight" class="btn-sec mono" style="padding:5px 9px;font-size:11px;">Latch Right-Edge L3</button>
+              <button type="button" id="btnSpringTestWide" class="btn-sec mono" style="padding:5px 9px;font-size:11px;">Latch Tall-Card L3</button>
+              <button type="button" id="btnSpringTestClose" class="btn-stop mono" style="padding:5px 9px;font-size:11px;">Close</button>
+            </div>
+            <div id="widSpringReadout" class="mono" style="margin-top:6px;font-size:10px;color:var(--muted);">Ready — click or drag any ⫶▸ pull-tab above to inspect gripRect ↔ cardRect delta.</div>
+          </div>
+
+          <!-- 6. Shared dqf.feedback_seal (mountFeedbackStrip) Live Specimen -->
+          <div class="sub" id="widFeedbackMount"></div>
         </section>
 
         <!-- TAB 3: STAGE WIDTH SIMULATOR & BOUNDING-BOX / CONTRAST AUDITOR -->
@@ -2817,15 +2848,58 @@ if (typeof module !== "undefined" && module.exports) {
 module.exports = { install_z2_alu: install_z2_alu };
 }
 })(typeof globalThis !== "undefined" ? globalThis : (typeof self !== "undefined" ? self : window));
-/* @dqf-brick src/prng_weyl.js (5519 B) */
+/* @dqf-brick src/prng_weyl.js (8668 B) */
 (function initDqfPrngWeylModule(root) {
 "use strict";
 function install_prng_weyl(DQF) {
-var DEFAULT_SEED_U32 = 2654435769; // 0x9E3779B9 (Golden/Weyl odd 32-bit constant)
+var DEFAULT_SEED_U32 = 2654435769; // 0x9E3779B9 (Golden/Weyl odd 32-bit constant, gcd(2^32) == 1)
+var MIX_M1 = 2146121005;           // 0x7FEB352D (Prospector low-bias odd 32-bit multiplier 1)
+var MIX_M2 = 2221713035;           // 0x846CA68B (Prospector low-bias odd 32-bit multiplier 2)
 var WEYL_MOD = 2378;               // Pell denominator P_7 * 2 == 2378
 var WEYL_STEP = 985;               // Pell denominator P_6 == 985 (gcd(985, 2378) == 1)
 var WEYL_OFFSET = 408;             // Pell denominator P_5 == 408
 var COPRIME_STRIDES = [17, 7, 11, 13, 19, 23, 29, 31, 1];
+function invOdd32(mOdd) {
+var m = (mOdd | 1) >>> 0;
+var inv = m;
+for (var i = 0; i < 4; i++) {
+inv = Math.imul(inv, (2 - Math.imul(m, inv)) | 0) >>> 0;
+}
+return inv >>> 0;
+}
+var INV_MIX_M1 = invOdd32(MIX_M1);
+var INV_MIX_M2 = invOdd32(MIX_M2);
+function mixU32(u32In) {
+var x = (u32In >>> 0);
+x = (x ^ (x >>> 16)) >>> 0;
+x = Math.imul(x, MIX_M1) >>> 0;
+x = (x ^ (x >>> 15)) >>> 0;
+x = Math.imul(x, MIX_M2) >>> 0;
+x = (x ^ (x >>> 16)) >>> 0;
+return x >>> 0;
+}
+function unmixU32(u32In) {
+var y = (u32In >>> 0);
+y = (y ^ (y >>> 16)) >>> 0;
+y = Math.imul(y, INV_MIX_M2) >>> 0;
+y = (y ^ (y >>> 15) ^ (y >>> 30)) >>> 0;
+y = Math.imul(y, INV_MIX_M1) >>> 0;
+y = (y ^ (y >>> 16)) >>> 0;
+return y >>> 0;
+}
+function stepWeylFwd(stateU32) {
+return ((stateU32 >>> 0) + DEFAULT_SEED_U32) >>> 0;
+}
+function stepWeylRev(stateU32) {
+return ((stateU32 >>> 0) - DEFAULT_SEED_U32) >>> 0;
+}
+function seekWeyl(seedU32, deltaSteps) {
+return ((seedU32 >>> 0) + Math.imul(Math.trunc(deltaSteps || 0), DEFAULT_SEED_U32)) >>> 0;
+}
+function drawMixed(stateU32) {
+var nxt = stepWeylFwd(stateU32);
+return { state: nxt, value: mixU32(nxt) };
+}
 function cleanZero(x) { return x === 0 ? 0 : x; }
 function gcdInt(aIn, bIn) {
 var a = Math.abs(Math.trunc(aIn));
@@ -2949,6 +3023,48 @@ seen[idx] = 1;
 }
 }
 }
+if ((Math.imul(MIX_M1, INV_MIX_M1) >>> 0) !== 1 || (Math.imul(MIX_M2, INV_MIX_M2) >>> 0) !== 1) return false;
+if (stepWeylFwd(0) === stepWeylFwd(DEFAULT_SEED_U32)) return false;
+var fullEdges = [0, 1, 2, DEFAULT_SEED_U32, 2147483648, 4294967295];
+for (var fe = 0; fe < fullEdges.length; fe++) {
+var v0 = fullEdges[fe] >>> 0;
+if (unmixU32(mixU32(v0)) !== v0 || mixU32(unmixU32(v0)) !== v0) return false;
+if (stepWeylRev(stepWeylFwd(v0)) !== v0 || stepWeylFwd(stepWeylRev(v0)) !== v0) return false;
+}
+var skSeed = 17777;
+var skCur = skSeed;
+for (var sk = 0; sk < 37; sk++) skCur = stepWeylFwd(skCur);
+if (seekWeyl(skSeed, 37) !== skCur || seekWeyl(skCur, -37) !== skSeed) return false;
+var avFlips = 0;
+var avBase = 1513922103;
+for (var av = 0; av < 512; av++) {
+avBase = stepWeylFwd(avBase);
+var yA = mixU32(avBase);
+var yB = mixU32((avBase ^ (1 << (av & 31))) >>> 0);
+var dBits = (yA ^ yB) >>> 0;
+while (dBits !== 0) { dBits = (dBits & (dBits - 1)) >>> 0; avFlips++; }
+}
+if (avFlips < 7168 || avFlips > 9216) return false;
+var planeOnes = new Int32Array(32);
+var buck16 = new Int32Array(16);
+var stDraw = 0;
+for (var dr = 0; dr < 4096; dr++) {
+stDraw = stepWeylFwd(stDraw);
+var val = mixU32(stDraw);
+buck16[(val >>> 28) & 15]++;
+for (var bp = 0; bp < 32; bp++) {
+if ((val >>> bp) & 1) planeOnes[bp]++;
+}
+}
+for (var bpChk = 0; bpChk < 32; bpChk++) {
+if (planeOnes[bpChk] < 1850 || planeOnes[bpChk] > 2246) return false;
+}
+var chiSqNum = 0;
+for (var bk = 0; bk < 16; bk++) {
+var diffB = buck16[bk] - 256;
+chiSqNum += diffB * diffB;
+}
+if (chiSqNum > 36 * 256) return false;
 return true;
 }
 var prngOps = {
@@ -2957,6 +3073,12 @@ AMMANN_LEN: 239,
 WEYL_MOD: WEYL_MOD,
 AMMANN_239: AMMANN_239,
 buildAmmannWord: buildAmmannWord,
+mixU32: mixU32,
+unmixU32: unmixU32,
+stepWeylFwd: stepWeylFwd,
+stepWeylRev: stepWeylRev,
+seekWeyl: seekWeyl,
+drawMixed: drawMixed,
 weyl2378: weyl2378,
 ammannStep: ammannStep,
 pickDisjoint: pickDisjoint,
@@ -2984,6 +3106,12 @@ stepFwd: stepFwd,
 stepRev: stepRev,
 encode: stepFwd,
 decode: stepRev,
+mixU32: mixU32,
+unmixU32: unmixU32,
+stepWeylFwd: stepWeylFwd,
+stepWeylRev: stepWeylRev,
+seekWeyl: seekWeyl,
+drawMixed: drawMixed,
 weyl2378: weyl2378,
 ammannStep: ammannStep,
 pickDisjoint: pickDisjoint,
@@ -8699,7 +8827,7 @@ module.exports = { install_wire_ecc: install_wire_ecc };
     module.exports = { install_csv_cartridge: install_csv_cartridge };
   }
 })(typeof globalThis !== "undefined" ? globalThis : (typeof self !== "undefined" ? self : window));
-/* @dqf-brick src/ui_studio.js (83520 B) */
+/* @dqf-brick src/ui_studio.js (97130 B) */
 (function initDqfUiStudioModule(root) {
 "use strict";
 function install_ui_studio(DQF) {
@@ -8938,9 +9066,16 @@ var boundDocs = 0;
 for (var i = 0; i < docNodes.length; i++) {
 if (docNodes[i].getAttribute("data-dqf-grip-bound") === "1") {
 boundDocs++;
+if (docNodes[i].getAttribute("title")) {
+faults.push("DOC_HOST_NATIVE_TITLE_LEAK:" + (docNodes[i].getAttribute("data-doc") || "?"));
+}
 } else {
 faults.push("UNBOUND_DATA_DOC:" + (docNodes[i].getAttribute("data-doc") || "?"));
 }
+}
+var gripTitles = scope.querySelectorAll(".dqf-pull-grip[title]");
+if (gripTitles.length > 0) {
+faults.push("DOC_GRIP_NATIVE_TITLE_LEAK:" + gripTitles.length);
 }
 var legacyTiers = scope.querySelectorAll(".studio-only, .bench-only");
 if (legacyTiers.length > 0) {
@@ -10313,11 +10448,13 @@ var topicKeys = Object.keys(topics || {});
 var st = {
 activeKey: topicKeys[0] || "",
 anchorEl: null,
+gripEl: null,
 pullPx: 0,
 velPx: 0,
 latched: false,
 foldedL2: false,
 pulling: false,
+activePtrId: null,
 startX: 0,
 basePullPx: 24,
 rafId: 0,
@@ -10325,6 +10462,17 @@ drawerOpen: false,
 hoverEnabled: true,
 hoverTimer: 0
 };
+function resolveViewportSize() {
+var de = (typeof document !== "undefined" && document.documentElement) ? document.documentElement : null;
+var vw = (de && de.clientWidth) ? de.clientWidth : ((typeof window !== "undefined" && window.innerWidth) ? window.innerWidth : 1280);
+var vh = (de && de.clientHeight) ? de.clientHeight : ((typeof window !== "undefined" && window.innerHeight) ? window.innerHeight : 820);
+return [vw, vh];
+}
+function resolveGripTarget(hostOrGrip) {
+if (!hostOrGrip) return null;
+if (hostOrGrip.__dqfGripEl && hostOrGrip.__dqfGripEl.isConnected) return hostOrGrip.__dqfGripEl;
+return hostOrGrip;
+}
 function hideWhisper() {
 if (st.hoverTimer) {
 clearTimeout(st.hoverTimer);
@@ -10340,13 +10488,22 @@ var summary = String(t.short || t.l1 || t.title);
 if (summary.length > 82) summary = summary.slice(0, 80) + "...";
 whisper.textContent = "1 \u00b7 " + summary + " \u00b7 \u2af6\u25b8 pull 2/3";
 whisper.classList.remove("hidden");
-if (host && typeof host.getBoundingClientRect === "function") {
-var rect = host.getBoundingClientRect();
-var vw = typeof window !== "undefined" && window.innerWidth ? window.innerWidth : 1200;
-var vh = typeof window !== "undefined" && window.innerHeight ? window.innerHeight : 800;
-var leftPx = Math.max(10, Math.min(vw - 352, Math.trunc(rect.left)));
+var target = resolveGripTarget(host);
+if (target && typeof target.getBoundingClientRect === "function") {
+var rect = target.getBoundingClientRect();
+if (rect.width === 0 && rect.height === 0) {
+hideWhisper();
+return;
+}
+var vp = resolveViewportSize();
+var vw = vp[0], vh = vp[1];
+var wW = Math.max(180, Math.min(344, whisper.offsetWidth || 280));
+var wH = Math.max(24, whisper.offsetHeight || 28);
+var leftPx = Math.max(8, Math.min(vw - wW - 8, Math.trunc(rect.left) - 8));
 var topPx = Math.trunc(rect.bottom) + 6;
-if (topPx > vh - 44) topPx = Math.max(10, Math.trunc(rect.top) - 34);
+if (topPx + wH > vh - 8) {
+topPx = Math.max(8, Math.trunc(rect.top) - wH - 6);
+}
 whisper.style.left = leftPx + "px";
 whisper.style.top = topPx + "px";
 }
@@ -10364,22 +10521,43 @@ var clamped = Math.min(240, Math.max(0, Math.trunc(px)));
 return 320 + Math.trunc((clamped * 136) / 240);
 }
 function positionCardNearAnchor(widthPx) {
-card.style.width = widthPx + "px";
-if (!st.anchorEl || typeof st.anchorEl.getBoundingClientRect !== "function") {
-card.style.left = "";
-card.style.right = st.drawerOpen ? "412px" : "16px";
-card.style.top = "74px";
+var vp = resolveViewportSize();
+var vw = vp[0], vh = vp[1];
+var rightReserve = (st.drawerOpen && vw >= 1040) ? 412 : 14;
+var effW = Math.min(widthPx, Math.max(240, vw - rightReserve - 14));
+card.style.width = effW + "px";
+var target = resolveGripTarget(st.gripEl || st.anchorEl);
+if (!target || !target.isConnected || typeof target.getBoundingClientRect !== "function") {
+card.style.left = "auto";
+card.style.right = rightReserve + "px";
+card.style.top = "62px";
 return;
 }
-var rect = st.anchorEl.getBoundingClientRect();
-var vw = typeof window !== "undefined" && window.innerWidth ? window.innerWidth : 1280;
-var vh = typeof window !== "undefined" && window.innerHeight ? window.innerHeight : 820;
-var rightReserve = (st.drawerOpen && vw >= 1040) ? 412 : 16;
-var maxLeft = Math.max(12, vw - widthPx - rightReserve);
-var leftPx = Math.max(12, Math.min(maxLeft, Math.trunc(rect.left)));
-var topPx = Math.max(54, Math.min(Math.max(54, vh - 290), Math.trunc(rect.bottom) + 8));
+var rect = target.getBoundingClientRect();
+if (rect.width === 0 && rect.height === 0) {
+card.style.left = "auto";
+card.style.right = rightReserve + "px";
+card.style.top = "62px";
+return;
+}
+var maxLeft = Math.max(10, vw - effW - rightReserve);
+var leftPx = Math.max(10, Math.min(maxLeft, Math.trunc(rect.left) - 16));
 card.style.right = "auto";
 card.style.left = leftPx + "px";
+var cardH = Math.max(88, card.offsetHeight || 190);
+var maxTop = Math.max(52, vh - cardH - 10);
+var belowTop = Math.trunc(rect.bottom) + 8;
+var aboveTop = Math.trunc(rect.top) - cardH - 8;
+var topPx = belowTop;
+if (belowTop > maxTop) {
+if (aboveTop >= 52 && aboveTop <= maxTop) {
+topPx = aboveTop;
+} else {
+topPx = maxTop;
+}
+} else if (topPx < 52) {
+topPx = 52;
+}
 card.style.top = topPx + "px";
 }
 function stepTopicOffset(delta) {
@@ -10389,6 +10567,7 @@ if (idx < 0) idx = 0;
 var nxt = topicKeys[(idx + delta + topicKeys.length) % topicKeys.length];
 st.activeKey = nxt;
 st.anchorEl = document.querySelector('[data-doc="' + nxt + '"]');
+st.gripEl = resolveGripTarget(st.anchorEl);
 pulseTopicInDom(nxt);
 if (st.drawerOpen) renderDrawer();
 if (!card.classList.contains("hidden")) renderCard();
@@ -10442,6 +10621,7 @@ var nxtKey = btn.getAttribute("data-rel-topic");
 if (!topics[nxtKey]) return;
 st.activeKey = nxtKey;
 st.anchorEl = document.querySelector('[data-doc="' + nxtKey + '"]');
+st.gripEl = resolveGripTarget(st.anchorEl);
 pulseTopicInDom(nxtKey);
 if (preferDrawer || st.drawerOpen) renderDrawer();
 if (!card.classList.contains("hidden")) {
@@ -10539,7 +10719,6 @@ return;
 hideWhisper();
 var lvl = levelForPull(st.pullPx);
 var widthPx = cardWidthForPull(st.pullPx);
-positionCardNearAnchor(widthPx);
 var pctFill = st.foldedL2 ? 38 : (st.latched ? 100 : Math.min(100, Math.trunc((st.pullPx * 100) / 240)));
 var liveTxt = typeof liveWalkthroughFn === "function" ? liveWalkthroughFn(st.activeKey) : "";
 var cornerLabel = (lvl >= 3 && st.latched) ? "\u2af6\u2196 Fold L2" : "\u2af6\u2198 Pull L3";
@@ -10547,11 +10726,11 @@ var html = [
 '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">',
 '<strong class="mono" style="color:var(--cyan,#22d3ee);font-size:11px;">\u2af6\u25b8 L' + lvl + " \u2022 " + t.title + "</strong>",
 '<div style="display:flex;gap:4px;">',
-'<button type="button" id="dqfSpringDockBtn" class="badge mono b-cyan" title="Dock non-overlapping side drawer (Alt+D)">\u21e5 Dock</button>',
-'<button type="button" id="dqfSpringLatchBtn" class="badge mono ' + (st.latched ? "b-em" : "b-cyan") + '" title="Toggle spring lock (Space or L)">' + (st.latched ? "\ud83d\udd12 Latched" : "Latch [Space/L]") + "</button>",
-'<button type="button" id="dqfSpringCloseBtn" class="badge mono b-rose">\u2715</button>',
+'<button type="button" id="dqfSpringDockBtn" class="badge mono b-cyan" aria-label="Dock non-overlapping side drawer (Alt+D)">\u21e5 Dock</button>',
+'<button type="button" id="dqfSpringLatchBtn" class="badge mono ' + (st.latched ? "b-em" : "b-cyan") + '" aria-label="Toggle spring lock (Space or L)">' + (st.latched ? "\ud83d\udd12 Latched" : "Latch [Space/L]") + "</button>",
+'<button type="button" id="dqfSpringCloseBtn" class="badge mono b-rose" aria-label="Close pull-out doc">\u2715</button>',
 "</div></div>",
-'<div style="position:relative;height:6px;border-radius:99px;background:var(--sub,#050912);border:1px solid var(--border,#1d2c4a);overflow:hidden;margin-bottom:8px;" title="Detents: 56% Level-3 Spec \u2022 92% Auto-Latch">',
+'<div style="position:relative;height:6px;border-radius:99px;background:var(--sub,#050912);border:1px solid var(--border,#1d2c4a);overflow:hidden;margin-bottom:8px;">',
 '<div style="height:100%;width:' + pctFill + '%;background:linear-gradient(90deg,var(--emerald,#34d399),var(--cyan,#22d3ee),var(--amber,#fbbf24));"></div>',
 '<span style="position:absolute;left:56%;top:0;bottom:0;width:1px;background:var(--text,#e2e8f0);opacity:55%;"></span>',
 '<span style="position:absolute;left:92%;top:0;bottom:0;width:1px;background:var(--amber,#fbbf24);opacity:85%;"></span>',
@@ -10573,11 +10752,12 @@ html.push(
 '<span class="mono" style="color:var(--muted,#94a3b8);font-size:10px;">' +
 (st.latched ? "Alt+\u2190/\u2192 step \u2022 Alt+D dock \u2022 Esc release" : "Drag \u2265135 px for L3 \u2022 Space/L lock") +
 "</span>" +
-'<button type="button" id="dqfSpringCornerBtn" class="dqf-corner-grip mono" title="Drag right or click to expand L3 / fold L2">' + cornerLabel + "</button>" +
+'<button type="button" id="dqfSpringCornerBtn" class="dqf-corner-grip mono" aria-label="Drag right or click to expand L3 or fold L2">' + cornerLabel + "</button>" +
 "</div>"
 );
 card.innerHTML = html.join("");
 card.classList.remove("hidden");
+positionCardNearAnchor(widthPx);
 var dBtn = document.getElementById("dqfSpringDockBtn");
 var lBtn = document.getElementById("dqfSpringLatchBtn");
 var cBtn = document.getElementById("dqfSpringCloseBtn");
@@ -10594,7 +10774,7 @@ else renderCard();
 }
 if (cBtn) cBtn.onclick = function () { st.latched = false; st.foldedL2 = false; st.pulling = false; startRecoil(); };
 if (kBtn) {
-kBtn.onmousedown = function (ev) {
+kBtn.onpointerdown = function (ev) {
 ev.preventDefault();
 ev.stopPropagation();
 if (st.latched && !st.foldedL2) {
@@ -10605,6 +10785,7 @@ return;
 }
 st.foldedL2 = false;
 st.pulling = true;
+st.activePtrId = ev.pointerId !== undefined ? ev.pointerId : null;
 st.latched = false;
 st.startX = ev.clientX;
 st.basePullPx = Math.max(80, st.pullPx);
@@ -10630,34 +10811,52 @@ if (!host || host.getAttribute("data-dqf-grip-bound") === "1") return;
 var key = host.getAttribute("data-doc");
 if (!key || !topics[key]) return;
 host.setAttribute("data-dqf-grip-bound", "1");
+if (host.hasAttribute("title")) {
+var origTitle = host.getAttribute("title") || "";
+if (origTitle) {
+host.setAttribute("data-orig-title", origTitle);
+if (!host.hasAttribute("aria-label")) host.setAttribute("aria-label", origTitle);
+}
+host.removeAttribute("title");
+}
 var grip = document.createElement("span");
 grip.className = "dqf-pull-grip mono";
 grip.textContent = "\u2af6\u25b8";
-grip.title = topics[key].l1 + " (Hover L1 \u2022 Drag right L2/L3 \u2022 Click to latch)";
+grip.setAttribute("role", "button");
+grip.setAttribute("tabindex", "0");
+grip.setAttribute("aria-label", topics[key].title + " — Hover L1, drag right L2/L3, or click to latch");
 host.appendChild(grip);
+host.__dqfGripEl = grip;
 function scheduleWhisper() {
 if (!st.hoverEnabled || st.pulling || !card.classList.contains("hidden")) return;
 hideWhisper();
 st.hoverTimer = setTimeout(function () {
 st.hoverTimer = 0;
-showWhisperFor(host, key);
+showWhisperFor(grip, key);
 }, 140);
 }
+grip.addEventListener("pointerenter", scheduleWhisper);
+grip.addEventListener("pointerleave", hideWhisper);
 host.addEventListener("mouseenter", scheduleWhisper);
 host.addEventListener("mouseleave", hideWhisper);
-grip.addEventListener("mousedown", function (e) {
+grip.addEventListener("pointerdown", function (e) {
 e.preventDefault();
 e.stopPropagation();
 hideWhisper();
 st.activeKey = key;
 st.anchorEl = host;
+st.gripEl = grip;
 st.pulling = true;
+st.activePtrId = e.pointerId !== undefined ? e.pointerId : null;
 st.latched = false;
 st.foldedL2 = false;
 st.startX = e.clientX;
 st.basePullPx = 24;
 st.pullPx = 24;
 st.velPx = 0;
+if (st.activePtrId !== null && typeof grip.setPointerCapture === "function") {
+try { grip.setPointerCapture(st.activePtrId); } catch (_) {}
+}
 renderCard();
 });
 }
@@ -10674,17 +10873,31 @@ if (nodes[i].getAttribute("data-dqf-grip-bound") === "1") added++;
 return added;
 }
 refreshGrips(document);
-window.addEventListener("mousemove", function (e) {
+function handleViewportSync() {
+if (!whisper.classList.contains("hidden")) hideWhisper();
+if (!card.classList.contains("hidden")) {
+positionCardNearAnchor(cardWidthForPull(st.pullPx));
+}
+}
+window.addEventListener("scroll", handleViewportSync, true);
+window.addEventListener("resize", handleViewportSync);
+window.addEventListener("pointermove", function (e) {
 if (!st.pulling) return;
-var dx = Math.max(12, e.clientX - st.startX + st.basePullPx);
+if (st.activePtrId !== null && e.pointerId !== undefined && e.pointerId !== st.activePtrId) return;
+var dx = Math.max(12, Math.trunc(e.clientX - st.startX) + st.basePullPx);
 st.pullPx = Math.min(260, dx);
 if (st.pullPx >= 220) st.latched = true;
 renderCard();
 });
-window.addEventListener("mouseup", function (e) {
+function finishPointerPull(e) {
 if (!st.pulling) return;
-var moved = Math.abs(e.clientX - st.startX);
+if (st.activePtrId !== null && e && e.pointerId !== undefined && e.pointerId !== st.activePtrId) return;
+var moved = e && e.clientX !== undefined ? Math.abs(Math.trunc(e.clientX - st.startX)) : 99;
+if (st.gripEl && st.activePtrId !== null && typeof st.gripEl.releasePointerCapture === "function") {
+try { st.gripEl.releasePointerCapture(st.activePtrId); } catch (_) {}
+}
 st.pulling = false;
+st.activePtrId = null;
 if (moved < 6) {
 st.latched = true;
 st.foldedL2 = false;
@@ -10693,7 +10906,9 @@ renderCard();
 return;
 }
 if (!st.latched) startRecoil();
-});
+}
+window.addEventListener("pointerup", finishPointerPull);
+window.addEventListener("pointercancel", finishPointerPull);
 window.addEventListener("keydown", function (e) {
 var tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : "";
 var inField = (tag === "input" || tag === "textarea" || tag === "select");
@@ -10739,18 +10954,46 @@ renderDrawer();
 }
 });
 return {
-openTopic: function (key) {
+openTopic: function (key, optPullPx, optFoldL2) {
 if (!topics[key]) return;
 st.activeKey = key;
 st.anchorEl = document.querySelector('[data-doc="' + key + '"]');
+st.gripEl = resolveGripTarget(st.anchorEl);
 if (st.drawerOpen) {
 renderDrawer();
 return;
 }
-st.latched = true;
-st.foldedL2 = false;
-st.pullPx = 220;
+st.foldedL2 = Boolean(optFoldL2);
+st.pullPx = optPullPx !== undefined ? Math.max(16, Math.trunc(optPullPx)) : (st.foldedL2 ? 80 : 220);
+st.latched = !st.foldedL2 && st.pullPx >= 135;
 renderCard();
+},
+showWhisper: function (key) {
+if (!topics[key]) return;
+var h = document.querySelector('[data-doc="' + key + '"]');
+st.activeKey = key;
+st.anchorEl = h;
+st.gripEl = resolveGripTarget(h);
+showWhisperFor(st.gripEl || h, key);
+},
+getDiagnostics: function () {
+var gTarget = resolveGripTarget(st.gripEl || st.anchorEl);
+var gR = (gTarget && gTarget.isConnected && gTarget.getBoundingClientRect) ? gTarget.getBoundingClientRect() : null;
+var cVis = !card.classList.contains("hidden");
+var cR = (cVis && card.getBoundingClientRect) ? card.getBoundingClientRect() : null;
+return {
+activeKey: st.activeKey,
+level: levelForPull(st.pullPx),
+pullPx: st.pullPx,
+latched: st.latched,
+foldedL2: st.foldedL2,
+drawerOpen: st.drawerOpen,
+cardVisible: cVis,
+whisperVisible: !whisper.classList.contains("hidden"),
+nativeTitleLeaks: document.querySelectorAll("[data-doc][title], .dqf-pull-grip[title]").length,
+gripRect: gR ? [Math.trunc(gR.left), Math.trunc(gR.top), Math.trunc(gR.width), Math.trunc(gR.height)] : null,
+cardRect: cR ? [Math.trunc(cR.left), Math.trunc(cR.top), Math.trunc(cR.width), Math.trunc(cR.height)] : null
+};
 },
 openDrawer: openDockedDrawer,
 toggleDrawer: toggleDockedDrawer,
@@ -10758,10 +11001,16 @@ isDrawerOpen: function () { return st.drawerOpen; },
 refreshGrips: refreshGrips,
 close: function () {
 hideWhisper();
+if (st.rafId) {
+cancelAnimationFrame(st.rafId);
+st.rafId = 0;
+}
 st.latched = false;
 st.foldedL2 = false;
 st.pulling = false;
-startRecoil();
+st.pullPx = 0;
+st.velPx = 0;
+card.classList.add("hidden");
 if (st.drawerOpen) {
 st.drawerOpen = false;
 renderDrawer();
@@ -10776,6 +11025,232 @@ if (st.drawerOpen) renderDrawer();
 }
 };
 }
+function crc16ChiralUi(bytes) {
+var crc = 65535;
+for (var i = 0; i < bytes.length; i++) {
+crc ^= ((bytes[i] & 255) << 8);
+for (var b = 0; b < 8; b++) {
+crc = (crc & 32768) ? (((crc << 1) ^ 4129) & 65535) : ((crc << 1) & 65535);
+}
+}
+return (crc ^ 32897) & 65535;
+}
+function encodeFeedbackSeal(spec) {
+var s = spec || {};
+var arr = Array.isArray(s.votes) ? s.votes : [];
+var word16 = 0;
+for (var i = 0; i < 6 && i < arr.length; i++) {
+var v = Math.trunc(arr[i] || 0);
+var c2 = v > 0 ? 1 : (v < 0 ? 2 : 0);
+word16 |= (c2 << (i * 2));
+}
+if (s.hasNotes) word16 |= (1 << 12);
+if (s.hasFeature) word16 |= (1 << 13);
+var pay = new Uint8Array(2);
+pay[0] = (word16 >>> 8) & 255;
+pay[1] = word16 & 255;
+var tag = crc16ChiralUi(pay);
+var full = new Uint8Array(4);
+full[0] = pay[0];
+full[1] = pay[1];
+full[2] = (tag >>> 8) & 255;
+full[3] = tag & 255;
+var out = "FBK1";
+for (var k = 0; k < 4; k++) out += (full[k] & 255).toString(16).toUpperCase().padStart(2, "0");
+return out;
+}
+function decodeFeedbackSeal(codeStr) {
+var clean = String(codeStr || "").trim().replace(/^FBK1/i, "").replace(/[^0-9A-Fa-f]/g, "");
+if (clean.length !== 8) throw new Error("dqf.feedback_seal: expected 8 hex digits after FBK1.");
+var buf = new Uint8Array(4);
+for (var i = 0; i < 4; i++) buf[i] = parseInt(clean.slice(i * 2, i * 2 + 2), 16);
+function check(b) {
+return crc16ChiralUi(b.subarray(0, 2)) === (((b[2] << 8) | b[3]) & 65535);
+}
+var healedBit = -1;
+if (!check(buf)) {
+for (var bit = 0; bit < 32; bit++) {
+buf[bit >>> 3] ^= (1 << (7 - (bit & 7)));
+if (check(buf)) { healedBit = bit; break; }
+buf[bit >>> 3] ^= (1 << (7 - (bit & 7)));
+}
+if (healedBit < 0) throw new Error("dqf.feedback_seal: unrecoverable >1-bit Chiral16 fault.");
+}
+var word16 = ((buf[0] << 8) | buf[1]) & 65535;
+var votes = [];
+for (var s = 0; s < 6; s++) {
+var c2 = (word16 >>> (s * 2)) & 3;
+votes.push(c2 === 1 ? 1 : (c2 === 2 ? -1 : 0));
+}
+return {
+votes: votes,
+hasNotes: Boolean(word16 & (1 << 12)),
+hasFeature: Boolean(word16 & (1 << 13)),
+healedBit: healedBit
+};
+}
+function verifyFeedbackSeal() {
+var sample = { votes: [1, 0, -1, 1, -1, 0], hasNotes: true, hasFeature: true };
+var hex = encodeFeedbackSeal(sample);
+var raw = new Uint8Array(4);
+for (var i = 0; i < 4; i++) raw[i] = parseInt(hex.slice(4 + i * 2, 6 + i * 2), 16);
+for (var bit = 0; bit < 32; bit++) {
+var mut = new Uint8Array(raw);
+mut[bit >>> 3] ^= (1 << (7 - (bit & 7)));
+var s = "FBK1";
+for (var k = 0; k < 4; k++) s += mut[k].toString(16).toUpperCase().padStart(2, "0");
+var dec = decodeFeedbackSeal(s);
+if (dec.healedBit !== bit || dec.votes[0] !== 1 || dec.votes[2] !== -1 || !dec.hasNotes || !dec.hasFeature) {
+return false;
+}
+}
+return true;
+}
+var KEYS_FEEDBACK_STRIP = ["appSlug", "containerEl", "emailTo", "onCopy", "onUpdate", "sections", "storageKey", "title"];
+function mountFeedbackStrip(opts) {
+assertKnownKeys("mountFeedbackStrip", opts, KEYS_FEEDBACK_STRIP);
+var cfg = opts || {};
+var secs = Array.isArray(cfg.sections) && cfg.sections.length > 0
+? cfg.sections.slice(0, 6)
+: [{ id: "sec_0", label: "Primary View" }];
+var appSlug = String(cfg.appSlug || "DQF-APP").toUpperCase();
+var storageKey = cfg.storageKey !== undefined ? String(cfg.storageKey) : "";
+var emailTo = String(cfg.emailTo || "bryadams706@gmail.com");
+var stF = { votes: [0, 0, 0, 0, 0, 0], feature: "" };
+if (storageKey && typeof window !== "undefined") {
+try {
+var rawS = window.localStorage && window.localStorage.getItem(storageKey);
+if (rawS) {
+var pS = JSON.parse(rawS);
+if (pS && Array.isArray(pS.votes)) stF.votes = pS.votes.slice(0, 6);
+if (pS && typeof pS.feature === "string") stF.feature = pS.feature;
+}
+} catch (_) {}
+}
+function persist() {
+if (storageKey && typeof window !== "undefined") {
+try { if (window.localStorage) window.localStorage.setItem(storageKey, JSON.stringify(stF)); } catch (_) {}
+}
+}
+function getSeal() {
+return encodeFeedbackSeal({ votes: stF.votes, hasNotes: false, hasFeature: Boolean(stF.feature.trim()) });
+}
+function formatSummary() {
+var keeps = [], tweaks = [];
+for (var i = 0; i < secs.length; i++) {
+if (stF.votes[i] === 1) keeps.push(secs[i].label);
+else if (stF.votes[i] === -1) tweaks.push(secs[i].label);
+}
+return [
+"[FBK-" + appSlug + "] " + (cfg.title || appSlug) + " (" + getSeal() + ")",
+"Keep (+): " + (keeps.length ? keeps.join("; ") : "None"),
+"Tweak (-): " + (tweaks.length ? tweaks.join("; ") : "None"),
+"Feature / Idea: " + (stF.feature.trim() || "None")
+].join("\n");
+}
+var box = cfg.containerEl;
+function renderDom() {
+if (!box || typeof document === "undefined") return;
+var rows = [];
+for (var i = 0; i < secs.length; i++) {
+var v = stF.votes[i] || 0;
+rows.push(
+'<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;padding:4px 0;border-bottom:1px dashed var(--border,#1d2c4a);">' +
+'<span style="font-size:11px;color:var(--text,#e2e8f0);">' + secs[i].label + '</span>' +
+'<div style="display:inline-flex;gap:4px;">' +
+'<button type="button" class="badge mono ' + (v === 1 ? "b-em" : "b-cyan") + '" data-dqffbk-idx="' + i + '" data-dqffbk-dir="1">+ Keep</button>' +
+'<button type="button" class="badge mono ' + (v === -1 ? "b-amb" : "b-rose") + '" data-dqffbk-idx="' + i + '" data-dqffbk-dir="-1">- Tweak</button>' +
+'</div>' +
+'</div>'
+);
+}
+box.innerHTML =
+'<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">' +
+'<span class="mono" style="font-size:10px;font-weight:700;color:var(--emerald,#34d399);">' + (cfg.title || "SECTION FEEDBACK & FEATURE SEAL") + '</span>' +
+'<span class="badge mono b-vio" data-dqffbk-seal="1">' + getSeal() + '</span>' +
+'</div>' +
+rows.join("") +
+'<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;">' +
+'<input type="text" data-dqffbk-inp="1" placeholder="Feature request or wish…" value="' + stF.feature.replace(/"/g, "&quot;") + '" style="flex:1;min-width:150px;font-size:11px;padding:5px 8px;" />' +
+'<button type="button" class="btn-sec mono" data-dqffbk-act="copy" style="padding:5px 9px;font-size:11px;">Copy</button>' +
+'<button type="button" class="btn-sec mono" data-dqffbk-act="share" style="padding:5px 9px;font-size:11px;color:var(--cyan,#22d3ee);">Share</button>' +
+'</div>';
+}
+if (box && typeof box.addEventListener === "function") {
+box.addEventListener("click", function (e) {
+var vBtn = e.target && e.target.closest ? e.target.closest("button[data-dqffbk-idx]") : null;
+if (vBtn) {
+var idx = parseInt(vBtn.getAttribute("data-dqffbk-idx"), 10);
+var dir = parseInt(vBtn.getAttribute("data-dqffbk-dir"), 10);
+stF.votes[idx] = (stF.votes[idx] === dir) ? 0 : dir;
+persist();
+renderDom();
+if (typeof cfg.onUpdate === "function") cfg.onUpdate({ seal: getSeal(), summary: formatSummary() });
+return;
+}
+var aBtn = e.target && e.target.closest ? e.target.closest("button[data-dqffbk-act]") : null;
+if (aBtn) {
+var act = aBtn.getAttribute("data-dqffbk-act");
+var txt = formatSummary();
+if (act === "copy") {
+if (typeof cfg.onCopy === "function") cfg.onCopy(txt);
+else if (typeof navigator !== "undefined" && navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt);
+} else if (act === "share") {
+if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+navigator.share({ title: "[FBK-" + appSlug + "] Feedback", text: txt });
+} else if (typeof window !== "undefined") {
+window.location.href = "mailto:" + emailTo + "?subject=" + encodeURIComponent("[FBK-" + appSlug + "] Feedback") + "&body=" + encodeURIComponent(txt);
+}
+}
+if (typeof cfg.onUpdate === "function") cfg.onUpdate({ action: act, seal: getSeal(), summary: txt });
+}
+});
+box.addEventListener("input", function (e) {
+if (e.target && e.target.getAttribute && e.target.getAttribute("data-dqffbk-inp") === "1") {
+stF.feature = e.target.value || "";
+persist();
+var sealEl = box.querySelector("[data-dqffbk-seal]");
+if (sealEl) sealEl.textContent = getSeal();
+if (typeof cfg.onUpdate === "function") cfg.onUpdate({ seal: getSeal(), summary: formatSummary() });
+}
+});
+renderDom();
+}
+return {
+setVote: function (idx, val) {
+if (idx >= 0 && idx < 6) stF.votes[idx] = val > 0 ? 1 : (val < 0 ? -1 : 0);
+persist();
+renderDom();
+return getSeal();
+},
+setFeature: function (txt) {
+stF.feature = String(txt || "");
+persist();
+renderDom();
+return getSeal();
+},
+getSeal: getSeal,
+formatSummary: formatSummary
+};
+}
+DQF.defineBrick({
+id: "dqf.feedback_seal",
+requires: [],
+doc: {
+summary: "32-bit Chiral16-sealed 6-section thumbs Keep/Tweak & feature-request testing feedback codec.",
+in: "{ votes: number[6] (-1|0|1), hasNotes: boolean, hasFeature: boolean }",
+out: "'FBK1' + 8-hex-char self-healing feedback packet (decode repairs all 32 single-bit flips)"
+},
+datum: function () { return [0, 0]; },
+create: function () {
+return {
+encode: encodeFeedbackSeal,
+decode: decodeFeedbackSeal,
+ops: { encodeFeedbackSeal: encodeFeedbackSeal, decodeFeedbackSeal: decodeFeedbackSeal },
+verify: verifyFeedbackSeal
+};
+}
+}, install_ui_studio);
 var uiMathBrick = {
 id: "dqf.ui_q64_trig",
 doc: {
@@ -10919,6 +11394,7 @@ pinMap: pinMapPublic,
 initShortcuts: initShortcuts,
 bindDualLabels: bindDualLabels,
 initSelfDocSpring: initSelfDocSpring,
+mountFeedbackStrip: mountFeedbackStrip,
 beginMountScope: beginMountScope,
 assertKnownKeys: assertKnownKeys,
 auditMount: auditMount
@@ -10951,7 +11427,7 @@ module.exports = { install_ui_studio: install_ui_studio };
 
   <!-- 180-deg Static App Data & 90-deg Datum-Grounded Controller -->
   <script>
-/* @dqf-brick ../dqf-research/apps/ui_playground/data.js (4822 B) */
+/* @dqf-brick ../dqf-research/apps/ui_playground/data.js (5986 B) */
 /* ============================================================================
 * apps/ui_playground/data.js — 180-deg Chiral16-Sealed UI Playground Data Bundle
 * Invariants: BigInt == 0, ContinuousMath == 0, FloatLiteral == 0.
@@ -10960,13 +11436,13 @@ module.exports = { install_ui_studio: install_ui_studio };
 "use strict";
 var D = root.DQF;
 if (!D || typeof D.registerData !== "function") return;
-var UI_LAB_BUNDLE = {"v":1,"tag16":8889,"rawB":4159,"d":[],"t":{"obsidianPalette":{"--bg":"#050912","--panel":"#0b1221","--panel2":"#111b31","--sub":"#070c17","--deep":"#040812","--border":"#1d2c4a","--text":"#e2e8f0","--strong":"#f8fafc","--muted":"#94a3b8","--cyan":"#22d3ee","--emerald":"#34d399","--amber":"#fbbf24","--rose":"#fb7185","--violet":"#c084fc"},"paperPalette":{"--bg":"#f6f6f1","--panel":"#ffffff","--panel2":"#f0f2ec","--sub":"#f9faf7","--deep":"#f3f4ef","--border":"#d5d8ce","--text":"#18201c","--strong":"#0b120e","--muted":"#57605a","--cyan":"#1d4ed8","--emerald":"#047857","--amber":"#b45309","--rose":"#be123c","--violet":"#6d28d9"},"defaultGeom":{"--font-body":13,"--font-ctrl":12,"--font-sm":11,"--rad-card":15,"--rad-sub":11,"--rad-ctrl":9,"--pad-card":14,"--pad-btn-y":8,"--pad-btn-x":13,"--pad-inp-y":8,"--pad-inp-x":10,"--chk-size":18,"--grid-gap":14},"feelPresets":{"canonical":{"title":"Canonical Workbench","geom":{"--font-body":13,"--font-ctrl":12,"--font-sm":11,"--rad-card":15,"--rad-sub":11,"--rad-ctrl":9,"--pad-card":14,"--pad-btn-y":8,"--pad-btn-x":13,"--pad-inp-y":8,"--pad-inp-x":10,"--chk-size":18,"--grid-gap":14}},"compact":{"title":"Compact Hardware Bench","geom":{"--font-body":12,"--font-ctrl":11,"--font-sm":10,"--rad-card":10,"--rad-sub":8,"--rad-ctrl":6,"--pad-card":10,"--pad-btn-y":6,"--pad-btn-x":10,"--pad-inp-y":6,"--pad-inp-x":8,"--chk-size":16,"--grid-gap":10}},"touch":{"title":"Spacious Mobile Touch","geom":{"--font-body":14,"--font-ctrl":13,"--font-sm":12,"--rad-card":16,"--rad-sub":12,"--rad-ctrl":11,"--pad-card":16,"--pad-btn-y":11,"--pad-btn-x":16,"--pad-inp-y":10,"--pad-inp-x":12,"--chk-size":22,"--grid-gap":16}},"sharp":{"title":"Crisp Datasheet Square","geom":{"--font-body":13,"--font-ctrl":12,"--font-sm":11,"--rad-card":6,"--rad-sub":4,"--rad-ctrl":4,"--pad-card":14,"--pad-btn-y":8,"--pad-btn-x":12,"--pad-inp-y":7,"--pad-inp-x":9,"--chk-size":18,"--grid-gap":12}}},"sampleRows":[["01","header.cmd-bar","45 px","Zone 0 (#01..#19)","Action-First Top Command Bar"],["02",".btn-pri / .btn-sec","32 px","Zone 1 (#20..#39)","Primary Gradient & Secondary Pills"],["03","input[type=checkbox]","18 px","Zone 1 (#20..#39)","Zero-Squish Mobile Touch Targets"],["04","mountPreloadGauge","4142 bps","Zone 2 (#40..#59)","(-1,1) Silver Ceiling & S20 8-Tap Bar"],["05","mountEccStrip","48 / 48","Zone 3 (#60..#79)","Clickable 0xR5 & Chiral16 Self-Healer"]],"docTopics":{"ui_lab_overview":{"title":"Shared @dqf/ui-studio v2 & workbench.css Token Lab","l1":"Tweak any geometry slider or color swatch on the right to preview changes live across every canonical DQF control.","l2":"Because workbench.css is compiled into standalone apps via @dqf-css, copying the exported :root block updates Rosetta, Music Lab, and future cartridges in one build.","l3":"Enforces CORE+UI STRICT invariants: FloatLiteral == 0 (integer px, %, ms, and 8-digit #RRGGBBAA hex alpha only), zero external fonts/CDNs, and <= 48 px top command bar."},"ui_lab_widgets":{"title":"Reusable Zero-Float Hardware & Telemetry Widgets","l1":"Live testbench for mountPreloadGauge, mountEccStrip, createOrbitViewport, and @dqf/domain-skin.","l2":"All four widgets run with zero floating-point math: HELIX_SIN_Q64 256-step integer sine projection, basis-point ratios, and FermatECC16 syndrome lookup.","l3":"Click any bit cell in the 48-bit 0xR5 matrix (or press , / . / H) and drag the 3D viewport to test pointer-capture ergonomics."},"ui_lab_audit":{"title":"Hit-Target, Contrast & Mobile Bounding-Box Auditor","l1":"Measures live rendered control heights, command-bar ceiling (<= 48 px), horizontal scroll overflow, and foreground/background luminance contrast.","l2":"Use the 390 px Mobile and 768 px Tablet stage buttons to inspect Focus/Studio wrapping right on your desktop screen.","l3":"Matches the automated checks enforced by tests/verify_ui_cdp.js in headless Chrome at 390x844 and 1280x800."}}},"packB":3908,"savedBps":604};
+var UI_LAB_BUNDLE = {"v":1,"tag16":27863,"rawB":5331,"d":[],"t":{"obsidianPalette":{"--bg":"#050912","--panel":"#0b1221","--panel2":"#111b31","--sub":"#070c17","--deep":"#040812","--border":"#1d2c4a","--text":"#e2e8f0","--strong":"#f8fafc","--muted":"#94a3b8","--cyan":"#22d3ee","--emerald":"#34d399","--amber":"#fbbf24","--rose":"#fb7185","--violet":"#c084fc"},"paperPalette":{"--bg":"#f6f6f1","--panel":"#ffffff","--panel2":"#f0f2ec","--sub":"#f9faf7","--deep":"#f3f4ef","--border":"#d5d8ce","--text":"#18201c","--strong":"#0b120e","--muted":"#57605a","--cyan":"#1d4ed8","--emerald":"#047857","--amber":"#b45309","--rose":"#be123c","--violet":"#6d28d9"},"defaultGeom":{"--font-body":13,"--font-ctrl":12,"--font-sm":11,"--rad-card":15,"--rad-sub":11,"--rad-ctrl":9,"--pad-card":14,"--pad-btn-y":8,"--pad-btn-x":13,"--pad-inp-y":8,"--pad-inp-x":10,"--chk-size":18,"--grid-gap":14},"feelPresets":{"canonical":{"title":"Canonical Workbench","geom":{"--font-body":13,"--font-ctrl":12,"--font-sm":11,"--rad-card":15,"--rad-sub":11,"--rad-ctrl":9,"--pad-card":14,"--pad-btn-y":8,"--pad-btn-x":13,"--pad-inp-y":8,"--pad-inp-x":10,"--chk-size":18,"--grid-gap":14}},"compact":{"title":"Compact Hardware Bench","geom":{"--font-body":12,"--font-ctrl":11,"--font-sm":10,"--rad-card":10,"--rad-sub":8,"--rad-ctrl":6,"--pad-card":10,"--pad-btn-y":6,"--pad-btn-x":10,"--pad-inp-y":6,"--pad-inp-x":8,"--chk-size":16,"--grid-gap":10}},"touch":{"title":"Spacious Mobile Touch","geom":{"--font-body":14,"--font-ctrl":13,"--font-sm":12,"--rad-card":16,"--rad-sub":12,"--rad-ctrl":11,"--pad-card":16,"--pad-btn-y":11,"--pad-btn-x":16,"--pad-inp-y":10,"--pad-inp-x":12,"--chk-size":22,"--grid-gap":16}},"sharp":{"title":"Crisp Datasheet Square","geom":{"--font-body":13,"--font-ctrl":12,"--font-sm":11,"--rad-card":6,"--rad-sub":4,"--rad-ctrl":4,"--pad-card":14,"--pad-btn-y":8,"--pad-btn-x":12,"--pad-inp-y":7,"--pad-inp-x":9,"--chk-size":18,"--grid-gap":12}}},"sampleRows":[["01","header.cmd-bar","45 px","Zone 0 (#01..#19)","Action-First Top Command Bar"],["02",".btn-pri / .btn-sec","32 px","Zone 1 (#20..#39)","Primary Gradient & Secondary Pills"],["03","input[type=checkbox]","18 px","Zone 1 (#20..#39)","Zero-Squish Mobile Touch Targets"],["04","mountPreloadGauge","4142 bps","Zone 2 (#40..#59)","(-1,1) Silver Ceiling & S20 8-Tap Bar"],["05","mountEccStrip","48 / 48","Zone 3 (#60..#79)","Clickable 0xR5 & Chiral16 Self-Healer"]],"docTopics":{"ui_lab_overview":{"title":"Shared @dqf/ui-studio v2 & workbench.css Token Lab","l1":"Tweak any geometry slider or color swatch on the right to preview changes live across every canonical DQF control.","l2":"Because workbench.css is compiled into standalone apps via @dqf-css, copying the exported :root block updates Rosetta, Music Lab, and future cartridges in one build.","l3":"Enforces CORE+UI STRICT invariants: FloatLiteral == 0 (integer px, %, ms, and 8-digit #RRGGBBAA hex alpha only), zero external fonts/CDNs, and <= 48 px top command bar."},"ui_lab_widgets":{"title":"Reusable Zero-Float Hardware & Telemetry Widgets","l1":"Live testbench for mountPreloadGauge, mountEccStrip, createOrbitViewport, and @dqf/domain-skin.","l2":"All four widgets run with zero floating-point math: HELIX_SIN_Q64 256-step integer sine projection, basis-point ratios, and FermatECC16 syndrome lookup.","l3":"Click any bit cell in the 48-bit 0xR5 matrix (or press , / . / H) and drag the 3D viewport to test pointer-capture ergonomics."},"ui_lab_audit":{"title":"Hit-Target, Contrast & Mobile Bounding-Box Auditor","l1":"Measures live rendered control heights, command-bar ceiling (<= 48 px), horizontal scroll overflow, and foreground/background luminance contrast.","l2":"Use the 390 px Mobile and 768 px Tablet stage buttons to inspect Focus/Studio wrapping right on your desktop screen.","l3":"Matches the automated checks enforced by tests/verify_ui_cdp.js in headless Chrome at 390x844 and 1280x800."},"spring_left":{"title":"Left-Edge Grip Anchor & Zero Native Tooltip Check","l1":"Anchors directly below the ⫶▸ pull-tab grip with zero browser white title-tooltip overlap.","eq":"leftPx = clamp(10, vw - effW - reserve, gripRect.left - 16)","l3":"Migrates any legacy HTML title attribute on [data-doc] hosts into aria-label so native white OS tooltips never cover #dqfL1Whisper or #dqfSpringCard."},"spring_right":{"title":"Right-Edge Viewport & Docked-Drawer Clamp","l1":"Tests right-aligned pull-tabs near the viewport edge or beside an open Alt+D Level-3 drawer.","eq":"maxLeft = max(10, clientWidth - cardW - (drawerOpen ? 412 : 14))","l3":"Prevents horizontal scrollbar overflow when pulling from 320 px (L1) out to 456 px (latched L3)."},"spring_wide":{"title":"Wide / Tall Container Grip-Target Isolation","l1":"Even when data-doc sits on a tall or full-width container, alignment locks to the ⫶▸ grip itself rather than the container bottom.","eq":"belowTop = gripRect.bottom + 8; flipAbove if belowTop + card.offsetHeight > vh - 10","l3":"Measures real post-render card.offsetHeight and tracks scroll/resize events live."}}},"packB":5048,"savedBps":531};
 D.registerData({
 id: "ui_playground.static_bundle",
 bundle: UI_LAB_BUNDLE
 });
 })(typeof globalThis !== "undefined" ? globalThis : window);
-/* @dqf-brick ../dqf-research/apps/ui_playground/controller.js (29083 B) */
+/* @dqf-brick ../dqf-research/apps/ui_playground/controller.js (31615 B) */
 (function bootDqfUiPlayground(root) {
 "use strict";
 var D = root.DQF;
@@ -11512,6 +11988,74 @@ UI.polyDot(ctx, pts[d][0], pts[d][1], 4, d < 4 ? "#34d399" : "#fbbf24");
 }
 }
 });
+function refreshSpringDiagReadout(actionLabel) {
+if (!springDocs || typeof springDocs.getDiagnostics !== "function") return;
+var dg = springDocs.getDiagnostics();
+var leaks = dg.nativeTitleLeaks || 0;
+var badge = $("widSpringDiagBadge");
+if (badge) {
+badge.textContent = leaks === 0
+? ("0 Native Title Leaks ✓ • " + (dg.cardVisible ? "Card Open" : (dg.whisperVisible ? "L1 Whisper" : "Idle")))
+: ("TITLE LEAK (" + leaks + ")");
+badge.className = "badge " + (leaks === 0 ? "b-em" : "b-rose");
+}
+var gTxt = dg.gripRect
+? ("grip=(" + dg.gripRect[0] + "," + dg.gripRect[1] + " " + dg.gripRect[2] + "x" + dg.gripRect[3] + ")")
+: "grip=none";
+var cTxt = dg.cardVisible && dg.cardRect
+? ("card=(" + dg.cardRect[0] + "," + dg.cardRect[1] + " " + dg.cardRect[2] + "x" + dg.cardRect[3] + ")")
+: (dg.whisperVisible ? "whisper=visible" : "overlay=closed");
+setText(
+"widSpringReadout",
+"[" + actionLabel + "] topic=" + (dg.activeKey || "none") + " • " + gTxt + " -> " + cTxt + " • nativeTitleLeaks=" + leaks
+);
+}
+if ($("btnSpringTestWhisper")) {
+$("btnSpringTestWhisper").addEventListener("click", function () {
+if (springDocs && typeof springDocs.showWhisper === "function") springDocs.showWhisper("spring_left");
+refreshSpringDiagReadout("L1 Whisper");
+});
+}
+if ($("btnSpringTestL2")) {
+$("btnSpringTestL2").addEventListener("click", function () {
+if (springDocs) springDocs.openTopic("spring_left", 80, true);
+refreshSpringDiagReadout("L2 Mid-Pull");
+});
+}
+if ($("btnSpringTestRight")) {
+$("btnSpringTestRight").addEventListener("click", function () {
+if (springDocs) springDocs.openTopic("spring_right", 220, false);
+refreshSpringDiagReadout("Right-Edge Clamp");
+});
+}
+if ($("btnSpringTestWide")) {
+$("btnSpringTestWide").addEventListener("click", function () {
+if (springDocs) springDocs.openTopic("spring_wide", 220, false);
+refreshSpringDiagReadout("Wide Grip-Anchor");
+});
+}
+if ($("btnSpringTestClose")) {
+$("btnSpringTestClose").addEventListener("click", function () {
+if (springDocs) springDocs.close();
+refreshSpringDiagReadout("Closed");
+});
+}
+if ($("widFeedbackMount") && typeof UI.mountFeedbackStrip === "function") {
+UI.mountFeedbackStrip({
+containerEl: $("widFeedbackMount"),
+appSlug: "UILAB",
+title: "6. SHARED dqf.feedback_seal (mountFeedbackStrip) SPECIMEN",
+storageKey: "",
+sections: [
+{ id: "tokens", label: "Live CSS Token Tuner" },
+{ id: "spring", label: "1-2-3 Pull-Out Spring Docs" },
+{ id: "ecc", label: "48-Bit 0xR5 Healer Strip" }
+],
+onCopy: function (txt) {
+copyText(txt, "Chiral16 FBK1 Feedback Receipt");
+}
+});
+}
 var simBtns = document.querySelectorAll("button[data-simwidth]");
 function setStageWidth(mode) {
 state.stageMode = mode;
