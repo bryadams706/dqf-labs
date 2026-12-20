@@ -1,0 +1,4079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="DQF Planner" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <title>DQF Orbital Planner v3 — 3-Lobe Rotor Balance, 64x15m Stretch Containers &amp; Squeeze-Film Pressure Engine</title>
+  <style>
+    :root {
+      --bg: #f6f6f1;
+      --panel: #ffffff;
+      --panel-alt: #fbfbf8;
+      --panel-tint: #f6faf7;
+      --panel-blue: #f5f7fb;
+      --input-bg: #fcfcfa;
+      --btn-bg: #f9f9f5;
+      --btn-hover: #efefea;
+      --th-bg: #f8f8f3;
+      --scope-bg: #fafaf5;
+      --svg-grid: #e2e2d8;
+      --svg-pill-bg: #ffffffdd;
+      --ink: #161917;
+      --muted: #5c645e;
+      --line: #dcdcd3;
+      --line-soft: #eaeae2;
+      --input-bd: #c9c9bf;
+      --sage: #245c44;
+      --sage-bg: #e7f2ec;
+      --sage-bd: #b7d8c7;
+      --sage-ink: #163e2d;
+      --indigo: #2c4782;
+      --indigo-bg: #eaeff9;
+      --indigo-bd: #c3d2ee;
+      --indigo-ink: #1e3360;
+      --amber: #92400e;
+      --amber-bg: #fef3c7;
+      --amber-bd: #f0cf85;
+      --amber-ink: #78350f;
+      --crimson: #b91c1c;
+      --crimson-bg: #fee2e2;
+      --crimson-bd: #f3b4b4;
+      --crimson-ink: #7f1d1d;
+    }
+    body.theme-obsidian {
+      --bg: #050912;
+      --panel: #0c1323;
+      --panel-alt: #10192e;
+      --panel-tint: #0a201e;
+      --panel-blue: #0d1d33;
+      --input-bg: #090f1d;
+      --btn-bg: #111b30;
+      --btn-hover: #182642;
+      --th-bg: #0f182b;
+      --scope-bg: #070c18;
+      --svg-grid: #1b2945;
+      --svg-pill-bg: #0c1323dd;
+      --ink: #e2e8f0;
+      --muted: #94a3b8;
+      --line: #1d2c4a;
+      --line-soft: #17233b;
+      --input-bd: #283b61;
+      --sage: #34d399;
+      --sage-bg: #0a2622;
+      --sage-bd: #155e4b;
+      --sage-ink: #a7f3d0;
+      --indigo: #22d3ee;
+      --indigo-bg: #0a2233;
+      --indigo-bd: #164e63;
+      --indigo-ink: #a5f3fc;
+      --amber: #fbbf24;
+      --amber-bg: #2a1f08;
+      --amber-bd: #78350f;
+      --amber-ink: #fde68a;
+      --crimson: #fb7185;
+      --crimson-bg: #2d0f1a;
+      --crimson-bd: #881337;
+      --crimson-ink: #fecdd3;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 13px;
+      line-height: 145%;
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .muted { color: var(--muted); }
+    .sage { color: var(--sage); }
+    .indigo { color: var(--indigo); }
+    .amber { color: var(--amber); }
+    .crimson { color: var(--crimson); }
+    .shell { max-width: 1500px; margin: 0 auto; }
+
+    .topbar {
+      display: flex; flex-direction: column; gap: 8px;
+      padding: 11px 15px; background: var(--panel);
+      border: 1px solid var(--line); border-radius: 10px; margin-bottom: 12px;
+    }
+    .topbar-row {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .topbar-pills {
+      display: flex; flex-wrap: wrap; gap: 5px; align-items: center;
+    }
+    .io-bar {
+      display: inline-flex; flex-wrap: wrap; gap: 4px; align-items: center;
+      padding: 4px 6px; border-radius: 8px; background: var(--panel-alt); border: 1px solid var(--line);
+    }
+    .title-main { font-size: 16px; font-weight: 700; }
+
+    .badge {
+      display: inline-block; padding: 2px 8px; border-radius: 999px;
+      font-size: 11px; font-weight: 600; border: 1px solid transparent;
+    }
+    .badge-sage { background: var(--sage-bg); color: var(--sage); border-color: var(--sage-bd); }
+    .badge-indigo { background: var(--indigo-bg); color: var(--indigo); border-color: var(--indigo-bd); }
+    .badge-amber { background: var(--amber-bg); color: var(--amber); border-color: var(--amber-bd); }
+    .badge-crimson { background: var(--crimson-bg); color: var(--crimson); border-color: var(--crimson-bd); }
+    .badge-muted { background: var(--btn-hover); color: var(--muted); border-color: var(--line); }
+
+    a.btn-link, button, label.btn-file {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 9px; border-radius: 6px; border: 1px solid var(--input-bd);
+      background: var(--btn-bg); color: var(--ink); font-size: 12px; font-weight: 600;
+      cursor: pointer; text-decoration: none;
+    }
+    a.btn-link:hover, button:hover, label.btn-file:hover { background: var(--btn-hover); }
+    .btn-primary { background: var(--sage); color: #ffffff; border-color: var(--sage); }
+    .btn-primary:hover { opacity: 90%; background: var(--sage); }
+    .btn-indigo { background: var(--indigo); color: #ffffff; border-color: var(--indigo); }
+    .btn-indigo:hover { opacity: 90%; background: var(--indigo); }
+    .btn-amber { background: var(--amber); color: #ffffff; border-color: var(--amber); }
+    .btn-amber:hover { opacity: 90%; background: var(--amber); }
+    .btn-crimson { background: var(--crimson); color: #ffffff; border-color: var(--crimson); }
+    .btn-crimson:hover { opacity: 90%; background: var(--crimson); }
+    body.theme-obsidian .btn-primary,
+    body.theme-obsidian .btn-indigo,
+    body.theme-obsidian .btn-amber,
+    body.theme-obsidian .btn-crimson { color: #050912; }
+
+    .pill-btn { padding: 3px 8px; font-size: 11px; border-radius: 999px; }
+    .verb-btn { padding: 2px 6px; font-size: 11px; border-radius: 5px; }
+    .kbd {
+      display: inline-block; padding: 0 5px; border: 1px solid var(--input-bd); border-radius: 4px;
+      background: var(--panel-alt); font-size: 10px; color: var(--muted);
+    }
+
+    input[type="text"], input[type="number"], select, textarea {
+      width: 100%; padding: 6px 8px; border: 1px solid var(--input-bd); border-radius: 6px;
+      font-size: 12px; background: var(--input-bg); color: var(--ink);
+    }
+
+    .card {
+      background: var(--panel); border: 1px solid var(--line);
+      border-radius: 10px; padding: 13px 15px; margin-bottom: 12px;
+    }
+    .card-hdr {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 8px; margin-bottom: 10px; padding-bottom: 7px; border-bottom: 1px solid var(--line-soft);
+    }
+    .card-title { font-weight: 700; font-size: 14px; }
+
+    .palette-details {
+      background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+      padding: 9px 14px; margin-bottom: 12px;
+    }
+    .palette-details > summary {
+      cursor: pointer; display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: center; gap: 8px; font-weight: 700; font-size: 12px; list-style: none;
+    }
+    .palette-details > summary::-webkit-details-marker { display: none; }
+    .palette-groups {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 9px;
+      padding-top: 9px; border-top: 1px solid var(--line-soft);
+    }
+    .prim-group-box {
+      padding: 8px 10px; border-radius: 8px; background: var(--panel-alt); border: 1px solid var(--line);
+    }
+    .prim-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+    .prim-chip {
+      padding: 3px 7px; border-radius: 6px; font-size: 11px;
+      background: var(--panel); border: 1px solid var(--line);
+      display: inline-flex; align-items: center; gap: 4px; cursor: pointer;
+    }
+    .prim-chip.prim-selected {
+      border-color: var(--amber); background: var(--amber-bg); color: var(--amber-ink); font-weight: 700;
+    }
+    code.zlq-tok {
+      display: inline-block; padding: 0 5px; border-radius: 4px;
+      background: var(--indigo-bg); color: var(--indigo); border: 1px solid var(--indigo-bd);
+      font-weight: 700; font-size: 11px;
+    }
+
+    .studio-grid {
+      display: grid; grid-template-columns: minmax(0, 11fr) minmax(390px, 13fr); gap: 12px; align-items: start;
+    }
+
+    .zoom-tabs { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+    .zoom-btn.active { background: var(--indigo); color: #ffffff; border-color: var(--indigo); }
+    body.theme-obsidian .zoom-btn.active { color: #050912; }
+
+    .kpi-row-4 {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; margin-top: 10px;
+    }
+    .kpi-cell {
+      padding: 7px 9px; border-radius: 8px; background: var(--panel-alt); border: 1px solid var(--line);
+    }
+    .kpi-lbl { font-size: 10px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .kpi-val { font-size: 13px; font-weight: 700; margin-top: 2px; }
+
+    /* 3-Pad Hydrostatic Air-Bearing Rotor Balance Card */
+    .rotor-balance-card {
+      display: grid; grid-template-columns: 122px 1fr; gap: 10px; align-items: center;
+      padding: 9px 11px; border-radius: 9px; background: var(--panel-alt); border: 1px solid var(--line);
+      margin-bottom: 10px;
+    }
+    .rotor-balance-card.rotor-fault {
+      border-color: var(--crimson); background: var(--crimson-bg); color: var(--crimson-ink);
+    }
+    .rotor-balance-card.rotor-tilt {
+      border-color: var(--amber); background: var(--amber-bg); color: var(--amber-ink);
+    }
+    .rotor-lobe-bars {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 6px;
+    }
+    .lobe-pill-box {
+      padding: 5px 7px; border-radius: 7px; background: var(--panel); border: 1px solid var(--line);
+      color: var(--ink); cursor: pointer;
+    }
+    .lobe-pill-box.lobe-active-filter {
+      border-width: 2px; border-color: var(--indigo);
+    }
+    .lobe-pill-box.lobe-starved {
+      border-color: var(--crimson);
+    }
+
+    /* 3x3 [1 | 8' | &,] Draggable 15m Stamp Matrix */
+    .stamp-dock {
+      padding: 9px 11px; border-radius: 9px; background: var(--panel-alt); border: 1px solid var(--line);
+      margin-bottom: 10px;
+    }
+    .stamp-matrix-3x3 {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 7px;
+    }
+    .stamp-col {
+      display: flex; flex-direction: column; gap: 5px;
+      padding: 6px; border-radius: 8px; background: var(--panel); border: 1px solid var(--line);
+    }
+    .stamp-col.col-filtered {
+      border-color: var(--indigo); background: var(--panel-blue);
+    }
+    .stamp-col-hdr {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 3px 6px; border-radius: 5px; font-size: 11px; font-weight: 700;
+      cursor: pointer; border: 1px solid transparent;
+    }
+    .stamp-col-hdr.hdr-body { background: var(--sage-bg); color: var(--sage-ink); border-color: var(--sage-bd); }
+    .stamp-col-hdr.hdr-brain { background: var(--indigo-bg); color: var(--indigo-ink); border-color: var(--indigo-bd); }
+    .stamp-col-hdr.hdr-ext { background: var(--amber-bg); color: var(--amber-ink); border-color: var(--amber-bd); }
+
+    .stamp-card {
+      display: flex; align-items: center; gap: 7px; padding: 5px 7px;
+      border-radius: 7px; background: var(--panel-alt); border: 1px solid var(--input-bd);
+      cursor: grab; user-select: none; touch-action: none;
+    }
+    .stamp-card:hover { background: var(--btn-hover); border-color: var(--indigo); }
+    .stamp-card.stamp-phys { border-color: var(--sage); background: var(--panel-tint); }
+    .stamp-icon {
+      width: 22px; height: 22px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 5px; background: var(--indigo-bg); color: var(--indigo);
+    }
+    .stamp-body .stamp-icon { background: var(--sage-bg); color: var(--sage); }
+    .stamp-ext .stamp-icon { background: var(--amber-bg); color: var(--amber); }
+    .stamp-meta { display: flex; flex-direction: column; min-width: 0; }
+    .stamp-name { font-size: 11px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .stamp-sub { font-size: 10px; color: var(--muted); }
+
+    #drag-ghost-pill {
+      position: fixed; left: 0; top: 0; z-index: 9999; pointer-events: none; display: none;
+      padding: 6px 10px; border-radius: 999px; background: var(--indigo); color: #ffffff;
+      font-size: 11px; font-weight: 700; border: 2px solid var(--panel);
+    }
+    body.theme-obsidian #drag-ghost-pill { color: #050912; }
+
+    /* Osmotic $ Becklin Exhaust vs Thermal Back-Pressure Gauge */
+    .osmotic-wall-box {
+      padding: 9px 11px; border-radius: 9px; background: var(--panel-tint); border: 1px solid var(--sage-bd);
+      margin-bottom: 10px;
+    }
+    .osmotic-wall-box.rm-warn {
+      background: var(--amber-bg); border-color: var(--amber-bd); color: var(--amber-ink);
+    }
+    .vent-apertures {
+      display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px;
+    }
+    .vent-port {
+      height: 9px; width: 15px; border-radius: 3px; border: 1px solid var(--input-bd); background: var(--panel);
+    }
+    .vent-port.port-open { background: var(--sage); border-color: var(--sage); }
+    .vent-port.port-choked { background: var(--crimson); border-color: var(--crimson); }
+
+    /* Squeeze-Film 2500..4142 bps Float & 64-Slot Unity Bar */
+    .unity-bar-wrap {
+      padding: 10px 12px; border-radius: 9px; background: var(--panel-alt); border: 1px solid var(--line);
+      margin-bottom: 10px;
+    }
+    .unity-track {
+      position: relative; display: flex; width: 100%; height: 18px;
+      border-radius: 6px; overflow: hidden; border: 1px solid var(--input-bd); background: var(--input-bg);
+      margin-top: 6px;
+    }
+    .u-seg-pilot { background: var(--indigo); height: 100%; transition: width 140ms ease-out; }
+    .u-seg-cushion { background: var(--amber); height: 100%; transition: width 140ms ease-out; }
+    .u-seg-bulk { background: var(--sage); height: 100%; transition: width 140ms ease-out; }
+    .u-seg-slack { background: transparent; height: 100%; }
+    .float-floor-marker {
+      position: absolute; top: 0; bottom: 0; left: 25%;
+      width: 2px; background: var(--sage); z-index: 3;
+    }
+    .hinge-marker {
+      position: absolute; top: 0; bottom: 0; left: 41%;
+      width: 2px; background: var(--crimson); z-index: 3;
+    }
+
+    .fold-crease-banner {
+      position: relative; margin: 11px 0; padding: 9px 12px; border-radius: 8px;
+      border: 2px dashed var(--indigo-bd); background: var(--panel-blue);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .fold-crease-banner.is-float {
+      border-style: solid; border-color: var(--sage); background: var(--sage-bg); color: var(--sage-ink);
+    }
+    .fold-crease-banner.is-pop {
+      border-style: solid; border-color: var(--crimson); background: var(--crimson-bg); color: var(--crimson-ink);
+    }
+
+    .pop-triage-drawer {
+      margin: 0 0 12px 0; padding: 11px 13px; border-radius: 9px;
+      border: 2px solid var(--crimson); background: var(--crimson-bg); color: var(--crimson-ink);
+    }
+    .triage-actions {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px;
+    }
+
+    .zone-card {
+      border: 1px solid var(--line); border-radius: 9px; padding: 10px 12px;
+      margin-bottom: 10px; background: var(--panel-alt); transition: border-color 120ms ease-out;
+    }
+    .zone-card.drop-hover {
+      border: 2px dashed var(--indigo); background: var(--panel-blue);
+    }
+    .zone-pilot { border-left: 4px solid var(--indigo); }
+    .zone-damper { border-left: 4px solid var(--amber); }
+    .zone-bulk { border-left: 4px solid var(--sage); }
+    .zone-rail { border-left: 4px solid var(--muted); opacity: 94%; }
+
+    .zone-hdr {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 6px; margin-bottom: 6px;
+    }
+
+    .slot-matrix {
+      display: flex; flex-wrap: wrap; gap: 3px; margin-bottom: 8px;
+    }
+    .slot-cell {
+      width: 13px; height: 9px; border-radius: 2px;
+      border: 1px solid var(--input-bd); background: var(--input-bg);
+    }
+    .slot-cell.slot-target { border-color: var(--indigo-bd); }
+    .slot-cell.filled-pilot { background: var(--indigo); border-color: var(--indigo); }
+    .slot-cell.filled-damper { background: var(--amber); border-color: var(--amber); }
+    .slot-cell.filled-bulk { background: var(--sage); border-color: var(--sage); }
+    .slot-cell.filled-over { background: var(--crimson); border-color: var(--crimson); }
+    .slot-cell.filled-ghost { background: var(--indigo-bg); border-color: var(--indigo); border-style: dashed; }
+
+    .task-list { display: flex; flex-direction: column; gap: 6px; }
+    .task-row {
+      display: flex; flex-direction: column; gap: 6px;
+      padding: 7px 9px; border-radius: 7px; background: var(--panel); border: 1px solid var(--line);
+    }
+    .task-row.task-done { opacity: 58%; }
+    .task-row.task-locked { border-color: var(--indigo); }
+    .task-row.task-sizzling { border-color: var(--amber); background: var(--amber-bg); }
+    .task-row.task-dimmed { opacity: 32%; }
+    .task-row.task-node-match { border-width: 2px; border-color: var(--indigo); }
+    .task-top {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px;
+    }
+    .task-main { display: flex; align-items: center; gap: 6px; flex: 1; min-width: 170px; flex-wrap: wrap; }
+    .task-title-txt { font-weight: 600; font-size: 12px; }
+    .task-done .task-title-txt { text-decoration: line-through; }
+    .task-verbs { display: inline-flex; flex-wrap: wrap; gap: 3px; align-items: center; }
+
+    .node-tag-btn {
+      padding: 1px 6px; font-size: 10px; border-radius: 999px; font-weight: 700;
+    }
+    .node-tag-body { background: var(--sage-bg); color: var(--sage); border-color: var(--sage-bd); }
+    .node-tag-brain { background: var(--indigo-bg); color: var(--indigo); border-color: var(--indigo-bd); }
+    .node-tag-external { background: var(--amber-bg); color: var(--amber); border-color: var(--amber-bd); }
+
+    /* Continuous Window-Captured Stretch-to-Fill 15m Bar */
+    .stretch-bar-row {
+      display: flex; align-items: center; gap: 6px;
+    }
+    .stretch-track {
+      position: relative; flex: 1; height: 22px; border-radius: 5px;
+      background: var(--panel-alt); border: 1px solid var(--line);
+      display: flex; align-items: center; padding: 2px; overflow: hidden;
+    }
+    .stretch-fill {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 100%; min-width: 34px; border-radius: 4px; padding: 0 3px 0 6px;
+      background: var(--indigo-bg); border: 1px solid var(--indigo); color: var(--indigo-ink);
+      font-size: 10px; font-weight: 700; user-select: none;
+    }
+    .zone-damper .stretch-fill { background: var(--amber-bg); border-color: var(--amber); color: var(--amber-ink); }
+    .zone-bulk .stretch-fill { background: var(--sage-bg); border-color: var(--sage); color: var(--sage-ink); }
+    .stretch-grip {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0 7px; height: 100%; border-radius: 3px;
+      background: var(--indigo); color: #ffffff; cursor: ew-resize; touch-action: none;
+      font-size: 10px; font-weight: 700; margin-left: 6px;
+    }
+    body.theme-obsidian .stretch-grip { color: #050912; }
+    body.is-stretching, body.is-stretching * { cursor: ew-resize !important; user-select: none !important; touch-action: none !important; }
+
+    .capture-grid {
+      display: grid; grid-template-columns: 2fr 2fr 1fr 1fr 1fr auto; gap: 6px; align-items: end;
+    }
+
+    #mobile-sticky-bar { display: none; }
+
+    @media (max-width: 1240px) {
+      .topbar .kbd { display: none; }
+    }
+    @media (max-width: 980px) {
+      .studio-grid { display: flex; flex-direction: column; }
+      .col-orrery, .col-sheet { width: 100%; }
+      .palette-groups { grid-template-columns: 1fr; }
+      .stamp-matrix-3x3 { grid-template-columns: 1fr; }
+      .rotor-balance-card { grid-template-columns: 1fr; }
+      .capture-grid { grid-template-columns: 1fr 1fr; }
+      .kpi-row-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      #mobile-sticky-bar {
+        display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px;
+        position: sticky; top: 6px; z-index: 8800;
+        padding: 8px 11px; margin-bottom: 10px; border-radius: 9px;
+        background: var(--panel); border: 2px solid var(--indigo);
+      }
+    }
+    @media (max-width: 720px), (pointer: coarse) {
+      button .kbd, a.btn-link .kbd, label.btn-file .kbd { display: none; }
+    }
+  </style>
+</head>
+<body>
+<div id="drag-ghost-pill" class="mono">+15m Stamp</div>
+
+<div class="shell">
+  <!-- MOBILE STICKY TELEMETRY BAR -->
+  <div id="mobile-sticky-bar" class="mono">
+    <span id="mob-telemetry" style="font-size: 11px; font-weight: 700;">Day Ready</span>
+    <div style="display:inline-flex; gap:4px;">
+      <button type="button" class="pill-btn" id="btn-mob-orrery">Orrery &uarr;</button>
+      <button type="button" class="pill-btn" id="btn-mob-fold">Rotor &amp; Slots &darr;</button>
+    </div>
+  </div>
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar-row">
+      <div>
+        <div class="title-main">DQF <span class="mono">Z2RegisterALU</span> Orbital Planner v3 &mdash; <code class="zlq-tok mono">[1 | 8' | &amp;,]</code> 3-Lobe Rotor, <span class="mono">64&times;15m</span> Stretch &amp; Squeeze-Film Engine</div>
+        <div class="muted" style="font-size: 12px;">
+          100% Discrete Integer Math (<span class="mono">ContinuousMath == 0</span> &middot; Body <code class="zlq-tok mono">[1]</code> / Brain <code class="zlq-tok mono">[8']</code> / External <code class="zlq-tok mono">[&amp;,]</code> &middot; <span class="mono">2500..4142 bps</span> Float &middot; Canonical <span class="mono">L02 Wire48</span>)
+        </div>
+      </div>
+      <div class="topbar-pills">
+        <a class="btn-link" href="../index.html" title="Return to DQF Suite Hub">&larr; Hub</a>
+        <a class="btn-link" href="./dqf_kinematic_trainer.html" title="Open 6-Lab 10-Noun & 5-Verb Kinematic Trainer">Kinematic Trainer &nearr;</a>
+        <span id="planner-selfcheck-badge" class="badge badge-sage mono">Self-Check...</span>
+        <span id="wire-audit-badge" class="badge badge-indigo mono">Wire48: L02 v3</span>
+        <button type="button" id="btn-lens-cycle" class="btn-indigo" title="Cycle 3-Way Display Lens: Pure Kinematic -> Rosetta Dual -> Raw Register (Alt+K)">Lens: Pure Kinematic <span class="kbd mono">Alt+K</span></button>
+        <button type="button" id="btn-theme-toggle" title="Toggle Paper / Obsidian Theme (Alt+M)">Theme: Paper <span class="kbd mono">Alt+M</span></button>
+      </div>
+    </div>
+
+    <div class="topbar-row">
+      <div style="display:flex; flex-wrap:wrap; gap:5px; align-items:center;">
+        <button type="button" id="btn-prev-period" title="Previous Year / Month / Week / Day ([)">&larr; Prev <span class="kbd mono">[</span></button>
+        <span id="lbl-breadcrumb" class="badge badge-indigo mono" style="font-size:12px; padding:4px 10px;">2026-12</span>
+        <button type="button" id="btn-next-period" title="Next Year / Month / Week / Day (])">Next &rarr; <span class="kbd mono">]</span></button>
+        <button type="button" id="btn-jump-today" title="Jump to Current Host Date (T)">Today <span class="kbd mono">T</span></button>
+        <button type="button" id="btn-seed-demo" title="Reload Sample Demo Week with Ungated DC Post + POP! Day">Seed Demo Week</button>
+        <button type="button" id="btn-clear-month" title="Clear Active Month Tasks">Blank Month</button>
+      </div>
+
+      <div class="io-bar">
+        <label class="btn-file" for="inp-file-csv" title="Load Orbital Planner CSV (Alt+O)">
+          Load CSV <span class="kbd mono">Alt+O</span>
+        </label>
+        <input type="file" id="inp-file-csv" accept=".csv,.tsv,.txt" style="display:none;" />
+        <button type="button" id="btn-toggle-paste" title="Open Paste CSV Drawer">Paste CSV</button>
+        <button type="button" id="btn-export-csv" class="btn-primary" title="Export 14-Column v3 Master CSV with L02 Wire48 tags (Alt+E)">Export CSV <span class="kbd mono">Alt+E</span></button>
+        <button type="button" id="btn-copy-tsv" title="Copy Schedule TSV to Clipboard (Alt+C)">Copy TSV <span class="kbd mono">Alt+C</span></button>
+      </div>
+    </div>
+
+    <!-- COLLAPSIBLE PASTE CSV DRAWER -->
+    <div id="paste-csv-drawer" style="display:none; padding-top:8px; border-top:1px solid var(--line-soft);">
+      <textarea id="txt-paste-csv" rows="4" class="mono" placeholder="Paste v3 (14-col), v2 (13-col), or legacy v1 (11-col) CSV rows..."></textarea>
+      <div style="display:flex; gap:6px; margin-top:6px;">
+        <button type="button" id="btn-apply-paste" class="btn-primary">Ingest CSV &amp; Verify L02 Wire48</button>
+        <button type="button" id="btn-close-paste">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- COLLAPSIBLE 10-NOUN + 5-VERB REFERENCE & FILTER STRIP -->
+  <details class="palette-details">
+    <summary>
+      <span>&#9662; 10 Activity Nouns &amp; 5 Kinematic Verbs Guide <span class="muted" style="font-weight:400;">(Click any Noun chip to arm Quick-Capture, or inspect Rotor / Squeeze-Film laws)</span></span>
+      <span id="prim-callout" class="badge badge-sage mono">3-Lobe Rotor &middot; 64&times;15m Quantum</span>
+    </summary>
+    <div class="palette-groups">
+      <div class="prim-group-box">
+        <div style="font-size:11px; font-weight:700;" class="muted">5 Foundation Nouns (Structure &amp; Climb)</div>
+        <div id="mount-nouns-a" class="prim-chips"></div>
+      </div>
+      <div class="prim-group-box">
+        <div style="font-size:11px; font-weight:700;" class="muted">5 Boundary Nouns (Flow, Walls &amp; Osmotic Vents)</div>
+        <div id="mount-nouns-b" class="prim-chips"></div>
+      </div>
+      <div class="prim-group-box">
+        <div style="font-size:11px; font-weight:700;" class="muted">5 Kinematic Verbs + Rotor &amp; Manifold Balancers</div>
+        <div id="mount-verbs" class="prim-chips"></div>
+      </div>
+    </div>
+  </details>
+
+  <!-- MAIN 2-COLUMN RESPONSIVE STUDIO -->
+  <div class="studio-grid">
+    <!-- LEFT COLUMN: 4-TIER PRESSURE-VESSEL SVG ORRERY -->
+    <div class="col-orrery" id="sec-orrery">
+      <div class="card">
+        <div class="card-hdr">
+          <div>
+            <span id="orrery-title" class="card-title">Pressure-Vessel Orrery</span>
+            <span id="orrery-sub-badge" class="badge badge-sage mono" style="margin-left:6px;">0 POP! Moons</span>
+          </div>
+          <div class="zoom-tabs">
+            <button type="button" class="zoom-btn" data-zoom="year" title="12-Month Year Accumulator (Y)">0. Year <span class="kbd mono">Y</span></button>
+            <button type="button" class="zoom-btn active" data-zoom="month" title="Month Accumulator Tank (M)">1. Month <span class="kbd mono">M</span></button>
+            <button type="button" class="zoom-btn" data-zoom="week" title="7-Port Week Manifold (W)">2. Week <span class="kbd mono">W</span></button>
+            <button type="button" class="zoom-btn" data-zoom="day" title="8-Sector Dynamic Piston (D)">3. Day *0..*7 <span class="kbd mono">D</span></button>
+          </div>
+        </div>
+
+        <svg id="orrery-svg" viewBox="0 0 560 500" style="width:100%; height:auto; background:var(--scope-bg); border:1px solid var(--line); border-radius:9px; display:block; user-select:none;"></svg>
+
+        <div class="kpi-row-4 mono">
+          <div class="kpi-cell">
+            <div class="kpi-lbl" id="kpi-lbl-drive">Squeeze-Film Float</div>
+            <div class="kpi-val" id="kpi-val-drive">0 / 4142 bps</div>
+            <div class="muted" style="font-size:11px;" id="kpi-sub-drive">Band: 2500..4142 bps</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-lbl" id="kpi-lbl-rotor">3-Lobe Rotor Gate</div>
+            <div class="kpi-val" id="kpi-val-rotor">0 : 0 : 0</div>
+            <div class="muted" style="font-size:11px;" id="kpi-sub-rotor">Body / Brain / Ext</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-lbl" id="kpi-lbl-vent">Osmotic $ Vent (1:3)</div>
+            <div class="kpi-val" id="kpi-val-vent">0 / 0 Blk</div>
+            <div class="muted" style="font-size:11px;" id="kpi-sub-vent">R_m = 0 (No Dilation)</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-lbl" id="kpi-lbl-s20">Sizzle &amp; 64-Slot</div>
+            <div class="kpi-val" id="kpi-val-unity">0 / 64 Blk</div>
+            <div class="muted" style="font-size:11px;" id="kpi-sub-unity">0 bps Sizzle</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN: 3-PAD HYDROSTATIC ROTOR + 3X3 STAMP MATRIX + STRETCH CONTAINERS -->
+    <div class="col-sheet" id="sec-fold-sheet">
+      <div class="card">
+        <div class="card-hdr">
+          <div>
+            <span id="sheet-day-title" class="card-title">Selected Day Vector Containers</span>
+            <span id="sheet-pop-badge" class="badge badge-sage mono" style="margin-left:6px;">+45 FLOAT</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:5px;">
+            <button type="button" id="btn-clear-node-filter" class="pill-btn" style="display:none;">Show All Lobes</button>
+            <span class="muted mono" style="font-size:11px;">Capture <span class="kbd">/</span></span>
+          </div>
+        </div>
+
+        <!-- 3-PAD HYDROSTATIC AIR-BEARING ROTOR BALANCE & DEAD-MAN DC GATE -->
+        <div id="rotor-balance-card" class="rotor-balance-card">
+          <svg id="rotor-bearing-svg" viewBox="0 0 120 112" style="width:120px; height:112px; background:var(--scope-bg); border:1px solid var(--line); border-radius:8px; display:block;"></svg>
+          <div>
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px;">
+              <div>
+                <strong id="lbl-rotor-headline" style="font-size:12px;">3-Pad Hydrostatic Bearing — Body · Brain · External</strong>
+                <span id="badge-rotor-state" class="badge badge-sage mono" style="margin-left:5px;">LEVEL</span>
+              </div>
+              <button type="button" id="btn-level-rotor" class="btn-primary" title="Seat a 15m (1-block) starter into the missing or lightest rotor lobe (L)">
+                <code class="zlq-tok mono">[=]</code> Level Rotor (+15m) <span class="kbd mono">L</span>
+              </button>
+            </div>
+            <div id="lbl-rotor-diag" style="font-size:11px; margin-top:3px;"></div>
+            <div class="rotor-lobe-bars mono">
+              <div class="lobe-pill-box" data-filter-node="body" id="lobe-box-body" title="Click to filter Body [1] tasks">
+                <div style="font-size:10px; font-weight:700;" class="sage" id="lbl-lobe-body">Body [1]</div>
+                <div style="font-size:12px; font-weight:700;" id="val-lobe-body">0 blk (0%)</div>
+              </div>
+              <div class="lobe-pill-box" data-filter-node="brain" id="lobe-box-brain" title="Click to filter Brain [8'] tasks">
+                <div style="font-size:10px; font-weight:700;" class="indigo" id="lbl-lobe-brain">Brain [8']</div>
+                <div style="font-size:12px; font-weight:700;" id="val-lobe-brain">0 blk (0%)</div>
+              </div>
+              <div class="lobe-pill-box" data-filter-node="external" id="lobe-box-ext" title="Click to filter External [&,] tasks">
+                <div style="font-size:10px; font-weight:700;" class="amber" id="lbl-lobe-ext">External [&amp;,]</div>
+                <div style="font-size:12px; font-weight:700;" id="val-lobe-ext">0 blk (0%)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3x3 ([1 | 8' | &,]) DRAGGABLE 15-MINUTE STAMP MATRIX -->
+        <div class="stamp-dock">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px; font-size:11px;">
+            <strong>3&times;3 (<code class="zlq-tok mono">[1 | 8' | &amp;,]</code>) <span class="mono">15m</span> Stamp Matrix</strong>
+            <span class="muted">Drag onto any container/moon (or tap to seat at <span id="lbl-active-sec" class="mono">*0</span>) &middot; Drag <span class="mono">&vellip;&#9656;</span> smoothly across <span class="mono">1..32</span> blocks</span>
+          </div>
+          <div id="stamp-matrix-mount" class="stamp-matrix-3x3"></div>
+        </div>
+
+        <!-- OSMOTIC $ BECKLIN EXHAUST VS THERMAL BACK-PRESSURE WALL -->
+        <div id="osmotic-wall-box" class="osmotic-wall-box">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px; font-size:11px;">
+            <strong id="lbl-osmotic-title">Osmotic $ Becklin Exhaust Wall (15m Body Movement &rarr; 3&times; Heat Vent)</strong>
+            <span id="badge-osmotic" class="badge badge-sage mono">R_m = 0 &middot; Vented</span>
+          </div>
+          <div id="lbl-osmotic-sub" style="font-size:11px; margin-top:3px;"></div>
+          <div id="mount-vent-apertures" class="vent-apertures"></div>
+        </div>
+
+        <!-- QUICK CAPTURE BAR -->
+        <form id="frm-quick-capture" style="margin-bottom:10px; padding:9px 11px; border-radius:8px; background:var(--panel-alt); border:1px solid var(--line);">
+          <div class="capture-grid">
+            <div>
+              <label for="inp-task-title" class="muted" style="font-size:11px; font-weight:700;">Activity Title</label>
+              <input type="text" id="inp-task-title" placeholder="e.g., Sprint, Mobility, Team Sync..." required />
+            </div>
+            <div>
+              <label for="sel-task-noun" class="muted" style="font-size:11px; font-weight:700;">Noun</label>
+              <select id="sel-task-noun"></select>
+            </div>
+            <div>
+              <label for="sel-task-node" class="muted" style="font-size:11px; font-weight:700;">Rotor Lobe</label>
+              <select id="sel-task-node">
+                <option value="auto" selected>Auto Lobe</option>
+                <option value="body">Body [1]</option>
+                <option value="brain">Brain [8']</option>
+                <option value="external">External [&amp;,]</option>
+              </select>
+            </div>
+            <div>
+              <label for="sel-task-blocks" class="muted" style="font-size:11px; font-weight:700;">15m Blocks</label>
+              <select id="sel-task-blocks">
+                <option value="1">1 blk (15m)</option>
+                <option value="2">2 blk (30m)</option>
+                <option value="4" selected>4 blk (1h)</option>
+                <option value="6">6 blk (1h30)</option>
+                <option value="8">8 blk (2h)</option>
+                <option value="12">12 blk (3h)</option>
+              </select>
+            </div>
+            <div>
+              <label for="sel-task-sector" class="muted" style="font-size:11px; font-weight:700;">Piston *0..*7</label>
+              <select id="sel-task-sector">
+                <option value="0">*0 CLK_a Dawn</option>
+                <option value="1">*1 CLK_b Latch</option>
+                <option value="2">*2 CLK_a AM</option>
+                <option value="3">*3 CLK_b Hinge</option>
+                <option value="4">*4 CLK_a PM</option>
+                <option value="5">*5 CLK_b Latch</option>
+                <option value="6">*6 CLK_a Sweep</option>
+                <option value="7">*7 CLK_b Stage</option>
+              </select>
+            </div>
+            <div>
+              <button type="submit" class="btn-primary" style="width:100%; justify-content:center;">+ Seat</button>
+            </div>
+          </div>
+        </form>
+
+        <!-- 64-SLOT / 10,000 BPS SQUEEZE-FILM PARTITION BAR -->
+        <div class="unity-bar-wrap">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px; font-size:11px;">
+            <strong id="lbl-unity-formula">64&times;15m Waking Envelope (11 Pilot + 15 Cushion + 38 Bulk == 64 Slots)</strong>
+            <span id="lbl-unity-breakdown" class="mono muted">0 / 64 blocks</span>
+          </div>
+          <div class="unity-track" title="Green marker = 2500 bps (+30 Float Floor, 16 blk) | Red marker = 4142 bps ((-1,1) Relief Valve POP!, 26 blk max)">
+            <div id="bar-seg-pilot" class="u-seg-pilot" style="width:0%;"></div>
+            <div id="bar-seg-cushion" class="u-seg-cushion" style="width:0%;"></div>
+            <div id="bar-seg-bulk" class="u-seg-bulk" style="width:0%;"></div>
+            <div id="bar-seg-slack" class="u-seg-slack" style="width:100%;"></div>
+            <div class="float-floor-marker"></div>
+            <div class="hinge-marker"></div>
+          </div>
+        </div>
+
+        <!-- ZONE 1: +90 FORWARD DRIVE / (3, -2) PILOT NEEDLE-MOVERS (11 SLOTS = 2H 45M) -->
+        <div class="zone-card zone-pilot" data-drop-zone="pilot_3_m2">
+          <div class="zone-hdr">
+            <div>
+              <strong id="hdr-zone-1">+90 Forward Drive &mdash; Pilot Needle-Movers</strong>
+              <span class="muted mono" style="font-size:11px; margin-left:5px;" id="sub-zone-1">11 Slots (2h 45m) &middot; Target &ge; 4</span>
+            </div>
+            <span id="badge-zone-1" class="badge badge-indigo mono">0 / 11 Slots</span>
+          </div>
+          <div id="slots-zone-pilot" class="slot-matrix"></div>
+          <div id="list-zone-pilot" class="task-list"></div>
+        </div>
+
+        <!-- PHYSICAL 2500..4142 BPS SQUEEZE-FILM FLOAT & FOLD HINGE BANNER -->
+        <div id="fold-crease-banner" class="fold-crease-banner">
+          <div>
+            <strong id="lbl-crease-title">+45 Squeeze-Film Interface Window (2500..4142 bps / 16..26 Active Blocks)</strong>
+            <div style="font-size:11px;" class="muted" id="lbl-crease-sub">Float non-contact between 2500 and 4142 bps; unseated ~ Spectrum tasks add +25% Sizzle leak tax.</div>
+          </div>
+          <span id="badge-crease-state" class="badge badge-sage mono">+45 FLOAT</span>
+        </div>
+
+        <!-- KINETIC POP! RELIEF VALVE TRIAGE DRAWER -->
+        <div id="pop-triage-drawer" class="pop-triage-drawer" style="display:none;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px;">
+            <strong id="lbl-pop-headline">RELIEF VALVE POP! &mdash; Z=0 INTERFACE LIFTED</strong>
+            <span id="lbl-pop-detail" class="badge badge-crimson mono">Effective Drive &gt; 4142 bps</span>
+          </div>
+          <div id="lbl-pop-advice" style="font-size:12px; margin-top:4px;">Vent excess blocks radially across upcoming days in the Week Manifold down to ~3750 bps, or actuate a verb:</div>
+          <div class="triage-actions">
+            <button type="button" id="btn-heal-radial" class="btn-crimson" title="360 deg Radial Manifold Relief: distribute excess 15m blocks forward across open days in this Week">&circledcirc; 360&deg; Radial Manifold Vent</button>
+            <button type="button" id="btn-heal-damper" class="btn-amber" title="Seat/cushion sizzling ~ Spectrum errands (eliminating +25% Sizzle tax) or insert 15m Becklin vent"><code class="zlq-tok mono">[?]</code> Kill Sizzle / Damper</button>
+            <button type="button" id="btn-heal-lever" class="btn-indigo" title="Slice heaviest block into a 17% Wedge starter today + 83% follow-up day"><code class="zlq-tok mono">[%]</code> 17% Pilot Lever</button>
+            <button type="button" id="btn-heal-torque" class="btn-primary" title="Pivot an active task +90 deg into the next open Day moon"><code class="zlq-tok mono">[+]</code> +90&deg; Torque</button>
+            <button type="button" id="btn-heal-diverge" title="Park lowest-priority active item onto the +30 Standby Conjugate Rail"><code class="zlq-tok mono">[-]</code> Diverge Standby</button>
+          </div>
+        </div>
+
+        <!-- ZONE 2: +45 SQUEEZE-FILM SEAT / (-4, 3) CUSHION & APERTURES (15 SLOTS = 3H 45M) -->
+        <div class="zone-card zone-damper" data-drop-zone="damper_m4_3">
+          <div class="zone-hdr">
+            <div>
+              <strong id="hdr-zone-2">+45 Squeeze-Film Seat &mdash; Cushion, Vents &amp; Errands</strong>
+              <span class="muted mono" style="font-size:11px; margin-left:5px;" id="sub-zone-2">15 Slots (3h 45m) &middot; Target &ge; 4</span>
+            </div>
+            <span id="badge-zone-2" class="badge badge-amber mono">0 / 15 Slots</span>
+          </div>
+          <div id="slots-zone-damper" class="slot-matrix"></div>
+          <div id="list-zone-damper" class="task-list"></div>
+        </div>
+
+        <!-- ZONE 3: +30 STANDING FLOOR / (2, -1) ORBITAL BULK (38 SLOTS = 9H 30M) -->
+        <div class="zone-card zone-bulk" data-drop-zone="bulk_2_m1">
+          <div class="zone-hdr">
+            <div>
+              <strong id="hdr-zone-3">+30 Standing Floor &mdash; Orbital Bulk, Physical &amp; Fixed</strong>
+              <span class="muted mono" style="font-size:11px; margin-left:5px;" id="sub-zone-3">38 Slots (9h 30m) &middot; Target &ge; 8</span>
+            </div>
+            <span id="badge-zone-3" class="badge badge-sage mono">0 / 38 Slots</span>
+          </div>
+          <div id="slots-zone-bulk" class="slot-matrix"></div>
+          <div id="list-zone-bulk" class="task-list"></div>
+        </div>
+
+        <!-- ZONE 4: CONJUGATE RETURN RAIL (&, VIA - DIVERGE, 0 ACTIVE SLOTS) -->
+        <div class="zone-card zone-rail" data-drop-zone="conjugate_rail">
+          <div class="zone-hdr">
+            <div>
+              <strong id="hdr-zone-4">Conjugate Return Rail &mdash; +30 Standby &amp; Waiting</strong>
+              <span class="muted mono" style="font-size:11px; margin-left:5px;" id="sub-zone-4">0 Active Preload Slots</span>
+            </div>
+            <span id="badge-zone-4" class="badge badge-muted mono">0 Standby</span>
+          </div>
+          <div id="list-zone-rail" class="task-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  // ==========================================================================
+  // 1. ZERO-FLOAT CALENDAR, 3-LOBE ROTOR, PRESSURE & CANONICAL L02 WIRE48 CORE
+  // ==========================================================================
+  function createOrbitalPlannerCore() {
+    var RULE2_SQ_CEIL = 94906265;
+    var UNITY_DAY_BPS = 10000;
+    var DAY_BLOCKS_64 = 64;
+    var PILOT_SLOTS = 11;          // 2h 45m
+    var DAMPER_SLOTS = 15;         // 3h 45m
+    var BULK_SLOTS = 38;           // 9h 30m -> 11 + 15 + 38 == 64
+    var PILOT_TARGET_BPS = 1716;
+    var FLOAT_FLOOR_BPS = 2500;    // 16 blocks = 2500 bps
+    var SILVER_HINGE_BPS = 4142;   // 26 blocks = 4063 bps (Float), 27 blocks = 4219 bps (POP!)
+
+    var HELIX_SIN_Q64 = [
+      0,25,50,75,100,125,150,175,200,224,249,273,297,321,345,369,
+      392,415,438,460,483,505,526,548,569,590,610,630,650,669,688,706,
+      724,742,759,775,792,807,822,837,851,865,878,891,903,915,926,936,
+      946,955,964,972,980,987,993,999,1004,1009,1013,1016,1019,1021,1023,1024,1024
+    ];
+
+    function cleanZero(n) { return n === 0 ? 0 : n; }
+
+    function hSin256(k) {
+      var idx = ((k % 256) + 256) & 255;
+      var q = idx >>> 6;
+      var r = idx & 63;
+      return q === 0 ? HELIX_SIN_Q64[r] : (q === 1 ? HELIX_SIN_Q64[64 - r] : (q === 2 ? -HELIX_SIN_Q64[r] : -HELIX_SIN_Q64[64 - r]));
+    }
+    function hCos256(k) { return hSin256(k + 64); }
+
+    function blocksToBps(blocks15) {
+      var b = Math.max(0, Math.trunc(Number(blocks15) || 0));
+      if (b === 64) return 10000;
+      return Math.trunc((b * 10000 + 32) / 64);
+    }
+
+    function bpsToBlocks15(bpsVal) {
+      var bps = Math.max(1, Math.trunc(Number(bpsVal) || 156));
+      return Math.max(1, Math.min(64, Math.trunc((bps * 64 + 5000) / 10000)));
+    }
+
+    // Three Orthogonal Operator Nodes: Body [1], Brain [8'], External [&,]
+    var NODES = [
+      { id: "body",     idx: 0, zlq: "[1]",  kin: "Body",     dual: "Body [1]",      reg: "-z DC Post [1]",         desc: "Metabolic anchor, physical training, sleep/fuel routines, and $ Becklin osmotic vents." },
+      { id: "brain",    idx: 1, zlq: "[8']", kin: "Brain",    dual: "Brain [8']",    reg: "(3,2) AC Carrier [8']",  desc: "Focused cognitive compilation, / Wedge starters, > Deep Sprints, and ^ Milestone Climbs." },
+      { id: "external", idx: 2, zlq: "[&,]", kin: "External", dual: "External [&,]", reg: "(4,3) Return Mirror [&,]", desc: "People, family/team syncs, shop/home/gear upkeep, and ~ Spectrum errands/comms." }
+    ];
+    var NODE_IDS = ["body", "brain", "external"];
+
+    function getNodeMeta(nodeId) {
+      for (var i = 0; i < NODES.length; i++) if (NODES[i].id === nodeId) return NODES[i];
+      return NODES[1];
+    }
+
+    function inferNodeAxis(raw) {
+      var explicit = String(raw && raw.nodeAxis ? raw.nodeAxis : "").trim().toLowerCase();
+      if (explicit === "body" || explicit === "brain" || explicit === "external") return explicit;
+      var noun = String((raw && raw.noun) || "/");
+      var phys = Boolean(raw && raw.physVent);
+      var title = String((raw && raw.title) || "");
+      if (phys || noun === "$" || noun === "_" || (noun === "#" && /meal|sleep|rest|fuel|health|walk|gym|phys/i.test(title)) || (noun === "@" && phys)) {
+        return "body";
+      }
+      if (noun === "/" || noun === ">" || noun === "^" || noun === "!") {
+        return "brain";
+      }
+      return "external";
+    }
+
+    var NOUNS = [
+      { tok: "/", id: "wedge",     group: "a", defZone: "pilot_3_m2",  isBuf: 0, kin: "Wedge — 15m Starter",       reg: "*(0,1) P0_inv",    desc: "Low-friction 45 deg undercut starter or *7 evening pre-stage." },
+      { tok: "^", id: "incline",   group: "a", defZone: "pilot_3_m2",  isBuf: 0, kin: "Incline — Milestone Climb", reg: "Hop *0..*3",       desc: "Stepped project milestone generating thermal work (+z)." },
+      { tok: ">", id: "gradient",  group: "b", defZone: "pilot_3_m2",  isBuf: 0, kin: "Gradient — Deep Sprint",    reg: "N(a,b) > 0",       desc: "High-potential deep-work stroke establishing squeeze-film float." },
+      { tok: "~", id: "spectrum",  group: "b", defZone: "damper_m4_3", isBuf: 0, kin: "Spectrum — Errands/Inbox",  reg: "Unseated Wave",    desc: "Sizzles (+25% leak tax) until locked [=] or cushioned [?]." },
+      { tok: "!", id: "breaker",   group: "b", defZone: "damper_m4_3", isBuf: 1, kin: "Breaker — Hard Air-Gap",    reg: "135 deg *3 Stop",  desc: "Protective cutoff opening 3x osmotic vent & halting *3 streaks." },
+      { tok: "$", id: "becklin",   group: "b", defZone: "damper_m4_3", isBuf: 1, kin: "Becklin — Osmotic Walk",    reg: "-z Exhaust Vent",  desc: "Osmotic recovery walk opening 3x thermal exhaust capacity." },
+      { tok: "#", id: "lattice",   group: "a", defZone: "bulk_2_m1",   isBuf: 0, kin: "Lattice — Routine (Q=0)",   reg: "\\ Lossless Drain", desc: "Steady operational routine routing through lossless Q=0 Drain." },
+      { tok: "@", id: "loop",      group: "a", defZone: "bulk_2_m1",   isBuf: 0, kin: "Loop — Habit / Physical",   reg: "Z_zeta8 Cycle",    desc: "Recurring flywheel habit; Physical Activity opens 3x Becklin vent." },
+      { tok: "|", id: "interface", group: "b", defZone: "bulk_2_m1",   isBuf: 0, kin: "Interface — Fixed Meeting", reg: "0 deg Detent",     desc: "Seated external calendar commitment locked in-place." },
+      { tok: "_", id: "base",      group: "a", defZone: "bulk_2_m1",   isBuf: 1, kin: "Base — Anchor / Rest",      reg: "#@(0,0) Q=0",      desc: "Foundational meals/sleep/anchor floor with zero thermal load." }
+    ];
+
+    var VERBS = [
+      { tok: "=", id: "mesh",    kin: "Mesh (Seat Detent / Loop)",      reg: "*(1,1) Detent",   desc: "Seats detent (killing ~ Sizzle), levels 3-lobe rotor, or spawns weekly @ Loops." },
+      { tok: "+", id: "torque",  kin: "Torque (+90 deg Pivot)",         reg: "*(2,0) +90 deg",  desc: "Pivots block sideways into next low-pressure Day moon." },
+      { tok: "%", id: "lever",   kin: "Lever (17% Wedge Slice)",        reg: "(3,-2) 1716 bps", desc: "Splits heavy bar into 15-30m Wedge starter today + follow-up." },
+      { tok: "?", id: "damper",  kin: "Damper (Cushion / Kill Sizzle)", reg: "(-4,3) Seat",     desc: "Cushions unseated ~ Spectrum sizzle or inserts 15m $ Becklin vent." },
+      { tok: "-", id: "diverge", kin: "Diverge (+30 Standby Rail)",     reg: "Conjugate Rail",  desc: "Parks item on +30 Standby Rail at 0 active preload." }
+    ];
+
+    // 3x3 ([1 | 8' | &,]) Draggable 15m Stamp Matrix (3 Body + 3 Brain + 3 External = 9 Stamps)
+    var STAMPS = [
+      // Column 1: Body [1]
+      {
+        id: "body_train", nodeAxis: "body", label: "Physical Training", sub: "15m · 3x $ Vent",
+        noun: "@", zone: "bulk_2_m1", blocks15: 1, physVent: 1, cushionBuf: 0, locked: 0,
+        svg: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h4l3-7 4 14 3-7h2"/></svg>'
+      },
+      {
+        id: "body_walk", nodeAxis: "body", label: "Becklin Walk / Reset", sub: "15m · Cushion+Vent",
+        noun: "$", zone: "damper_m4_3", blocks15: 1, physVent: 1, cushionBuf: 1, locked: 0,
+        svg: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v14M7 12l5 5 5-5M5 21h14"/></svg>'
+      },
+      {
+        id: "body_fuel", nodeAxis: "body", label: "Fuel & Sleep Anchor", sub: "15m+ · _ Base Q=0",
+        noun: "_", zone: "bulk_2_m1", blocks15: 1, physVent: 0, cushionBuf: 1, locked: 0,
+        svg: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19h16M6 15h12M9 11h6M12 5v6"/></svg>'
+      },
+
+      // Column 2: Brain [8']
+      {
+        id: "brain_wedge", nodeAxis: "brain", label: "Wedge Starter", sub: "15m · / Undercut",
+        noun: "/", zone: "pilot_3_m2", blocks15: 1, physVent: 0, cushionBuf: 0, locked: 0,
+        svg: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><polygon points="4,18 20,6 20,18"/></svg>'
+      },
+      {
+        id: "brain_sprint", nodeAxis: "brain", label: "Deep Sprint", sub: "15m+ · > Gradient",
+        noun: ">", zone: "pilot_3_m2", blocks15: 1, physVent: 0, cushionBuf: 0, locked: 0,
+        svg: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>'
+      },
+      {
+        id: "brain_climb", nodeAxis: "brain", label: "Milestone Climb", sub: "15m+ · ^ Incline",
+        noun: "^", zone: "pilot_3_m2", blocks15: 1, physVent: 0, cushionBuf: 0, locked: 0,
+        svg: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18h5v-5h5V8h8"/></svg>'
+      },
+
+      // Column 3: External [&,]
+      {
+        id: "ext_sync", nodeAxis: "external", label: "People / Team Sync", sub: "15m+ · | Detent",
+        noun: "|", zone: "bulk_2_m1", blocks15: 1, physVent: 0, cushionBuf: 0, locked: 1,
+        svg: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>'
+      },
+      {
+        id: "ext_errand", nodeAxis: "external", label: "Errands / Comms", sub: "15m · ~ Sizzles!",
+        noun: "~", zone: "damper_m4_3", blocks15: 1, physVent: 0, cushionBuf: 0, locked: 0,
+        svg: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12c3-5 6 5 10 0s7 5 10 0"/></svg>'
+      },
+      {
+        id: "ext_ops", nodeAxis: "external", label: "Home / Shop / Ops", sub: "15m+ · # Q=0 Drain",
+        noun: "#", zone: "bulk_2_m1", blocks15: 1, physVent: 0, cushionBuf: 0, locked: 0,
+        svg: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h16M4 15h16M9 4v16M15 4v16"/></svg>'
+      }
+    ];
+
+    var SECTOR_LABELS = [
+      "*0 CLK_a Dawn",
+      "*1 CLK_b Latch",
+      "*2 CLK_a AM",
+      "*3 CLK_b Hinge",
+      "*4 CLK_a PM",
+      "*5 CLK_b Latch",
+      "*6 CLK_a Sweep",
+      "*7 CLK_b Stage"
+    ];
+
+    var MONTH_NAMES = [
+      "", "January", "February", "March", "April", "May", "June",
+      "July", "August", "September", "October", "November", "December"
+    ];
+    var DOW_SHORT = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+    var ZONES = ["pilot_3_m2", "damper_m4_3", "bulk_2_m1", "conjugate_rail"];
+
+    function getNounMeta(tok) {
+      for (var i = 0; i < NOUNS.length; i++) if (NOUNS[i].tok === tok) return NOUNS[i];
+      return NOUNS[0];
+    }
+
+    // Pure-Integer Civil Calendar Arithmetic
+    function isLeapYear(y) {
+      var iy = Math.trunc(y);
+      return (iy % 4 === 0 && iy % 100 !== 0) || (iy % 400 === 0);
+    }
+
+    function daysInMonth(y, m) {
+      var im = Math.max(1, Math.min(12, Math.trunc(m)));
+      if (im === 2) return isLeapYear(y) ? 29 : 28;
+      if (im === 4 || im === 6 || im === 9 || im === 11) return 30;
+      return 31;
+    }
+
+    function packYmd(y, m, d) {
+      return Math.trunc(y) * 10000 + Math.trunc(m) * 100 + Math.trunc(d);
+    }
+
+    function unpackYmd(ymd) {
+      var v = Math.trunc(Number(ymd) || 20260101);
+      var y = Math.trunc(v / 10000);
+      var rem = v % 10000;
+      var m = Math.max(1, Math.min(12, Math.trunc(rem / 100)));
+      var maxD = daysInMonth(y, m);
+      var d = Math.max(1, Math.min(maxD, rem % 100));
+      return { y: y, m: m, d: d, ymd: packYmd(y, m, d) };
+    }
+
+    function fmtYmd(ymd) {
+      var u = unpackYmd(ymd);
+      var ms = u.m < 10 ? ("0" + u.m) : String(u.m);
+      var ds = u.d < 10 ? ("0" + u.d) : String(u.d);
+      return u.y + "-" + ms + "-" + ds;
+    }
+
+    function floorDivInt(a, b) {
+      var q = Math.trunc(a / b);
+      var r = a % b;
+      if (r !== 0 && ((r < 0) !== (b < 0))) q -= 1;
+      return cleanZero(q);
+    }
+
+    function ymdToSerial(ymd) {
+      var u = unpackYmd(ymd);
+      var y = u.y - (u.m <= 2 ? 1 : 0);
+      var era = floorDivInt(y >= 0 ? y : (y - 399), 400);
+      var yoe = y - era * 400;
+      var mp = u.m + (u.m > 2 ? -3 : 9);
+      var doy = Math.trunc((153 * mp + 2) / 5) + u.d - 1;
+      var doe = yoe * 365 + Math.trunc(yoe / 4) - Math.trunc(yoe / 100) + doy;
+      return era * 146097 + doe - 719468;
+    }
+
+    function serialToYmd(zSerial) {
+      var z = Math.trunc(zSerial) + 719468;
+      var era = floorDivInt(z >= 0 ? z : (z - 146096), 146097);
+      var doe = z - era * 146097;
+      var yoe = Math.trunc((doe - Math.trunc(doe / 1460) + Math.trunc(doe / 36524) - Math.trunc(doe / 146096)) / 365);
+      var y = yoe + era * 400;
+      var doy = doe - (365 * yoe + Math.trunc(yoe / 4) - Math.trunc(yoe / 100));
+      var mp = Math.trunc((5 * doy + 2) / 153);
+      var d = doy - Math.trunc((153 * mp + 2) / 5) + 1;
+      var m = mp + (mp < 10 ? 3 : -9);
+      var yr = y + (m <= 2 ? 1 : 0);
+      return packYmd(yr, m, d);
+    }
+
+    function addDaysYmd(ymd, deltaDays) {
+      return serialToYmd(ymdToSerial(ymd) + Math.trunc(deltaDays));
+    }
+
+    function dayOfWeekMon0(ymd) {
+      var s = ymdToSerial(ymd);
+      return (((s + 3) % 7) + 7) % 7;
+    }
+
+    function stepMonth(y, m, delta) {
+      var totalM = Math.trunc(y) * 12 + (Math.trunc(m) - 1) + Math.trunc(delta);
+      var ny = floorDivInt(totalM, 12);
+      var nm = (totalM - ny * 12) + 1;
+      return { y: ny, m: nm };
+    }
+
+    function buildMonthOrbits(year, month) {
+      var y = Math.trunc(year);
+      var m = Math.max(1, Math.min(12, Math.trunc(month)));
+      var firstYmd = packYmd(y, m, 1);
+      var lastDay = daysInMonth(y, m);
+      var lastYmd = packYmd(y, m, lastDay);
+      var lead = dayOfWeekMon0(firstYmd);
+      var startMon = addDaysYmd(firstYmd, -lead);
+      var endDow = dayOfWeekMon0(lastYmd);
+      var endSun = addDaysYmd(lastYmd, 6 - endDow);
+      var totalDays = ymdToSerial(endSun) - ymdToSerial(startMon) + 1;
+      var weekCnt = Math.trunc(totalDays / 7);
+      var weeks = [];
+      for (var w = 0; w < weekCnt; w++) {
+        var days = [];
+        for (var d = 0; d < 7; d++) {
+          var cur = addDaysYmd(startMon, w * 7 + d);
+          var u = unpackYmd(cur);
+          days.push({
+            ymd: cur, y: u.y, m: u.m, d: u.d,
+            dow: d, dowLabel: DOW_SHORT[d],
+            inMonth: (u.y === y && u.m === m)
+          });
+        }
+        weeks.push({ weekIdx: w, startYmd: days[0].ymd, endYmd: days[6].ymd, days: days });
+      }
+      return { year: y, month: m, monthName: MONTH_NAMES[m], firstYmd: firstYmd, lastYmd: lastYmd, weeks: weeks };
+    }
+
+    function buildYearOrbits(year, allTasks) {
+      var y = Math.trunc(year);
+      var byDate = {};
+      for (var i = 0; i < allTasks.length; i++) {
+        var t = allTasks[i];
+        if (!byDate[t.dateYmd]) byDate[t.dateYmd] = [];
+        byDate[t.dateYmd].push(t);
+      }
+      var months = [];
+      var annualCompiledBlocks = 0;
+      var poppedMonths = 0;
+
+      for (var m = 1; m <= 12; m++) {
+        var mo = buildMonthOrbits(y, m);
+        var weekSummaries = [];
+        var mPopDays = 0, mFloatDays = 0, mDriveSum = 0, mActiveDays = 0;
+
+        for (var w = 0; w < mo.weeks.length; w++) {
+          var wk = mo.weeks[w];
+          var wMaxDrive = 0, wAnyPop = false, wFloatCnt = 0;
+          for (var d = 0; d < 7; d++) {
+            var dm = wk.days[d];
+            var dtList = byDate[dm.ymd] || [];
+            var st = evaluateDayPressure(dtList, dm.ymd);
+            if (dm.inMonth) {
+              for (var ti = 0; ti < dtList.length; ti++) {
+                if (dtList[ti].done && dtList[ti].zone !== "conjugate_rail") {
+                  annualCompiledBlocks += dtList[ti].blocks15;
+                }
+              }
+              if (st.anyPop) mPopDays++;
+              if (st.floatState === "FLOAT_OPTIMAL") mFloatDays++;
+              if (st.totalBlocks > 0) { mDriveSum += st.effectiveDriveBps; mActiveDays++; }
+            }
+            if (st.anyPop) wAnyPop = true;
+            if (st.floatState === "FLOAT_OPTIMAL") wFloatCnt++;
+            if (st.effectiveDriveBps > wMaxDrive) wMaxDrive = st.effectiveDriveBps;
+          }
+          var wBand = wAnyPop ? "pop" : (wFloatCnt > 0 || (wMaxDrive >= FLOAT_FLOOR_BPS && wMaxDrive <= SILVER_HINGE_BPS) ? "float" : (wMaxDrive > 0 ? "low" : "standby"));
+          weekSummaries.push({ weekIdx: w, startYmd: wk.startYmd, band: wBand, maxDriveBps: wMaxDrive });
+        }
+        if (mPopDays > 0) poppedMonths++;
+        months.push({
+          month: m,
+          name: MONTH_NAMES[m],
+          shortName: MONTH_NAMES[m].slice(0, 3),
+          popDays: mPopDays,
+          floatDays: mFloatDays,
+          meanDriveBps: mActiveDays > 0 ? Math.trunc(mDriveSum / mActiveDays) : 0,
+          weeks: weekSummaries
+        });
+      }
+      return { year: y, annualCompiledBlocks: annualCompiledBlocks, poppedMonths: poppedMonths, months: months };
+    }
+
+    // ========================================================================
+    // CANONICAL Z2RegisterALU L02 REDUCER & WIRE48 CHIRAL16 CODEC
+    // ========================================================================
+    function z2Add(p, q) { return [cleanZero(p[0] + q[0]), cleanZero(p[1] + q[1])]; }
+    function z2Mul(p, q) {
+      return [
+        cleanZero(p[0] * q[0] + 2 * p[1] * q[1]),
+        cleanZero(p[0] * q[1] + p[1] * q[0])
+      ];
+    }
+    function z2Norm(a, b) { return cleanZero(a * a - 2 * b * b); }
+
+    function checkSilverCeiling(numVal, denVal) {
+      var num = Math.max(0, Math.trunc(Number(numVal) || 0));
+      var den = Math.max(1, Math.trunc(Number(denVal) || 10000));
+      var lhs = (num + den) * (num + den);
+      var rhs = 2 * den * den;
+      return { num: num, den: den, withinCeiling: lhs <= rhs, boundSeized: lhs > rhs, margin: rhs - lhs };
+    }
+
+    function evalFir8TickZ2(ticks8) {
+      var acc = [0, 0];
+      var powNeg22 = [1, 0];
+      var pilot = [3, -2];
+      var taps = [];
+      for (var k = 0; k < 8; k++) {
+        var inp = ticks8[k] || [0, 0];
+        var w = z2Mul(powNeg22, pilot);
+        var term = z2Mul(w, inp);
+        acc = z2Add(acc, term);
+        taps.push({ k: k, input: [inp[0], inp[1]], weight: w, term: term, acc: [acc[0], acc[1]] });
+        powNeg22 = z2Mul(powNeg22, [-2, 2]);
+      }
+      var maxAbs = Math.max(Math.abs(acc[0]), Math.abs(acc[1]));
+      return { a: acc[0], b: acc[1], maxAbs: maxAbs, int24Limit: 8388607, int24Pass: maxAbs <= 8388607, taps: taps };
+    }
+
+    function stepForwardL02(a, b) {
+      if (a === 0 && b === 0) return ["P7", 0, 0];
+      var aOdd = (a % 2) !== 0;
+      if (!aOdd) return ["P0", cleanZero(b), cleanZero(Math.trunc(a / 2))];
+      var bOdd = (b % 2) !== 0;
+      var negSpin = (a < 0 ? 1 : 0) ^ (b <= 0 ? 1 : 0);
+      var s = 1 - (negSpin * 2);
+      var d0 = aOdd !== bOdd ? 1 : 0;
+      if (s === 1 && d0 === 0) return ["P1", cleanZero(Math.trunc((-a + 2 * b + 1) / 2)), cleanZero(Math.trunc((a - b) / 2))];
+      if (s === 1 && d0 === 1) return ["P2", cleanZero(Math.trunc((-a + 2 * b + 1) / 2)), cleanZero(Math.trunc((a - b + 1) / 2))];
+      if (s === -1 && d0 === 0) return ["P3", cleanZero(Math.trunc((-a - 2 * b + 1) / 2)), cleanZero(Math.trunc((-a - b) / 2))];
+      return ["P4", cleanZero(Math.trunc((-a - 2 * b + 1) / 2)), cleanZero(Math.trunc((-a - b + 1) / 2))];
+    }
+
+    function stepReverseL02(op, c, d) {
+      if (op === "P7") return [0, 0];
+      if (op === "P0") return [cleanZero(2 * d), cleanZero(c)];
+      var s = (op === "P1" || op === "P2") ? 1 : -1;
+      var d0 = (op === "P2" || op === "P4") ? 1 : 0;
+      var u = 2 * c - 1;
+      var v = 2 * d - d0;
+      if (s === 1) return [cleanZero(u + 2 * v), cleanZero(u + v)];
+      return [cleanZero(u - 2 * v), cleanZero(-u + v)];
+    }
+
+    function reduceL02(a, b) {
+      var ca = cleanZero(Math.trunc(Number(a) || 0));
+      var cb = cleanZero(Math.trunc(Number(b) || 0));
+      var crc = 0, dsnap = 0;
+      var tape = [];
+      var coreA = ca, coreB = cb, coreLatched = false;
+      for (var step = 0; step < 512; step++) {
+        if (!coreLatched && ((ca % 2) !== 0 || (ca === 0 && cb === 0))) {
+          coreA = ca; coreB = cb; coreLatched = true;
+        }
+        var st = stepForwardL02(ca, cb);
+        var op = st[0];
+        tape.push(op);
+        if (op === "P7") break;
+        if (op === "P0") crc++;
+        else dsnap++;
+        ca = st[1]; cb = st[2];
+      }
+      var ra = 0, rb = 0;
+      for (var k = tape.length - 1; k >= 0; k--) {
+        var rev = stepReverseL02(tape[k], ra, rb);
+        ra = rev[0]; rb = rev[1];
+      }
+      return {
+        a: cleanZero(Math.trunc(Number(a) || 0)),
+        b: cleanZero(Math.trunc(Number(b) || 0)),
+        crc: crc,
+        dsnap: dsnap,
+        core: [coreA, coreB],
+        tape: tape,
+        rewindOk: (ra === cleanZero(Math.trunc(Number(a) || 0)) && rb === cleanZero(Math.trunc(Number(b) || 0)))
+      };
+    }
+
+    var L02_DIRECT_OFFSET = 2560000000;
+    var L02_SIGNED_OFFSET = 4026531840;
+
+    function crc16CcittBytes(arr, len) {
+      var crc = 0xFFFF;
+      for (var i = 0; i < len; i++) {
+        crc ^= ((arr[i] & 0xFF) << 8);
+        for (var b = 0; b < 8; b++) {
+          if ((crc & 0x8000) !== 0) crc = ((crc << 1) ^ 0x1021) & 0xFFFF;
+          else crc = (crc << 1) & 0xFFFF;
+        }
+      }
+      return crc & 0xFFFF;
+    }
+
+    function computeL02ChiralTag16(b0, b1, b2, b3) {
+      var crc = crc16CcittBytes([b0, b1, b2, b3], 4);
+      var fermatKey = (65537 ^ (257 << 7)) & 0xFFFF;
+      return (crc ^ fermatKey) & 0xFFFF;
+    }
+
+    function bytes6ToHex12(b) {
+      var s = "0x";
+      for (var i = 0; i < 6; i++) {
+        var h = (b[i] & 0xFF).toString(16);
+        s += h.length < 2 ? ("0" + h) : h;
+      }
+      return s;
+    }
+
+    function hex12ToBytes6(hexStr) {
+      var clean = String(hexStr || "").trim().replace(/^0x/i, "");
+      if (clean.length !== 12 || !/^[0-9a-fA-F]{12}$/.test(clean)) return null;
+      var out = [];
+      for (var i = 0; i < 12; i += 2) out.push(parseInt(clean.slice(i, i + 2), 16) & 0xFF);
+      return out;
+    }
+
+    function packL02Wire48(a, b) {
+      var ia = cleanZero(Math.trunc(Number(a) || 0));
+      var ib = cleanZero(Math.trunc(Number(b) || 0));
+      var red = reduceL02(ia, ib);
+      var steps = red.tape.length - 1;
+      var u32 = 0;
+      var mode = "radix5";
+      if (steps <= 13) {
+        var acc = 1;
+        for (var i = 0; i < steps; i++) acc = acc * 5 + (red.tape[i].charCodeAt(1) - 48);
+        u32 = acc >>> 0;
+      } else if (ia < 0 || ib < 0) {
+        mode = "signed14";
+        var sa = Math.max(-8192, Math.min(8191, ia));
+        var sb = Math.max(-8192, Math.min(8191, ib));
+        u32 = (L02_SIGNED_OFFSET + (sa + 8192) * 16384 + (sb + 8192)) >>> 0;
+      } else {
+        mode = "direct15";
+        var ca = Math.max(0, Math.min(44754, ia));
+        var cb = Math.max(0, Math.min(32767, ib));
+        u32 = (L02_DIRECT_OFFSET + ca * 32768 + cb) >>> 0;
+      }
+      var b0 = (u32 >>> 24) & 0xFF, b1 = (u32 >>> 16) & 0xFF, b2 = (u32 >>> 8) & 0xFF, b3 = u32 & 0xFF;
+      var tag16 = computeL02ChiralTag16(b0, b1, b2, b3);
+      var bytes = [(tag16 >>> 8) & 0xFF, tag16 & 0xFF, b0, b1, b2, b3];
+      return { bytes: bytes, hex: bytes6ToHex12(bytes), u32: u32, tag16: tag16, mode: mode, steps: steps };
+    }
+
+    function unpackL02Wire48(bytes6) {
+      if (!bytes6 || bytes6.length < 6) return null;
+      var tag = ((bytes6[0] & 0xFF) << 8) | (bytes6[1] & 0xFF);
+      var b0 = bytes6[2] & 0xFF, b1 = bytes6[3] & 0xFF, b2 = bytes6[4] & 0xFF, b3 = bytes6[5] & 0xFF;
+      if (computeL02ChiralTag16(b0, b1, b2, b3) !== tag) return null;
+      var u32 = ((b0 * 16777216) + (b1 << 16) + (b2 << 8) + b3) >>> 0;
+      if (u32 === 0) return null;
+      if (u32 < L02_DIRECT_OFFSET) {
+        var cur = u32, ra = 0, rb = 0, guard = 0;
+        while (cur > 1 && guard < 32) {
+          var opIdx = cur % 5;
+          cur = Math.trunc(cur / 5);
+          var st = stepReverseL02("P" + opIdx, ra, rb);
+          ra = st[0]; rb = st[1];
+          guard++;
+        }
+        if (cur !== 1) return null;
+        return { a: cleanZero(ra), b: cleanZero(rb), u32: u32, mode: "radix5" };
+      }
+      if (u32 < L02_SIGNED_OFFSET) {
+        var rem = u32 - L02_DIRECT_OFFSET;
+        return { a: Math.trunc(rem / 32768), b: rem % 32768, u32: u32, mode: "direct15" };
+      }
+      var sRem = u32 - L02_SIGNED_OFFSET;
+      return { a: cleanZero(Math.trunc(sRem / 16384) - 8192), b: cleanZero((sRem % 16384) - 8192), u32: u32, mode: "signed14" };
+    }
+
+    function healL02Wire48(corrupted6) {
+      if (!corrupted6 || corrupted6.length < 6) return null;
+      var direct = unpackL02Wire48(corrupted6);
+      if (direct !== null) return { healed: corrupted6.slice(), repairedBit: -1, decoded: direct };
+      var cand = corrupted6.slice();
+      for (var bit = 0; bit < 48; bit++) {
+        var bi = bit >>> 3, mask = 1 << (bit & 7);
+        cand[bi] ^= mask;
+        var dec = unpackL02Wire48(cand);
+        if (dec !== null) return { healed: cand, repairedBit: bit, decoded: dec };
+        cand[bi] ^= mask;
+      }
+      return null;
+    }
+
+    // v3 Lossless Task <-> (a, b) Register Coordinate Mapping (encodes nodeIdx 0..2 inside a <= 19,707 <= 44,754!)
+    function taskRegisterPair(t) {
+      var zIdx = ZONES.indexOf(t.zone);
+      if (zIdx < 0) zIdx = 0;
+      var nodeIdx = NODE_IDS.indexOf(t.nodeAxis);
+      if (nodeIdx < 0) nodeIdx = 1;
+      var u = unpackYmd(t.dateYmd);
+      var mmdd = u.m * 100 + u.d; // 101..1231
+      var a = (mmdd * 16) + ((nodeIdx & 3) * 4) + (zIdx & 3); // max = 1231*16 + 8 + 3 = 19707 <= 44754
+      var blk = Math.min(64, Math.max(1, Math.trunc(t.blocks15 || 1)));
+      var b = (blk * 32) + ((Math.trunc(t.sector || 0) & 7) * 4) + ((t.done ? 1 : 0) * 2) + (t.physVent ? 1 : 0); // 32..2079
+      return [a, b];
+    }
+
+    function normalizeTask(raw, fallbackId) {
+      var nounMeta = getNounMeta(raw.noun || "/");
+      var zone = ZONES.indexOf(raw.zone) >= 0 ? raw.zone : nounMeta.defZone;
+      var blocks15;
+      if (raw.blocks15 !== undefined && raw.blocks15 !== null && raw.blocks15 !== "" && !isNaN(Number(raw.blocks15))) {
+        blocks15 = Math.max(1, Math.min(64, Math.trunc(Number(raw.blocks15))));
+      } else if (raw.loadBps !== undefined && !isNaN(Number(raw.loadBps))) {
+        blocks15 = bpsToBlocks15(raw.loadBps);
+      } else {
+        blocks15 = 1;
+      }
+      var loadBps = blocksToBps(blocks15);
+      var sector = Math.max(0, Math.min(7, Math.trunc(Number(raw.sector) || 0)));
+      var done = raw.done ? 1 : 0;
+      var locked = raw.locked ? 1 : 0;
+      var cushionBuf = (raw.cushionBuf !== undefined) ? (raw.cushionBuf ? 1 : 0) : nounMeta.isBuf;
+      var physVent = (raw.physVent !== undefined) ? (raw.physVent ? 1 : 0) : ((nounMeta.tok === "$") ? 1 : 0);
+      var dateYmd = unpackYmd(raw.dateYmd || 20261217).ymd;
+      var title = String(raw.title || "Untitled Activity").trim() || "Untitled Activity";
+      var nodeAxis = inferNodeAxis({
+        nodeAxis: raw.nodeAxis,
+        noun: nounMeta.tok,
+        physVent: physVent,
+        title: title
+      });
+      var t = {
+        id: String(raw.id || fallbackId || "TSK_001"),
+        dateYmd: dateYmd,
+        sector: sector,
+        noun: nounMeta.tok,
+        zone: zone,
+        nodeAxis: nodeAxis,
+        blocks15: blocks15,
+        loadBps: loadBps,
+        done: done,
+        locked: locked,
+        cushionBuf: cushionBuf,
+        physVent: physVent,
+        title: title,
+        wireHex: ""
+      };
+      var pair = taskRegisterPair(t);
+      t.wireHex = packL02Wire48(pair[0], pair[1]).hex;
+      return t;
+    }
+
+    // ========================================================================
+    // 3-LOBE HYDROSTATIC ROTOR BALANCE & DEAD-MAN DC GATE EVALUATOR
+    // ========================================================================
+    function sumDayNodeBlocks(allTasks, ymd, includeDone) {
+      var counts = { body: 0, brain: 0, external: 0 };
+      for (var i = 0; i < allTasks.length; i++) {
+        var t = allTasks[i];
+        if (t.dateYmd !== ymd || t.zone === "conjugate_rail") continue;
+        if (!includeDone && t.done) continue;
+        var axis = NODE_IDS.indexOf(t.nodeAxis) >= 0 ? t.nodeAxis : inferNodeAxis(t);
+        var blk = t.blocks15 !== undefined ? Math.max(1, Math.trunc(t.blocks15)) : bpsToBlocks15(t.loadBps);
+        counts[axis] += blk;
+      }
+      return counts;
+    }
+
+    function evaluateRotorBalance(allTasks, anchorYmd) {
+      // Count all non-standby blocks scheduled on anchorYmd (so completing your morning Body workout keeps the DC post gated!)
+      var c = sumDayNodeBlocks(allTasks, anchorYmd, true);
+      var bodyBlocks = c.body;
+      var brainBlocks = c.brain;
+      var extBlocks = c.external;
+      var totalNodeBlocks = bodyBlocks + brainBlocks + extBlocks;
+
+      // Dead-Man DC Gate Fault: [1 | 0 => 8 | 0 | & ! 0]
+      var ungatedDcPost = Boolean((brainBlocks + extBlocks) > 0 && bodyBlocks === 0);
+
+      var starvedNodes = [];
+      if (totalNodeBlocks > 0) {
+        if (bodyBlocks === 0) starvedNodes.push("body");
+        if (brainBlocks === 0) starvedNodes.push("brain");
+        if (extBlocks === 0) starvedNodes.push("external");
+      }
+
+      var maxNodeBlocks = Math.max(bodyBlocks, brainBlocks, extBlocks);
+      var dominantNode = "none";
+      if (totalNodeBlocks > 0) {
+        if (maxNodeBlocks === brainBlocks && brainBlocks >= bodyBlocks && brainBlocks >= extBlocks) dominantNode = "brain";
+        else if (maxNodeBlocks === extBlocks && extBlocks >= bodyBlocks) dominantNode = "external";
+        else dominantNode = "body";
+      }
+
+      var over70Tilt = Boolean(totalNodeBlocks >= 8 && (maxNodeBlocks * 10 > totalNodeBlocks * 7));
+      var rotorTilt = Boolean(totalNodeBlocks >= 8 && (starvedNodes.length > 0 || over70Tilt));
+
+      // 3-Day Rolling Starvation Check (anchorYmd, -1, -2)
+      var c1 = sumDayNodeBlocks(allTasks, addDaysYmd(anchorYmd, -1), true);
+      var c2 = sumDayNodeBlocks(allTasks, addDaysYmd(anchorYmd, -2), true);
+      var win3 = {
+        body: bodyBlocks + c1.body + c2.body,
+        brain: brainBlocks + c1.brain + c2.brain,
+        external: extBlocks + c1.external + c2.external
+      };
+      var win3Total = win3.body + win3.brain + win3.external;
+      var starved3DayNodes = [];
+      if (win3Total >= 12) {
+        if (win3.body === 0) starved3DayNodes.push("body");
+        if (win3.brain === 0) starved3DayNodes.push("brain");
+        if (win3.external === 0) starved3DayNodes.push("external");
+      }
+
+      var bodyPct = totalNodeBlocks > 0 ? Math.trunc((bodyBlocks * 100 + Math.trunc(totalNodeBlocks / 2)) / totalNodeBlocks) : 0;
+      var brainPct = totalNodeBlocks > 0 ? Math.trunc((brainBlocks * 100 + Math.trunc(totalNodeBlocks / 2)) / totalNodeBlocks) : 0;
+      var extPct = totalNodeBlocks > 0 ? Math.max(0, 100 - bodyPct - brainPct) : 0;
+
+      return {
+        anchorYmd: anchorYmd,
+        bodyBlocks: bodyBlocks,
+        brainBlocks: brainBlocks,
+        extBlocks: extBlocks,
+        totalNodeBlocks: totalNodeBlocks,
+        bodyPct: bodyPct,
+        brainPct: brainPct,
+        extPct: extPct,
+        ungatedDcPost: ungatedDcPost,
+        starvedNodes: starvedNodes,
+        dominantNode: dominantNode,
+        over70Tilt: over70Tilt,
+        rotorTilt: rotorTilt,
+        win3: win3,
+        win3Total: win3Total,
+        starved3DayNodes: starved3DayNodes
+      };
+    }
+
+    function nextUniqueTaskId(list) {
+      var maxN = 0;
+      for (var k = 0; k < list.length; k++) {
+        var m = /^TSK_(\d+)$/.exec(list[k].id);
+        if (m) {
+          var v = parseInt(m[1], 10);
+          if (v > maxN) maxN = v;
+        }
+      }
+      var nStr = String(maxN + 1);
+      while (nStr.length < 3) nStr = "0" + nStr;
+      return "TSK_" + nStr;
+    }
+
+    // One-Click Rotor Leveler: seats a 15m (1-block) starter in the missing or lightest lobe without injecting Sizzle
+    function levelDayRotor(tasks, anchorYmd) {
+      var list = [];
+      for (var i = 0; i < tasks.length; i++) list.push(normalizeTask(tasks[i]));
+      var bal = evaluateRotorBalance(list, anchorYmd);
+      var daySub = list.filter(function (x) { return x.dateYmd === anchorYmd; });
+      var press = evaluateDayPressure(daySub, anchorYmd);
+
+      // Find lowest-load sector (0..7) on anchorYmd
+      var bestSec = 0;
+      var minSecBlk = 9999;
+      for (var s = 0; s < 8; s++) {
+        if (press.sectorBlocks[s] < minSecBlk) {
+          minSecBlk = press.sectorBlocks[s];
+          bestSec = s;
+        }
+      }
+
+      var targetNode = "body";
+      if (bal.ungatedDcPost || bal.bodyBlocks === 0 || bal.starved3DayNodes.indexOf("body") >= 0) {
+        targetNode = "body";
+      } else if (bal.brainBlocks === 0 || bal.starved3DayNodes.indexOf("brain") >= 0) {
+        targetNode = "brain";
+      } else if (bal.extBlocks === 0 || bal.starved3DayNodes.indexOf("external") >= 0) {
+        targetNode = "external";
+      } else {
+        // Pick minimum-block lobe
+        if (bal.bodyBlocks <= bal.brainBlocks && bal.bodyBlocks <= bal.extBlocks) targetNode = "body";
+        else if (bal.brainBlocks <= bal.extBlocks) targetNode = "brain";
+        else targetNode = "external";
+      }
+
+      var spec;
+      if (targetNode === "body") {
+        spec = {
+          id: nextUniqueTaskId(list),
+          dateYmd: anchorYmd,
+          sector: bestSec,
+          noun: "@",
+          zone: "bulk_2_m1",
+          nodeAxis: "body",
+          blocks15: 1,
+          done: 0,
+          locked: 0,
+          cushionBuf: 0,
+          physVent: 1,
+          title: "Body DC Gate — 15m Mobility & Hydration"
+        };
+      } else if (targetNode === "brain") {
+        spec = {
+          id: nextUniqueTaskId(list),
+          dateYmd: anchorYmd,
+          sector: bestSec,
+          noun: "/",
+          zone: "pilot_3_m2",
+          nodeAxis: "brain",
+          blocks15: 1,
+          done: 0,
+          locked: 0,
+          cushionBuf: 0,
+          physVent: 0,
+          title: "Brain AC Starter — 15m Focused Wedge"
+        };
+      } else {
+        spec = {
+          id: nextUniqueTaskId(list),
+          dateYmd: anchorYmd,
+          sector: bestSec,
+          noun: "~",
+          zone: "damper_m4_3",
+          nodeAxis: "external",
+          blocks15: 1,
+          done: 0,
+          locked: 0,
+          cushionBuf: 1, // Seated cushion -> 0 Sizzle tax!
+          physVent: 0,
+          title: "External Mirror — 15m People & Space Check-In"
+        };
+      }
+
+      var added = normalizeTask(spec);
+      list.push(added);
+      return {
+        tasks: list,
+        addedTask: added,
+        leveledNode: targetNode,
+        afterBalance: evaluateRotorBalance(list, anchorYmd)
+      };
+    }
+
+    // ========================================================================
+    // DQF-V7 INTERFACE PRESSURE, SIZZLE, SQUEEZE-FILM FLOAT & OSMOTIC EXHAUST
+    // ========================================================================
+    function evaluateDayPressure(tasksForDay, dateYmd) {
+      var pilotBlocks = 0, damperBlocks = 0, bulkBlocks = 0, railCount = 0;
+      var rawActiveDriveBlocks = 0;
+      var totalSizzleTaxBps = 0;
+      var sizzlingCount = 0;
+      var heatGenBlocks = 0;
+      var losslessDrainBlocks = 0;
+      var ventBlocks = 0;
+      var physVentBlocks = 0;
+
+      var sectorBlocks = [0, 0, 0, 0, 0, 0, 0, 0];
+      var sectorDrive = [0, 0, 0, 0, 0, 0, 0, 0];
+      var sectorTotal = [0, 0, 0, 0, 0, 0, 0, 0];
+      var sectorHasBuffer = [0, 0, 0, 0, 0, 0, 0, 0];
+      var hasEvePreStage = false;
+
+      for (var i = 0; i < tasksForDay.length; i++) {
+        var rawT = tasksForDay[i];
+        var blk = (rawT.blocks15 !== undefined) ? Math.max(1, Math.trunc(rawT.blocks15)) : bpsToBlocks15(rawT.loadBps);
+        var bps = blocksToBps(blk);
+
+        if (rawT.zone === "conjugate_rail") {
+          railCount++;
+          continue;
+        }
+
+        if (rawT.physVent) {
+          physVentBlocks += blk;
+          ventBlocks += blk;
+        } else if (rawT.noun === "$" || rawT.noun === "!") {
+          ventBlocks += blk;
+        }
+
+        if (rawT.done) continue;
+
+        var sec = Math.max(0, Math.min(7, rawT.sector || 0));
+        sectorBlocks[sec] += blk;
+        sectorTotal[sec] += bps;
+
+        var isSizzling = (rawT.noun === "~" && !rawT.locked && !rawT.cushionBuf);
+        if (isSizzling) {
+          sizzlingCount++;
+          totalSizzleTaxBps += Math.trunc(bps / 4); // +25% Sec 35-3 parasitic sizzle tax
+        }
+
+        if (rawT.noun === ">" || rawT.noun === "^" || rawT.noun === "/" || isSizzling) {
+          heatGenBlocks += blk;
+        } else if (rawT.noun === "#" || rawT.noun === "_") {
+          losslessDrainBlocks += blk;
+        }
+
+        if (rawT.zone === "pilot_3_m2") {
+          pilotBlocks += blk;
+          rawActiveDriveBlocks += blk;
+          sectorDrive[sec] += bps;
+          if (sec === 7 && rawT.noun === "/") hasEvePreStage = true;
+        } else if (rawT.zone === "damper_m4_3") {
+          damperBlocks += blk;
+          if (rawT.cushionBuf || rawT.noun === "!" || rawT.noun === "$" || rawT.physVent) {
+            sectorHasBuffer[sec] = 1;
+          } else if (rawT.noun === "~" && rawT.locked) {
+            sectorHasBuffer[sec] = 1;
+          } else {
+            rawActiveDriveBlocks += blk;
+            sectorDrive[sec] += bps;
+          }
+        } else {
+          bulkBlocks += blk;
+          if (rawT.noun === "_" || rawT.noun === "$" || rawT.physVent) {
+            sectorHasBuffer[sec] = 1;
+          } else if (rawT.noun === "~" || rawT.noun === "^" || rawT.noun === ">") {
+            if (!rawT.cushionBuf && !(rawT.noun === "~" && rawT.locked)) {
+              rawActiveDriveBlocks += blk;
+              sectorDrive[sec] += bps;
+            }
+          } else if (rawT.noun === "|" && blk >= 6) {
+            sectorDrive[sec] += bps;
+          }
+        }
+      }
+
+      var pilotBps = blocksToBps(pilotBlocks);
+      var damperBps = blocksToBps(damperBlocks);
+      var bulkBps = blocksToBps(bulkBlocks);
+      var totalBlocks = pilotBlocks + damperBlocks + bulkBlocks;
+      var totalScheduledBps = blocksToBps(totalBlocks);
+      var slackBlocks = Math.max(0, DAY_BLOCKS_64 - totalBlocks);
+      var slackBps = Math.max(0, UNITY_DAY_BPS - totalScheduledBps);
+      var overEnvelopeBps = Math.max(0, totalScheduledBps - UNITY_DAY_BPS);
+
+      var rawActiveDriveBps = blocksToBps(rawActiveDriveBlocks);
+      var effectiveDriveBps = rawActiveDriveBps + totalSizzleTaxBps;
+
+      var curStreak = 0, maxStreak = 0, tripSector = -1;
+      var sectorHot = [0, 0, 0, 0, 0, 0, 0, 0];
+      for (var s = 0; s < 8; s++) {
+        var isHot = (sectorDrive[s] >= 500 && sectorHasBuffer[s] === 0);
+        if (isHot) {
+          sectorHot[s] = 1;
+          curStreak++;
+          if (curStreak > maxStreak) maxStreak = curStreak;
+          if (curStreak === 3 && tripSector < 0) tripSector = s;
+        } else {
+          curStreak = 0;
+        }
+      }
+
+      var silver = checkSilverCeiling(effectiveDriveBps, UNITY_DAY_BPS);
+      var preloadPop = Boolean(silver.boundSeized || totalBlocks > DAY_BLOCKS_64);
+      var streakPop = maxStreak >= 3;
+      var anyPop = Boolean(preloadPop || streakPop);
+
+      var floatState = "STANDBY";
+      var floatLabel = "UNCLOCKED STANDBY";
+      if (preloadPop) {
+        floatState = "RELIEF_POP";
+        floatLabel = "RELIEF VALVE POP! (> 4142 bps)";
+      } else if (effectiveDriveBps === 0 && totalBlocks === 0) {
+        floatState = "STANDBY";
+        floatLabel = "UNCLOCKED STANDBY";
+      } else if (effectiveDriveBps < FLOAT_FLOOR_BPS) {
+        floatState = "LOW_DRAG";
+        floatLabel = "LOW-PRESSURE DRAG (< 2500 bps)";
+      } else {
+        floatState = "FLOAT_OPTIMAL";
+        floatLabel = "+45 SQUEEZE-FILM FLOAT (OPTIMAL)";
+      }
+
+      var ventCapBlocks = ventBlocks * 3;
+      var unventedHeatBlocks = Math.max(0, heatGenBlocks - ventCapBlocks);
+      var lowPhysMovement = (totalBlocks > 0 && physVentBlocks < 2);
+      var clockDilationWarn = Boolean(unventedHeatBlocks > 0 || lowPhysMovement);
+
+      var severity = "laminar";
+      if (anyPop) severity = "pop";
+      else if (sizzlingCount > 0 || maxStreak === 2 || floatState === "LOW_DRAG") severity = "loaded";
+
+      return {
+        dateYmd: dateYmd || 0,
+        pilotBlocks: pilotBlocks,
+        damperBlocks: damperBlocks,
+        bulkBlocks: bulkBlocks,
+        totalBlocks: totalBlocks,
+        slackBlocks: slackBlocks,
+        pilotBps: pilotBps,
+        damperBps: damperBps,
+        bulkBps: bulkBps,
+        railCount: railCount,
+        rawActiveDriveBlocks: rawActiveDriveBlocks,
+        rawActiveDriveBps: rawActiveDriveBps,
+        sizzlingCount: sizzlingCount,
+        totalSizzleTaxBps: totalSizzleTaxBps,
+        effectiveDriveBps: effectiveDriveBps,
+        activeLoadBps: effectiveDriveBps,
+        totalScheduledBps: totalScheduledBps,
+        slackBps: slackBps,
+        overEnvelopeBps: overEnvelopeBps,
+        silverCheck: silver,
+        floatState: floatState,
+        floatLabel: floatLabel,
+        preloadPop: preloadPop,
+        streakPop: streakPop,
+        anyPop: anyPop,
+        maxStreak: maxStreak,
+        tripSector: tripSector,
+        heatGenBlocks: heatGenBlocks,
+        losslessDrainBlocks: losslessDrainBlocks,
+        ventBlocks: ventBlocks,
+        physVentBlocks: physVentBlocks,
+        ventCapBlocks: ventCapBlocks,
+        unventedHeatBlocks: unventedHeatBlocks,
+        lowPhysMovement: lowPhysMovement,
+        clockDilationWarn: clockDilationWarn,
+        sectorBlocks: sectorBlocks,
+        sectorDrive: sectorDrive,
+        sectorTotal: sectorTotal,
+        sectorHot: sectorHot,
+        sectorHasBuffer: sectorHasBuffer,
+        hasEvePreStage: hasEvePreStage,
+        severity: severity
+      };
+    }
+
+    function computeRollingS20(allTasks, anchorYmd) {
+      var ticks8 = [];
+      var dailyBps = [];
+      for (var k = 0; k < 8; k++) {
+        var dYmd = addDaysYmd(anchorYmd, -k);
+        var dayTasks = [];
+        for (var i = 0; i < allTasks.length; i++) {
+          if (allTasks[i].dateYmd === dYmd) dayTasks.push(allTasks[i]);
+        }
+        var st = evaluateDayPressure(dayTasks, dYmd);
+        dailyBps.push({ dateYmd: dYmd, effectiveDriveBps: st.effectiveDriveBps });
+        var amp20 = Math.min(20, Math.trunc((st.effectiveDriveBps * 20 + 5000) / 10000));
+        ticks8.push([amp20, 0]);
+      }
+      var fir = evalFir8TickZ2(ticks8);
+      var fatigueBps = Math.min(10000, Math.trunc((fir.maxAbs * 10000) / 1124385));
+      return { anchorYmd: anchorYmd, fir: fir, fatigueBps: fatigueBps, int24Pass: fir.int24Pass, dailyBps: dailyBps };
+    }
+
+    // 360-deg Radial Manifold Relief (forwards excess blocks across open upcoming days in Week Manifold)
+    function equalizeWeekManifold(tasks, poppedYmd) {
+      var list = [];
+      for (var i = 0; i < tasks.length; i++) list.push(normalizeTask(tasks[i]));
+
+      var dow = dayOfWeekMon0(poppedYmd);
+      var weekMon = addDaysYmd(poppedYmd, -dow);
+      var otherDays = [];
+      for (var d = 0; d < 7; d++) {
+        var cy = addDaysYmd(weekMon, d);
+        if (cy > poppedYmd) otherDays.push(cy);
+      }
+      if (otherDays.length < 3) {
+        for (var fwd = 1; fwd <= 6; fwd++) {
+          var fy = addDaysYmd(poppedYmd, fwd);
+          if (otherDays.indexOf(fy) < 0) otherDays.push(fy);
+        }
+      }
+
+      function dayList(ymd) {
+        var sub = [];
+        for (var k = 0; k < list.length; k++) if (list[k].dateYmd === ymd) sub.push(list[k]);
+        return sub;
+      }
+
+      var arcMap = {};
+      var movedBlocks = 0;
+      var guard = 0;
+
+      while (guard < 64) {
+        guard++;
+        var curSt = evaluateDayPressure(dayList(poppedYmd), poppedYmd);
+        if (curSt.effectiveDriveBps <= 3750 || curSt.rawActiveDriveBlocks <= 16) break;
+
+        var candIdxs = [];
+        for (var ti = 0; ti < list.length; ti++) {
+          var ct = list[ti];
+          if (ct.dateYmd !== poppedYmd || ct.done || ct.zone === "conjugate_rail") continue;
+          var isDrv = (ct.zone === "pilot_3_m2") || (!ct.cushionBuf && (ct.noun === "~" || ct.noun === "^" || ct.noun === ">") && !(ct.noun === "~" && ct.locked));
+          if (isDrv) candIdxs.push(ti);
+        }
+        if (!candIdxs.length) break;
+
+        candIdxs.sort(function (ia, ib) {
+          var ta = list[ia], tb = list[ib];
+          if (ta.locked !== tb.locked) return ta.locked - tb.locked;
+          return tb.blocks15 - ta.blocks15;
+        });
+
+        var bestDay = 0;
+        var bestDrive = 999999;
+        for (var od = 0; od < otherDays.length; od++) {
+          var oy = otherDays[od];
+          var ost = evaluateDayPressure(dayList(oy), oy);
+          if (ost.rawActiveDriveBlocks + 1 <= 26 && ost.totalBlocks + 1 <= DAY_BLOCKS_64) {
+            if (ost.effectiveDriveBps < bestDrive) {
+              bestDrive = ost.effectiveDriveBps;
+              bestDay = oy;
+            }
+          }
+        }
+        if (!bestDay) break;
+
+        var pickIdx = candIdxs[0];
+        var srcTask = list[pickIdx];
+        var baseTitle = srcTask.title.replace(/\s*\(Radial Spill\)$/g, "");
+
+        if (srcTask.blocks15 > 1) {
+          list[pickIdx] = normalizeTask(Object.assign({}, srcTask, { blocks15: srcTask.blocks15 - 1 }));
+          var merged = false;
+          for (var mi = 0; mi < list.length; mi++) {
+            var mt = list[mi];
+            if (mt.dateYmd === bestDay && !mt.done && mt.zone === srcTask.zone && mt.noun === srcTask.noun && mt.title === baseTitle + " (Radial Spill)") {
+              list[mi] = normalizeTask(Object.assign({}, mt, { blocks15: mt.blocks15 + 1 }));
+              merged = true;
+              break;
+            }
+          }
+          if (!merged) {
+            list.push(normalizeTask({
+              id: nextUniqueTaskId(list),
+              dateYmd: bestDay,
+              sector: srcTask.sector,
+              noun: srcTask.noun,
+              zone: srcTask.zone,
+              nodeAxis: srcTask.nodeAxis,
+              blocks15: 1,
+              done: 0,
+              locked: 0,
+              cushionBuf: srcTask.cushionBuf,
+              physVent: srcTask.physVent,
+              title: baseTitle + " (Radial Spill)"
+            }));
+          }
+        } else {
+          list[pickIdx] = normalizeTask(Object.assign({}, srcTask, { dateYmd: bestDay }));
+        }
+
+        arcMap[bestDay] = (arcMap[bestDay] || 0) + 1;
+        movedBlocks++;
+      }
+
+      var arcs = [];
+      for (var kDay in arcMap) {
+        if (Object.prototype.hasOwnProperty.call(arcMap, kDay)) {
+          arcs.push({ fromYmd: poppedYmd, toYmd: parseInt(kDay, 10), blocks: arcMap[kDay] });
+        }
+      }
+
+      var afterSt = evaluateDayPressure(dayList(poppedYmd), poppedYmd);
+      return {
+        tasks: list,
+        event: movedBlocks > 0 ? "RADIAL_MANIFOLD_EQUALIZED" : "NO_RELIEF_NEEDED",
+        movedBlocks: movedBlocks,
+        arcs: arcs,
+        afterPressure: afterSt
+      };
+    }
+
+    // Apply One of the 5 Kinematic Verbs (=, +, %, ?, -)
+    function applyVerbToSchedule(tasks, verbTok, targetTaskId, selectedYmd, opts) {
+      var list = [];
+      for (var i = 0; i < tasks.length; i++) list.push(normalizeTask(tasks[i]));
+      var options = opts || {};
+
+      var idx = -1;
+      for (var j = 0; j < list.length; j++) {
+        if (list[j].id === targetTaskId) { idx = j; break; }
+      }
+
+      function findOpenFollowUpDay(fromYmd, addBlocks) {
+        for (var step = 1; step <= 14; step++) {
+          var candYmd = addDaysYmd(fromYmd, step);
+          var candTasks = [];
+          for (var c = 0; c < list.length; c++) if (list[c].dateYmd === candYmd) candTasks.push(list[c]);
+          var st = evaluateDayPressure(candTasks, candYmd);
+          if (!st.anyPop && (st.rawActiveDriveBlocks + addBlocks) <= 26 && (st.totalBlocks + addBlocks) <= DAY_BLOCKS_64) {
+            return candYmd;
+          }
+        }
+        return addDaysYmd(fromYmd, 1);
+      }
+
+      if (verbTok === "?" && idx < 0) {
+        for (var sIdx = 0; sIdx < list.length; sIdx++) {
+          var stTask = list[sIdx];
+          if (stTask.dateYmd === selectedYmd && !stTask.done && stTask.zone !== "conjugate_rail" && stTask.noun === "~" && !stTask.cushionBuf && !stTask.locked) {
+            list[sIdx] = normalizeTask(Object.assign({}, stTask, {
+              zone: "damper_m4_3",
+              cushionBuf: 1,
+              title: stTask.title.indexOf("(Seated)") >= 0 ? stTask.title : (stTask.title + " (Seated)")
+            }));
+            return { tasks: list, event: "SIZZLE_CUSHIONED", fromYmd: selectedYmd, toYmd: selectedYmd, taskId: stTask.id };
+          }
+        }
+        var daySub = list.filter(function (x) { return x.dateYmd === selectedYmd; });
+        var popSt = evaluateDayPressure(daySub, selectedYmd);
+        var targetSec = popSt.tripSector >= 0 ? popSt.tripSector : 3;
+        var newBuf = normalizeTask({
+          id: nextUniqueTaskId(list),
+          dateYmd: selectedYmd,
+          sector: targetSec,
+          noun: "$",
+          zone: "damper_m4_3",
+          nodeAxis: "body",
+          blocks15: 2,
+          done: 0,
+          locked: 0,
+          cushionBuf: 1,
+          physVent: 1,
+          title: "Osmotic Becklin Walk & 135 deg Damper"
+        });
+        list.push(newBuf);
+        return { tasks: list, event: "DAMPER_INSERTED", fromYmd: selectedYmd, toYmd: selectedYmd, taskId: newBuf.id };
+      }
+
+      if (idx < 0) return { tasks: list, event: "NO_OP" };
+      var cur = list[idx];
+
+      if (verbTok === "=") {
+        var u0 = unpackYmd(cur.dateYmd);
+        if (options.spawnWeekly || cur.locked) {
+          var spawned = 0;
+          for (var wStep = 7; wStep <= 28; wStep += 7) {
+            var ny = addDaysYmd(cur.dateYmd, wStep);
+            var un = unpackYmd(ny);
+            if (un.y === u0.y && un.m === u0.m) {
+              var exists = list.some(function (x) { return x.dateYmd === ny && x.title === cur.title; });
+              if (!exists) {
+                list.push(normalizeTask({
+                  id: nextUniqueTaskId(list),
+                  dateYmd: ny,
+                  sector: cur.sector,
+                  noun: "@",
+                  zone: cur.zone === "conjugate_rail" ? "bulk_2_m1" : cur.zone,
+                  nodeAxis: cur.nodeAxis,
+                  blocks15: cur.blocks15,
+                  done: 0,
+                  locked: 1,
+                  cushionBuf: cur.cushionBuf,
+                  physVent: cur.physVent,
+                  title: cur.title
+                }));
+                spawned++;
+              }
+            }
+          }
+          list[idx] = normalizeTask(Object.assign({}, cur, { locked: 1 }));
+          return { tasks: list, event: spawned > 0 ? ("MESH_WEEKLY_" + spawned) : "MESH_LOCKED", fromYmd: cur.dateYmd, toYmd: cur.dateYmd, taskId: cur.id };
+        }
+        list[idx] = normalizeTask(Object.assign({}, cur, {
+          locked: 1,
+          zone: cur.zone === "conjugate_rail" ? getNounMeta(cur.noun).defZone : cur.zone
+        }));
+        return { tasks: list, event: "MESH_LOCKED", fromYmd: cur.dateYmd, toYmd: cur.dateYmd, taskId: cur.id };
+      }
+
+      if (verbTok === "+") {
+        var destYmd = options.toYmd || findOpenFollowUpDay(cur.dateYmd, cur.blocks15);
+        list[idx] = normalizeTask(Object.assign({}, cur, {
+          dateYmd: destYmd,
+          zone: cur.zone === "conjugate_rail" ? getNounMeta(cur.noun).defZone : cur.zone
+        }));
+        return { tasks: list, event: "TORQUE_PIVOTED", fromYmd: cur.dateYmd, toYmd: destYmd, taskId: cur.id };
+      }
+
+      if (verbTok === "%") {
+        if (cur.blocks15 <= 2) {
+          list[idx] = normalizeTask(Object.assign({}, cur, { noun: "/", zone: "pilot_3_m2", blocks15: 1 }));
+          return { tasks: list, event: "LEVER_WEDGE", fromYmd: cur.dateYmd, toYmd: cur.dateYmd, taskId: cur.id };
+        }
+        var wedgeBlocks = Math.max(1, Math.trunc((cur.blocks15 * PILOT_TARGET_BPS + 5000) / UNITY_DAY_BPS));
+        if (wedgeBlocks >= cur.blocks15) wedgeBlocks = 1;
+        var remBlocks = cur.blocks15 - wedgeBlocks;
+        var followYmd = findOpenFollowUpDay(cur.dateYmd, remBlocks);
+        var baseTitle = cur.title.replace(/\s*\(17% Wedge\)$|\s*\(83% Body\)$/g, "");
+
+        list[idx] = normalizeTask(Object.assign({}, cur, {
+          noun: "/",
+          zone: "pilot_3_m2",
+          blocks15: wedgeBlocks,
+          cushionBuf: 0,
+          title: baseTitle + " (17% Wedge)"
+        }));
+        var bodyTask = normalizeTask({
+          id: nextUniqueTaskId(list),
+          dateYmd: followYmd,
+          sector: cur.sector,
+          noun: cur.noun === "/" ? "^" : cur.noun,
+          zone: cur.zone === "conjugate_rail" ? "pilot_3_m2" : cur.zone,
+          nodeAxis: cur.nodeAxis,
+          blocks15: remBlocks,
+          done: 0,
+          locked: 0,
+          cushionBuf: 0,
+          physVent: cur.physVent,
+          title: baseTitle + " (83% Body)"
+        });
+        list.push(bodyTask);
+        return { tasks: list, event: "LEVER_SLICED", fromYmd: cur.dateYmd, toYmd: followYmd, taskId: cur.id, followTaskId: bodyTask.id };
+      }
+
+      if (verbTok === "?") {
+        if (!cur.cushionBuf && (cur.noun === "~" || cur.zone === "damper_m4_3")) {
+          list[idx] = normalizeTask(Object.assign({}, cur, { zone: "damper_m4_3", cushionBuf: 1 }));
+          return { tasks: list, event: "SIZZLE_CUSHIONED", fromYmd: cur.dateYmd, toYmd: cur.dateYmd, taskId: cur.id };
+        }
+        var bufSec = Math.min(7, cur.sector + 1);
+        var ins = normalizeTask({
+          id: nextUniqueTaskId(list),
+          dateYmd: cur.dateYmd,
+          sector: bufSec,
+          noun: "$",
+          zone: "damper_m4_3",
+          nodeAxis: "body",
+          blocks15: 1,
+          done: 0,
+          locked: 0,
+          cushionBuf: 1,
+          physVent: 1,
+          title: "15m Osmotic Vent after " + cur.title.slice(0, 22)
+        });
+        list.push(ins);
+        return { tasks: list, event: "DAMPER_INSERTED", fromYmd: cur.dateYmd, toYmd: cur.dateYmd, taskId: ins.id };
+      }
+
+      if (verbTok === "-") {
+        if (cur.zone === "conjugate_rail") {
+          var defZ = getNounMeta(cur.noun).defZone;
+          list[idx] = normalizeTask(Object.assign({}, cur, { zone: defZ }));
+          return { tasks: list, event: "DIVERGE_RESTORED", fromYmd: cur.dateYmd, toYmd: cur.dateYmd, taskId: cur.id };
+        }
+        list[idx] = normalizeTask(Object.assign({}, cur, { zone: "conjugate_rail", locked: 0 }));
+        return { tasks: list, event: "DIVERGE_PARKED", fromYmd: cur.dateYmd, toYmd: cur.dateYmd, taskId: cur.id };
+      }
+
+      return { tasks: list, event: "NO_OP" };
+    }
+
+    // CSV / TSV Export (v3 14-col) & Backward-Compatible Import (v3 14-col, v2 13-col, v1 11-col)
+    function csvEscape(s) {
+      var str = String(s === undefined || s === null ? "" : s);
+      if (str.indexOf(",") >= 0 || str.indexOf('"') >= 0 || str.indexOf("\n") >= 0) {
+        return '"' + str.replace(/"/g, '""') + '"';
+      }
+      return str;
+    }
+
+    function splitCsvLine(line) {
+      var out = [];
+      var cur = "";
+      var inQ = false;
+      for (var i = 0; i < line.length; i++) {
+        var ch = line.charAt(i);
+        if (inQ) {
+          if (ch === '"') {
+            if (i + 1 < line.length && line.charAt(i + 1) === '"') { cur += '"'; i++; }
+            else inQ = false;
+          } else cur += ch;
+        } else {
+          if (ch === '"') inQ = true;
+          else if (ch === "," || ch === "\t") { out.push(cur); cur = ""; }
+          else cur += ch;
+        }
+      }
+      out.push(cur);
+      return out;
+    }
+
+    function exportPlannerCsv(tasks, sepOpt) {
+      var sep = sepOpt || ",";
+      var lines = [
+        ["#META", "orbital_planner_v3", "DQF 3-Lobe Rotor & 64x15m Squeeze-Film Planner", "blocks15", "64"].join(sep),
+        ["task_id", "date_ymd", "sector", "noun", "zone", "node_axis", "blocks_15", "load_bps", "done", "locked", "cushion_buf", "phys_vent", "wire48_hex", "title"].join(sep)
+      ];
+      for (var i = 0; i < tasks.length; i++) {
+        var t = normalizeTask(tasks[i]);
+        lines.push([
+          t.id, t.dateYmd, t.sector, t.noun, t.zone, t.nodeAxis, t.blocks15, t.loadBps,
+          t.done, t.locked, t.cushionBuf, t.physVent, t.wireHex,
+          sep === "\t" ? t.title.replace(/\t/g, " ") : csvEscape(t.title)
+        ].join(sep));
+      }
+      return lines.join("\n");
+    }
+
+    function parsePlannerCsv(csvText) {
+      var rawLines = String(csvText || "").split(/\r?\n/);
+      var tasks = [];
+      var verified = 0, healed = 0, mismatches = 0;
+      var schemaVer = 3; // auto-detected from header or column layout
+
+      for (var i = 0; i < rawLines.length; i++) {
+        var ln = rawLines[i].trim();
+        if (!ln || ln.charAt(0) === "#") continue;
+        var cols = splitCsvLine(ln);
+        if (cols[0] === "task_id") {
+          if (cols.indexOf("node_axis") >= 0) schemaVer = 3;
+          else if (cols.indexOf("blocks_15") >= 0) schemaVer = 2;
+          else schemaVer = 1;
+          continue;
+        }
+        if (cols.length < 6) continue;
+
+        var t, givenHex = "";
+        var col5Lower = String(cols[5] || "").trim().toLowerCase();
+        var looksV3 = (schemaVer === 3 && (col5Lower === "body" || col5Lower === "brain" || col5Lower === "external"));
+        var looksV2 = (!looksV3 && cols.length >= 12 && /^0x[0-9a-fA-F]{12}$/.test((cols[11] || "").trim()));
+
+        if (looksV3 && cols.length >= 13) {
+          t = normalizeTask({
+            id: cols[0],
+            dateYmd: parseInt(cols[1], 10),
+            sector: parseInt(cols[2], 10),
+            noun: cols[3],
+            zone: cols[4],
+            nodeAxis: col5Lower,
+            blocks15: parseInt(cols[6], 10),
+            loadBps: parseInt(cols[7], 10),
+            done: parseInt(cols[8] || "0", 10),
+            locked: parseInt(cols[9] || "0", 10),
+            cushionBuf: parseInt(cols[10] || "0", 10),
+            physVent: parseInt(cols[11] || "0", 10),
+            title: cols.slice(13).join(",") || "Imported Task"
+          }, "TSK_" + (tasks.length + 1));
+          givenHex = (cols[12] || "").trim();
+        } else if (looksV2) {
+          t = normalizeTask({
+            id: cols[0],
+            dateYmd: parseInt(cols[1], 10),
+            sector: parseInt(cols[2], 10),
+            noun: cols[3],
+            zone: cols[4],
+            blocks15: parseInt(cols[5], 10),
+            loadBps: parseInt(cols[6], 10),
+            done: parseInt(cols[7] || "0", 10),
+            locked: parseInt(cols[8] || "0", 10),
+            cushionBuf: parseInt(cols[9] || "0", 10),
+            physVent: parseInt(cols[10] || "0", 10),
+            title: cols.slice(12).join(",") || "Imported v2 Task"
+          }, "TSK_" + (tasks.length + 1));
+          givenHex = ""; // v2 Wire48 packed without nodeIdx, so recompute clean v3 tag
+        } else {
+          var legacyBps = parseInt(cols[5], 10) || 313;
+          t = normalizeTask({
+            id: cols[0],
+            dateYmd: parseInt(cols[1], 10),
+            sector: parseInt(cols[2], 10),
+            noun: cols[3],
+            zone: cols[4],
+            blocks15: bpsToBlocks15(legacyBps),
+            done: parseInt(cols[6] || "0", 10),
+            locked: parseInt(cols[7] || "0", 10),
+            cushionBuf: parseInt(cols[8] || "0", 10),
+            physVent: (cols[3] === "$") ? 1 : 0,
+            title: cols.slice(10).join(",") || cols[9] || "Imported v1 Task"
+          }, "TSK_" + (tasks.length + 1));
+          givenHex = "";
+        }
+
+        if (givenHex && /^0x[0-9a-fA-F]{12}$/.test(givenHex)) {
+          if (givenHex.toLowerCase() === t.wireHex.toLowerCase()) {
+            verified++;
+          } else {
+            var b6 = hex12ToBytes6(givenHex);
+            var hRes = b6 ? healL02Wire48(b6) : null;
+            var expPair = taskRegisterPair(t);
+            if (hRes && hRes.decoded && hRes.decoded.a === expPair[0] && hRes.decoded.b === expPair[1]) {
+              healed++;
+            } else {
+              mismatches++;
+            }
+          }
+        }
+        tasks.push(t);
+      }
+      return { tasks: tasks, verified: verified, healed: healed, mismatches: mismatches };
+    }
+
+    // Build Pre-Seeded Demo Week (Showcases Live Ungated DC Post + POP! on Active Day & Balanced Float Days)
+    function buildDemoTasks(anchorYmd) {
+      var dow = dayOfWeekMon0(anchorYmd);
+      var mon = addDaysYmd(anchorYmd, -dow);
+      var tue = addDaysYmd(mon, 1);
+      var wed = addDaysYmd(mon, 2);
+      var thu = anchorYmd;
+      var fri = addDaysYmd(mon, 4);
+      var sat = addDaysYmd(mon, 5);
+
+      var specs = [
+        // Active Selected Day: Intentional Ungated DC Post (0 Body [1]!) + Sizzle + POP! so [L] Level Rotor & 360 Vent shine!
+        { id: "TSK_001", dateYmd: thu, sector: 0, noun: ">", zone: "pilot_3_m2",  nodeAxis: "brain",    blocks15: 10, done: 0, locked: 0, cushionBuf: 0, physVent: 0, title: "Deep Architecture Sprint (Core Engine)" },
+        { id: "TSK_002", dateYmd: thu, sector: 1, noun: "^", zone: "pilot_3_m2",  nodeAxis: "brain",    blocks15: 9,  done: 0, locked: 0, cushionBuf: 0, physVent: 0, title: "Milestone Climb — Verification Harness" },
+        { id: "TSK_003", dateYmd: thu, sector: 2, noun: "~", zone: "damper_m4_3", nodeAxis: "external", blocks15: 8,  done: 0, locked: 0, cushionBuf: 0, physVent: 0, title: "Unseated Inbox & Vendor Errands" },
+        { id: "TSK_004", dateYmd: thu, sector: 4, noun: "|", zone: "bulk_2_m1",   nodeAxis: "external", blocks15: 8,  done: 0, locked: 1, cushionBuf: 0, physVent: 0, title: "Fixed Design Review Sync" },
+        { id: "TSK_005", dateYmd: thu, sector: 6, noun: "#", zone: "bulk_2_m1",   nodeAxis: "external", blocks15: 8,  done: 0, locked: 0, cushionBuf: 0, physVent: 0, title: "Shop & Workspace Ops (Q=0 Drain)" },
+        { id: "TSK_006", dateYmd: thu, sector: 7, noun: "/", zone: "pilot_3_m2",  nodeAxis: "brain",    blocks15: 2,  done: 0, locked: 0, cushionBuf: 0, physVent: 0, title: "Pre-Stage Tomorrow *0 Wedge Notes" },
+        { id: "TSK_007", dateYmd: thu, sector: 5, noun: "~", zone: "conjugate_rail", nodeAxis: "external", blocks15: 4, done: 0, locked: 0, cushionBuf: 0, physVent: 0, title: "Waiting on External Hardware Quote" },
+
+        // Monday: Balanced 3-Lobe Compiled Day
+        { id: "TSK_008", dateYmd: mon, sector: 0, noun: "@", zone: "bulk_2_m1",   nodeAxis: "body",     blocks15: 4,  done: 1, locked: 1, cushionBuf: 0, physVent: 1, title: "Morning Physical Training (1h)" },
+        { id: "TSK_009", dateYmd: mon, sector: 2, noun: ">", zone: "pilot_3_m2",  nodeAxis: "brain",    blocks15: 12, done: 1, locked: 0, cushionBuf: 0, physVent: 0, title: "Monday Core Build Sprint" },
+        { id: "TSK_010", dateYmd: mon, sector: 5, noun: "#", zone: "bulk_2_m1",   nodeAxis: "external", blocks15: 14, done: 1, locked: 0, cushionBuf: 0, physVent: 0, title: "Team & Lab Operations" },
+
+        // Tuesday: Balanced 3-Lobe +45 Squeeze-Film Float
+        { id: "TSK_011", dateYmd: tue, sector: 0, noun: "@", zone: "bulk_2_m1",   nodeAxis: "body",     blocks15: 4,  done: 0, locked: 1, cushionBuf: 0, physVent: 1, title: "Strength & Cardio Session" },
+        { id: "TSK_012", dateYmd: tue, sector: 2, noun: ">", zone: "pilot_3_m2",  nodeAxis: "brain",    blocks15: 10, done: 0, locked: 0, cushionBuf: 0, physVent: 0, title: "Zero-Float Spec Module" },
+        { id: "TSK_013", dateYmd: tue, sector: 3, noun: "$", zone: "damper_m4_3", nodeAxis: "body",     blocks15: 3,  done: 0, locked: 0, cushionBuf: 1, physVent: 1, title: "Midday Becklin Walk & Fuel" },
+        { id: "TSK_014", dateYmd: tue, sector: 4, noun: "^", zone: "pilot_3_m2",  nodeAxis: "brain",    blocks15: 8,  done: 0, locked: 0, cushionBuf: 0, physVent: 0, title: "Test Harness Integration" },
+        { id: "TSK_015", dateYmd: tue, sector: 6, noun: "|", zone: "bulk_2_m1",   nodeAxis: "external", blocks15: 12, done: 0, locked: 1, cushionBuf: 0, physVent: 0, title: "Partner Sync & Comms" },
+
+        // Wednesday: Balanced 3-Lobe +45 Squeeze-Film Float
+        { id: "TSK_016", dateYmd: wed, sector: 1, noun: "^", zone: "pilot_3_m2",  nodeAxis: "brain",    blocks15: 11, done: 0, locked: 0, cushionBuf: 0, physVent: 0, title: "Benchmark Climb & Audit" },
+        { id: "TSK_017", dateYmd: wed, sector: 3, noun: "$", zone: "damper_m4_3", nodeAxis: "body",     blocks15: 4,  done: 0, locked: 0, cushionBuf: 1, physVent: 1, title: "Outdoor Recovery Run & Meals" },
+        { id: "TSK_018", dateYmd: wed, sector: 4, noun: "/", zone: "pilot_3_m2",  nodeAxis: "brain",    blocks15: 9,  done: 0, locked: 0, cushionBuf: 0, physVent: 0, title: "Prototype Wedge & Review" },
+        { id: "TSK_019", dateYmd: wed, sector: 6, noun: "|", zone: "bulk_2_m1",   nodeAxis: "external", blocks15: 8,  done: 0, locked: 1, cushionBuf: 0, physVent: 0, title: "Team Sync & Ledger Check" },
+
+        // Friday: Open Manifold Receiver
+        { id: "TSK_020", dateYmd: fri, sector: 1, noun: "/", zone: "pilot_3_m2",  nodeAxis: "brain",    blocks15: 8,  done: 0, locked: 0, cushionBuf: 0, physVent: 0, title: "Ship Weekly Snapshot" },
+        { id: "TSK_021", dateYmd: fri, sector: 3, noun: "$", zone: "damper_m4_3", nodeAxis: "body",     blocks15: 4,  done: 0, locked: 0, cushionBuf: 1, physVent: 1, title: "Friday Cushion Walk & Mobility" },
+        { id: "TSK_022", dateYmd: fri, sector: 5, noun: "#", zone: "bulk_2_m1",   nodeAxis: "external", blocks15: 10, done: 0, locked: 0, cushionBuf: 0, physVent: 0, title: "Workspace Archive & Family Dinner" },
+
+        // Saturday: Recovery & External Balance
+        { id: "TSK_023", dateYmd: sat, sector: 2, noun: "@", zone: "bulk_2_m1",   nodeAxis: "body",     blocks15: 4,  done: 0, locked: 0, cushionBuf: 0, physVent: 1, title: "Weekend Trail Hike" },
+        { id: "TSK_024", dateYmd: sat, sector: 4, noun: "_", zone: "bulk_2_m1",   nodeAxis: "body",     blocks15: 8,  done: 0, locked: 0, cushionBuf: 1, physVent: 0, title: "Base Rest & Fuel" },
+        { id: "TSK_025", dateYmd: sat, sector: 5, noun: "#", zone: "bulk_2_m1",   nodeAxis: "external", blocks15: 6,  done: 0, locked: 0, cushionBuf: 0, physVent: 0, title: "Family & Home Projects" }
+      ];
+
+      var out = [];
+      for (var i = 0; i < specs.length; i++) out.push(normalizeTask(specs[i]));
+      return out;
+    }
+
+    function runSelfCheck() {
+      // 1. 64-Block Partition & Squeeze-Film 26 vs 27 Block Hinge Check
+      var slotsOk = ((PILOT_SLOTS + DAMPER_SLOTS + BULK_SLOTS) === 64 &&
+                     blocksToBps(64) === 10000 &&
+                     blocksToBps(16) === 2500 &&
+                     blocksToBps(26) === 4063 &&
+                     blocksToBps(27) === 4219 &&
+                     STAMPS.length === 9);
+
+      var st26 = evaluateDayPressure([normalizeTask({ id: "T26", dateYmd: 20261217, noun: ">", zone: "pilot_3_m2", blocks15: 26 })], 20261217);
+      var st27 = evaluateDayPressure([normalizeTask({ id: "T27", dateYmd: 20261217, noun: ">", zone: "pilot_3_m2", blocks15: 27 })], 20261217);
+      var floatBandOk = (st26.effectiveDriveBps === 4063 && st26.floatState === "FLOAT_OPTIMAL" && !st26.preloadPop &&
+                         st27.effectiveDriveBps === 4219 && st27.floatState === "RELIEF_POP" && st27.preloadPop);
+
+      // 2. Sizzle Tax & Osmotic 1:3 Vent Check
+      var sizTask = normalizeTask({ id: "TSZ", dateYmd: 20261217, noun: "~", zone: "damper_m4_3", blocks15: 8, cushionBuf: 0, locked: 0 });
+      var stSiz = evaluateDayPressure([sizTask], 20261217);
+      var afterCush = applyVerbToSchedule([sizTask], "?", "TSZ", 20261217);
+      var stCalm = evaluateDayPressure(afterCush.tasks, 20261217);
+      var sizzleOk = (stSiz.totalSizzleTaxBps === 312 && stCalm.totalSizzleTaxBps === 0);
+
+      var heatTask = normalizeTask({ id: "THT", dateYmd: 20261217, noun: ">", zone: "pilot_3_m2", blocks15: 9 });
+      var ventTask = normalizeTask({ id: "TVN", dateYmd: 20261217, noun: "@", zone: "bulk_2_m1", blocks15: 2, physVent: 1 });
+      var osmoticOk = (evaluateDayPressure([heatTask], 20261217).unventedHeatBlocks === 9 &&
+                       evaluateDayPressure([heatTask, ventTask], 20261217).unventedHeatBlocks === 3);
+
+      // 3. v3 3-Lobe Rotor Balance, Dead-Man DC Gate, 3-Day Starvation & levelDayRotor Check
+      var demoWeek = buildDemoTasks(20261217);
+      var rot0 = evaluateRotorBalance(demoWeek, 20261217);
+      var lvl1 = levelDayRotor(demoWeek, 20261217);
+      var starv3Tasks = [
+        normalizeTask({ id: "S1", dateYmd: 20261215, noun: ">", blocks15: 5 }),
+        normalizeTask({ id: "S2", dateYmd: 20261216, noun: "@", physVent: 1, blocks15: 5 }),
+        normalizeTask({ id: "S3", dateYmd: 20261217, noun: ">", blocks15: 5 })
+      ];
+      var rot3d = evaluateRotorBalance(starv3Tasks, 20261217);
+      var rotorOk = (rot0.ungatedDcPost === true &&
+                     rot0.rotorTilt === true &&
+                     lvl1.leveledNode === "body" &&
+                     lvl1.afterBalance.ungatedDcPost === false &&
+                     lvl1.afterBalance.bodyBlocks === 1 &&
+                     rot3d.starved3DayNodes.length === 1 &&
+                     rot3d.starved3DayNodes[0] === "external");
+
+      // 4. 360-deg Radial Manifold Equalization Check
+      var sumBefore = 0;
+      for (var i = 0; i < demoWeek.length; i++) sumBefore += demoWeek[i].blocks15;
+      var eqRes = equalizeWeekManifold(demoWeek, 20261217);
+      var sumAfter = 0;
+      for (var j = 0; j < eqRes.tasks.length; j++) sumAfter += eqRes.tasks[j].blocks15;
+      var eqOk = (sumBefore === sumAfter && eqRes.afterPressure.floatState === "FLOAT_OPTIMAL");
+
+      // 5. v3 Wire48 Lossless Node-Index Packing (max a <= 19,707 <= 44,754) & 48/48 Chiral16 Repair
+      var maxPairTask = normalizeTask({ id: "TMAX", dateYmd: 20261231, sector: 7, noun: "|", zone: "conjugate_rail", nodeAxis: "external", blocks15: 64, done: 1, physVent: 1 });
+      var rpMax = taskRegisterPair(maxPairTask);
+      var pk = packL02Wire48(rpMax[0], rpMax[1]);
+      var healed48 = 0;
+      for (var bit = 0; bit < 48; bit++) {
+        var bad = pk.bytes.slice();
+        bad[bit >>> 3] ^= (1 << (bit & 7));
+        var hr = healL02Wire48(bad);
+        if (hr && hr.repairedBit === bit && hr.decoded.a === rpMax[0] && hr.decoded.b === rpMax[1]) healed48++;
+      }
+      var wireOk = (rpMax[0] === 19707 && rpMax[0] <= 44754 && healed48 === 48);
+
+      var pass = Boolean(slotsOk && floatBandOk && sizzleOk && osmoticOk && rotorOk && eqOk && wireOk);
+      return {
+        pass: pass,
+        slotsOk: slotsOk,
+        floatBandOk: floatBandOk,
+        sizzleOk: sizzleOk,
+        osmoticOk: osmoticOk,
+        rotorOk: rotorOk,
+        eqOk: eqOk,
+        wireOk: wireOk,
+        healed48: healed48
+      };
+    }
+
+    return {
+      RULE2_SQ_CEIL: RULE2_SQ_CEIL,
+      UNITY_DAY_BPS: UNITY_DAY_BPS,
+      DAY_BLOCKS_64: DAY_BLOCKS_64,
+      PILOT_SLOTS: PILOT_SLOTS,
+      DAMPER_SLOTS: DAMPER_SLOTS,
+      BULK_SLOTS: BULK_SLOTS,
+      FLOAT_FLOOR_BPS: FLOAT_FLOOR_BPS,
+      SILVER_HINGE_BPS: SILVER_HINGE_BPS,
+      NODES: NODES,
+      NODE_IDS: NODE_IDS,
+      NOUNS: NOUNS,
+      VERBS: VERBS,
+      STAMPS: STAMPS,
+      SECTOR_LABELS: SECTOR_LABELS,
+      MONTH_NAMES: MONTH_NAMES,
+      DOW_SHORT: DOW_SHORT,
+      ZONES: ZONES,
+      hSin256: hSin256,
+      hCos256: hCos256,
+      blocksToBps: blocksToBps,
+      bpsToBlocks15: bpsToBlocks15,
+      getNodeMeta: getNodeMeta,
+      inferNodeAxis: inferNodeAxis,
+      getNounMeta: getNounMeta,
+      isLeapYear: isLeapYear,
+      daysInMonth: daysInMonth,
+      packYmd: packYmd,
+      unpackYmd: unpackYmd,
+      fmtYmd: fmtYmd,
+      ymdToSerial: ymdToSerial,
+      serialToYmd: serialToYmd,
+      addDaysYmd: addDaysYmd,
+      dayOfWeekMon0: dayOfWeekMon0,
+      stepMonth: stepMonth,
+      buildMonthOrbits: buildMonthOrbits,
+      buildYearOrbits: buildYearOrbits,
+      z2Add: z2Add,
+      z2Mul: z2Mul,
+      z2Norm: z2Norm,
+      checkSilverCeiling: checkSilverCeiling,
+      evalFir8TickZ2: evalFir8TickZ2,
+      stepForwardL02: stepForwardL02,
+      stepReverseL02: stepReverseL02,
+      reduceL02: reduceL02,
+      packL02Wire48: packL02Wire48,
+      unpackL02Wire48: unpackL02Wire48,
+      healL02Wire48: healL02Wire48,
+      taskRegisterPair: taskRegisterPair,
+      normalizeTask: normalizeTask,
+      evaluateRotorBalance: evaluateRotorBalance,
+      levelDayRotor: levelDayRotor,
+      evaluateDayPressure: evaluateDayPressure,
+      checkOrbitPop: evaluateDayPressure,
+      computeRollingS20: computeRollingS20,
+      equalizeWeekManifold: equalizeWeekManifold,
+      applyVerbToSchedule: applyVerbToSchedule,
+      exportPlannerCsv: exportPlannerCsv,
+      parsePlannerCsv: parsePlannerCsv,
+      buildDemoTasks: buildDemoTasks,
+      runSelfCheck: runSelfCheck
+    };
+  }
+
+  var CORE = createOrbitalPlannerCore();
+  globalThis.DQF_PLANNER_API = CORE;
+
+  if (typeof document === "undefined") return;
+
+  // ==========================================================================
+  // 2. BROWSER UI STATE, CONTINUOUS WINDOW DRAG & KINETIC ANIMATION LOOP
+  // ==========================================================================
+  var THEME_KEY = "dqf_workbench_theme_v1";
+  var STORE_KEY = "dqf_orbital_planner_v3";
+
+  var nowHost = new Date();
+  var hostTodayYmd = CORE.packYmd(nowHost.getFullYear(), nowHost.getMonth() + 1, nowHost.getDate());
+
+  var state = {
+    theme: "paper",
+    lens: "kinematic", // "kinematic" | "dual" | "tech"
+    zoom: "month",     // "year" | "month" | "week" | "day"
+    viewYear: nowHost.getFullYear(),
+    viewMonth: nowHost.getMonth() + 1,
+    selectedYmd: hostTodayYmd,
+    selectedSector: 0,
+    filterNode: "",    // "" | "body" | "brain" | "external"
+    tasks: [],
+    hoverDropZone: "",
+    animTick: 0,
+    popPulseFrames: 0,
+    transferArcs: []
+  };
+
+  var animRaf = null;
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify({
+        lens: state.lens,
+        zoom: state.zoom,
+        viewYear: state.viewYear,
+        viewMonth: state.viewMonth,
+        selectedYmd: state.selectedYmd,
+        tasks: state.tasks
+      }));
+    } catch (_e) {}
+  }
+
+  function loadInitialState() {
+    try {
+      var th = localStorage.getItem(THEME_KEY);
+      if (th === "obsidian") state.theme = "obsidian";
+    } catch (_e1) {}
+
+    var loaded = false;
+    try {
+      var raw = localStorage.getItem(STORE_KEY) || localStorage.getItem("dqf_orbital_planner_v2") || localStorage.getItem("dqf_orbital_planner_v1");
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.tasks) && parsed.tasks.length > 0) {
+          state.lens = parsed.lens || "kinematic";
+          state.zoom = parsed.zoom || "month";
+          var u = CORE.unpackYmd(parsed.selectedYmd || hostTodayYmd);
+          state.selectedYmd = u.ymd;
+          state.viewYear = parsed.viewYear || u.y;
+          state.viewMonth = parsed.viewMonth || u.m;
+          state.tasks = parsed.tasks.map(function (t, i) { return CORE.normalizeTask(t, "TSK_" + (i + 1)); });
+          loaded = true;
+        }
+      }
+    } catch (_e2) {}
+
+    if (!loaded) {
+      state.selectedYmd = hostTodayYmd;
+      var hu = CORE.unpackYmd(hostTodayYmd);
+      state.viewYear = hu.y;
+      state.viewMonth = hu.m;
+      state.tasks = CORE.buildDemoTasks(hostTodayYmd);
+      state.popPulseFrames = 26;
+    }
+  }
+
+  function applyThemeUI() {
+    var isObs = state.theme === "obsidian";
+    document.body.classList.toggle("theme-obsidian", isObs);
+    var btn = document.getElementById("btn-theme-toggle");
+    if (btn) btn.innerHTML = "Theme: " + (isObs ? "Obsidian" : "Paper") + ' <span class="kbd mono">Alt+M</span>';
+  }
+
+  function toggleTheme() {
+    state.theme = state.theme === "obsidian" ? "paper" : "obsidian";
+    try { localStorage.setItem(THEME_KEY, state.theme); } catch (_e) {}
+    applyThemeUI();
+    renderAll();
+  }
+
+  function cycleLens() {
+    state.lens = state.lens === "kinematic" ? "dual" : (state.lens === "dual" ? "tech" : "kinematic");
+    saveState();
+    renderAll();
+  }
+
+  function lensLabel() {
+    if (state.lens === "kinematic") return "Pure Kinematic";
+    if (state.lens === "dual") return "Rosetta Dual";
+    return "Raw Register";
+  }
+
+  function toggleNodeFilter(nodeId) {
+    state.filterNode = (state.filterNode === nodeId) ? "" : nodeId;
+    renderAll();
+  }
+
+  function triggerKineticAnimation(popFrames, arcsList) {
+    if (popFrames > state.popPulseFrames) state.popPulseFrames = popFrames;
+    if (Array.isArray(arcsList) && arcsList.length > 0) {
+      for (var i = 0; i < arcsList.length; i++) {
+        state.transferArcs.push({
+          fromYmd: arcsList[i].fromYmd,
+          toYmd: arcsList[i].toYmd,
+          frames: arcsList[i].frames || 30
+        });
+      }
+    }
+    if (animRaf !== null) return;
+    function tick() {
+      state.animTick = (state.animTick + 1) & 4095;
+      var active = false;
+      if (state.popPulseFrames > 0) {
+        state.popPulseFrames--;
+        active = true;
+      }
+      var remArcs = [];
+      for (var a = 0; a < state.transferArcs.length; a++) {
+        state.transferArcs[a].frames--;
+        if (state.transferArcs[a].frames > 0) {
+          remArcs.push(state.transferArcs[a]);
+          active = true;
+        }
+      }
+      state.transferArcs = remArcs;
+      renderOrrerySvg();
+      if (active) animRaf = requestAnimationFrame(tick);
+      else animRaf = null;
+    }
+    animRaf = requestAnimationFrame(tick);
+  }
+
+  function escHtml(s) {
+    return String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function tasksOnDate(ymd) {
+    var out = [];
+    for (var i = 0; i < state.tasks.length; i++) {
+      if (state.tasks[i].dateYmd === ymd) out.push(state.tasks[i]);
+    }
+    out.sort(function (a, b) {
+      if (a.sector !== b.sector) return a.sector - b.sector;
+      return b.blocks15 - a.blocks15;
+    });
+    return out;
+  }
+
+  function nextIdInState() {
+    var maxN = 0;
+    for (var k = 0; k < state.tasks.length; k++) {
+      var m = /^TSK_(\d+)$/.exec(state.tasks[k].id);
+      if (m) maxN = Math.max(maxN, parseInt(m[1], 10));
+    }
+    var s = String(maxN + 1);
+    while (s.length < 3) s = "0" + s;
+    return "TSK_" + s;
+  }
+
+  // ==========================================================================
+  // 3. 3x3 STAMP MATRIX (WINDOW-CAPTURED POINTER DRAG) & 3-PAD ROTOR GAUGE
+  // ==========================================================================
+  function seatStampActivity(stamp, targetZoneOpt, targetYmdOpt, targetSectorOpt) {
+    var ymd = targetYmdOpt || state.selectedYmd;
+    var sec = (targetSectorOpt !== undefined && targetSectorOpt >= 0) ? targetSectorOpt : state.selectedSector;
+    var zone = targetZoneOpt || stamp.zone;
+    var newTask = CORE.normalizeTask({
+      id: nextIdInState(),
+      dateYmd: ymd,
+      sector: sec,
+      noun: stamp.noun,
+      zone: zone,
+      nodeAxis: stamp.nodeAxis,
+      blocks15: stamp.blocks15,
+      done: 0,
+      locked: stamp.locked,
+      cushionBuf: stamp.cushionBuf,
+      physVent: stamp.physVent,
+      title: stamp.label
+    });
+    state.tasks.push(newTask);
+    if (ymd !== state.selectedYmd) {
+      var u = CORE.unpackYmd(ymd);
+      state.selectedYmd = u.ymd;
+      state.viewYear = u.y;
+      state.viewMonth = u.m;
+    }
+    saveState();
+    var st = CORE.evaluateDayPressure(tasksOnDate(state.selectedYmd), state.selectedYmd);
+    renderAll();
+    if (st.anyPop) triggerKineticAnimation(24, null);
+  }
+
+  function nodeDisplayTitle(nodeMeta) {
+    if (state.lens === "kinematic") return nodeMeta.kin;
+    if (state.lens === "dual") return nodeMeta.kin + " " + nodeMeta.zlq;
+    return nodeMeta.reg;
+  }
+
+  function renderStampMatrix() {
+    var mount = document.getElementById("stamp-matrix-mount");
+    mount.innerHTML = "";
+    document.getElementById("lbl-active-sec").textContent = "*" + state.selectedSector;
+
+    var cols = [
+      { nodeId: "body",     hdrCls: "hdr-body",  cardCls: "stamp-body" },
+      { nodeId: "brain",    hdrCls: "hdr-brain", cardCls: "stamp-brain" },
+      { nodeId: "external", hdrCls: "hdr-ext",   cardCls: "stamp-ext" }
+    ];
+
+    for (var ci = 0; ci < cols.length; ci++) {
+      (function (colSpec) {
+        var nMeta = CORE.getNodeMeta(colSpec.nodeId);
+        var colEl = document.createElement("div");
+        colEl.className = "stamp-col" + (state.filterNode === colSpec.nodeId ? " col-filtered" : "");
+
+        var hdr = document.createElement("div");
+        hdr.className = "stamp-col-hdr " + colSpec.hdrCls;
+        hdr.title = nMeta.desc + " (Click header to highlight/filter " + nMeta.kin + " tasks)";
+        hdr.innerHTML =
+          "<span>" + escHtml(nodeDisplayTitle(nMeta)) + "</span>" +
+          '<span class="mono" style="font-size:10px;">' + (state.filterNode === colSpec.nodeId ? "FILTERED" : "Filter") + "</span>";
+        hdr.addEventListener("click", function () { toggleNodeFilter(colSpec.nodeId); });
+        colEl.appendChild(hdr);
+
+        for (var si = 0; si < CORE.STAMPS.length; si++) {
+          var st = CORE.STAMPS[si];
+          if (st.nodeAxis !== colSpec.nodeId) continue;
+          (function (stamp) {
+            var card = document.createElement("div");
+            card.className = "stamp-card " + colSpec.cardCls + (stamp.physVent ? " stamp-phys" : "");
+            card.title = "Drag onto any Zone container or Day/Sector moon (or tap to seat 15m block at *" + state.selectedSector + ")";
+            card.innerHTML =
+              '<span class="stamp-icon">' + stamp.svg + "</span>" +
+              '<span class="stamp-meta">' +
+              '<span class="stamp-name">' + escHtml(stamp.label) + "</span>" +
+              '<span class="stamp-sub mono">' + escHtml(stamp.sub) + "</span>" +
+              "</span>";
+
+            card.addEventListener("pointerdown", function (ev) {
+              if (ev.button !== undefined && ev.button !== 0) return;
+              ev.preventDefault();
+              var startX = ev.clientX, startY = ev.clientY;
+              var dragging = false;
+              var ghost = document.getElementById("drag-ghost-pill");
+
+              function clearDropHighlights() {
+                state.hoverDropZone = "";
+                var zEls = document.querySelectorAll("[data-drop-zone]");
+                for (var k = 0; k < zEls.length; k++) zEls[k].classList.remove("drop-hover");
+              }
+
+              function onWinMove(me) {
+                var dx = me.clientX - startX, dy = me.clientY - startY;
+                if (!dragging && (dx * dx + dy * dy) >= 36) {
+                  dragging = true;
+                  ghost.textContent = "+15m " + stamp.label;
+                  ghost.style.display = "block";
+                }
+                if (!dragging) return;
+                ghost.style.left = (me.clientX + 12) + "px";
+                ghost.style.top = (me.clientY + 12) + "px";
+
+                var hit = document.elementFromPoint(me.clientX, me.clientY);
+                var zoneBox = hit && hit.closest ? hit.closest("[data-drop-zone]") : null;
+                var zName = zoneBox ? zoneBox.getAttribute("data-drop-zone") : "";
+                if (zName !== state.hoverDropZone) {
+                  state.hoverDropZone = zName;
+                  var zEls = document.querySelectorAll("[data-drop-zone]");
+                  for (var k = 0; k < zEls.length; k++) {
+                    zEls[k].classList.toggle("drop-hover", zEls[k].getAttribute("data-drop-zone") === zName);
+                  }
+                  renderSlotMatrices(tasksOnDate(state.selectedYmd), zName);
+                }
+              }
+
+              function onWinUp(ue) {
+                window.removeEventListener("pointermove", onWinMove);
+                window.removeEventListener("pointerup", onWinUp);
+                window.removeEventListener("pointercancel", onWinUp);
+                ghost.style.display = "none";
+
+                if (!dragging) {
+                  clearDropHighlights();
+                  seatStampActivity(stamp);
+                  return;
+                }
+                var hit = document.elementFromPoint(ue.clientX, ue.clientY);
+                var zoneBox = hit && hit.closest ? hit.closest("[data-drop-zone]") : null;
+                var svgAct = hit && hit.closest ? hit.closest("[data-act]") : null;
+                clearDropHighlights();
+
+                if (zoneBox) {
+                  seatStampActivity(stamp, zoneBox.getAttribute("data-drop-zone"));
+                } else if (svgAct && svgAct.getAttribute("data-sector") !== null) {
+                  seatStampActivity(stamp, stamp.zone, state.selectedYmd, parseInt(svgAct.getAttribute("data-sector"), 10));
+                } else if (svgAct && svgAct.getAttribute("data-ymd") !== null) {
+                  seatStampActivity(stamp, stamp.zone, parseInt(svgAct.getAttribute("data-ymd"), 10), state.selectedSector);
+                } else {
+                  renderAll();
+                }
+              }
+
+              window.addEventListener("pointermove", onWinMove);
+              window.addEventListener("pointerup", onWinUp);
+              window.addEventListener("pointercancel", onWinUp);
+            });
+
+            colEl.appendChild(card);
+          })(st);
+        }
+
+        mount.appendChild(colEl);
+      })(cols[ci]);
+    }
+  }
+
+  function polarPt(cx, cy, r, angle256) {
+    var x = cx + Math.trunc((r * CORE.hCos256(angle256)) / 1024);
+    var y = cy + Math.trunc((r * CORE.hSin256(angle256)) / 1024);
+    return [x, y];
+  }
+
+  function renderRotorBearingCard() {
+    var bal = CORE.evaluateRotorBalance(state.tasks, state.selectedYmd);
+    var card = document.getElementById("rotor-balance-card");
+    var badge = document.getElementById("badge-rotor-state");
+    var diag = document.getElementById("lbl-rotor-diag");
+    var svg = document.getElementById("rotor-bearing-svg");
+
+    card.classList.remove("rotor-fault", "rotor-tilt");
+    if (bal.ungatedDcPost) {
+      card.classList.add("rotor-fault");
+      badge.className = "badge badge-crimson mono";
+      badge.textContent = "DC GATE OPEN (0 BODY!)";
+      diag.textContent = "Dead-Man DC Fault: Brain/External load is running on 0 Body blocks. Click Level Rotor (+15m) or drag a Body stamp!";
+    } else if (bal.rotorTilt || bal.starved3DayNodes.length > 0) {
+      card.classList.add("rotor-tilt");
+      badge.className = "badge badge-amber mono";
+      badge.textContent = bal.starved3DayNodes.length > 0 ? "3-DAY STARVATION" : "BEARING TILT";
+      var notes = [];
+      if (bal.starvedNodes.length > 0) notes.push("0 blocks today on: " + bal.starvedNodes.join(", "));
+      if (bal.over70Tilt) notes.push(bal.dominantNode + " > 70% of day (" + bal[bal.dominantNode === "external" ? "extPct" : (bal.dominantNode + "Pct")] + "%)");
+      if (bal.starved3DayNodes.length > 0) notes.push("3-day zero streak on: " + bal.starved3DayNodes.join(", "));
+      diag.textContent = notes.join(" · ");
+    } else if (bal.totalNodeBlocks === 0) {
+      badge.className = "badge badge-muted mono";
+      badge.textContent = "STANDBY";
+      diag.textContent = "No active blocks seated on this day yet.";
+    } else {
+      badge.className = "badge badge-sage mono";
+      badge.textContent = "3-LOBE LEVEL";
+      diag.textContent = "DC Body post gated & all 3 hydrostatic pads balanced across 3-day window (" + bal.win3.body + ":" + bal.win3.brain + ":" + bal.win3.external + " blk).";
+    }
+
+    // Lobe filter boxes
+    var nBody = CORE.getNodeMeta("body"), nBrain = CORE.getNodeMeta("brain"), nExt = CORE.getNodeMeta("external");
+    document.getElementById("lbl-lobe-body").textContent = nodeDisplayTitle(nBody);
+    document.getElementById("lbl-lobe-brain").textContent = nodeDisplayTitle(nBrain);
+    document.getElementById("lbl-lobe-ext").textContent = nodeDisplayTitle(nExt);
+
+    document.getElementById("val-lobe-body").textContent = bal.bodyBlocks + " blk (" + bal.bodyPct + "%)";
+    document.getElementById("val-lobe-brain").textContent = bal.brainBlocks + " blk (" + bal.brainPct + "%)";
+    document.getElementById("val-lobe-ext").textContent = bal.extBlocks + " blk (" + bal.extPct + "%)";
+
+    var bBox = document.getElementById("lobe-box-body");
+    var rBox = document.getElementById("lobe-box-brain");
+    var eBox = document.getElementById("lobe-box-ext");
+    bBox.className = "lobe-pill-box" + (state.filterNode === "body" ? " lobe-active-filter" : "") + (bal.totalNodeBlocks > 0 && bal.bodyBlocks === 0 ? " lobe-starved" : "");
+    rBox.className = "lobe-pill-box" + (state.filterNode === "brain" ? " lobe-active-filter" : "") + (bal.totalNodeBlocks >= 8 && bal.brainBlocks === 0 ? " lobe-starved" : "");
+    eBox.className = "lobe-pill-box" + (state.filterNode === "external" ? " lobe-active-filter" : "") + (bal.totalNodeBlocks >= 8 && bal.extBlocks === 0 ? " lobe-starved" : "");
+
+    document.getElementById("btn-clear-node-filter").style.display = state.filterNode ? "inline-flex" : "none";
+
+    // Render 3-Pad 120-deg Hydrostatic Air-Bearing SVG (indices 192, 21, 107 on 256-step circle)
+    var bcx = 60, bcy = 60;
+    var pBody = polarPt(bcx, bcy, 40, 192); // Top (-90 deg)
+    var pBrain = polarPt(bcx, bcy, 40, 21); // Bottom-Right (+30 deg)
+    var pExt = polarPt(bcx, bcy, 40, 107);  // Bottom-Left (+150 deg)
+
+    var copX = bcx, copY = bcy;
+    if (bal.totalNodeBlocks > 0) {
+      copX = Math.trunc((bal.bodyBlocks * pBody[0] + bal.brainBlocks * pBrain[0] + bal.extBlocks * pExt[0]) / bal.totalNodeBlocks);
+      copY = Math.trunc((bal.bodyBlocks * pBody[1] + bal.brainBlocks * pBrain[1] + bal.extBlocks * pExt[1]) / bal.totalNodeBlocks);
+    }
+
+    var copCol = bal.ungatedDcPost ? "var(--crimson)" : (bal.rotorTilt ? "var(--amber)" : "var(--sage)");
+    var sParts = [];
+    sParts.push('<circle cx="' + bcx + '" cy="' + bcy + '" r="42" fill="none" stroke="var(--svg-grid)" stroke-width="1" />');
+    sParts.push('<circle cx="' + bcx + '" cy="' + bcy + '" r="16" fill="var(--panel-tint)" stroke="var(--sage-bd)" stroke-width="1" stroke-dasharray="3 2" />');
+    sParts.push('<polygon points="' + pBody[0] + "," + pBody[1] + " " + pBrain[0] + "," + pBrain[1] + " " + pExt[0] + "," + pExt[1] + '" fill="none" stroke="var(--line)" stroke-width="1" />');
+
+    // 3 Pads
+    sParts.push('<circle cx="' + pBody[0] + '" cy="' + pBody[1] + '" r="10" fill="' + (bal.bodyBlocks > 0 ? "var(--sage-bg)" : "var(--crimson-bg)") + '" stroke="' + (bal.bodyBlocks > 0 ? "var(--sage)" : "var(--crimson)") + '" stroke-width="2" />');
+    sParts.push('<text x="' + pBody[0] + '" y="' + (pBody[1] + 3) + '" text-anchor="middle" fill="var(--ink)" font-size="8" font-weight="700" class="mono">1</text>');
+
+    sParts.push('<circle cx="' + pBrain[0] + '" cy="' + pBrain[1] + '" r="10" fill="var(--indigo-bg)" stroke="var(--indigo)" stroke-width="2" />');
+    sParts.push('<text x="' + pBrain[0] + '" y="' + (pBrain[1] + 3) + '" text-anchor="middle" fill="var(--ink)" font-size="8" font-weight="700" class="mono">8\'</text>');
+
+    sParts.push('<circle cx="' + pExt[0] + '" cy="' + pExt[1] + '" r="10" fill="var(--amber-bg)" stroke="var(--amber)" stroke-width="2" />');
+    sParts.push('<text x="' + pExt[0] + '" y="' + (pExt[1] + 3) + '" text-anchor="middle" fill="var(--ink)" font-size="8" font-weight="700" class="mono">&amp;,</text>');
+
+    // Center-of-Pressure Vector Line & Puck
+    sParts.push('<line x1="' + bcx + '" y1="' + bcy + '" x2="' + copX + '" y2="' + copY + '" stroke="' + copCol + '" stroke-width="2" />');
+    sParts.push('<circle cx="' + copX + '" cy="' + copY + '" r="5" fill="' + copCol + '" stroke="var(--panel)" stroke-width="1" />');
+    svg.innerHTML = sParts.join("");
+  }
+
+  function populateNounSelect() {
+    var sel = document.getElementById("sel-task-noun");
+    var prev = sel.value || "/";
+    sel.innerHTML = "";
+    for (var i = 0; i < CORE.NOUNS.length; i++) {
+      var n = CORE.NOUNS[i];
+      var opt = document.createElement("option");
+      opt.value = n.tok;
+      opt.textContent = state.lens === "kinematic"
+        ? n.kin
+        : (state.lens === "dual" ? ("[" + n.tok + "] " + n.kin) : ("[" + n.tok + "] " + n.reg));
+      sel.appendChild(opt);
+    }
+    sel.value = prev;
+  }
+
+  function renderPaletteStrip() {
+    var mA = document.getElementById("mount-nouns-a");
+    var mB = document.getElementById("mount-nouns-b");
+    var mV = document.getElementById("mount-verbs");
+    mA.innerHTML = ""; mB.innerHTML = ""; mV.innerHTML = "";
+    var activeNoun = document.getElementById("sel-task-noun").value || "/";
+
+    for (var i = 0; i < CORE.NOUNS.length; i++) {
+      (function (n) {
+        var chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "prim-chip" + (n.tok === activeNoun ? " prim-selected" : "");
+        chip.title = n.desc;
+        if (state.lens === "kinematic") chip.textContent = n.kin;
+        else chip.innerHTML = '<code class="zlq-tok mono">' + escHtml(n.tok) + "</code><span>" + escHtml(state.lens === "tech" ? n.reg : n.kin.split(" — ")[0]) + "</span>";
+        chip.addEventListener("click", function () {
+          document.getElementById("sel-task-noun").value = n.tok;
+          document.getElementById("prim-callout").textContent = n.kin + " -> " + n.desc;
+          renderPaletteStrip();
+          document.getElementById("inp-task-title").focus();
+        });
+        if (n.group === "a") mA.appendChild(chip);
+        else mB.appendChild(chip);
+      })(CORE.NOUNS[i]);
+    }
+
+    for (var j = 0; j < CORE.VERBS.length; j++) {
+      (function (v) {
+        var chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "prim-chip";
+        chip.title = v.desc;
+        if (state.lens === "kinematic") chip.textContent = v.kin;
+        else chip.innerHTML = '<code class="zlq-tok mono">' + escHtml(v.tok) + "</code><span>" + escHtml(state.lens === "tech" ? v.reg : v.kin) + "</span>";
+        chip.addEventListener("click", function () {
+          document.getElementById("prim-callout").textContent = v.kin + ": " + v.desc;
+        });
+        mV.appendChild(chip);
+      })(CORE.VERBS[j]);
+    }
+  }
+
+  // ==========================================================================
+  // 4. FOUR-TIER PRESSURE-VESSEL SVG ORRERY (YEAR -> MONTH -> WEEK -> DAY)
+  // ==========================================================================
+  function starburstPolygonPts(cx, cy, rOuter, rInner, rays, phase256) {
+    var pts = [];
+    var totalPts = rays * 2;
+    for (var i = 0; i < totalPts; i++) {
+      var ang = phase256 + Math.trunc((i * 256) / totalPts);
+      var rad = (i & 1) === 0 ? rOuter : rInner;
+      var p = polarPt(cx, cy, rad, ang);
+      pts.push(p[0] + "," + p[1]);
+    }
+    return pts.join(" ");
+  }
+
+  function activeWeekForSelected(orbits) {
+    for (var w = 0; w < orbits.weeks.length; w++) {
+      var days = orbits.weeks[w].days;
+      for (var d = 0; d < 7; d++) {
+        if (days[d].ymd === state.selectedYmd) return orbits.weeks[w];
+      }
+    }
+    return orbits.weeks[0];
+  }
+
+  function renderOrrerySvg() {
+    var svg = document.getElementById("orrery-svg");
+    if (!svg) return;
+    var cx = 280, cy = 252;
+    var parts = [];
+    var pulseGrow = state.popPulseFrames > 0 ? ((state.popPulseFrames & 3) * 2) : 0;
+
+    parts.push('<circle cx="' + cx + '" cy="' + cy + '" r="218" fill="none" stroke="var(--svg-grid)" stroke-width="1" stroke-dasharray="4 4" />');
+    parts.push('<circle cx="' + cx + '" cy="' + cy + '" r="158" fill="none" stroke="var(--svg-grid)" stroke-width="1" />');
+
+    if (state.zoom === "year") {
+      var yrData = CORE.buildYearOrbits(state.viewYear, state.tasks);
+      document.getElementById("orrery-title").textContent =
+        "0. Year Macro Accumulator — " + yrData.year + " (12 Months · 4 Seasonal Quadrants)";
+      var yBadge = document.getElementById("orrery-sub-badge");
+      yBadge.className = "badge " + (yrData.poppedMonths > 0 ? "badge-crimson" : "badge-sage") + " mono";
+      yBadge.textContent = yrData.poppedMonths > 0 ? (yrData.poppedMonths + " Relief Months") : "All 12 Months Seated";
+
+      parts.push('<line x1="' + cx + '" y1="24" x2="' + cx + '" y2="480" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 4" />');
+      parts.push('<line x1="42" y1="' + cy + '" x2="518" y2="' + cy + '" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 4" />');
+      parts.push('<text x="' + (cx + 95) + '" y="36" fill="var(--muted)" font-size="10" font-weight="700" class="mono">Q1 +0&deg;</text>');
+      parts.push('<text x="478" y="' + (cy + 88) + '" fill="var(--muted)" font-size="10" font-weight="700" class="mono">Q2 +90&deg;</text>');
+      parts.push('<text x="' + (cx - 135) + '" y="482" fill="var(--muted)" font-size="10" font-weight="700" class="mono">Q3 +180&deg;</text>');
+      parts.push('<text x="42" y="' + (cy - 78) + '" fill="var(--muted)" font-size="10" font-weight="700" class="mono">Q4 +270&deg;</text>');
+
+      parts.push('<circle cx="' + cx + '" cy="' + cy + '" r="58" fill="var(--panel)" stroke="var(--indigo)" stroke-width="2" />');
+      parts.push('<text x="' + cx + '" y="' + (cy - 14) + '" text-anchor="middle" fill="var(--ink)" font-size="16" font-weight="700">' + yrData.year + "</text>");
+      parts.push('<text x="' + cx + '" y="' + (cy + 5) + '" text-anchor="middle" fill="var(--sage)" font-size="10" font-weight="700" class="mono">+' + yrData.annualCompiledBlocks + " Compiled Blk</text>");
+      parts.push('<text x="' + cx + '" y="' + (cy + 21) + '" text-anchor="middle" fill="var(--muted)" font-size="9">Click Month Planet</text>');
+
+      for (var mIdx = 0; mIdx < 12; mIdx++) {
+        var mo = yrData.months[mIdx];
+        var mAng = (192 + Math.trunc((mIdx * 256) / 12)) & 255;
+        var mp = polarPt(cx, cy, 164, mAng);
+        var isCurM = (mo.month === state.viewMonth);
+        var mFill = mo.popDays > 0 ? "var(--crimson-bg)" : (mo.floatDays > 0 ? "var(--sage-bg)" : "var(--panel)");
+        var mStroke = mo.popDays > 0 ? "var(--crimson)" : (mo.floatDays > 0 ? "var(--sage)" : "var(--line)");
+
+        parts.push('<line x1="' + cx + '" y1="' + cy + '" x2="' + mp[0] + '" y2="' + mp[1] + '" stroke="var(--line-soft)" stroke-width="1" />');
+
+        if (mo.popDays > 0) {
+          var mbPts = starburstPolygonPts(mp[0], mp[1], 36 + (isCurM ? pulseGrow : 0), 27, 8, (state.animTick * 3) & 255);
+          parts.push('<polygon points="' + mbPts + '" fill="var(--crimson-bg)" stroke="var(--crimson)" stroke-width="1" />');
+        }
+
+        parts.push(
+          '<g data-act="zoom-month" data-month="' + mo.month + '" style="cursor:pointer">' +
+          '<circle cx="' + mp[0] + '" cy="' + mp[1] + '" r="' + (isCurM ? 28 : 25) + '" fill="' + mFill + '" stroke="' + (isCurM ? "var(--ink)" : mStroke) + '" stroke-width="' + (isCurM ? 3 : 2) + '" />' +
+          '<text x="' + mp[0] + '" y="' + (mp[1] - 3) + '" text-anchor="middle" fill="var(--ink)" font-size="11" font-weight="700">' + mo.shortName + "</text>" +
+          '<text x="' + mp[0] + '" y="' + (mp[1] + 11) + '" text-anchor="middle" fill="var(--muted)" font-size="9" class="mono">' +
+          (mo.popDays > 0 ? (mo.popDays + " POP") : (mo.meanDriveBps > 0 ? (mo.meanDriveBps + "b") : "Idle")) + "</text>" +
+          "</g>"
+        );
+
+        var wLen = mo.weeks.length;
+        for (var mw = 0; mw < wLen; mw++) {
+          var mwAng = (192 + Math.trunc((mw * 256) / wLen)) & 255;
+          var wp = polarPt(mp[0], mp[1], 38, mwAng);
+          var wb = mo.weeks[mw].band;
+          var wCol = wb === "pop" ? "var(--crimson)" : (wb === "float" ? "var(--sage)" : (wb === "low" ? "var(--amber)" : "var(--svg-grid)"));
+          parts.push('<circle cx="' + wp[0] + '" cy="' + wp[1] + '" r="4" fill="' + wCol + '" />');
+        }
+      }
+
+      svg.innerHTML = parts.join("");
+      return;
+    }
+
+    var orbits = CORE.buildMonthOrbits(state.viewYear, state.viewMonth);
+    var s20 = CORE.computeRollingS20(state.tasks, state.selectedYmd);
+    var monthPopCount = 0, monthFloatCount = 0;
+    var dayPopCache = {};
+
+    for (var wi = 0; wi < orbits.weeks.length; wi++) {
+      for (var di = 0; di < 7; di++) {
+        var dm = orbits.weeks[wi].days[di];
+        var st = CORE.evaluateDayPressure(tasksOnDate(dm.ymd), dm.ymd);
+        dayPopCache[dm.ymd] = st;
+        if (dm.inMonth && st.anyPop) monthPopCount++;
+        if (dm.inMonth && st.floatState === "FLOAT_OPTIMAL") monthFloatCount++;
+      }
+    }
+
+    var subBadge = document.getElementById("orrery-sub-badge");
+    if (monthPopCount > 0) {
+      subBadge.className = "badge badge-crimson mono";
+      subBadge.textContent = monthPopCount + " POP! · " + monthFloatCount + " Float";
+    } else {
+      subBadge.className = "badge badge-sage mono";
+      subBadge.textContent = "0 POP! · " + monthFloatCount + " Float";
+    }
+
+    if (state.zoom === "month") {
+      document.getElementById("orrery-title").textContent =
+        "1. Month Accumulator Tank — " + orbits.monthName + " " + orbits.year;
+
+      parts.push('<g data-act="zoom-out" style="cursor:pointer">');
+      parts.push('<circle cx="' + cx + '" cy="' + cy + '" r="54" fill="var(--panel)" stroke="var(--indigo)" stroke-width="2" />');
+      parts.push('<text x="' + cx + '" y="' + (cy - 14) + '" text-anchor="middle" fill="var(--ink)" font-size="13" font-weight="700">' + escHtml(orbits.monthName.slice(0, 3) + " " + orbits.year) + "</text>");
+      var s20Txt = state.lens === "tech" ? ("S20:(" + s20.fir.a + "," + s20.fir.b + ")") : ("8d S20: " + s20.fatigueBps + " bps");
+      parts.push('<text x="' + cx + '" y="' + (cy + 4) + '" text-anchor="middle" fill="var(--indigo)" font-size="10" class="mono">' + escHtml(s20Txt) + "</text>");
+      parts.push('<text x="' + cx + '" y="' + (cy + 20) + '" text-anchor="middle" fill="var(--muted)" font-size="9">[Esc] Year Orbit</text>');
+      parts.push("</g>");
+
+      var wCnt = orbits.weeks.length;
+      var moonCoords = {};
+      for (var w = 0; w < wCnt; w++) {
+        var wAng = (192 + Math.trunc((w * 256) / wCnt)) & 255;
+        var wHub = polarPt(cx, cy, 152, wAng);
+        var wk = orbits.weeks[w];
+        var isSelWeek = wk.days.some(function (d) { return d.ymd === state.selectedYmd; });
+
+        parts.push('<line x1="' + cx + '" y1="' + cy + '" x2="' + wHub[0] + '" y2="' + wHub[1] + '" stroke="var(--line)" stroke-width="1" />');
+        parts.push('<circle cx="' + wHub[0] + '" cy="' + wHub[1] + '" r="56" fill="none" stroke="' + (isSelWeek ? "var(--indigo)" : "var(--svg-grid)") + '" stroke-width="' + (isSelWeek ? 2 : 1) + '" />');
+
+        parts.push(
+          '<g data-act="zoom-week" data-ymd="' + wk.days[0].ymd + '" style="cursor:pointer">' +
+          '<circle cx="' + wHub[0] + '" cy="' + wHub[1] + '" r="20" fill="' + (isSelWeek ? "var(--indigo-bg)" : "var(--panel)") + '" stroke="var(--indigo)" stroke-width="1" />' +
+          '<text x="' + wHub[0] + '" y="' + (wHub[1] + 4) + '" text-anchor="middle" fill="var(--indigo)" font-size="10" font-weight="700" class="mono">W' + (w + 1) + "</text>" +
+          "</g>"
+        );
+
+        for (var d = 0; d < 7; d++) {
+          var dm2 = wk.days[d];
+          var dAng = (192 + Math.trunc((d * 256) / 7)) & 255;
+          var mp2 = polarPt(wHub[0], wHub[1], 56, dAng);
+          moonCoords[dm2.ymd] = mp2;
+          var st2 = dayPopCache[dm2.ymd];
+          var rot2 = CORE.evaluateRotorBalance(state.tasks, dm2.ymd);
+          var isSel = dm2.ymd === state.selectedYmd;
+
+          var fill = "var(--panel)", stroke = "var(--line)", txtCol = "var(--ink)";
+          if (st2.anyPop) {
+            fill = "var(--crimson-bg)"; stroke = "var(--crimson)"; txtCol = "var(--crimson-ink)";
+          } else if (rot2.ungatedDcPost) {
+            fill = "var(--amber-bg)"; stroke = "var(--crimson)"; txtCol = "var(--crimson-ink)";
+          } else if (st2.floatState === "FLOAT_OPTIMAL" && st2.sizzlingCount === 0) {
+            fill = "var(--sage-bg)"; stroke = "var(--sage)"; txtCol = "var(--sage-ink)";
+          } else if (st2.totalBlocks > 0) {
+            fill = "var(--amber-bg)"; stroke = "var(--amber)"; txtCol = "var(--amber-ink)";
+          }
+
+          var opAttr = dm2.inMonth ? "100%" : "48%";
+          if (st2.anyPop) {
+            var burstPts = starburstPolygonPts(mp2[0], mp2[1], 21 + (isSel ? pulseGrow : 0), 14, 8, (state.animTick * 4) & 255);
+            parts.push('<polygon points="' + burstPts + '" fill="var(--crimson-bg)" stroke="var(--crimson)" stroke-width="1" />');
+          }
+
+          parts.push(
+            '<g data-act="pick-day" data-ymd="' + dm2.ymd + '" opacity="' + opAttr + '" style="cursor:pointer">' +
+            '<title>' + escHtml(dm2.dowLabel + " " + CORE.fmtYmd(dm2.ymd) + " · " + st2.floatLabel + " · Rotor " + rot2.bodyBlocks + ":" + rot2.brainBlocks + ":" + rot2.extBlocks) + "</title>" +
+            '<circle cx="' + mp2[0] + '" cy="' + mp2[1] + '" r="' + (isSel ? 16 : 13) + '" fill="' + fill + '" stroke="' + (isSel ? "var(--ink)" : stroke) + '" stroke-width="' + (isSel ? 3 : 2) + '" />' +
+            '<text x="' + mp2[0] + '" y="' + (mp2[1] + 4) + '" text-anchor="middle" fill="' + txtCol + '" font-size="10" font-weight="700" class="mono">' + dm2.d + "</text>" +
+            "</g>"
+          );
+        }
+      }
+
+      for (var ai = 0; ai < state.transferArcs.length; ai++) {
+        var arc = state.transferArcs[ai];
+        if (moonCoords[arc.fromYmd] && moonCoords[arc.toYmd]) {
+          var pA = moonCoords[arc.fromYmd], pB = moonCoords[arc.toYmd];
+          var midX = Math.trunc((pA[0] + pB[0]) / 2), midY = Math.trunc((pA[1] + pB[1]) / 2) - 34;
+          parts.push('<path d="M ' + pA[0] + " " + pA[1] + " Q " + midX + " " + midY + " " + pB[0] + " " + pB[1] + '" fill="none" stroke="var(--indigo)" stroke-width="3" stroke-dasharray="6 4" />');
+        }
+      }
+    } else if (state.zoom === "week") {
+      var curWk = activeWeekForSelected(orbits);
+      document.getElementById("orrery-title").textContent =
+        "2. Week 7-Port Distribution Manifold — W" + (curWk.weekIdx + 1) + " (" + CORE.fmtYmd(curWk.startYmd) + ")";
+
+      var wkCoords = [];
+      for (var wd = 0; wd < 7; wd++) {
+        var angW = (192 + Math.trunc((wd * 256) / 7)) & 255;
+        var ptW = polarPt(cx, cy, 168, angW);
+        wkCoords.push(ptW);
+        parts.push('<line x1="' + cx + '" y1="' + cy + '" x2="' + ptW[0] + '" y2="' + ptW[1] + '" stroke="var(--indigo-bd)" stroke-width="2" stroke-dasharray="4 3" />');
+      }
+
+      parts.push('<g data-act="zoom-out" style="cursor:pointer">');
+      parts.push('<circle cx="' + cx + '" cy="' + cy + '" r="58" fill="var(--panel)" stroke="var(--indigo)" stroke-width="2" />');
+      parts.push('<text x="' + cx + '" y="' + (cy - 13) + '" text-anchor="middle" fill="var(--ink)" font-size="13" font-weight="700">7-Port Manifold</text>');
+      parts.push('<text x="' + cx + '" y="' + (cy + 5) + '" text-anchor="middle" fill="var(--sage)" font-size="10" class="mono">Body:Brain:Ext</text>');
+      parts.push('<text x="' + cx + '" y="' + (cy + 21) + '" text-anchor="middle" fill="var(--muted)" font-size="9">[Esc] Month Tank</text>');
+      parts.push("</g>");
+
+      for (var bIdx = 0; bIdx < 6; bIdx++) {
+        var dCur = curWk.days[bIdx];
+        var stBridge = dayPopCache[dCur.ymd];
+        if (stBridge && stBridge.hasEvePreStage) {
+          var c0 = wkCoords[bIdx], c1 = wkCoords[bIdx + 1];
+          var mx = Math.trunc((c0[0] + c1[0]) / 2), my = Math.trunc((c0[1] + c1[1]) / 2);
+          parts.push('<path d="M ' + c0[0] + " " + c0[1] + " Q " + cx + " " + cy + " " + c1[0] + " " + c1[1] + '" fill="none" stroke="var(--sage)" stroke-width="2" stroke-dasharray="5 4" />');
+          parts.push('<text x="' + mx + '" y="' + my + '" text-anchor="middle" fill="var(--sage)" font-size="9" font-weight="700" class="mono">*7&rarr;*0</text>');
+        }
+      }
+
+      for (var k = 0; k < 7; k++) {
+        var dayObj = curWk.days[k];
+        var pt = wkCoords[k];
+        var stW = dayPopCache[dayObj.ymd];
+        var rotW = CORE.evaluateRotorBalance(state.tasks, dayObj.ymd);
+        var selW = dayObj.ymd === state.selectedYmd;
+
+        var fCol = stW.anyPop
+          ? "var(--crimson-bg)"
+          : (stW.floatState === "FLOAT_OPTIMAL" && stW.sizzlingCount === 0 && !rotW.ungatedDcPost ? "var(--sage-bg)" : (stW.totalBlocks > 0 ? "var(--amber-bg)" : "var(--panel)"));
+        var sCol = (stW.anyPop || rotW.ungatedDcPost)
+          ? "var(--crimson)"
+          : (stW.floatState === "FLOAT_OPTIMAL" && stW.sizzlingCount === 0 ? "var(--sage)" : (stW.totalBlocks > 0 ? "var(--amber)" : "var(--line)"));
+
+        if (stW.anyPop) {
+          var bPts = starburstPolygonPts(pt[0], pt[1], 54 + pulseGrow, 40, 10, (state.animTick * 3) & 255);
+          parts.push('<polygon points="' + bPts + '" fill="var(--crimson-bg)" stroke="var(--crimson)" stroke-width="2" />');
+          parts.push('<text x="' + pt[0] + '" y="' + (pt[1] - 44) + '" text-anchor="middle" fill="var(--crimson)" font-size="11" font-weight="700" class="mono">POP!</text>');
+        }
+
+        var lobeTag = rotW.ungatedDcPost ? "0-BODY DC!" : (rotW.bodyBlocks + ":" + rotW.brainBlocks + ":" + rotW.extBlocks);
+        parts.push(
+          '<g data-act="pick-day-zoom" data-ymd="' + dayObj.ymd + '" style="cursor:pointer">' +
+          '<circle cx="' + pt[0] + '" cy="' + pt[1] + '" r="40" fill="' + fCol + '" stroke="' + (selW ? "var(--ink)" : sCol) + '" stroke-width="' + (selW ? 3 : 2) + '" />' +
+          '<text x="' + pt[0] + '" y="' + (pt[1] - 13) + '" text-anchor="middle" fill="var(--ink)" font-size="12" font-weight="700">' + dayObj.dowLabel + " " + dayObj.d + "</text>" +
+          '<text x="' + pt[0] + '" y="' + (pt[1] + 3) + '" text-anchor="middle" fill="' + sCol + '" font-size="10" font-weight="700" class="mono">' + stW.effectiveDriveBps + " bps</text>" +
+          '<text x="' + pt[0] + '" y="' + (pt[1] + 18) + '" text-anchor="middle" fill="var(--muted)" font-size="9" font-weight="700" class="mono">' + lobeTag + "</text>" +
+          "</g>"
+        );
+      }
+
+      for (var wai = 0; wai < state.transferArcs.length; wai++) {
+        var warc = state.transferArcs[wai];
+        for (var a1 = 0; a1 < 7; a1++) {
+          for (var a2 = 0; a2 < 7; a2++) {
+            if (curWk.days[a1].ymd === warc.fromYmd && curWk.days[a2].ymd === warc.toYmd) {
+              var q0 = wkCoords[a1], q1 = wkCoords[a2];
+              parts.push('<path d="M ' + q0[0] + " " + q0[1] + " Q " + cx + " " + (cy - 36) + " " + q1[0] + " " + q1[1] + '" fill="none" stroke="var(--crimson)" stroke-width="3" stroke-dasharray="7 4" />');
+            }
+          }
+        }
+      }
+    } else {
+      var dTasks = tasksOnDate(state.selectedYmd);
+      var stD = CORE.evaluateDayPressure(dTasks, state.selectedYmd);
+      var dowLbl = CORE.DOW_SHORT[CORE.dayOfWeekMon0(state.selectedYmd)];
+      document.getElementById("orrery-title").textContent =
+        "3. Day *0..*7 Dynamic Piston — " + dowLbl + " " + CORE.fmtYmd(state.selectedYmd) + " (64x15m)";
+
+      var hubStroke = stD.anyPop ? "var(--crimson)" : (stD.floatState === "FLOAT_OPTIMAL" ? "var(--sage)" : "var(--amber)");
+      parts.push('<g data-act="zoom-out" style="cursor:pointer">');
+      parts.push('<circle cx="' + cx + '" cy="' + cy + '" r="64" fill="var(--panel)" stroke="' + hubStroke + '" stroke-width="3" />');
+      parts.push('<text x="' + cx + '" y="' + (cy - 16) + '" text-anchor="middle" fill="var(--ink)" font-size="13" font-weight="700">' + dowLbl + " " + CORE.fmtYmd(state.selectedYmd) + "</text>");
+      parts.push('<text x="' + cx + '" y="' + (cy + 2) + '" text-anchor="middle" fill="' + hubStroke + '" font-size="10" font-weight="700" class="mono">' + stD.effectiveDriveBps + " bps (" + stD.totalBlocks + "/64)</text>");
+      parts.push('<text x="' + cx + '" y="' + (cy + 19) + '" text-anchor="middle" fill="var(--muted)" font-size="9">[Esc] Week Manifold</text>');
+      parts.push("</g>");
+
+      for (var sec = 0; sec < 8; sec++) {
+        var sAng = (192 + sec * 32) & 255;
+        var sp = polarPt(cx, cy, 166, sAng);
+        var isAlpha = (sec & 1) === 0;
+        var isHot = stD.sectorHot[sec] === 1;
+        var hasBuf = stD.sectorHasBuffer[sec] === 1;
+        var isTrip = stD.tripSector === sec;
+        var isSelSec = state.selectedSector === sec;
+        var usedSlots = stD.sectorBlocks[sec];
+
+        var secFill = hasBuf ? "var(--sage-bg)" : (isHot ? "var(--amber-bg)" : (isAlpha ? "var(--panel-blue)" : "var(--panel)"));
+        var secStroke = isTrip ? "var(--crimson)" : (hasBuf ? "var(--sage)" : (isHot ? "var(--amber)" : (isAlpha ? "var(--indigo)" : "var(--input-bd)")));
+
+        parts.push('<line x1="' + cx + '" y1="' + cy + '" x2="' + sp[0] + '" y2="' + sp[1] + '" stroke="' + secStroke + '" stroke-width="' + (isAlpha ? 2 : 1) + '" stroke-dasharray="' + (isAlpha ? "none" : "4 3") + '" />');
+
+        if (isTrip) {
+          var tripPts = starburstPolygonPts(sp[0], sp[1], 56 + pulseGrow, 42, 8, (state.animTick * 4) & 255);
+          parts.push('<polygon points="' + tripPts + '" fill="var(--crimson-bg)" stroke="var(--crimson)" stroke-width="2" />');
+          parts.push('<text x="' + sp[0] + '" y="' + (sp[1] - 46) + '" text-anchor="middle" fill="var(--crimson)" font-size="10" font-weight="700" class="mono">! 135&deg; TRIP</text>');
+        }
+
+        var tickRects = "";
+        for (var sl = 0; sl < 8; sl++) {
+          var tx = sp[0] - 24 + sl * 6;
+          var ty = sp[1] + 13;
+          var tCol = sl < usedSlots ? (usedSlots > 8 ? "var(--crimson)" : secStroke) : "var(--svg-grid)";
+          tickRects += '<rect x="' + tx + '" y="' + ty + '" width="4" height="7" rx="1" fill="' + tCol + '" />';
+        }
+
+        parts.push(
+          '<g data-act="pick-sector" data-sector="' + sec + '" style="cursor:pointer">' +
+          '<circle cx="' + sp[0] + '" cy="' + sp[1] + '" r="42" fill="' + secFill + '" stroke="' + (isSelSec ? "var(--ink)" : secStroke) + '" stroke-width="' + (isSelSec ? 3 : 2) + '" />' +
+          '<text x="' + sp[0] + '" y="' + (sp[1] - 15) + '" text-anchor="middle" fill="var(--ink)" font-size="10" font-weight="700" class="mono">' + escHtml(CORE.SECTOR_LABELS[sec]) + "</text>" +
+          '<text x="' + sp[0] + '" y="' + (sp[1] + 1) + '" text-anchor="middle" fill="' + secStroke + '" font-size="10" font-weight="700" class="mono">' + usedSlots + "/8 slots (" + (usedSlots * 15) + "m)</text>" +
+          tickRects +
+          "</g>"
+        );
+      }
+    }
+
+    svg.innerHTML = parts.join("");
+  }
+
+  // ==========================================================================
+  // 5. PROPORTIONAL SLOT MATRICES, OSMOTIC WALL & CONTINUOUS STRETCH BARS
+  // ==========================================================================
+  function renderSlotMatrices(dTasks, ghostZone) {
+    var st = CORE.evaluateDayPressure(dTasks, state.selectedYmd);
+    var specs = [
+      { id: "slots-zone-pilot",  zone: "pilot_3_m2",  cap: 11, target: 4, used: st.pilotBlocks,  cls: "filled-pilot" },
+      { id: "slots-zone-damper", zone: "damper_m4_3", cap: 15, target: 4, used: st.damperBlocks, cls: "filled-damper" },
+      { id: "slots-zone-bulk",   zone: "bulk_2_m1",   cap: 38, target: 8, used: st.bulkBlocks,   cls: "filled-bulk" }
+    ];
+    for (var i = 0; i < specs.length; i++) {
+      var sp = specs[i];
+      var el = document.getElementById(sp.id);
+      if (!el) continue;
+      var totalCells = Math.max(sp.cap, sp.used + (ghostZone === sp.zone ? 1 : 0));
+      var html = "";
+      for (var c = 0; c < totalCells; c++) {
+        var cls = "slot-cell";
+        if (c < sp.used) cls += c >= sp.cap ? " filled-over" : (" " + sp.cls);
+        else if (ghostZone === sp.zone && c === sp.used) cls += " filled-ghost";
+        else if (c < sp.target) cls += " slot-target";
+        html += '<span class="' + cls + '" title="Slot ' + (c + 1) + " (" + ((c + 1) * 15) + 'm)"></span>';
+      }
+      el.innerHTML = html;
+    }
+  }
+
+  function renderOsmoticWall(st) {
+    var box = document.getElementById("osmotic-wall-box");
+    var badge = document.getElementById("badge-osmotic");
+    var sub = document.getElementById("lbl-osmotic-sub");
+    var portsMount = document.getElementById("mount-vent-apertures");
+
+    box.classList.toggle("rm-warn", st.clockDilationWarn);
+    if (st.clockDilationWarn) {
+      badge.className = "badge badge-amber mono";
+      badge.textContent = "R_m > 0 · Clock Dilation";
+      var msg = [];
+      if (st.unventedHeatBlocks > 0) {
+        var needBlocks = Math.trunc((st.unventedHeatBlocks + 2) / 3);
+        msg.push(st.unventedHeatBlocks + " unvented thermal blocks (" + (st.unventedHeatBlocks * 15) + "m) — drag +" + needBlocks + " Body Training / Becklin Walk stamp (" + (needBlocks * 15) + "m) to open 3x exhaust!");
+      }
+      if (st.lowPhysMovement) {
+        msg.push("Physical movement " + (st.physVentBlocks * 15) + "m < 30m daily minimum.");
+      }
+      sub.textContent = msg.join(" ");
+    } else {
+      badge.className = "badge badge-sage mono";
+      badge.textContent = "R_m = 0 · Fully Vented";
+      sub.textContent = "Thermal heat: " + st.heatGenBlocks + " blk · Osmotic 3x vent capacity: " + st.ventCapBlocks +
+        " blk (" + (st.physVentBlocks * 15) + "m physical) · Lossless Q=0 Drain: " + st.losslessDrainBlocks + " blk.";
+    }
+
+    var maxPorts = Math.max(12, Math.max(st.heatGenBlocks, Math.min(24, st.ventCapBlocks)));
+    var pHtml = "";
+    for (var p = 0; p < maxPorts; p++) {
+      var pCls = "vent-port";
+      if (p < st.heatGenBlocks && p < st.ventCapBlocks) pCls += " port-open";
+      else if (p < st.heatGenBlocks && p >= st.ventCapBlocks) pCls += " port-choked";
+      else if (p < st.ventCapBlocks) pCls += " port-open";
+      pHtml += '<span class="' + pCls + '" title="Aperture #' + (p + 1) + '"></span>';
+    }
+    portsMount.innerHTML = pHtml;
+  }
+
+  function renderOrigamiSheet() {
+    var dTasks = tasksOnDate(state.selectedYmd);
+    var st = CORE.evaluateDayPressure(dTasks, state.selectedYmd);
+    var rot = CORE.evaluateRotorBalance(state.tasks, state.selectedYmd);
+    var s20 = CORE.computeRollingS20(state.tasks, state.selectedYmd);
+    var dow = CORE.DOW_SHORT[CORE.dayOfWeekMon0(state.selectedYmd)];
+    var dateStr = CORE.fmtYmd(state.selectedYmd);
+
+    var zoomNames = { year: "0. Year", month: "1. Month", week: "2. Week Manifold", day: "3. Day Piston" };
+    document.getElementById("lbl-breadcrumb").textContent =
+      (state.zoom === "year" ? String(state.viewYear) : (dateStr + " (" + dow + ")")) + " · " + zoomNames[state.zoom];
+    document.getElementById("sheet-day-title").textContent = dow + " " + dateStr + " — 3-Lobe Rotor & 64×15m Containers";
+    document.getElementById("btn-lens-cycle").innerHTML = "Lens: " + lensLabel() + ' <span class="kbd mono">Alt+K</span>';
+
+    if (state.lens === "kinematic") {
+      document.getElementById("hdr-zone-1").textContent = "+90 Forward Drive — Pilot Needle-Movers";
+      document.getElementById("hdr-zone-2").textContent = "+45 Squeeze-Film Seat — Cushion, Vents & Errands";
+      document.getElementById("hdr-zone-3").textContent = "+30 Standing Floor — Bulk, Physical & Fixed";
+      document.getElementById("hdr-zone-4").textContent = "Standby Waiting Rail (0 Active Slots)";
+    } else if (state.lens === "dual") {
+      document.getElementById("hdr-zone-1").textContent = "+90 Drive :: (3, -2) Pilot [ / ^ > ] (1716 bps)";
+      document.getElementById("hdr-zone-2").textContent = "+45 Seat :: (-4, 3) Damper & Vents [ ? ~ ! $ ] (2426 bps)";
+      document.getElementById("hdr-zone-3").textContent = "+30 Floor :: (2, -1) Bulk & Q=0 Drain [ # @ | _ ] (5858 bps)";
+      document.getElementById("hdr-zone-4").textContent = "Conjugate Rail :: [ - ] (+30 Standby)";
+    } else {
+      document.getElementById("hdr-zone-1").textContent = "pilot_3_m2 :: (3,-2) (11 slots · N=+1)";
+      document.getElementById("hdr-zone-2").textContent = "damper_m4_3 :: (-4,3) (15 slots · N=-2)";
+      document.getElementById("hdr-zone-3").textContent = "bulk_2_m1 :: (2,-1) (38 slots · N=+2 · Q=0)";
+      document.getElementById("hdr-zone-4").textContent = "conjugate_rail :: L02 Wire48 Standby";
+    }
+
+    // 4 KPI Readouts
+    var drvVal = document.getElementById("kpi-val-drive");
+    drvVal.textContent = st.effectiveDriveBps + " / 4142 bps";
+    drvVal.className = "kpi-val " + (st.preloadPop ? "crimson" : (st.floatState === "FLOAT_OPTIMAL" ? "sage" : "amber"));
+    document.getElementById("kpi-sub-drive").textContent = st.floatLabel;
+
+    var rotVal = document.getElementById("kpi-val-rotor");
+    rotVal.textContent = rot.bodyBlocks + " : " + rot.brainBlocks + " : " + rot.extBlocks + " Blk";
+    rotVal.className = "kpi-val " + (rot.ungatedDcPost ? "crimson" : (rot.rotorTilt ? "amber" : "sage"));
+    document.getElementById("kpi-sub-rotor").textContent =
+      rot.ungatedDcPost ? "DC FAULT: 0 Body!" : (rot.rotorTilt ? ("Tilt (" + rot.dominantNode + ")") : "3-Lobe Level");
+
+    var vntVal = document.getElementById("kpi-val-vent");
+    vntVal.textContent = st.ventCapBlocks + "v / " + st.heatGenBlocks + "h Blk";
+    vntVal.className = "kpi-val " + (st.clockDilationWarn ? "amber" : "sage");
+    document.getElementById("kpi-sub-vent").textContent =
+      st.unventedHeatBlocks > 0 ? ("Unvented: " + st.unventedHeatBlocks + " blk (R_m>0)") : ("Phys: " + (st.physVentBlocks * 15) + "m (R_m=0)");
+
+    document.getElementById("kpi-val-unity").textContent = st.totalBlocks + " / 64 Blk";
+    document.getElementById("kpi-sub-unity").textContent =
+      st.totalSizzleTaxBps > 0 ? ("+" + st.totalSizzleTaxBps + " bps Sizzle!") : ("8d S20: " + s20.fatigueBps + " bps");
+
+    // Segmented 64-Slot Bar
+    var pPct = Math.min(100, Math.trunc((st.pilotBlocks * 100) / 64));
+    var cPct = Math.min(100 - pPct, Math.trunc((st.damperBlocks * 100) / 64));
+    var bPct = Math.min(100 - pPct - cPct, Math.trunc((st.bulkBlocks * 100) / 64));
+    var sPct = Math.max(0, 100 - pPct - cPct - bPct);
+    document.getElementById("bar-seg-pilot").style.width = pPct + "%";
+    document.getElementById("bar-seg-cushion").style.width = cPct + "%";
+    document.getElementById("bar-seg-bulk").style.width = bPct + "%";
+    document.getElementById("bar-seg-slack").style.width = sPct + "%";
+    document.getElementById("lbl-unity-breakdown").textContent =
+      "Pilot " + st.pilotBlocks + "/11 + Seat " + st.damperBlocks + "/15 + Bulk " + st.bulkBlocks + "/38 + Free " + st.slackBlocks + " == 64 Slots (" + st.totalScheduledBps + " bps)";
+
+    renderRotorBearingCard();
+    renderOsmoticWall(st);
+    renderSlotMatrices(dTasks, state.hoverDropZone);
+
+    // Squeeze-Film & POP! Banner + Relief Drawer
+    var popBadge = document.getElementById("sheet-pop-badge");
+    var creaseBanner = document.getElementById("fold-crease-banner");
+    var creaseBadge = document.getElementById("badge-crease-state");
+    var drawer = document.getElementById("pop-triage-drawer");
+
+    creaseBanner.classList.remove("is-pop", "is-float");
+    if (st.anyPop) {
+      popBadge.className = "badge badge-crimson mono";
+      popBadge.textContent = "RELIEF POP!";
+      creaseBanner.classList.add("is-pop");
+      creaseBadge.className = "badge badge-crimson mono";
+      creaseBadge.textContent = "Z=0 LIFTED · POP!";
+      drawer.style.display = "block";
+      var reasons = [];
+      if (st.preloadPop) reasons.push("Eff Drive " + st.effectiveDriveBps + " > 4142 bps");
+      if (st.totalSizzleTaxBps > 0) reasons.push("Sizzle +" + st.totalSizzleTaxBps + " bps");
+      if (st.streakPop) reasons.push("*" + (st.tripSector - 2) + "..*" + st.tripSector + " Streak");
+      document.getElementById("lbl-pop-detail").textContent = reasons.join(" · ");
+    } else {
+      drawer.style.display = "none";
+      if (st.floatState === "FLOAT_OPTIMAL") {
+        creaseBanner.classList.add("is-float");
+        popBadge.className = "badge badge-sage mono";
+        popBadge.textContent = "+45 SQUEEZE FLOAT";
+        creaseBadge.className = "badge badge-sage mono";
+        creaseBadge.textContent = "FLOAT OPTIMAL";
+      } else if (st.floatState === "LOW_DRAG") {
+        popBadge.className = "badge badge-amber mono";
+        popBadge.textContent = "LOW DRAG (<2500)";
+        creaseBadge.className = "badge badge-amber mono";
+        creaseBadge.textContent = "UNDER-PRESSURIZED";
+      } else {
+        popBadge.className = "badge badge-muted mono";
+        popBadge.textContent = "STANDBY";
+        creaseBadge.className = "badge badge-muted mono";
+        creaseBadge.textContent = "STANDBY";
+      }
+    }
+
+    document.getElementById("mob-telemetry").textContent =
+      dow + " " + dateStr.slice(5) + " · " + st.effectiveDriveBps + "b · Rotor " + rot.bodyBlocks + ":" + rot.brainBlocks + ":" + rot.extBlocks;
+
+    document.getElementById("badge-zone-1").textContent = st.pilotBlocks + " / 11 Slots (" + (st.pilotBlocks * 15) + "m)";
+    document.getElementById("badge-zone-1").className = "badge mono " + (st.pilotBlocks > 11 ? "badge-amber" : "badge-indigo");
+    document.getElementById("badge-zone-2").textContent = st.damperBlocks + " / 15 Slots (" + (st.damperBlocks * 15) + "m)";
+    document.getElementById("badge-zone-3").textContent = st.bulkBlocks + " / 38 Slots (" + (st.bulkBlocks * 15) + "m)";
+    document.getElementById("badge-zone-4").textContent = st.railCount + " Standby";
+
+    var mounts = {
+      pilot_3_m2: document.getElementById("list-zone-pilot"),
+      damper_m4_3: document.getElementById("list-zone-damper"),
+      bulk_2_m1: document.getElementById("list-zone-bulk"),
+      conjugate_rail: document.getElementById("list-zone-rail")
+    };
+    mounts.pilot_3_m2.innerHTML = "";
+    mounts.damper_m4_3.innerHTML = "";
+    mounts.bulk_2_m1.innerHTML = "";
+    mounts.conjugate_rail.innerHTML = "";
+
+    for (var i = 0; i < dTasks.length; i++) {
+      var t = dTasks[i];
+      (mounts[t.zone] || mounts.pilot_3_m2).appendChild(buildTaskRowEl(t));
+    }
+
+    var emptyNotes = {
+      pilot_3_m2: "Drag a Brain Wedge, Deep Sprint, or Milestone stamp here (target >= 4 slots / 1h).",
+      damper_m4_3: "Drag a Body Becklin Walk or External Errand stamp here (target >= 4 slots / 1h).",
+      bulk_2_m1: "Drag Body Physical Training, Fuel/Sleep, or External Sync/Ops stamps here (target >= 8 slots / 2h).",
+      conjugate_rail: "Standby rail empty (use [-] Diverge to park items at +30 standby)."
+    };
+    for (var zk in mounts) {
+      if (!mounts[zk].children.length) {
+        var emp = document.createElement("div");
+        emp.className = "muted";
+        emp.style.fontSize = "11px";
+        emp.textContent = emptyNotes[zk];
+        mounts[zk].appendChild(emp);
+      }
+    }
+  }
+
+  function updateTaskBlocks(taskId, newBlocks, triggerAnim) {
+    var clamped = Math.max(1, Math.min(32, Math.trunc(newBlocks)));
+    var changed = false;
+    for (var i = 0; i < state.tasks.length; i++) {
+      if (state.tasks[i].id === taskId) {
+        if (state.tasks[i].blocks15 === clamped) return;
+        state.tasks[i] = CORE.normalizeTask(Object.assign({}, state.tasks[i], { blocks15: clamped }));
+        changed = true;
+        break;
+      }
+    }
+    if (!changed) return;
+    saveState();
+    renderAll();
+    if (triggerAnim) {
+      var st = CORE.evaluateDayPressure(tasksOnDate(state.selectedYmd), state.selectedYmd);
+      if (st.anyPop) triggerKineticAnimation(16, null);
+    }
+  }
+
+  function cycleTaskNodeAxis(taskId) {
+    for (var i = 0; i < state.tasks.length; i++) {
+      if (state.tasks[i].id === taskId) {
+        var cur = state.tasks[i].nodeAxis;
+        var next = cur === "body" ? "brain" : (cur === "brain" ? "external" : "body");
+        state.tasks[i] = CORE.normalizeTask(Object.assign({}, state.tasks[i], {
+          nodeAxis: next,
+          physVent: next === "body" ? state.tasks[i].physVent : 0
+        }));
+        break;
+      }
+    }
+    saveState();
+    renderAll();
+  }
+
+  function buildTaskRowEl(t) {
+    var isSizzling = (!t.done && t.zone !== "conjugate_rail" && t.noun === "~" && !t.locked && !t.cushionBuf);
+    var filterCls = state.filterNode ? (t.nodeAxis === state.filterNode ? " task-node-match" : " task-dimmed") : "";
+    var row = document.createElement("div");
+    row.className = "task-row" + (t.done ? " task-done" : "") + (t.locked ? " task-locked" : "") + (isSizzling ? " task-sizzling" : "") + filterCls;
+
+    var top = document.createElement("div");
+    top.className = "task-top";
+
+    var left = document.createElement("div");
+    left.className = "task-main";
+
+    var chk = document.createElement("input");
+    chk.type = "checkbox";
+    chk.checked = Boolean(t.done);
+    chk.title = "Compile stroke (+z completed)";
+    chk.addEventListener("change", function () {
+      for (var i = 0; i < state.tasks.length; i++) {
+        if (state.tasks[i].id === t.id) {
+          state.tasks[i] = CORE.normalizeTask(Object.assign({}, state.tasks[i], { done: chk.checked ? 1 : 0 }));
+          break;
+        }
+      }
+      saveState();
+      renderAll();
+    });
+    left.appendChild(chk);
+
+    // 1-Tap Node Axis Lobe Pill (Body [1] | Brain [8'] | External [&,])
+    var nodeMeta = CORE.getNodeMeta(t.nodeAxis);
+    var nodeBtn = document.createElement("button");
+    nodeBtn.type = "button";
+    nodeBtn.className = "node-tag-btn mono node-tag-" + t.nodeAxis;
+    nodeBtn.title = "Rotor lobe: " + nodeMeta.dual + " (click to cycle Body -> Brain -> External)";
+    nodeBtn.textContent = state.lens === "kinematic"
+      ? (t.nodeAxis === "external" ? "Ext" : nodeMeta.kin)
+      : nodeMeta.zlq;
+    nodeBtn.addEventListener("click", function () { cycleTaskNodeAxis(t.id); });
+    left.appendChild(nodeBtn);
+
+    var nMeta = CORE.getNounMeta(t.noun);
+    var tokBadge = document.createElement("span");
+    tokBadge.className = "badge " + (t.physVent ? "badge-sage" : (isSizzling ? "badge-amber" : "badge-indigo")) + " mono";
+    tokBadge.textContent = state.lens === "kinematic"
+      ? ("*" + t.sector + " " + nMeta.kin.split(" — ")[0])
+      : ("*" + t.sector + " [" + t.noun + "]");
+    left.appendChild(tokBadge);
+
+    var titleWrap = document.createElement("div");
+    var titleSpan = document.createElement("div");
+    titleSpan.className = "task-title-txt";
+    titleSpan.textContent = t.title +
+      (t.locked ? " (Detent)" : "") +
+      (t.physVent ? " (3x $ Vent)" : "") +
+      (isSizzling ? " (SIZZLING +25%!)" : "");
+    titleWrap.appendChild(titleSpan);
+
+    var mins = t.blocks15 * 15;
+    var subSpan = document.createElement("div");
+    subSpan.className = "muted mono";
+    subSpan.style.fontSize = "10px";
+    subSpan.textContent = t.blocks15 + "×15m (" + mins + "m · " + t.loadBps + " bps)" +
+      (isSizzling ? (" + " + Math.trunc(t.loadBps / 4) + " sizzle") : "") +
+      (state.lens === "tech" ? (" · " + t.wireHex) : "");
+    titleWrap.appendChild(subSpan);
+    left.appendChild(titleWrap);
+
+    var verbs = document.createElement("div");
+    verbs.className = "task-verbs mono";
+
+    var verbSpecs = [
+      { tok: "=", lbl: state.lens === "kinematic" ? "Seat" : "=", tip: "Mesh: Lock detent (stops ~ Sizzle; click again to spawn weekly @ Loop)" },
+      { tok: "+", lbl: state.lens === "kinematic" ? "Pivot" : "+", tip: "Torque (+90 deg): Pivot task to next low-pressure Day moon" },
+      { tok: "%", lbl: state.lens === "kinematic" ? "17%" : "%", tip: "Lever: Slice into 17% Wedge starter today + 83% follow-up day" },
+      { tok: "?", lbl: state.lens === "kinematic" ? "Cush" : "?", tip: "Damper: Cushion sizzling ~ errands or insert 15m $ Becklin vent" },
+      { tok: "-", lbl: t.zone === "conjugate_rail" ? "Pull" : (state.lens === "kinematic" ? "Park" : "-"), tip: "Diverge: Toggle +30 Standby Conjugate Rail" }
+    ];
+
+    for (var vi = 0; vi < verbSpecs.length; vi++) {
+      (function (vs) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "verb-btn";
+        b.title = vs.tip;
+        b.textContent = vs.lbl;
+        b.addEventListener("click", function () {
+          var res = CORE.applyVerbToSchedule(state.tasks, vs.tok, t.id, state.selectedYmd);
+          state.tasks = res.tasks;
+          saveState();
+          var arcs = (res.fromYmd && res.toYmd && res.fromYmd !== res.toYmd)
+            ? [{ fromYmd: res.fromYmd, toYmd: res.toYmd, frames: 28 }]
+            : [];
+          renderAll();
+          triggerKineticAnimation(16, arcs);
+        });
+        verbs.appendChild(b);
+      })(verbSpecs[vi]);
+    }
+
+    var delBtn = document.createElement("button");
+    delBtn.type = "button";
+    delBtn.className = "verb-btn";
+    delBtn.title = "Remove block";
+    delBtn.textContent = "×";
+    delBtn.addEventListener("click", function () {
+      state.tasks = state.tasks.filter(function (x) { return x.id !== t.id; });
+      saveState();
+      renderAll();
+    });
+    verbs.appendChild(delBtn);
+
+    top.appendChild(left);
+    top.appendChild(verbs);
+    row.appendChild(top);
+
+    // Continuous Window-Captured Stretch-to-Fill 15m Bar (Never drops mid-drag across DOM re-renders!)
+    if (t.zone !== "conjugate_rail") {
+      var barRow = document.createElement("div");
+      barRow.className = "stretch-bar-row mono";
+
+      var minusBtn = document.createElement("button");
+      minusBtn.type = "button";
+      minusBtn.className = "verb-btn";
+      minusBtn.textContent = "-15m";
+      minusBtn.disabled = t.blocks15 <= 1;
+      minusBtn.addEventListener("click", function () { updateTaskBlocks(t.id, t.blocks15 - 1, true); });
+
+      var plusBtn = document.createElement("button");
+      plusBtn.type = "button";
+      plusBtn.className = "verb-btn";
+      plusBtn.textContent = "+15m";
+      plusBtn.addEventListener("click", function () { updateTaskBlocks(t.id, t.blocks15 + 1, true); });
+
+      var track = document.createElement("div");
+      track.className = "stretch-track";
+      var zoneCap = t.zone === "pilot_3_m2" ? 11 : (t.zone === "damper_m4_3" ? 15 : 24);
+      var widthPct = Math.min(100, Math.max(15, Math.trunc((t.blocks15 * 100) / zoneCap)));
+
+      var fill = document.createElement("div");
+      fill.className = "stretch-fill";
+      fill.style.width = widthPct + "%";
+
+      var lbl = document.createElement("span");
+      lbl.textContent = t.blocks15 + " blk · " + (t.blocks15 * 15) + "m";
+      fill.appendChild(lbl);
+
+      var grip = document.createElement("span");
+      grip.className = "stretch-grip";
+      grip.title = "Drag right or left continuously across 1..32 blocks (15m increments)";
+      grip.innerHTML = "&vellip;&#9656;";
+
+      grip.addEventListener("pointerdown", function (ev) {
+        if (ev.button !== undefined && ev.button !== 0) return;
+        ev.preventDefault();
+        ev.stopPropagation();
+        var startX = ev.clientX;
+        var baseBlocks = t.blocks15;
+        var taskId = t.id;
+        var trackW = Math.max(140, Math.trunc(track.getBoundingClientRect().width));
+        var pxPerBlock = Math.max(12, Math.trunc(trackW / zoneCap));
+        var ptrId = ev.pointerId;
+        document.body.classList.add("is-stretching");
+        try { if (ptrId !== undefined && document.body.setPointerCapture) document.body.setPointerCapture(ptrId); } catch (_e) {}
+
+        function onWinGripMove(me) {
+          var deltaPx = me.clientX - startX;
+          var deltaBlk = Math.trunc(deltaPx / pxPerBlock);
+          var nextBlk = Math.max(1, Math.min(32, baseBlocks + deltaBlk));
+          updateTaskBlocks(taskId, nextBlk, false);
+        }
+
+        function onWinGripUp() {
+          window.removeEventListener("pointermove", onWinGripMove);
+          window.removeEventListener("pointerup", onWinGripUp);
+          window.removeEventListener("pointercancel", onWinGripUp);
+          try { if (ptrId !== undefined && document.body.releasePointerCapture) document.body.releasePointerCapture(ptrId); } catch (_e) {}
+          document.body.classList.remove("is-stretching");
+          var stNow = CORE.evaluateDayPressure(tasksOnDate(state.selectedYmd), state.selectedYmd);
+          if (stNow.anyPop) triggerKineticAnimation(18, null);
+        }
+
+        window.addEventListener("pointermove", onWinGripMove);
+        window.addEventListener("pointerup", onWinGripUp);
+        window.addEventListener("pointercancel", onWinGripUp);
+      });
+
+      fill.appendChild(grip);
+      track.appendChild(fill);
+      barRow.appendChild(minusBtn);
+      barRow.appendChild(track);
+      barRow.appendChild(plusBtn);
+      row.appendChild(barRow);
+    }
+
+    return row;
+  }
+
+  function setZoom(z) {
+    state.zoom = z;
+    var btns = document.querySelectorAll(".zoom-btn");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].classList.toggle("active", btns[i].getAttribute("data-zoom") === z);
+    }
+    saveState();
+    renderAll();
+  }
+
+  function selectDate(ymd, autoSyncMonth) {
+    var u = CORE.unpackYmd(ymd);
+    state.selectedYmd = u.ymd;
+    if (autoSyncMonth !== false) {
+      state.viewYear = u.y;
+      state.viewMonth = u.m;
+    }
+    var st = CORE.evaluateDayPressure(tasksOnDate(u.ymd), u.ymd);
+    saveState();
+    renderAll();
+    if (st.anyPop) triggerKineticAnimation(20, null);
+  }
+
+  function stepPeriod(dir) {
+    if (state.zoom === "year") {
+      state.viewYear += dir;
+      var u0 = CORE.unpackYmd(state.selectedYmd);
+      var maxD0 = CORE.daysInMonth(state.viewYear, u0.m);
+      state.selectedYmd = CORE.packYmd(state.viewYear, u0.m, Math.min(maxD0, u0.d));
+    } else if (state.zoom === "month") {
+      var nm = CORE.stepMonth(state.viewYear, state.viewMonth, dir);
+      state.viewYear = nm.y;
+      state.viewMonth = nm.m;
+      var maxD = CORE.daysInMonth(nm.y, nm.m);
+      var curD = Math.min(maxD, CORE.unpackYmd(state.selectedYmd).d);
+      state.selectedYmd = CORE.packYmd(nm.y, nm.m, curD);
+    } else if (state.zoom === "week") {
+      selectDate(CORE.addDaysYmd(state.selectedYmd, dir * 7), true);
+      return;
+    } else {
+      selectDate(CORE.addDaysYmd(state.selectedYmd, dir), true);
+      return;
+    }
+    saveState();
+    renderAll();
+  }
+
+  function pickHeaviestActiveTaskId(preferLowestPriority) {
+    var dTasks = tasksOnDate(state.selectedYmd).filter(function (t) {
+      return !t.done && t.zone !== "conjugate_rail" && !t.cushionBuf && !t.physVent;
+    });
+    if (!dTasks.length) return "";
+    dTasks.sort(function (a, b) {
+      if (preferLowestPriority) {
+        var pa = a.zone === "pilot_3_m2" ? 1 : 0;
+        var pb = b.zone === "pilot_3_m2" ? 1 : 0;
+        if (pa !== pb) return pa - pb;
+      }
+      if (a.locked !== b.locked) return a.locked - b.locked;
+      return b.blocks15 - a.blocks15;
+    });
+    return dTasks[0].id;
+  }
+
+  function actuateLevelRotor() {
+    var res = CORE.levelDayRotor(state.tasks, state.selectedYmd);
+    state.tasks = res.tasks;
+    saveState();
+    renderAll();
+  }
+
+  function renderAll() {
+    populateNounSelect();
+    renderPaletteStrip();
+    renderStampMatrix();
+    var btns = document.querySelectorAll(".zoom-btn");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].classList.toggle("active", btns[i].getAttribute("data-zoom") === state.zoom);
+    }
+    renderOrrerySvg();
+    renderOrigamiSheet();
+  }
+
+  // ==========================================================================
+  // 6. EVENT WIRING, CSV I/O & KEYBOARD SHORTCUTS (Y / M / W / D / L / ESC)
+  // ==========================================================================
+  function wireEvents() {
+    document.getElementById("btn-theme-toggle").addEventListener("click", toggleTheme);
+    document.getElementById("btn-lens-cycle").addEventListener("click", cycleLens);
+    document.getElementById("btn-prev-period").addEventListener("click", function () { stepPeriod(-1); });
+    document.getElementById("btn-next-period").addEventListener("click", function () { stepPeriod(1); });
+    document.getElementById("btn-jump-today").addEventListener("click", function () { selectDate(hostTodayYmd, true); });
+    document.getElementById("btn-level-rotor").addEventListener("click", actuateLevelRotor);
+    document.getElementById("btn-clear-node-filter").addEventListener("click", function () {
+      state.filterNode = "";
+      renderAll();
+    });
+
+    var lobeBoxes = document.querySelectorAll("[data-filter-node]");
+    for (var lb = 0; lb < lobeBoxes.length; lb++) {
+      (function (el) {
+        el.addEventListener("click", function () { toggleNodeFilter(el.getAttribute("data-filter-node")); });
+      })(lobeBoxes[lb]);
+    }
+
+    document.getElementById("btn-seed-demo").addEventListener("click", function () {
+      state.tasks = CORE.buildDemoTasks(state.selectedYmd);
+      document.getElementById("wire-audit-badge").textContent = "Wire48: v3 Demo OK";
+      saveState();
+      renderAll();
+      triggerKineticAnimation(26, null);
+    });
+
+    document.getElementById("btn-clear-month").addEventListener("click", function () {
+      state.tasks = state.tasks.filter(function (t) {
+        var u = CORE.unpackYmd(t.dateYmd);
+        return !(u.y === state.viewYear && u.m === state.viewMonth);
+      });
+      saveState();
+      renderAll();
+    });
+
+    var zoomBtns = document.querySelectorAll(".zoom-btn");
+    for (var i = 0; i < zoomBtns.length; i++) {
+      (function (btn) {
+        btn.addEventListener("click", function () { setZoom(btn.getAttribute("data-zoom")); });
+      })(zoomBtns[i]);
+    }
+
+    document.getElementById("orrery-svg").addEventListener("click", function (e) {
+      var g = e.target && e.target.closest ? e.target.closest("[data-act]") : null;
+      if (!g) return;
+      var act = g.getAttribute("data-act");
+      if (act === "zoom-month") {
+        var mPick = parseInt(g.getAttribute("data-month"), 10);
+        state.viewMonth = mPick;
+        var maxDm = CORE.daysInMonth(state.viewYear, mPick);
+        var curDm = Math.min(maxDm, CORE.unpackYmd(state.selectedYmd).d);
+        state.selectedYmd = CORE.packYmd(state.viewYear, mPick, curDm);
+        setZoom("month");
+      } else if (act === "zoom-week") {
+        selectDate(parseInt(g.getAttribute("data-ymd"), 10), true);
+        setZoom("week");
+      } else if (act === "pick-day") {
+        var ymd1 = parseInt(g.getAttribute("data-ymd"), 10);
+        if (ymd1 === state.selectedYmd) setZoom("week");
+        else selectDate(ymd1, false);
+      } else if (act === "pick-day-zoom") {
+        var ymd2 = parseInt(g.getAttribute("data-ymd"), 10);
+        if (ymd2 === state.selectedYmd) setZoom("day");
+        else selectDate(ymd2, false);
+      } else if (act === "pick-sector") {
+        var sec = parseInt(g.getAttribute("data-sector"), 10);
+        state.selectedSector = sec;
+        document.getElementById("sel-task-sector").value = String(sec);
+        renderAll();
+      } else if (act === "zoom-out") {
+        if (state.zoom === "day") setZoom("week");
+        else if (state.zoom === "week") setZoom("month");
+        else setZoom("year");
+      }
+    });
+
+    document.getElementById("sel-task-sector").addEventListener("change", function (e) {
+      state.selectedSector = parseInt(e.target.value, 10) || 0;
+      renderStampMatrix();
+    });
+
+    document.getElementById("frm-quick-capture").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var titleEl = document.getElementById("inp-task-title");
+      var title = titleEl.value.trim();
+      if (!title) return;
+      var noun = document.getElementById("sel-task-noun").value || "/";
+      var nodeSel = document.getElementById("sel-task-node").value;
+      var blocks15 = parseInt(document.getElementById("sel-task-blocks").value, 10) || 4;
+      var sector = parseInt(document.getElementById("sel-task-sector").value, 10) || 0;
+      var isPhys = /\b(gym|walk|run|hike|swim|bike|workout|yoga|lift|sport|phys|mobility)\b/i.test(title) || noun === "$";
+      var newTask = CORE.normalizeTask({
+        id: nextIdInState(),
+        dateYmd: state.selectedYmd,
+        sector: sector,
+        noun: noun,
+        nodeAxis: nodeSel === "auto" ? "" : nodeSel,
+        blocks15: blocks15,
+        done: 0,
+        locked: noun === "|" ? 1 : 0,
+        physVent: isPhys ? 1 : 0,
+        title: title
+      });
+      state.tasks.push(newTask);
+      titleEl.value = "";
+      saveState();
+      var stAfter = CORE.evaluateDayPressure(tasksOnDate(state.selectedYmd), state.selectedYmd);
+      renderAll();
+      if (stAfter.anyPop) triggerKineticAnimation(26, null);
+    });
+
+    document.getElementById("btn-heal-radial").addEventListener("click", function () {
+      var res = CORE.equalizeWeekManifold(state.tasks, state.selectedYmd);
+      state.tasks = res.tasks;
+      if (state.zoom === "day") state.zoom = "week";
+      saveState();
+      renderAll();
+      triggerKineticAnimation(18, res.arcs.map(function (a) { return { fromYmd: a.fromYmd, toYmd: a.toYmd, frames: 34 }; }));
+    });
+
+    document.getElementById("btn-heal-damper").addEventListener("click", function () {
+      var res = CORE.applyVerbToSchedule(state.tasks, "?", "", state.selectedYmd);
+      state.tasks = res.tasks;
+      saveState();
+      renderAll();
+      triggerKineticAnimation(16, null);
+    });
+
+    document.getElementById("btn-heal-lever").addEventListener("click", function () {
+      var tid = pickHeaviestActiveTaskId(false);
+      if (!tid) return;
+      var res = CORE.applyVerbToSchedule(state.tasks, "%", tid, state.selectedYmd);
+      state.tasks = res.tasks;
+      saveState();
+      renderAll();
+      triggerKineticAnimation(18, [{ fromYmd: res.fromYmd, toYmd: res.toYmd, frames: 28 }]);
+    });
+
+    document.getElementById("btn-heal-torque").addEventListener("click", function () {
+      var tid = pickHeaviestActiveTaskId(true);
+      if (!tid) return;
+      var res = CORE.applyVerbToSchedule(state.tasks, "+", tid, state.selectedYmd);
+      state.tasks = res.tasks;
+      saveState();
+      renderAll();
+      triggerKineticAnimation(18, [{ fromYmd: res.fromYmd, toYmd: res.toYmd, frames: 28 }]);
+    });
+
+    document.getElementById("btn-heal-diverge").addEventListener("click", function () {
+      var tid = pickHeaviestActiveTaskId(true);
+      if (!tid) return;
+      var res = CORE.applyVerbToSchedule(state.tasks, "-", tid, state.selectedYmd);
+      state.tasks = res.tasks;
+      saveState();
+      renderAll();
+    });
+
+    function ingestCsvText(txt) {
+      var res = CORE.parsePlannerCsv(txt);
+      if (!res.tasks.length) return;
+      state.tasks = res.tasks;
+      selectDate(res.tasks[0].dateYmd, true);
+      var wb = document.getElementById("wire-audit-badge");
+      if (res.mismatches > 0) {
+        wb.className = "badge badge-crimson mono";
+        wb.textContent = "Wire48: " + res.mismatches + " Mismatch";
+      } else if (res.healed > 0) {
+        wb.className = "badge badge-amber mono";
+        wb.textContent = "Wire48: Healed " + res.healed;
+      } else {
+        wb.className = "badge badge-sage mono";
+        wb.textContent = "Wire48: " + (res.verified || res.tasks.length) + " OK";
+      }
+      saveState();
+      renderAll();
+    }
+
+    document.getElementById("inp-file-csv").addEventListener("change", function (e) {
+      var f = e.target.files && e.target.files[0];
+      if (!f) return;
+      var rdr = new FileReader();
+      rdr.onload = function () { ingestCsvText(String(rdr.result || "")); };
+      rdr.readAsText(f);
+      e.target.value = "";
+    });
+
+    document.getElementById("btn-toggle-paste").addEventListener("click", function () {
+      var dr = document.getElementById("paste-csv-drawer");
+      dr.style.display = dr.style.display === "none" ? "block" : "none";
+    });
+    document.getElementById("btn-close-paste").addEventListener("click", function () {
+      document.getElementById("paste-csv-drawer").style.display = "none";
+    });
+    document.getElementById("btn-apply-paste").addEventListener("click", function () {
+      ingestCsvText(document.getElementById("txt-paste-csv").value);
+      document.getElementById("paste-csv-drawer").style.display = "none";
+    });
+
+    function exportCsvFile() {
+      var csv = CORE.exportPlannerCsv(state.tasks, ",");
+      var blob = new Blob([csv + "\n"], { type: "text/csv;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "dqf_orbital_plan_v3_" + state.viewYear + "_" + state.viewMonth + ".csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById("btn-export-csv").addEventListener("click", exportCsvFile);
+
+    document.getElementById("btn-copy-tsv").addEventListener("click", function () {
+      var tsv = CORE.exportPlannerCsv(state.tasks, "\t");
+      if (navigator.clipboard) navigator.clipboard.writeText(tsv);
+      var btn = document.getElementById("btn-copy-tsv");
+      btn.textContent = "Copied TSV ✓";
+      setTimeout(function () {
+        btn.innerHTML = 'Copy TSV <span class="kbd mono">Alt+C</span>';
+      }, 1200);
+    });
+
+    document.getElementById("btn-mob-orrery").addEventListener("click", function () {
+      document.getElementById("sec-orrery").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    document.getElementById("btn-mob-fold").addEventListener("click", function () {
+      document.getElementById("sec-fold-sheet").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    window.addEventListener("keydown", function (e) {
+      var tag = e.target && e.target.tagName ? e.target.tagName : "";
+      var inField = (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT");
+
+      if (e.altKey) {
+        var ak = (e.key || "").toLowerCase();
+        if (ak === "m") { e.preventDefault(); toggleTheme(); return; }
+        if (ak === "k") { e.preventDefault(); cycleLens(); return; }
+        if (ak === "e") { e.preventDefault(); exportCsvFile(); return; }
+        if (ak === "o") { e.preventDefault(); document.getElementById("inp-file-csv").click(); return; }
+        if (ak === "c") { e.preventDefault(); document.getElementById("btn-copy-tsv").click(); return; }
+      }
+
+      if (e.key === "Escape") {
+        if (inField) { e.target.blur(); return; }
+        if (state.filterNode) { state.filterNode = ""; renderAll(); return; }
+        document.getElementById("paste-csv-drawer").style.display = "none";
+        if (state.zoom === "day") setZoom("week");
+        else if (state.zoom === "week") setZoom("month");
+        else if (state.zoom === "month") setZoom("year");
+        return;
+      }
+
+      if (inField || e.ctrlKey || e.metaKey || e.altKey) return;
+
+      if (e.key === "/") {
+        e.preventDefault();
+        document.getElementById("inp-task-title").focus();
+      } else if (e.key === "[") {
+        e.preventDefault();
+        stepPeriod(-1);
+      } else if (e.key === "]") {
+        e.preventDefault();
+        stepPeriod(1);
+      } else if (e.key === "y" || e.key === "Y") {
+        e.preventDefault();
+        setZoom("year");
+      } else if (e.key === "m" || e.key === "M") {
+        e.preventDefault();
+        setZoom("month");
+      } else if (e.key === "w" || e.key === "W") {
+        e.preventDefault();
+        setZoom("week");
+      } else if (e.key === "d" || e.key === "D") {
+        e.preventDefault();
+        setZoom("day");
+      } else if (e.key === "t" || e.key === "T") {
+        e.preventDefault();
+        selectDate(hostTodayYmd, true);
+      } else if (e.key === "l" || e.key === "L") {
+        e.preventDefault();
+        actuateLevelRotor();
+      }
+    });
+  }
+
+  var sc = CORE.runSelfCheck();
+  var scBadge = document.getElementById("planner-selfcheck-badge");
+  if (sc.pass) {
+    scBadge.className = "badge badge-sage mono";
+    scBadge.textContent = "v3 Self-Check PASS · 48/48 L02";
+  } else {
+    scBadge.className = "badge badge-crimson mono";
+    scBadge.textContent = "Self-Check FAIL";
+  }
+
+  loadInitialState();
+  applyThemeUI();
+  wireEvents();
+  renderAll();
+  if (state.popPulseFrames > 0) triggerKineticAnimation(state.popPulseFrames, null);
+})();
+</script>
+</body>
+</html>

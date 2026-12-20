@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="DQF Labs" />
+  <meta name="theme-color" content="#050912" />
+  <title>DQF Interactive Labs &amp; Zero-Float Studios — Music 2.2, Unified SISO Deck, Chess v1.7 &amp; Rosetta</title>
+  <meta name="description" content="Zero-float, zero-dependency interactive studios built on Z[sqrt(2)] discrete quadrature arithmetic: 48 kHz int24 Music Lab 2.2, Unified SISO Cartridge Deck, Chess v1.7, Rosetta Transducer, UI Playground, Orbital Planner v3 &amp; Kinematic Trainer." />
+  <style>
+    :root {
+      --bg: #050912;
+      --panel: #0c1323;
+      --panel2: #111b30;
+      --ink: #e2e8f0;
+      --strong: #f8fafc;
+      --muted: #94a3b8;
+      --line: #1d2c4a;
+      --cyan: #22d3ee;
+      --cyan-bg: #0a2233;
+      --emerald: #34d399;
+      --emerald-bg: #082821;
+      --amber: #fbbf24;
+      --amber-bg: #291d07;
+      --violet: #c084fc;
+      --violet-bg: #231238;
+      --pri-bg: #0284c7;
+      --pri-ink: #ffffff;
+    }
+    body.theme-paper {
+      --bg: #f6f7f9;
+      --panel: #ffffff;
+      --panel2: #f1f5f9;
+      --ink: #111827;
+      --strong: #030712;
+      --muted: #4b5563;
+      --line: #d1d5db;
+      --cyan: #0369a1;
+      --cyan-bg: #e0f2fe;
+      --emerald: #065f46;
+      --emerald-bg: #d1fae5;
+      --amber: #92400e;
+      --amber-bg: #fef3c7;
+      --violet: #6b21a8;
+      --violet-bg: #f3e8ff;
+      --pri-bg: #1e3a8a;
+      --pri-ink: #ffffff;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 13px;
+      line-height: 150%;
+      -webkit-font-smoothing: antialiased;
+    }
+    .mono, code {
+      font-family: ui-monospace, "JetBrains Mono", SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .wrap {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 16px 14px 48px;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: 17px;
+      line-height: 130%;
+      color: var(--strong);
+      margin: 0;
+    }
+    .sub-hdr {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 2px;
+    }
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 960px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 720px) {
+      .hero-grid, .grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .card-hero {
+      border-width: 2px;
+      border-color: var(--cyan);
+    }
+    .card-hero-em {
+      border-width: 2px;
+      border-color: var(--emerald);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--cyan-bg);
+      color: var(--cyan);
+    }
+    .tag-em { background: var(--emerald-bg); color: var(--emerald); }
+    .tag-amb { background: var(--amber-bg); color: var(--amber); }
+    .tag-vio { background: var(--violet-bg); color: var(--violet); }
+    .kbd {
+      display: inline-block;
+      font-size: 10px;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--panel2);
+      border: 1px solid var(--line);
+      color: var(--muted);
+    }
+    .card-title {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--strong);
+      margin-top: 6px;
+      line-height: 135%;
+    }
+    .card-desc {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 5px;
+      line-height: 150%;
+    }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    a.btn, button.btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid var(--line);
+      background: var(--panel2);
+      color: var(--strong);
+      cursor: pointer;
+    }
+    a.btn:hover, button.btn:hover {
+      border-color: var(--cyan);
+    }
+    a.btn-pri {
+      background: var(--pri-bg);
+      color: var(--pri-ink);
+      border-color: var(--pri-bg);
+    }
+    a.btn-em {
+      background: #059669;
+      color: #ffffff;
+      border-color: #059669;
+    }
+    .sec-lbl {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin: 18px 0 10px;
+    }
+    .ftr {
+      margin-top: 26px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .ftr a { color: var(--cyan); text-decoration: none; }
+    .ftr a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div>
+        <h1>DQF Interactive Labs &amp; Zero-Float Studios</h1>
+        <div class="sub-hdr">100% Discrete Integer Math (<span class="mono">ContinuousMath == 0</span> &middot; <span class="mono">FloatLiteral == 0</span> &middot; <span class="mono">ExternalDeps == 0</span>) &middot; Mobile &amp; Desktop</div>
+      </div>
+      <div class="top-actions">
+        <span class="tag tag-em mono">30/30 SISO Bricks Verified</span>
+        <button type="button" id="btn-theme" class="btn mono" title="Toggle Obsidian / Paper Theme (Alt+M)">Theme: Obsidian (Alt+M)</button>
+      </div>
+    </header>
+
+    <div class="sec-lbl mono">Featured Flagship Studios (Keys 1 &ndash; 2)</div>
+    <div class="hero-grid">
+      <article class="card card-hero">
+        <div>
+          <div class="card-top">
+            <span class="tag tag-amb mono">Music Lab 2.2 &middot; 48 kHz int24</span>
+            <span class="kbd mono">Key 1</span>
+          </div>
+          <div class="card-title">Zero-Float Harmonic Lattice, Chord Progression &amp; Song Studio</div>
+          <div class="card-desc">
+            6-tab acoustic synthesis studio: 18 canonical <code>Z[sqrt(2)]</code> intervals + Galois Otonal/Utonal mirror, 8-Keystone Vernier overtone drum, <code>L_rad</code> groove &amp; 48-bit <code>0xR5</code> wire healer, <code>AMMANN_239</code> rhombic polyrhythm, 7,801-stem Rosetta motif score, 3-tier recursive <code>Phrase &lt; Chord Progression &lt; Full Song</code> composer, and 24-bit stereo <code>.wav</code> export.
+          </div>
+        </div>
+        <div class="links">
+          <a id="lnk-1" class="btn btn-pri" href="./web/dqf_music_lab.html">Launch Music Lab 2.2</a>
+          <a class="btn mono" href="./music/">Short Link (/music/)</a>
+        </div>
+      </article>
+
+      <article class="card card-hero-em">
+        <div>
+          <div class="card-top">
+            <span class="tag tag-em mono">Unified SISO Cartridge Deck</span>
+            <span class="kbd mono">Key 2</span>
+          </div>
+          <div class="card-title">Shared Base (_) Kernel &amp; Instant 3-App Hot-Swap Shell</div>
+          <div class="card-desc">
+            Mounts one shared zero-float <code>WasmALU</code> kernel, <code>workbench.css</code> skin, and 147 KB <code>#5B91</code> Master Lexicon Atlas, letting you hot-swap live between <strong>Rosetta Transducer</strong>, <strong>Music Lab 2.2</strong>, and <strong>UI Playground</strong> in <code>&lt; 5 ms</code> (<code>Alt+C</code> or top deck pills) with zero listener leaks.
+          </div>
+        </div>
+        <div class="links">
+          <a id="lnk-2" class="btn btn-em" href="./web/dqf_deck.html">Open Unified SISO Deck</a>
+          <a class="btn mono" href="./deck/">Short Link (/deck/)</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="sec-lbl mono">Playable Games, Transducers &amp; Kinematic Tools (Keys 3 &ndash; 7)</div>
+    <div class="grid">
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <span class="tag tag-em mono">DQF Chess v1.7</span>
+            <span class="kbd mono">Key 3</span>
+          </div>
+          <div class="card-title">Playable Zero-Float Chess Engine, Coach &amp; 3D Arena</div>
+          <div class="card-desc">
+            1-tap <strong>White / Black / 2-Player</strong> modes, 5 strength tiers (<code>Rookie</code> ~750 Elo to <code>GM</code> 24k) with classical opening variety, <code>Hint [K]</code> move coach, FIDE SAN tape, 24-bit WAV wooden piece audio, 8/8 GM puzzles, and 3D <code>S20</code> trajectory scope.
+          </div>
+        </div>
+        <div class="links">
+          <a id="lnk-3" class="btn btn-pri" href="./web/dqf_chess.html">Play Chess v1.7</a>
+          <a class="btn mono" href="https://bryadams706.github.io/dqf-chess/">Dedicated App &nearr;</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <span class="tag tag-vio mono">Rosetta Transducer &amp; 0xDB</span>
+            <span class="kbd mono">Key 4</span>
+          </div>
+          <div class="card-title">10-Noun / 5-Verb SISO Codec, Solver &amp; Agent Bus</div>
+          <div class="card-desc">
+            5-tab workbench featuring the 7,801-stem 6-subset Master Atlas (<code>Alt+L</code>), 7 audience skins (<code>Alt+S</code>), 10-profile fluent prose re-skinner, 5-rail 1-bit wire healer, <code>4142 bps</code> Problem Solver, and <code>0xDB</code> Inter-Agent SISO Bus with <code>S20</code> rollback.
+          </div>
+        </div>
+        <div class="links">
+          <a id="lnk-4" class="btn btn-pri" href="./web/rosetta_solver.html">Open Rosetta Studio</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <span class="tag mono">UI Playground &amp; Tuner</span>
+            <span class="kbd mono">Key 5</span>
+          </div>
+          <div class="card-title">Zero-Float Design Kitchen-Sink &amp; Live CSS Tuner</div>
+          <div class="card-desc">
+            Interactive specimen bench for <code>@dqf/ui-studio</code> v2: live integer <code>px</code> geometry sliders, Obsidian/Paper color pickers, 1-click zero-float <code>workbench.css</code> export, <code>390 / 768 / 1380 px</code> stage simulator, contrast auditor, and 24-bit WAV tactile clicks.
+          </div>
+        </div>
+        <div class="links">
+          <a id="lnk-5" class="btn" href="./web/dqf_ui_playground.html">Open UI Playground</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <span class="tag tag-amb mono">Orbital Planner v3</span>
+            <span class="kbd mono">Key 6</span>
+          </div>
+          <div class="card-title">Nested-Orbit &amp; 3-Lobe Hydrostatic Day Planner</div>
+          <div class="card-desc">
+            4-tier Year / Month / Week / Day Orrery with <code>64x15m</code> stretch blocks, Body / Brain / External rotor balance, <code>4142 bps</code> preload float gauge, offline <code>localStorage</code> persistence, and RFC-4180 CSV + <code>Wire48</code> export.
+          </div>
+        </div>
+        <div class="links">
+          <a id="lnk-6" class="btn" href="./web/dqf_orbital_planner.html">Open Orbital Planner v3</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <span class="tag mono">Kinematic Trainer</span>
+            <span class="kbd mono">Key 7</span>
+          </div>
+          <div class="card-title">10-Noun &amp; 5-Verb 6-Lab Interactive SVG Bench</div>
+          <div class="card-desc">
+            Hands-on mechanical &amp; number-theory SVG labs: undercut wedge locking, <code>135 deg</code> Tick-3 phase breaker, 8-piston <code>S20</code> FIR damper, Pocklington fulcrum beam, <code>BLS75</code> square calipers, and live empirical scorecard.
+          </div>
+        </div>
+        <div class="links">
+          <a id="lnk-7" class="btn" href="./web/dqf_kinematic_trainer.html">Open Kinematic Trainer</a>
+        </div>
+      </article>
+    </div>
+
+    <footer class="ftr mono">
+      <div>Tip: Add any studio to your iOS/Android Home Screen for full-screen standalone launch &middot; Keys <code>1..7</code> launch studios &middot; <code>Alt+M</code> toggles theme.</div>
+      <div><a href="https://bryadams706.github.io/dqf/">Hardware RTL &amp; IEEE Application Notes (AN-01..AN-03) &nearr;</a></div>
+    </footer>
+  </div>
+
+  <script>
+  (function () {
+    "use strict";
+    var THEME_KEY = "dqf_workbench_theme_v1";
+    var btn = document.getElementById("btn-theme");
+    function applyTheme(mode) {
+      var isPaper = (mode === "paper");
+      document.body.classList.toggle("theme-paper", isPaper);
+      if (btn) btn.textContent = isPaper ? "Theme: Paper (Alt+M)" : "Theme: Obsidian (Alt+M)";
+    }
+    var saved = "obsidian";
+    try { saved = localStorage.getItem(THEME_KEY) || "obsidian"; } catch (_) {}
+    applyTheme(saved);
+    function toggleTheme() {
+      var next = document.body.classList.contains("theme-paper") ? "obsidian" : "paper";
+      try { localStorage.setItem(THEME_KEY, next); } catch (_) {}
+      applyTheme(next);
+    }
+    if (btn) btn.addEventListener("click", toggleTheme);
+    window.addEventListener("keydown", function (e) {
+      if (e.altKey && (e.key === "m" || e.key === "M")) {
+        e.preventDefault();
+        toggleTheme();
+        return;
+      }
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key >= "1" && e.key <= "7") {
+        var lnk = document.getElementById("lnk-" + e.key);
+        if (lnk && lnk.href) window.location.href = lnk.href;
+      }
+    });
+  })();
+  </script>
+</body>
+</html>

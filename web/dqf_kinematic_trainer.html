@@ -1,0 +1,1926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="DQF Trainer" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <title>DQF Z2RegisterALU Kinematic Trainer — 10 Nouns &amp; 5 Verbs Interactive Bench</title>
+  <style>
+    :root {
+      --bg: #f6f6f1;
+      --panel: #ffffff;
+      --panel-alt: #fbfbf8;
+      --panel-tint: #f6faf7;
+      --panel-blue: #f5f7fb;
+      --input-bg: #fcfcfa;
+      --btn-bg: #f9f9f5;
+      --btn-hover: #efefea;
+      --th-bg: #f8f8f3;
+      --scope-bg: #fafaf5;
+      --svg-grid: #e2e2d8;
+      --svg-pill-bg: #ffffffdd;
+      --ink: #161917;
+      --muted: #5c645e;
+      --line: #dcdcd3;
+      --line-soft: #eaeae2;
+      --input-bd: #c9c9bf;
+      --sage: #245c44;
+      --sage-bg: #e7f2ec;
+      --sage-bd: #b7d8c7;
+      --sage-ink: #163e2d;
+      --indigo: #2c4782;
+      --indigo-bg: #eaeff9;
+      --indigo-bd: #c3d2ee;
+      --indigo-ink: #1e3360;
+      --amber: #92400e;
+      --amber-bg: #fef3c7;
+      --amber-bd: #f0cf85;
+      --amber-ink: #78350f;
+      --crimson: #b91c1c;
+      --crimson-bg: #fee2e2;
+      --crimson-bd: #f3b4b4;
+      --crimson-ink: #7f1d1d;
+    }
+    body.theme-obsidian {
+      --bg: #050912;
+      --panel: #0c1323;
+      --panel-alt: #10192e;
+      --panel-tint: #0a201e;
+      --panel-blue: #0d1d33;
+      --input-bg: #090f1d;
+      --btn-bg: #111b30;
+      --btn-hover: #182642;
+      --th-bg: #0f182b;
+      --scope-bg: #070c18;
+      --svg-grid: #1b2945;
+      --svg-pill-bg: #0c1323dd;
+      --ink: #e2e8f0;
+      --muted: #94a3b8;
+      --line: #1d2c4a;
+      --line-soft: #17233b;
+      --input-bd: #283b61;
+      --sage: #34d399;
+      --sage-bg: #0a2622;
+      --sage-bd: #155e4b;
+      --sage-ink: #a7f3d0;
+      --indigo: #22d3ee;
+      --indigo-bg: #0a2233;
+      --indigo-bd: #164e63;
+      --indigo-ink: #a5f3fc;
+      --amber: #fbbf24;
+      --amber-bg: #2a1f08;
+      --amber-bd: #78350f;
+      --amber-ink: #fde68a;
+      --crimson: #fb7185;
+      --crimson-bg: #2d0f1a;
+      --crimson-bd: #881337;
+      --crimson-ink: #fecdd3;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 13px;
+      line-height: 145%;
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .muted { color: var(--muted); }
+    .sage { color: var(--sage); }
+    .indigo { color: var(--indigo); }
+    .amber { color: var(--amber); }
+    .crimson { color: var(--crimson); }
+    .shell { max-width: 1440px; margin: 0 auto; }
+
+    .topbar {
+      display: flex; flex-direction: column; gap: 8px;
+      padding: 11px 15px; background: var(--panel);
+      border: 1px solid var(--line); border-radius: 10px; margin-bottom: 12px;
+    }
+    .topbar-row-a {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .topbar-pills {
+      display: flex; flex-wrap: wrap; gap: 5px; align-items: center;
+    }
+    .title-main { font-size: 16px; font-weight: 700; }
+
+    .badge {
+      display: inline-block; padding: 2px 8px; border-radius: 999px;
+      font-size: 11px; font-weight: 600; border: 1px solid transparent;
+    }
+    .badge-sage { background: var(--sage-bg); color: var(--sage); border-color: var(--sage-bd); }
+    .badge-indigo { background: var(--indigo-bg); color: var(--indigo); border-color: var(--indigo-bd); }
+    .badge-amber { background: var(--amber-bg); color: var(--amber); border-color: var(--amber-bd); }
+    .badge-crimson { background: var(--crimson-bg); color: var(--crimson); border-color: var(--crimson-bd); }
+    .badge-muted { background: var(--btn-hover); color: var(--muted); border-color: var(--line); }
+
+    a.btn-link, button {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 6px 10px; border-radius: 6px; border: 1px solid var(--input-bd);
+      background: var(--btn-bg); color: var(--ink); font-size: 12px; font-weight: 600;
+      cursor: pointer; text-decoration: none;
+    }
+    a.btn-link:hover, button:hover { background: var(--btn-hover); }
+    .btn-primary { background: var(--sage); color: #ffffff; border-color: var(--sage); }
+    .btn-primary:hover { opacity: 90%; background: var(--sage); }
+    .btn-indigo { background: var(--indigo); color: #ffffff; border-color: var(--indigo); }
+    .btn-indigo:hover { opacity: 90%; background: var(--indigo); }
+    .btn-amber { background: var(--amber); color: #ffffff; border-color: var(--amber); }
+    .btn-amber:hover { opacity: 90%; background: var(--amber); }
+    .btn-crimson { background: var(--crimson); color: #ffffff; border-color: var(--crimson); }
+    .btn-crimson:hover { opacity: 90%; background: var(--crimson); }
+    body.theme-obsidian .btn-primary,
+    body.theme-obsidian .btn-indigo,
+    body.theme-obsidian .btn-amber,
+    body.theme-obsidian .btn-crimson { color: #050912; }
+
+    .pill-btn { padding: 4px 9px; font-size: 11px; border-radius: 999px; }
+    .kbd {
+      display: inline-block; padding: 0 5px; border: 1px solid var(--input-bd); border-radius: 4px;
+      background: var(--panel-alt); font-size: 10px; color: var(--muted);
+    }
+
+    input[type="text"], input[type="number"], select {
+      width: 100%; padding: 6px 8px; border: 1px solid var(--input-bd); border-radius: 6px;
+      font-size: 12px; background: var(--input-bg); color: var(--ink);
+    }
+    input[type="range"] { width: 100%; accent-color: var(--sage); cursor: pointer; }
+
+    .card {
+      background: var(--panel); border: 1px solid var(--line);
+      border-radius: 10px; padding: 13px 15px; margin-bottom: 12px;
+    }
+    .card-hdr {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 8px; margin-bottom: 10px; padding-bottom: 7px; border-bottom: 1px solid var(--line-soft);
+    }
+    .card-title { font-weight: 700; font-size: 14px; }
+
+    /* Collapsible 10-Noun + 5-Verb Palette Soundboard */
+    .palette-details {
+      background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+      padding: 10px 14px; margin-bottom: 12px;
+    }
+    .palette-details > summary {
+      cursor: pointer; display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: center; gap: 8px; font-weight: 700; font-size: 13px; list-style: none;
+    }
+    .palette-details > summary::-webkit-details-marker { display: none; }
+    .palette-groups {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 10px;
+      padding-top: 9px; border-top: 1px solid var(--line-soft);
+    }
+    @media (max-width: 980px) {
+      .palette-groups { grid-template-columns: 1fr; }
+    }
+    .prim-group-box {
+      padding: 8px 10px; border-radius: 8px; background: var(--panel-alt); border: 1px solid var(--line);
+    }
+    .prim-chips {
+      display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px;
+    }
+    .prim-chip {
+      padding: 4px 8px; border-radius: 7px; font-size: 11px;
+      background: var(--panel); border: 1px solid var(--line);
+      display: inline-flex; align-items: center; gap: 5px; cursor: pointer;
+    }
+    .prim-chip.in-active-lab {
+      border-color: var(--sage-bd); background: var(--panel-tint);
+    }
+    .prim-chip.prim-selected {
+      border-color: var(--amber); background: var(--amber-bg); color: var(--amber-ink); font-weight: 700;
+    }
+    code.zlq-tok {
+      display: inline-block; padding: 0 5px; border-radius: 4px;
+      background: var(--indigo-bg); color: var(--indigo); border: 1px solid var(--indigo-bd);
+      font-weight: 700; font-size: 11px;
+    }
+
+    /* 6-Lab Tab Switcher & Main Grid */
+    .lab-tabs {
+      display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin-bottom: 12px;
+    }
+    @media (max-width: 980px) {
+      .lab-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .lab-tab-btn {
+      display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+      padding: 8px 10px; border-radius: 8px; background: var(--panel);
+      border: 1px solid var(--line); text-align: left;
+    }
+    .lab-tab-btn.active {
+      background: var(--sage-bg); border-color: var(--sage); color: var(--sage-ink);
+    }
+
+    .bench-grid {
+      display: grid; grid-template-columns: minmax(0, 7fr) minmax(330px, 5fr); gap: 12px; align-items: start;
+    }
+    @media (max-width: 1200px) {
+      .topbar .kbd { display: none; }
+    }
+    @media (max-width: 980px) {
+      .bench-grid { display: flex; flex-direction: column; }
+      .col-rig, .col-deck { width: 100%; }
+    }
+    @media (max-width: 720px), (pointer: coarse) {
+      button .kbd, a.btn-link .kbd { display: none; }
+    }
+
+    .alert-box {
+      padding: 8px 10px; border-radius: 7px; font-size: 12px; margin-bottom: 8px; border: 1px solid;
+    }
+    .alert-sage { background: var(--sage-bg); border-color: var(--sage-bd); color: var(--sage-ink); }
+    .alert-amber { background: var(--amber-bg); border-color: var(--amber-bd); color: var(--amber-ink); }
+    .alert-crimson { background: var(--crimson-bg); border-color: var(--crimson-bd); color: var(--crimson-ink); }
+    .alert-indigo { background: var(--indigo-bg); border-color: var(--indigo-bd); color: var(--indigo-ink); }
+
+    .kpi-mini-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px;
+    }
+    .kpi-mini {
+      padding: 8px 10px; border-radius: 8px; background: var(--panel-alt); border: 1px solid var(--line);
+    }
+    .scorecard-strip {
+      margin-top: 12px; padding: 10px 12px; border-radius: 9px;
+      background: var(--panel-alt); border: 1px solid var(--line);
+    }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar-row-a">
+      <div>
+        <div class="title-main">DQF <span class="mono">Z2RegisterALU</span> Kinematic Trainer &mdash; 10 Nouns &amp; 5 Verbs Interactive Bench</div>
+        <div class="muted" style="font-size: 12px;">
+          100% Discrete Integer Math (<span class="mono">ContinuousMath == 0</span> &middot; 4 Core Mechanical Labs + 2 Number-Theory Stretch Labs &middot; Empirical Fit Scorecard)
+        </div>
+      </div>
+      <div class="topbar-pills">
+        <a class="btn-link" href="../index.html" title="Return to DQF Suite Hub">&larr; Hub</a>
+        <a class="btn-link" href="./dqf_orbital_planner.html" title="Open Nested-Orbit & 4142 bps POP!-Fold Planner">Orbital Planner &nearr;</a>
+        <span id="trainer-selfcheck-badge" class="badge badge-sage mono">Verifying 6 Labs...</span>
+        <button type="button" id="btn-lens-cycle" class="btn-indigo" title="Cycle 3-Way Display Lens: Pure Kinematic -> Rosetta Dual -> Raw Register/RTL (Alt+K)">Lens: Rosetta Dual <span class="kbd mono">Alt+K</span></button>
+        <button type="button" id="btn-theme-toggle" title="Toggle Paper / Obsidian Theme (Alt+M)">Theme: Paper <span class="kbd mono">Alt+M</span></button>
+        <button type="button" id="btn-export-scorecard" class="btn-primary" title="Export Empirical Fit Scorecard CSV (Alt+E)">Export Scorecard CSV <span class="kbd mono">Alt+E</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- COLLAPSIBLE 10-NOUN + 5-VERB INTERACTIVE SOUNDBOARD -->
+  <details class="palette-details" open>
+    <summary>
+      <span>&#9662; 10 Structural Nouns &amp; 5 Kinematic Verbs Soundboard <span class="muted" style="font-weight:400; font-size:12px;">(Click any primitive to locate &amp; pulse it on the active rig)</span></span>
+      <span id="prim-active-callout" class="badge badge-indigo mono">15 Primitives Ready</span>
+    </summary>
+    <div class="palette-groups">
+      <div class="prim-group-box">
+        <div style="font-size:11px; font-weight:700;" class="muted">5 Foundation Nouns (Group A &middot; Static Frame)</div>
+        <div id="mount-nouns-a" class="prim-chips"></div>
+      </div>
+      <div class="prim-group-box">
+        <div style="font-size:11px; font-weight:700;" class="muted">5 Boundary Nouns (Group B &middot; Limits &amp; Exhaust)</div>
+        <div id="mount-nouns-b" class="prim-chips"></div>
+      </div>
+      <div class="prim-group-box">
+        <div style="font-size:11px; font-weight:700;" class="muted">5 Kinematic Verbs (Actuators &amp; Rewind)</div>
+        <div id="mount-verbs" class="prim-chips"></div>
+      </div>
+    </div>
+  </details>
+
+  <!-- 6-LAB SELECTOR TABS (KEYS 1..6) -->
+  <div id="lab-tabs-mount" class="lab-tabs"></div>
+
+  <!-- ACTIVE PLAYABLE LAB BENCH -->
+  <div class="bench-grid">
+    <!-- LEFT: ANIMATED SVG RIG + EMPIRICAL FIT SCORECARD -->
+    <div class="col-rig">
+      <div class="card">
+        <div class="card-hdr">
+          <div>
+            <span id="rig-lab-title" class="card-title">Lab 1 &mdash; Wall vs. Undercut</span>
+            <span id="rig-cat-badge" class="badge badge-sage mono" style="margin-left:6px;">Core Mechanics</span>
+          </div>
+          <span id="rig-event-badge" class="badge badge-indigo mono">READY</span>
+        </div>
+
+        <svg id="rig-svg" viewBox="0 0 620 320" style="width: 100%; height: auto; background: var(--scope-bg); border: 1px solid var(--line); border-radius: 9px; display: block; user-select: none;"></svg>
+
+        <!-- EMPIRICAL EVALUATION SCORECARD STRIP -->
+        <div class="scorecard-strip">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:7px;">
+            <div>
+              <strong style="font-size:12px;">Empirical Intuition Scorecard (<span id="lbl-scorecard-lab">Lab 1</span>)</strong>
+              <span class="muted" style="font-size:11px; margin-left:6px;">Does this physical metaphor click without explanation?</span>
+            </div>
+            <span id="lbl-graded-progress" class="badge badge-sage mono">0/6 Graded</span>
+          </div>
+          <div style="display:grid; grid-template-columns: auto 1fr; gap:8px; align-items:center;">
+            <div style="display:flex; flex-wrap:wrap; gap:5px;">
+              <button type="button" class="pill-btn" data-rate-val="clicks">&check; Clicks Instantly</button>
+              <button type="button" class="pill-btn" data-rate-val="tweak">~ Needs Tweaking</button>
+              <button type="button" class="pill-btn" data-rate-val="forced">&times; Feels Forced</button>
+            </div>
+            <input type="text" id="inp-lab-note" placeholder="1-line empirical note for this lab (auto-saved to localStorage)..." />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: INTERACTIVE VERB ACTUATORS, LIVE TELEMETRY & LENS EXPLANATION -->
+    <div class="col-deck">
+      <div class="card">
+        <div class="card-hdr">
+          <span class="card-title">Actuator Controls &amp; Live Integer Telemetry</span>
+          <span class="muted mono" style="font-size:11px;">Labs <span class="kbd">1..6</span> &middot; Actuate <span class="kbd">Space</span></span>
+        </div>
+
+        <div id="lab-explain-box" class="alert-box alert-indigo"></div>
+
+        <div id="lab-controls-mount" style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;"></div>
+
+        <div id="lab-subcontrols-mount" style="margin-bottom:10px;"></div>
+
+        <div id="lab-kpi-mount" class="kpi-mini-grid mono"></div>
+
+        <div style="margin-top:10px; padding-top:8px; border-top:1px solid var(--line-soft); font-size:11px;">
+          <div class="muted" style="font-weight:700; margin-bottom:4px;">Active Rig Primitives (Lens-Adapted):</div>
+          <div id="lab-prims-summary" style="display:flex; flex-wrap:wrap; gap:5px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  // ==========================================================================
+  // 1. ZERO-FLOAT Z2RegisterALU, S20 FIR, Z[zeta_8], POCKLINGTON & BLS75 KERNEL
+  // ==========================================================================
+  function createKinematicTrainerCore() {
+    var RULE2_SQ_CEIL = 94906265;
+
+    var HELIX_SIN_Q64 = [
+      0,25,50,75,100,125,150,175,200,224,249,273,297,321,345,369,
+      392,415,438,460,483,505,526,548,569,590,610,630,650,669,688,706,
+      724,742,759,775,792,807,822,837,851,865,878,891,903,915,926,936,
+      946,955,964,972,980,987,993,999,1004,1009,1013,1016,1019,1021,1023,1024,1024
+    ];
+
+    function cleanZero(n) { return n === 0 ? 0 : n; }
+
+    function hSin256(k) {
+      var idx = ((k % 256) + 256) & 255;
+      var q = idx >>> 6;
+      var r = idx & 63;
+      return q === 0 ? HELIX_SIN_Q64[r] : (q === 1 ? HELIX_SIN_Q64[64 - r] : (q === 2 ? -HELIX_SIN_Q64[r] : -HELIX_SIN_Q64[64 - r]));
+    }
+    function hCos256(k) { return hSin256(k + 64); }
+
+    // 10 Structural Nouns + 5 Kinematic Verbs Definition Table
+    // Note: Keep token strictly as single ZLQ-12 char so [ <tok> ] never mixes [A-Za-z]!
+    var PRIMITIVES = [
+      // 5 Foundation Nouns (Group A)
+      { id: "base",      group: "noun_a", tok: "_", kinName: "Base Datum Floor",       techName: "Origin #@(0,0) Sink",         role: "Zero-potential datum floor where reduced orbits & vented charge settle." },
+      { id: "lattice",   group: "noun_a", tok: "#", kinName: "Integer Gear Lattice",   techName: "Z[sqrt(2)] (a,b) Grid",       role: "Discrete integer coordinate teeth; forbids continuous slip between states." },
+      { id: "loop",      group: "noun_a", tok: "@", kinName: "Constant-Energy Flywheel", techName: "4D Z[zeta_8] Unit Rotor",   role: "8-phase quadrature flywheel spinning with zero radius or energy drift." },
+      { id: "wedge",     group: "noun_a", tok: "/", kinName: "45 deg Undercut Wedge",  techName: "P0_inv *(0,1) Scale-Rotor",   role: "Slides underneath a 0 deg barrier via (a,b) -> (2b,a) or inter-tooth caliper." },
+      { id: "incline",   group: "noun_a", tok: "^", kinName: "Stepped Phase Incline",  techName: "Unanchored Hop Ladder *0..*3", role: "Tracks cumulative 45 deg phase climb toward the 135 deg ceiling." },
+      // 5 Boundary Nouns (Group B)
+      { id: "spectrum",  group: "noun_b", tok: "~", kinName: "Unisolated Wave Sum",    techName: "Superposition Ripple Bus",    role: "Raw multi-tap oscillation prior to 8-tick damper filtering." },
+      { id: "gradient",  group: "noun_b", tok: ">", kinName: "Forward Drive Head",     techName: "Timelike N(a,b) > 0 Cone",    role: "Positive quadratic norm pressure driving forward actuation." },
+      { id: "breaker",   group: "noun_b", tok: "!", kinName: "135 deg Safety Breaker", techName: "Tick-3 PhaseWatchdog135",     role: "Trips air-gap latch at hop 3 (135 deg) before 180 deg counterflow crash." },
+      { id: "interface", group: "noun_b", tok: "|", kinName: "0 deg Flat Barrier Wall", techName: "Impedance Wall / Sieve Tooth", role: "Blocks direct 0 deg head-on rams and composite modular residues." },
+      { id: "becklin",   group: "noun_b", tok: "$", kinName: "Vertical Exhaust Shaft", techName: "Becklin -z Bleed Channel",    role: "Vents tripped breaker charge vertically down to Base datum (0,0)." },
+      // 5 Kinematic Verbs
+      { id: "mesh",      group: "verb",   tok: "=", kinName: "1:1 Phase-Lock Mesh",    techName: "Pell Unit Lock *(1,1) / ECC", role: "Snaps mating gear teeth or witness pawls into zero-slip engagement." },
+      { id: "torque",    group: "verb",   tok: "+", kinName: "90 deg Orth Pivot",      techName: "Quadrature Turn *(2,0)",      role: "Pivots an undercut carrier 90 deg up into the open work channel." },
+      { id: "lever",     group: "verb",   tok: "%", kinName: "Pilot Fulcrum Lever",    techName: "(3,-2) 1716 bps / F>R Beam",  role: "1716 bps pilot bleed valve & Pocklington F > R balance-beam fulcrum." },
+      { id: "damper",    group: "verb",   tok: "?", kinName: "8-Piston Cushion Damper", techName: "S20 (-4,3) dqf8TickDcZ20f",  role: "2426 bps 8-tick sliding absorber clamping worst-case ripple inside int24." },
+      { id: "diverge",   group: "verb",   tok: "-", kinName: "180 deg Reverse Rewind", techName: "stepReverseL02 Bijective Replay", role: "Throws the reverse ratchet to replay (0,0) -> (a,b) with zero bit loss." }
+    ];
+
+    function z2Add(p, q) { return [cleanZero(p[0] + q[0]), cleanZero(p[1] + q[1])]; }
+    function z2Mul(p, q) {
+      return [
+        cleanZero(p[0] * q[0] + 2 * p[1] * q[1]),
+        cleanZero(p[0] * q[1] + p[1] * q[0])
+      ];
+    }
+    function z2Norm(a, b) { return cleanZero(a * a - 2 * b * b); }
+
+    // Reversible L02 Forward & Reverse Operators (P0..P4)
+    function stepForwardL02(a, b) {
+      var ia = cleanZero(Math.trunc(a));
+      var ib = cleanZero(Math.trunc(b));
+      if ((ia & 1) === 0) {
+        return { op: "P0", a: ib, b: cleanZero(Math.trunc(ia / 2)) };
+      }
+      var cands = [
+        { op: "P1", a: ia - 1, b: ib },
+        { op: "P2", a: ia + 1, b: ib },
+        { op: "P3", a: ia - 1, b: ib - 1 },
+        { op: "P4", a: ia + 1, b: ib + 1 }
+      ];
+      var best = cands[0];
+      var bestScore = Math.abs(best.a) * 2 + Math.abs(best.b) * 3 + ((best.a & 1) !== 0 ? 1000 : 0) + ((best.b & 1) !== 0 ? 4 : 0);
+      for (var i = 1; i < cands.length; i++) {
+        var c = cands[i];
+        var sc = Math.abs(c.a) * 2 + Math.abs(c.b) * 3 + ((c.a & 1) !== 0 ? 1000 : 0) + ((c.b & 1) !== 0 ? 4 : 0);
+        if (sc < bestScore) { best = c; bestScore = sc; }
+      }
+      return { op: best.op, a: cleanZero(best.a), b: cleanZero(best.b) };
+    }
+
+    function stepReverseL02(op, a, b) {
+      var ia = cleanZero(Math.trunc(a));
+      var ib = cleanZero(Math.trunc(b));
+      if (op === "P0") return [cleanZero(2 * ib), ia];
+      if (op === "P1") return [cleanZero(ia + 1), ib];
+      if (op === "P2") return [cleanZero(ia - 1), ib];
+      if (op === "P3") return [cleanZero(ia + 1), cleanZero(ib + 1)];
+      if (op === "P4") return [cleanZero(ia - 1), cleanZero(ib - 1)];
+      return [ia, ib];
+    }
+
+    function reduceL02(a, b) {
+      var ca = cleanZero(Math.trunc(Number(a) || 0));
+      var cb = cleanZero(Math.trunc(Number(b) || 0));
+      var crc = 0, dsnap = 0;
+      var tape = [];
+      var states = [[ca, cb]];
+      var coreLatched = false;
+      var core = [ca, cb];
+      var guard = 0;
+      while ((ca !== 0 || cb !== 0) && guard < 96) {
+        if (!coreLatched && (ca & 1) !== 0) { core = [ca, cb]; coreLatched = true; }
+        var st = stepForwardL02(ca, cb);
+        tape.push(st.op);
+        if (st.op === "P0") { if (!coreLatched) crc++; }
+        else { coreLatched = true; dsnap++; }
+        ca = st.a; cb = st.b;
+        states.push([ca, cb]);
+        guard++;
+      }
+      if (!coreLatched) core = [0, 0];
+      var ra = 0, rb = 0;
+      for (var i = tape.length - 1; i >= 0; i--) {
+        var rev = stepReverseL02(tape[i], ra, rb);
+        ra = rev[0]; rb = rev[1];
+      }
+      var ia0 = cleanZero(Math.trunc(Number(a) || 0));
+      var ib0 = cleanZero(Math.trunc(Number(b) || 0));
+      return {
+        a: ia0,
+        b: ib0,
+        crc: crc,
+        dsnap: dsnap,
+        core: core,
+        norm: z2Norm(ia0, ib0),
+        tape: tape,
+        states: states,
+        rewindOk: (ra === ia0 && rb === ib0)
+      };
+    }
+
+    // Silver-Ratio Ceiling Check: num/den <= sqrt(2) - 1 <=> (num + den)^2 <= 2 * den^2
+    function checkSilverPreload(bpsVal) {
+      var num = Math.max(0, Math.trunc(Number(bpsVal) || 0));
+      var den = 10000;
+      var lhs = (num + den) * (num + den);
+      var rhs = 2 * den * den;
+      return {
+        bps: num,
+        ceilingBps: 4142,
+        withinCeiling: lhs <= rhs,
+        boundSeized: lhs > rhs,
+        margin: rhs - lhs
+      };
+    }
+
+    // S20 8-Tick 24-Bit Bounded FIR Damper: DC_t^(8) = sum_{k=0..7} (-2,2)^k * (3,-2) * A_{t-k}
+    function evalFir8TickZ2(ticks8) {
+      var acc = [0, 0];
+      var powNeg22 = [1, 0];
+      var pilot = [3, -2];
+      var taps = [];
+      for (var k = 0; k < 8; k++) {
+        var inp = ticks8[k] || [0, 0];
+        var w = z2Mul(powNeg22, pilot);
+        var term = z2Mul(w, inp);
+        acc = z2Add(acc, term);
+        taps.push({ k: k, input: [inp[0], inp[1]], weight: w, term: term, acc: [acc[0], acc[1]] });
+        powNeg22 = z2Mul(powNeg22, [-2, 2]);
+      }
+      var absA = Math.abs(acc[0]);
+      var absB = Math.abs(acc[1]);
+      var maxAbs = Math.max(absA, absB);
+      return {
+        a: acc[0],
+        b: acc[1],
+        absA: absA,
+        absB: absB,
+        maxAbs: maxAbs,
+        int24Limit: 8388607,
+        int24Pass: maxAbs <= 8388607,
+        taps: taps
+      };
+    }
+
+    // 4D Z[zeta_8] Constant-Energy Flywheel
+    function stepZeta8Rotor(state4, dir, stepsOpt) {
+      var s = [
+        cleanZero(Math.trunc(state4[0] || 0)),
+        cleanZero(Math.trunc(state4[1] || 0)),
+        cleanZero(Math.trunc(state4[2] || 0)),
+        cleanZero(Math.trunc(state4[3] || 0))
+      ];
+      var d = dir < 0 ? -1 : 1;
+      var st = stepsOpt === undefined ? 1 : Math.trunc(stepsOpt);
+      var k = (((d * st) % 8) + 8) % 8;
+      for (var i = 0; i < k; i++) {
+        s = [cleanZero(-s[3]), s[0], s[1], s[2]];
+      }
+      return s;
+    }
+
+    function zeta8EnergyPair(state4) {
+      var c0 = Math.trunc(state4[0] || 0), c1 = Math.trunc(state4[1] || 0);
+      var c2 = Math.trunc(state4[2] || 0), c3 = Math.trunc(state4[3] || 0);
+      return [
+        cleanZero(c0 * c0 + c1 * c1 + c2 * c2 + c3 * c3),
+        cleanZero(c1 * (c0 + c2) + c3 * (c2 - c0))
+      ];
+    }
+
+    // Exact Safe Integer Modular Exponentiation for Lab 5 Proth/Pocklington Beam (m < 94,906,265)
+    function modPowSafe(base, exp, mod) {
+      var m = Math.trunc(mod);
+      if (m <= 1 || m > RULE2_SQ_CEIL) throw new Error("Modulus out of 53-bit square ceiling");
+      var res = 1;
+      var b = ((Math.trunc(base) % m) + m) % m;
+      var e = Math.max(0, Math.trunc(exp));
+      while (e > 0) {
+        if ((e & 1) === 1) res = (res * b) % m;
+        b = (b * b) % m;
+        e = Math.trunc(e / 2);
+      }
+      return res;
+    }
+
+    function evalPocklingtonBeam(kVal, aExp, witnessBase) {
+      var k = Math.max(1, Math.trunc(Number(kVal) || 1));
+      var a = Math.max(1, Math.min(24, Math.trunc(Number(aExp) || 1)));
+      var F = 1 << a;
+      var R = k;
+      var N = R * F + 1;
+      if (N > RULE2_SQ_CEIL) throw new Error("Candidate N exceeds single-word square ceiling");
+      var w = Math.max(2, Math.trunc(Number(witnessBase) || 3));
+      var halfExp = Math.trunc((N - 1) / 2);
+      var halfRes = modPowSafe(w, halfExp, N);
+      var fermatRes = (halfRes * halfRes) % N;
+      var prothMinus1 = (halfRes === N - 1);
+      var fermatPass = (fermatRes === 1);
+      var gcdCheck = 1;
+      // gcd(w^((N-1)/2) - 1, N) check when prothMinus1 holds (for F = 2^a, prothMinus1 => order divisible by 2^a = F!)
+      var x = Math.abs(halfRes - 1), y = N;
+      while (y !== 0) { var t = x % y; x = y; y = t; }
+      gcdCheck = x;
+
+      var leverTipped = F > R; // Equivalent to F^2 > N for all integers F >= 2, R >= 1!
+      var fSqGreaterN = (F * F) > N;
+      var provenPrime = Boolean(leverTipped && fSqGreaterN && prothMinus1 && gcdCheck === 1);
+
+      var status = "UNDER_LEVERAGED";
+      if (leverTipped && provenPrime) status = "PROVEN_PRIME_LOCK";
+      else if (leverTipped && !prothMinus1) status = "COMPOSITE_PAWL_KICKOUT";
+      else if (!leverTipped && prothMinus1) status = "UNDER_LEVERAGED_UNPROVEN";
+      else status = "UNDER_LEVERAGED_COMPOSITE";
+
+      return {
+        k: R,
+        a: a,
+        F: F,
+        R: R,
+        N: N,
+        witness: w,
+        halfResidue: halfRes,
+        fermatPass: fermatPass,
+        prothMinus1: prothMinus1,
+        gcdMinus1: gcdCheck,
+        leverTipped: leverTipped,
+        fSqGreaterN: fSqGreaterN,
+        provenPrime: provenPrime,
+        status: status
+      };
+    }
+
+    // Lab 6: BLS75 0x36 Phi_40(Y) Inter-Tooth Non-Square Caliper (Delta_40(Y) = Y^8 + 2*Y^4 - 3)
+    function evalBls75Phi40(Yval, forceExactSquare) {
+      var Y = Math.max(2, Math.min(8, Math.trunc(Number(Yval) || 2)));
+      var y2 = Y * Y;
+      var M = y2 * y2; // Y^4 <= 4096 << 94,906,265
+      var toothLow = M * M; // Y^8 <= 16,777,216
+      var toothHigh = (M + 1) * (M + 1); // (Y^4 + 1)^2 <= 16,785,409
+      var delta40 = forceExactSquare ? toothHigh : (toothLow + 2 * M - 3);
+      var trappedInValley = (delta40 > toothLow && delta40 < toothHigh);
+      return {
+        Y: Y,
+        M: M,
+        toothLow: toothLow,
+        toothHigh: toothHigh,
+        delta40: delta40,
+        gapLow: delta40 - toothLow,
+        gapHigh: toothHigh - delta40,
+        trappedInValley: trappedInValley,
+        nonSquareProven: trappedInValley
+      };
+    }
+
+    // 48-Bit L02 Radix-5 / Direct-15 / Signed-14 + Chiral16 Self-Healing Codec
+    var L02_DIRECT_OFFSET = 2560000000;
+    var L02_SIGNED_OFFSET = 4026531840;
+
+    function crc16CcittBytes(arr, len) {
+      var crc = 0xFFFF;
+      for (var i = 0; i < len; i++) {
+        crc ^= ((arr[i] & 0xFF) << 8);
+        for (var b = 0; b < 8; b++) {
+          if ((crc & 0x8000) !== 0) crc = ((crc << 1) ^ 0x1021) & 0xFFFF;
+          else crc = (crc << 1) & 0xFFFF;
+        }
+      }
+      return crc & 0xFFFF;
+    }
+
+    function computeL02ChiralTag16(b0, b1, b2, b3) {
+      var crc = crc16CcittBytes([b0, b1, b2, b3], 4);
+      var fermatKey = (65537 ^ (257 << 7)) & 0xFFFF;
+      return (crc ^ fermatKey) & 0xFFFF;
+    }
+
+    function packL02Wire48(a, b) {
+      var ia = cleanZero(Math.trunc(Number(a) || 0));
+      var ib = cleanZero(Math.trunc(Number(b) || 0));
+      var red = reduceL02(ia, ib);
+      var steps = red.tape.length;
+      var u32 = 0;
+      var mode = "radix5";
+      if (steps <= 13) {
+        var acc = 1;
+        for (var i = 0; i < steps; i++) {
+          acc = acc * 5 + (red.tape[i].charCodeAt(1) - 48);
+        }
+        u32 = acc >>> 0;
+      } else if (ia < 0 || ib < 0) {
+        mode = "signed14";
+        var sa = Math.max(-8192, Math.min(8191, ia));
+        var sb = Math.max(-8192, Math.min(8191, ib));
+        u32 = (L02_SIGNED_OFFSET + (sa + 8192) * 16384 + (sb + 8192)) >>> 0;
+      } else {
+        mode = "direct15";
+        var ca = Math.max(0, Math.min(44754, ia));
+        var cb = Math.max(0, Math.min(32767, ib));
+        u32 = (L02_DIRECT_OFFSET + ca * 32768 + cb) >>> 0;
+      }
+      var b0 = (u32 >>> 24) & 0xFF, b1 = (u32 >>> 16) & 0xFF, b2 = (u32 >>> 8) & 0xFF, b3 = u32 & 0xFF;
+      var tag16 = computeL02ChiralTag16(b0, b1, b2, b3);
+      return {
+        bytes: [(tag16 >>> 8) & 0xFF, tag16 & 0xFF, b0, b1, b2, b3],
+        u32: u32,
+        tag16: tag16,
+        mode: mode,
+        steps: steps
+      };
+    }
+
+    function unpackL02Wire48(bytes6) {
+      if (!bytes6 || bytes6.length < 6) return null;
+      var tag = ((bytes6[0] & 0xFF) << 8) | (bytes6[1] & 0xFF);
+      var b0 = bytes6[2] & 0xFF, b1 = bytes6[3] & 0xFF, b2 = bytes6[4] & 0xFF, b3 = bytes6[5] & 0xFF;
+      if (computeL02ChiralTag16(b0, b1, b2, b3) !== tag) return null;
+      var u32 = ((b0 * 16777216) + (b1 << 16) + (b2 << 8) + b3) >>> 0;
+      if (u32 === 0) return null;
+      if (u32 < L02_DIRECT_OFFSET) {
+        var cur = u32, ra = 0, rb = 0, guard = 0;
+        while (cur > 1 && guard < 32) {
+          var opIdx = cur % 5;
+          cur = Math.trunc(cur / 5);
+          var st = stepReverseL02("P" + opIdx, ra, rb);
+          ra = st[0]; rb = st[1];
+          guard++;
+        }
+        if (cur !== 1) return null;
+        return { a: cleanZero(ra), b: cleanZero(rb), u32: u32, mode: "radix5" };
+      }
+      if (u32 < L02_SIGNED_OFFSET) {
+        var rem = u32 - L02_DIRECT_OFFSET;
+        return { a: Math.trunc(rem / 32768), b: rem % 32768, u32: u32, mode: "direct15" };
+      }
+      var sRem = u32 - L02_SIGNED_OFFSET;
+      return { a: cleanZero(Math.trunc(sRem / 16384) - 8192), b: cleanZero((sRem % 16384) - 8192), u32: u32, mode: "signed14" };
+    }
+
+    function healL02Wire48(corrupted6) {
+      if (!corrupted6 || corrupted6.length < 6) return null;
+      var direct = unpackL02Wire48(corrupted6);
+      if (direct !== null) return { healed: corrupted6.slice(), repairedBit: -1, decoded: direct };
+      var cand = corrupted6.slice();
+      for (var bit = 0; bit < 48; bit++) {
+        var bi = bit >>> 3, mask = 1 << (bit & 7);
+        cand[bi] ^= mask;
+        var dec = unpackL02Wire48(cand);
+        if (dec !== null) return { healed: cand, repairedBit: bit, decoded: dec };
+        cand[bi] ^= mask;
+      }
+      return null;
+    }
+
+    function bytes6ToHex12(b) {
+      var s = "0x";
+      for (var i = 0; i < 6; i++) {
+        var h = (b[i] & 0xFF).toString(16);
+        s += h.length < 2 ? ("0" + h) : h;
+      }
+      return s;
+    }
+
+    // Unified Headless Lab State Evaluator (Labs 1..6)
+    function evalLabState(labId, params) {
+      var id = Math.max(1, Math.min(6, Math.trunc(Number(labId) || 1)));
+      var p = params || {};
+      if (id === 1) {
+        var basePair = p.pair || [15, 8];
+        var mode1 = p.action || "undercut";
+        if (mode1 === "wall") {
+          return { labId: 1, reflectionBps: 10000, jammed: true, pair: basePair, norm: z2Norm(basePair[0], basePair[1]) };
+        }
+        var wedged = z2Mul(basePair, [0, 1]);
+        var torqued = z2Mul(wedged, [2, 0]);
+        var meshed = z2Mul(torqued, [1, 1]);
+        return { labId: 1, reflectionBps: 0, jammed: false, wedged: wedged, torqued: torqued, meshed: meshed, norm: z2Norm(meshed[0], meshed[1]) };
+      }
+      if (id === 2) {
+        var hops = Math.max(0, Math.min(4, Math.trunc(Number(p.hops) || 0)));
+        var cur = [3, 2];
+        for (var h = 0; h < hops; h++) cur = z2Mul(cur, [0, 1]);
+        return {
+          labId: 2,
+          hops: hops,
+          deg: hops * 45,
+          pair: cur,
+          norm: z2Norm(cur[0], cur[1]),
+          breakerTripped: hops === 3,
+          counterflowCrash: hops >= 4
+        };
+      }
+      if (id === 3) {
+        var preload = checkSilverPreload(p.preloadBps !== undefined ? p.preloadBps : 3757);
+        var altTicks = [[20,0],[-20,0],[20,0],[-20,0],[20,0],[-20,0],[20,0],[-20,0]];
+        var fir = evalFir8TickZ2(p.ticks || altTicks);
+        return { labId: 3, unityBpsSum: 5858 + 2426 + 1716, preload: preload, fir: fir };
+      }
+      if (id === 4) {
+        var z8 = stepZeta8Rotor(p.z8 || [15, 8, 3, -2], 1, p.tick || 0);
+        var red = reduceL02(p.a !== undefined ? p.a : 172, p.b !== undefined ? p.b : 120);
+        return { labId: 4, z8State: z8, z8Energy: zeta8EnergyPair(z8), l02: red };
+      }
+      if (id === 5) {
+        return evalPocklingtonBeam(p.k !== undefined ? p.k : 3, p.a !== undefined ? p.a : 5, p.w !== undefined ? p.w : 5);
+      }
+      var bls = evalBls75Phi40(p.Y !== undefined ? p.Y : 2, Boolean(p.forceSquare));
+      var pkt = packL02Wire48(172, 120);
+      var fBit = p.faultBit !== undefined ? Math.max(0, Math.min(47, Math.trunc(p.faultBit))) : 19;
+      var bad = pkt.bytes.slice();
+      bad[fBit >>> 3] ^= (1 << (fBit & 7));
+      var healed = healL02Wire48(bad);
+      return { labId: 6, bls75: bls, wireHex: bytes6ToHex12(pkt.bytes), faultBit: fBit, healedOk: Boolean(healed && healed.repairedBit === fBit) };
+    }
+
+    function runSelfCheck() {
+      // 1. Primitives count: 5 Foundation + 5 Boundary + 5 Verbs == 15
+      var primOk = PRIMITIVES.length === 15;
+
+      // 2. Lab 1 & Lab 2 Z[sqrt(2)] hops: (3,2) -> (4,3) -> (6,4) -> (8,6) [N = -8]
+      var l2 = evalLabState(2, { hops: 3 });
+      var hop3Ok = (l2.pair[0] === 8 && l2.pair[1] === 6 && l2.norm === -8 && l2.breakerTripped === true);
+
+      // 3. Lab 3 Unity sum + Silver ceiling + S20 worst-case int24 bound (4497540, 3180240) <= 8388607
+      var l3Ok = (
+        (2 + (-4) + 3 === 1) && (-1 + 3 + (-2) === 0) &&
+        checkSilverPreload(4142).withinCeiling === true &&
+        checkSilverPreload(4143).boundSeized === true
+      );
+      var fir = evalFir8TickZ2([[20,0],[-20,0],[20,0],[-20,0],[20,0],[-20,0],[20,0],[-20,0]]);
+      var firOk = (fir.absA === 4497540 && fir.absB === 3180240 && fir.int24Pass === true);
+
+      // 4. Lab 4 Z[zeta_8] 8-tick closure & L02 bijective rewind
+      var zSeed = [15, 8, 3, -2];
+      var zE0 = zeta8EnergyPair(zSeed);
+      var zAfter8 = stepZeta8Rotor(zSeed, 1, 8);
+      var z8Ok = (zAfter8[0] === 15 && zAfter8[1] === 8 && zAfter8[2] === 3 && zAfter8[3] === -2 && zeta8EnergyPair(zAfter8)[0] === zE0[0]);
+      var redOk = reduceL02(172, 120).rewindOk && reduceL02(22, 3).rewindOk && reduceL02(15, 8).rewindOk;
+
+      // 5. Lab 5 Pocklington F > R true prime lock vs under-leveraged vs composite kickout
+      var p97 = evalPocklingtonBeam(3, 5, 5);   // N = 97, F = 32 > R = 3, prime
+      var p641 = evalPocklingtonBeam(5, 7, 3);  // N = 641, F = 128 > R = 5, prime
+      var p61 = evalPocklingtonBeam(15, 2, 2);  // N = 61, F = 4 < R = 15, under-leveraged
+      var p49 = evalPocklingtonBeam(3, 4, 5);   // N = 49 = 7*7, F = 16 > R = 3, composite kickout
+      var pockOk = (p97.provenPrime === true && p641.provenPrime === true && p61.provenPrime === false && p61.leverTipped === false && p49.provenPrime === false && p49.leverTipped === true);
+
+      // 6. Lab 6 BLS75 Phi_40(Y) inter-tooth valley (Y^4)^2 < Delta_40(Y) < (Y^4+1)^2 for Y = 2..8 + 48/48 Chiral16 repair
+      var blsOk = true;
+      for (var Y = 2; Y <= 8; Y++) {
+        var b = evalBls75Phi40(Y, false);
+        if (!b.trappedInValley || !(b.toothLow < b.delta40 && b.delta40 < b.toothHigh)) blsOk = false;
+      }
+      var pkt = packL02Wire48(172, 120);
+      var eccCnt = 0;
+      for (var bit = 0; bit < 48; bit++) {
+        var bad = pkt.bytes.slice();
+        bad[bit >>> 3] ^= (1 << (bit & 7));
+        var h = healL02Wire48(bad);
+        if (h && h.repairedBit === bit && h.decoded.a === 172 && h.decoded.b === 120) eccCnt++;
+      }
+      var eccOk = (eccCnt === 48);
+
+      return {
+        pass: Boolean(primOk && hop3Ok && l3Ok && firOk && z8Ok && redOk && pockOk && blsOk && eccOk),
+        primitives: PRIMITIVES.length,
+        hop3Ok: hop3Ok,
+        silverAndUnityOk: l3Ok,
+        s20Int24Ok: firOk,
+        zeta8AndRewindOk: Boolean(z8Ok && redOk),
+        pocklingtonOk: pockOk,
+        bls75Phi40Ok: blsOk,
+        wire48EccCount: eccCnt
+      };
+    }
+
+    return {
+      RULE2_SQ_CEIL: RULE2_SQ_CEIL,
+      HELIX_SIN_Q64: HELIX_SIN_Q64,
+      PRIMITIVES: PRIMITIVES,
+      hSin256: hSin256,
+      hCos256: hCos256,
+      z2Add: z2Add,
+      z2Mul: z2Mul,
+      z2Norm: z2Norm,
+      reduceL02: reduceL02,
+      stepReverseL02: stepReverseL02,
+      checkSilverPreload: checkSilverPreload,
+      evalFir8TickZ2: evalFir8TickZ2,
+      stepZeta8Rotor: stepZeta8Rotor,
+      zeta8EnergyPair: zeta8EnergyPair,
+      evalPocklingtonBeam: evalPocklingtonBeam,
+      evalBls75Phi40: evalBls75Phi40,
+      packL02Wire48: packL02Wire48,
+      unpackL02Wire48: unpackL02Wire48,
+      healL02Wire48: healL02Wire48,
+      bytes6ToHex12: bytes6ToHex12,
+      evalLabState: evalLabState,
+      runSelfCheck: runSelfCheck
+    };
+  }
+
+  var CORE = createKinematicTrainerCore();
+  var BOOT = CORE.runSelfCheck();
+
+  var LAB_META = [
+    { id: 1, key: "1", category: "Core Mechanics",  kinTitle: "Wall vs. 45 deg Undercut",          techTitle: "Impedance Wall vs P0_inv *(0,1)", prims: ["interface", "wedge", "torque", "mesh"] },
+    { id: 2, key: "2", category: "Core Mechanics",  kinTitle: "The Tick-3 Safety Breaker",         techTitle: "PhaseWatchdog135 & Becklin Sink", prims: ["incline", "spectrum", "breaker", "becklin", "base"] },
+    { id: 3, key: "3", category: "Core Mechanics",  kinTitle: "Bearing Preload & 8-Piston Damper", techTitle: "(-1,1) Ceiling & S20 int24 FIR",  prims: ["lever", "damper", "gradient", "breaker"] },
+    { id: 4, key: "4", category: "Core Mechanics",  kinTitle: "Flywheel & Bijective Ratchet",      techTitle: "Z[zeta_8] Rotor & L02 Rewind",    prims: ["loop", "lattice", "diverge", "base"] },
+    { id: 5, key: "5", category: "Number Theory A", kinTitle: "Dual-Vernier Sieve & Fulcrum Beam", techTitle: "Wheel Sieve & Pocklington F>R",   prims: ["lattice", "interface", "lever", "mesh"] },
+    { id: 6, key: "6", category: "Number Theory B", kinTitle: "Inter-Tooth Caliper & 48-Tooth ECC",techTitle: "BLS75 Phi_40 & Chiral16 Wire48",  prims: ["wedge", "lattice", "breaker", "mesh"] }
+  ];
+
+  var SCORECARD_KEY = "dqf_kinematic_scorecard_v1";
+  var scorecardState = {};
+  for (var li = 1; li <= 6; li++) {
+    scorecardState[li] = { rating: "", notes: "", lensUsed: "dual" };
+  }
+
+  function csvEscape(val) {
+    var s = String(val === undefined || val === null ? "" : val);
+    if (s.indexOf(",") !== -1 || s.indexOf('"') !== -1 || s.indexOf("\n") !== -1) {
+      return '"' + s.replace(/"/g, '""') + '"';
+    }
+    return s;
+  }
+
+  function exportScorecardCsv(optLens) {
+    var lines = ["lab_id,lab_title,category,lens_used,rating,notes"];
+    for (var i = 0; i < LAB_META.length; i++) {
+      var m = LAB_META[i];
+      var sc = scorecardState[m.id] || { rating: "", notes: "", lensUsed: optLens || "dual" };
+      lines.push([
+        m.id,
+        csvEscape(m.kinTitle),
+        csvEscape(m.category),
+        csvEscape(sc.lensUsed || optLens || "dual"),
+        csvEscape(sc.rating || "ungraded"),
+        csvEscape(sc.notes || "")
+      ].join(","));
+    }
+    return lines.join("\n") + "\n";
+  }
+
+  var DQF_TRAINER_API = {
+    runSelfCheck: CORE.runSelfCheck,
+    getPrimitives: function () { return CORE.PRIMITIVES.slice(); },
+    evalLabState: CORE.evalLabState,
+    exportScorecardCsv: exportScorecardCsv,
+    evalPocklingtonBeam: CORE.evalPocklingtonBeam,
+    evalBls75Phi40: CORE.evalBls75Phi40,
+    packL02Wire48: CORE.packL02Wire48,
+    unpackL02Wire48: CORE.unpackL02Wire48,
+    healL02Wire48: CORE.healL02Wire48
+  };
+  globalThis.DQF_TRAINER_API = DQF_TRAINER_API;
+
+  if (typeof window === "undefined" || typeof document === "undefined") {
+    return;
+  }
+
+  // ==========================================================================
+  // 2. INTERACTIVE 6-LAB SVG RIG ENGINE, 3-WAY DISPLAY LENS & SCORECARD UI
+  // ==========================================================================
+  var THEME_STORAGE_KEY = "dqf_workbench_theme_v1";
+  var obsidianTheme = false;
+  var lensMode = "dual"; // "kinematic" | "dual" | "tech"
+  var activeLab = 1;
+  var highlightedPrimId = "";
+  var pulseFrames = 0;
+
+  // Per-Lab Live Kinematic State
+  var st1 = { stage: "idle", ramX: 78, carrierY: 196, pair: [15, 8], recoilFrames: 0, snapFrames: 0 };
+  var st2 = { hops: 0, pair: [3, 2], crashFrames: 0, ventFrames: 0 };
+  var st3 = { preloadBps: 3757, shaftAngle: 0, waveFrame: 0, impulseActive: false, firRes: CORE.evalFir8TickZ2([[20,0],[-20,0],[20,0],[-20,0],[20,0],[-20,0],[20,0],[-20,0]]) };
+  var st4 = { z8Seed: [15, 8, 3, -2], z8Tick: 0, spinning: true, presetPair: [172, 120], l02Obj: CORE.reduceL02(172, 120), stepIdx: 0, rewinding: false, snapFrames: 0 };
+  var st5 = { vernierStep: 0, presetIdx: 0, presets: [
+    { label: "97 = 3*2^5 + 1 (Prime Lock)", k: 3, a: 5, w: 5 },
+    { label: "641 = 5*2^7 + 1 (Prime Lock)", k: 5, a: 7, w: 3 },
+    { label: "61 = 15*2^2 + 1 (F<R Under-Leveraged)", k: 15, a: 2, w: 2 },
+    { label: "49 = 3*2^4 + 1 (7*7 Pawl Kickout)", k: 3, a: 4, w: 5 }
+  ], beamAnim: 0 };
+  var st6 = { Y: 2, forceSquare: false, caliperDrop: 100, pkt: CORE.packL02Wire48(172, 120), faultBit: 19, isFaulted: true, healFrames: 0 };
+
+  var PRIM_MAP = {};
+  for (var pi = 0; pi < CORE.PRIMITIVES.length; pi++) {
+    PRIM_MAP[CORE.PRIMITIVES[pi].id] = CORE.PRIMITIVES[pi];
+  }
+
+  function applyTheme(isObsidian, persist) {
+    obsidianTheme = Boolean(isObsidian);
+    document.body.classList.toggle("theme-obsidian", obsidianTheme);
+    var btn = document.getElementById("btn-theme-toggle");
+    if (btn) {
+      btn.innerHTML = "Theme: " + (obsidianTheme ? "Obsidian" : "Paper") + ' <span class="kbd mono">Alt+M</span>';
+      btn.classList.toggle("btn-indigo", obsidianTheme);
+    }
+    if (persist) {
+      try { localStorage.setItem(THEME_STORAGE_KEY, obsidianTheme ? "obsidian" : "paper"); } catch (_e) {}
+    }
+  }
+
+  function loadSavedScorecard() {
+    try {
+      var raw = localStorage.getItem(SCORECARD_KEY);
+      if (raw) {
+        var obj = JSON.parse(raw);
+        for (var k = 1; k <= 6; k++) {
+          if (obj[k]) scorecardState[k] = obj[k];
+        }
+      }
+    } catch (_e) {}
+  }
+
+  function saveScorecard() {
+    try { localStorage.setItem(SCORECARD_KEY, JSON.stringify(scorecardState)); } catch (_e) {}
+  }
+
+  // Format primitive label according to active 3-Way Display Lens (Rule 2 compliant: no [A-Za-z] inside [ <tok> ]!)
+  function fmtPrimChipHtml(prim) {
+    if (lensMode === "kinematic") {
+      return "<span>" + prim.kinName + "</span>";
+    }
+    if (lensMode === "tech") {
+      return '<code class="mono zlq-tok">[ ' + prim.tok + ' ]</code><span class="mono">' + prim.techName + "</span>";
+    }
+    return '<code class="mono zlq-tok">[ ' + prim.tok + " ]</code><span>" + prim.kinName + "</span>";
+  }
+
+  function fmtPrimSvgTag(id) {
+    var p = PRIM_MAP[id];
+    if (!p) return "";
+    if (lensMode === "kinematic") return p.kinName;
+    if (lensMode === "tech") return "[" + p.tok + "] " + p.techName;
+    return "[" + p.tok + "] " + p.kinName;
+  }
+
+  function lensText(kinStr, dualStr, techStr) {
+    if (lensMode === "kinematic") return kinStr;
+    if (lensMode === "tech") return techStr;
+    return dualStr;
+  }
+
+  function syncLensButton() {
+    var btn = document.getElementById("btn-lens-cycle");
+    var lbl = lensMode === "kinematic" ? "Pure Kinematic" : (lensMode === "dual" ? "Rosetta Dual" : "Raw Register / RTL");
+    btn.innerHTML = "Lens: " + lbl + ' <span class="kbd mono">Alt+K</span>';
+  }
+
+  function cycleLensMode() {
+    lensMode = lensMode === "dual" ? "kinematic" : (lensMode === "kinematic" ? "tech" : "dual");
+    if (scorecardState[activeLab]) {
+      scorecardState[activeLab].lensUsed = lensMode;
+      saveScorecard();
+    }
+    syncLensButton();
+    renderPalette();
+    renderLabTabs();
+    renderActiveLabFull();
+  }
+
+  function renderPalette() {
+    var curMeta = LAB_META[activeLab - 1];
+    var activeSet = {};
+    for (var a = 0; a < curMeta.prims.length; a++) activeSet[curMeta.prims[a]] = 1;
+
+    var gA = [], gB = [], gV = [];
+    for (var i = 0; i < CORE.PRIMITIVES.length; i++) {
+      var pr = CORE.PRIMITIVES[i];
+      var cls = "prim-chip" + (activeSet[pr.id] ? " in-active-lab" : "") + (highlightedPrimId === pr.id ? " prim-selected" : "");
+      var html = '<button type="button" class="' + cls + '" data-prim-id="' + pr.id + '" title="' + pr.role + '">' + fmtPrimChipHtml(pr) + "</button>";
+      if (pr.group === "noun_a") gA.push(html);
+      else if (pr.group === "noun_b") gB.push(html);
+      else gV.push(html);
+    }
+    document.getElementById("mount-nouns-a").innerHTML = gA.join("");
+    document.getElementById("mount-nouns-b").innerHTML = gB.join("");
+    document.getElementById("mount-verbs").innerHTML = gV.join("");
+
+    var chips = document.querySelectorAll("[data-prim-id]");
+    for (var c = 0; c < chips.length; c++) {
+      (function (btn) {
+        btn.addEventListener("click", function () {
+          var pid = btn.getAttribute("data-prim-id");
+          highlightedPrimId = highlightedPrimId === pid ? "" : pid;
+          pulseFrames = highlightedPrimId ? 26 : 0;
+          var callout = document.getElementById("prim-active-callout");
+          if (highlightedPrimId && PRIM_MAP[highlightedPrimId]) {
+            var pObj = PRIM_MAP[highlightedPrimId];
+            callout.textContent = fmtPrimSvgTag(highlightedPrimId) + " — " + pObj.role;
+            callout.className = "badge badge-amber mono";
+          } else {
+            callout.textContent = "15 Primitives Ready";
+            callout.className = "badge badge-indigo mono";
+          }
+          renderPalette();
+          renderRigSvg();
+        });
+      })(chips[c]);
+    }
+  }
+
+  function renderLabTabs() {
+    var html = [];
+    for (var i = 0; i < LAB_META.length; i++) {
+      var m = LAB_META[i];
+      var sc = scorecardState[m.id];
+      var rMark = sc && sc.rating === "clicks" ? " ✓" : (sc && sc.rating === "tweak" ? " ~" : (sc && sc.rating === "forced" ? " ✗" : ""));
+      var titleUse = lensMode === "tech" ? m.techTitle : m.kinTitle;
+      html.push(
+        '<button type="button" class="lab-tab-btn' + (m.id === activeLab ? " active" : "") + '" data-lab-tab="' + m.id + '">' +
+        '<div style="display:flex;justify-content:space-between;width:100%;font-size:10px;" class="mono muted">' +
+        "<span>LAB " + m.id + " [" + m.key + "]</span><span>" + m.category + rMark + "</span></div>" +
+        '<div style="font-size:12px;font-weight:700;">' + titleUse + "</div>" +
+        "</button>"
+      );
+    }
+    var mount = document.getElementById("lab-tabs-mount");
+    mount.innerHTML = html.join("");
+    var btns = mount.querySelectorAll("[data-lab-tab]");
+    for (var b = 0; b < btns.length; b++) {
+      (function (btn) {
+        btn.addEventListener("click", function () {
+          activeLab = parseInt(btn.getAttribute("data-lab-tab"), 10) || 1;
+          renderPalette();
+          renderLabTabs();
+          renderActiveLabFull();
+        });
+      })(btns[b]);
+    }
+  }
+
+  function renderScorecardUi() {
+    var sc = scorecardState[activeLab] || { rating: "", notes: "" };
+    document.getElementById("lbl-scorecard-lab").textContent = "Lab " + activeLab;
+    var inp = document.getElementById("inp-lab-note");
+    if (document.activeElement !== inp) inp.value = sc.notes || "";
+
+    var rBtns = document.querySelectorAll("[data-rate-val]");
+    for (var i = 0; i < rBtns.length; i++) {
+      var v = rBtns[i].getAttribute("data-rate-val");
+      rBtns[i].classList.remove("btn-primary", "btn-amber", "btn-crimson");
+      if (sc.rating === v) {
+        rBtns[i].classList.add(v === "clicks" ? "btn-primary" : (v === "tweak" ? "btn-amber" : "btn-crimson"));
+      }
+    }
+    var graded = 0;
+    for (var k = 1; k <= 6; k++) {
+      if (scorecardState[k] && scorecardState[k].rating) graded++;
+    }
+    var prog = document.getElementById("lbl-graded-progress");
+    prog.textContent = graded + "/6 Graded";
+    prog.className = "badge mono " + (graded === 6 ? "badge-sage" : "badge-indigo");
+  }
+
+  // Helper: Draw highlight callout halo around a coordinate if primId is selected in soundboard
+  function primHaloSvg(primId, cx, cy, r) {
+    if (highlightedPrimId !== primId) return "";
+    var rad = r + (pulseFrames % 8);
+    return '<circle cx="' + cx + '" cy="' + cy + '" r="' + rad + '" fill="none" stroke="var(--amber)" stroke-width="3" stroke-dasharray="5 3" />';
+  }
+
+  // ==========================================================================
+  // SVG RIG RENDERERS FOR LABS 1..6 (viewBox="0 0 620 320", ZERO FLOATS)
+  // ==========================================================================
+  function drawGridFloor(parts) {
+    for (var x = 40; x <= 580; x += 60) {
+      parts.push('<line x1="' + x + '" y1="24" x2="' + x + '" y2="296" stroke="var(--svg-grid)" stroke-width="1" />');
+    }
+    for (var y = 44; y <= 284; y += 60) {
+      parts.push('<line x1="24" y1="' + y + '" x2="596" y2="' + y + '" stroke="var(--svg-grid)" stroke-width="1" />');
+    }
+  }
+
+  function renderSvgLab1(parts) {
+    // Upper Open Work Lane (y=96) + Lower Blocked Lane (y=196) + 0-deg Interface Wall at x=330
+    parts.push('<rect x="44" y="72" width="532" height="48" rx="6" fill="var(--sage)" fill-opacity="12%" stroke="var(--sage)" stroke-width="1" stroke-dasharray="4 3" />');
+    parts.push('<text x="56" y="90" font-family="monospace" font-size="11" fill="var(--sage)" font-weight="700">' + lensText("Upper Open Work Channel (0 bps reflection)", "Upper Work Channel · = Mesh Target", "Quadrature Bypass Lane -> *(1,1)") + "</text>");
+
+    // 0-deg Interface Wall blocking lower lane (x=330, y=148..252)
+    parts.push('<rect x="330" y="148" width="24" height="96" rx="3" fill="var(--crimson)" fill-opacity="25%" stroke="var(--crimson)" stroke-width="3" />');
+    parts.push('<text x="342" y="140" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="var(--crimson)">' + fmtPrimSvgTag("interface") + "</text>");
+    parts.push(primHaloSvg("interface", 342, 196, 46));
+
+    // 45-deg Undercut Wedge Ramp below wall lip when stage != idle && stage != wall_recoil
+    var showWedge = (st1.stage === "wedged" || st1.stage === "torqued" || st1.stage === "meshed");
+    var wedgeOpacity = showWedge ? "95%" : "30%";
+    parts.push('<polygon points="240,244 354,244 354,148" fill="var(--indigo)" fill-opacity="18%" stroke="var(--indigo)" stroke-width="2" stroke-opacity="' + wedgeOpacity + '" />');
+    parts.push('<text x="295" y="262" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="var(--indigo)">' + fmtPrimSvgTag("wedge") + "</text>");
+    parts.push(primHaloSvg("wedge", 305, 215, 44));
+
+    // Output Mesh Gear Teeth at x=505, y=96
+    parts.push('<circle cx="512" cy="96" r="26" fill="var(--sage)" fill-opacity="18%" stroke="var(--sage)" stroke-width="3" stroke-dasharray="6 4" />');
+    parts.push('<text x="512" y="138" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="var(--sage)">' + fmtPrimSvgTag("mesh") + "</text>");
+    parts.push(primHaloSvg("mesh", 512, 96, 34));
+
+    // Torque Pivot Elbow at (354, 96)
+    parts.push('<circle cx="354" cy="96" r="10" fill="var(--amber)" fill-opacity="24%" stroke="var(--amber)" stroke-width="2" />');
+    parts.push('<text x="354" y="62" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="var(--amber)">' + fmtPrimSvgTag("torque") + "</text>");
+    parts.push(primHaloSvg("torque", 354, 96, 22));
+
+    // Carrier Puck Position
+    var cx = st1.ramX;
+    var cy = st1.carrierY;
+    var puckColor = st1.stage === "wall_recoil" ? "var(--crimson)" : (st1.stage === "meshed" ? "var(--sage)" : "var(--indigo)");
+    parts.push('<rect x="' + (cx - 34) + '" y="' + (cy - 18) + '" width="68" height="36" rx="7" fill="' + puckColor + '" stroke="var(--panel)" stroke-width="2" />');
+    var puckLbl = lensMode === "kinematic"
+      ? (st1.stage === "meshed" ? "LOCKED" : "CARRIER")
+      : ("(" + st1.pair[0] + "," + st1.pair[1] + ")");
+    parts.push('<text x="' + cx + '" y="' + (cy + 4) + '" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#ffffff">' + puckLbl + "</text>");
+
+    if (st1.recoilFrames > 0) {
+      parts.push('<circle cx="326" cy="196" r="' + (16 + st1.recoilFrames) + '" fill="none" stroke="var(--crimson)" stroke-width="3" stroke-dasharray="4 2" />');
+      parts.push('<rect x="195" y="152" width="126" height="20" rx="5" fill="var(--crimson)" />');
+      parts.push('<text x="258" y="166" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#ffffff">CLANK! 10000 bps</text>');
+    }
+    if (st1.snapFrames > 0) {
+      parts.push('<circle cx="512" cy="96" r="' + (26 + st1.snapFrames) + '" fill="none" stroke="var(--sage)" stroke-width="2" />');
+      parts.push('<rect x="444" y="36" width="136" height="20" rx="5" fill="var(--sage)" />');
+      parts.push('<text x="512" y="50" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#ffffff">SNAP! 0 bps MESH</text>');
+    }
+  }
+
+  function renderSvgLab2(parts) {
+    //Rotor Center at (230, 175), radius 96; Becklin vertical exhaust shaft at x=475 -> Base floor y=282
+    var cx = 225, cy = 178, rad = 94;
+    parts.push('<line x1="40" y1="282" x2="580" y2="282" stroke="var(--sage)" stroke-width="3" />');
+    parts.push('<text x="530" y="274" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="var(--sage)">' + fmtPrimSvgTag("base") + "</text>");
+    parts.push(primHaloSvg("base", 475, 282, 28));
+
+    // Becklin Exhaust Shaft (x=463..487, y=95..282)
+    parts.push('<rect x="460" y="96" width="30" height="186" fill="var(--indigo)" fill-opacity="14%" stroke="var(--indigo)" stroke-width="2" stroke-dasharray="4 2" />');
+    parts.push('<text x="475" y="86" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="var(--indigo)">' + fmtPrimSvgTag("becklin") + "</text>");
+    parts.push(primHaloSvg("becklin", 475, 185, 38));
+
+    // Stepped Incline Arc (*0=0 deg, *1=45 deg, *2=90 deg, *3=135 deg, *4=180 deg)
+    parts.push('<circle cx="' + cx + '" cy="' + cy + '" r="' + rad + '" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 3" />');
+    parts.push('<text x="' + cx + '" y="62" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="var(--indigo)">' + fmtPrimSvgTag("incline") + "</text>");
+    parts.push(primHaloSvg("incline", cx, cy - rad, 26));
+    parts.push(primHaloSvg("spectrum", cx + 60, cy - 60, 26));
+
+    var hopAngles = [0, 32, 64, 96, 128]; // 256-step angles for 0, 45, 90, 135, 180 deg (counterclockwise up)
+    var hopLabels = ["0 deg", "45 deg", "90 deg", "135 deg (!)", "180 deg (CRASH)"];
+    for (var h = 0; h <= 4; h++) {
+      var ang = hopAngles[h];
+      var px = cx + Math.trunc((rad * CORE.hCos256(ang)) / 1024);
+      var py = cy - Math.trunc((rad * CORE.hSin256(ang)) / 1024);
+      var dotCol = h === 4 ? "var(--crimson)" : (h === 3 ? "var(--amber)" : "var(--sage)");
+      parts.push('<circle cx="' + px + '" cy="' + py + '" r="' + (st2.hops === h ? 8 : 5) + '" fill="' + dotCol + '" />');
+      var lx = cx + Math.trunc(((rad + 26) * CORE.hCos256(ang)) / 1024);
+      var ly = cy - Math.trunc(((rad + 22) * CORE.hSin256(ang)) / 1024);
+      parts.push('<text x="' + lx + '" y="' + (ly + 4) + '" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="' + dotCol + '">' + hopLabels[h] + "</text>");
+    }
+
+    // Active Rotor Arm
+    var curAng = hopAngles[st2.hops];
+    var ax = cx + Math.trunc((rad * CORE.hCos256(curAng)) / 1024);
+    var ay = cy - Math.trunc((rad * CORE.hSin256(curAng)) / 1024);
+    var armCol = st2.hops >= 4 ? "var(--crimson)" : (st2.hops === 3 ? "var(--amber)" : "var(--indigo)");
+    parts.push('<line x1="' + cx + '" y1="' + cy + '" x2="' + ax + '" y2="' + ay + '" stroke="' + armCol + '" stroke-width="5" stroke-linecap="round" />');
+    parts.push('<circle cx="' + cx + '" cy="' + cy + '" r="10" fill="' + armCol + '" />');
+
+    // Breaker Latch at 135 deg -> Becklin Pipe
+    var bkx = cx + Math.trunc((rad * CORE.hCos256(96)) / 1024);
+    var bky = cy - Math.trunc((rad * CORE.hSin256(96)) / 1024);
+    parts.push(primHaloSvg("breaker", bkx, bky, 30));
+    if (st2.hops === 3) {
+      parts.push('<line x1="' + bkx + '" y1="' + bky + '" x2="460" y2="112" stroke="var(--amber)" stroke-width="3" stroke-dasharray="6 3" />');
+      parts.push('<rect x="292" y="88" width="152" height="22" rx="5" fill="var(--amber)" />');
+      parts.push('<text x="368" y="103" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#ffffff">TRIP! 135&deg; BREAKER</text>');
+      var dropY = 115 + ((24 - st2.ventFrames) * 6);
+      if (dropY > 274) dropY = 274;
+      parts.push('<circle cx="475" cy="' + dropY + '" r="7" fill="var(--sage)" />');
+    } else if (st2.hops >= 4) {
+      parts.push('<circle cx="' + ax + '" cy="' + ay + '" r="' + (20 + (st2.crashFrames % 14)) + '" fill="var(--crimson)" fill-opacity="28%" stroke="var(--crimson)" stroke-width="3" />');
+      parts.push('<rect x="34" y="122" width="174" height="22" rx="5" fill="var(--crimson)" />');
+      parts.push('<text x="121" y="137" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#ffffff">POP! 180&deg; COUNTERFLOW</text>');
+    }
+  }
+
+  function renderSvgLab3(parts) {
+    var pr = CORE.checkSilverPreload(st3.preloadBps);
+    var seized = pr.boundSeized;
+
+    // Left Rig: Bearing Shaft + Top/Bottom Preload Jaws (x=155, y=135)
+    var jawGap = seized ? 0 : Math.max(4, Math.trunc((4142 - st3.preloadBps) / 110));
+    var jawCol = seized ? "var(--crimson)" : "var(--sage)";
+    parts.push('<rect x="85" y="' + (68 - jawGap) + '" width="140" height="24" rx="5" fill="' + jawCol + '" fill-opacity="25%" stroke="' + jawCol + '" stroke-width="2" />');
+    parts.push('<rect x="85" y="' + (158 + jawGap) + '" width="140" height="24" rx="5" fill="' + jawCol + '" fill-opacity="25%" stroke="' + jawCol + '" stroke-width="2" />');
+    parts.push('<circle cx="155" cy="125" r="32" fill="var(--indigo)" fill-opacity="18%" stroke="' + jawCol + '" stroke-width="3" />');
+    for (var sp = 0; sp < 4; sp++) {
+      var sAng = (st3.shaftAngle + sp * 64) & 255;
+      var sx = 155 + Math.trunc((28 * CORE.hCos256(sAng)) / 1024);
+      var sy = 125 + Math.trunc((28 * CORE.hSin256(sAng)) / 1024);
+      parts.push('<line x1="155" y1="125" x2="' + sx + '" y2="' + sy + '" stroke="' + jawCol + '" stroke-width="3" />');
+    }
+    parts.push('<text x="155" y="46" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="' + jawCol + '">' +
+      (seized ? "BIND @ r=0! (>4142 bps)" : ("Preload " + st3.preloadBps + " / 4142 bps OK")) + "</text>");
+    parts.push(primHaloSvg("lever", 155, 228, 36));
+
+    // 3-Chamber Unity Manifold Bar (5858 + 2426 + 1716 == 10000 bps)
+    parts.push('<rect x="48" y="246" width="128" height="26" fill="var(--indigo)" fill-opacity="22%" stroke="var(--indigo)" stroke-width="2" />');
+    parts.push('<text x="112" y="263" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="var(--indigo)">5858 Bulk</text>');
+    parts.push('<rect x="176" y="246" width="58" height="26" fill="var(--sage)" fill-opacity="24%" stroke="var(--sage)" stroke-width="2" />');
+    parts.push('<text x="205" y="263" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="var(--sage)">2426</text>');
+    parts.push('<rect x="234" y="246" width="46" height="26" fill="var(--amber)" fill-opacity="26%" stroke="var(--amber)" stroke-width="2" />');
+    parts.push('<text x="257" y="263" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="var(--amber)">1716</text>');
+    parts.push('<text x="164" y="290" text-anchor="middle" font-family="monospace" font-size="10" fill="var(--muted)">' +
+      lensText("3-Chamber Unity Split = 10000 bps", "(2,-1) + (-4,3) + (3,-2) == (1,0) (10000 bps)", "Telescoping Z[sqrt(2)] Unity Partition") + "</text>");
+
+    // Right Rig: 8 Animated S20 FIR Damper Pistons (x=320..580)
+    parts.push('<text x="454" y="46" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="var(--sage)">' + fmtPrimSvgTag("damper") + " · int24 <= 8,388,607</text>");
+    parts.push(primHaloSvg("damper", 454, 155, 58));
+    parts.push('<line x1="316" y1="84" x2="592" y2="84" stroke="var(--crimson)" stroke-width="1" stroke-dasharray="4 2" />');
+    parts.push('<text x="588" y="78" text-anchor="end" font-family="monospace" font-size="9" fill="var(--crimson)">2^23-1 Ceiling (8,388,607)</text>');
+
+    var taps = st3.firRes.taps;
+    for (var k = 0; k < 8; k++) {
+      var px = 324 + k * 34;
+      var mag = Math.max(Math.abs(taps[k].acc[0]), Math.abs(taps[k].acc[1]));
+      var waveScale = st3.impulseActive ? Math.min(100, Math.max(15, 100 - Math.abs(st3.waveFrame - k * 3) * 8)) : 100;
+      var barH = Math.max(8, Math.trunc((mag * 140 * waveScale) / (8388607 * 100)));
+      var py = 236 - barH;
+      parts.push('<rect x="' + px + '" y="' + py + '" width="22" height="' + barH + '" rx="3" fill="var(--sage)" fill-opacity="32%" stroke="var(--sage)" stroke-width="2" />');
+      parts.push('<rect x="' + (px + 3) + '" y="' + (py - 6) + '" width="16" height="7" rx="2" fill="var(--indigo)" />');
+      parts.push('<text x="' + (px + 11) + '" y="254" text-anchor="middle" font-family="monospace" font-size="9" fill="var(--muted)">T' + k + "</text>");
+    }
+    parts.push('<text x="454" y="282" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="var(--sage)">Peak |a| = 4,497,540 &le; 8,388,607 (PASS)</text>');
+  }
+
+  function renderSvgLab4(parts) {
+    // Left Rig: 8-Spoke Z[zeta_8] Constant-Energy Flywheel (center 155, 162)
+    var fx = 155, fy = 162, fr = 76;
+    parts.push('<text x="' + fx + '" y="46" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="var(--indigo)">' + fmtPrimSvgTag("loop") + "</text>");
+    parts.push(primHaloSvg("loop", fx, fy, 84));
+    parts.push('<circle cx="' + fx + '" cy="' + fy + '" r="' + fr + '" fill="var(--indigo)" fill-opacity="10%" stroke="var(--indigo)" stroke-width="3" />');
+    for (var s = 0; s < 8; s++) {
+      var ang = ((s * 32) + st4.z8Tick * 32) & 255;
+      var sx = fx + Math.trunc((fr * CORE.hCos256(ang)) / 1024);
+      var sy = fy + Math.trunc((fr * CORE.hSin256(ang)) / 1024);
+      parts.push('<line x1="' + fx + '" y1="' + fy + '" x2="' + sx + '" y2="' + sy + '" stroke="' + (s === 0 ? "var(--amber)" : "var(--indigo)") + '" stroke-width="' + (s === 0 ? "4" : "2") + '" />');
+      parts.push('<circle cx="' + sx + '" cy="' + sy + '" r="' + (s === 0 ? "6" : "4") + '" fill="' + (s === 0 ? "var(--amber)" : "var(--sage)") + '" />');
+    }
+    var zCur = CORE.stepZeta8Rotor(st4.z8Seed, 1, st4.z8Tick);
+    var zEng = CORE.zeta8EnergyPair(zCur);
+    parts.push('<text x="' + fx + '" y="268" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="var(--sage)">' +
+      lensText("Phase *" + (st4.z8Tick & 7) + " · Energy = 100% Invariant", "Phase *" + (st4.z8Tick & 7) + " · |z|² = (" + zEng[0] + ", " + zEng[1] + ")", "z=(" + zCur.join(",") + ") · |z|²=(" + zEng[0] + "," + zEng[1] + ")") + "</text>");
+
+    // Right Rig: L02 Staircase Ratchet (a,b) <-> Base (0,0) (x=315..585)
+    parts.push('<text x="452" y="46" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="var(--sage)">' + fmtPrimSvgTag("lattice") + " &harr; " + fmtPrimSvgTag("diverge") + "</text>");
+    parts.push(primHaloSvg("lattice", 360, 110, 32));
+    parts.push(primHaloSvg("diverge", 510, 110, 32));
+
+    var states = st4.l02Obj.states;
+    var totalSt = states.length;
+    var x0 = 324, x1 = 576, yTop = 82, yBot = 252;
+    var polyPts = [];
+    for (var i = 0; i < totalSt; i++) {
+      var px = x0 + Math.trunc(((x1 - x0) * i) / Math.max(1, totalSt - 1));
+      var py = yTop + Math.trunc(((yBot - yTop) * i) / Math.max(1, totalSt - 1));
+      polyPts.push(px + "," + py);
+    }
+    parts.push('<polyline points="' + polyPts.join(" ") + '" fill="none" stroke="var(--sage)" stroke-width="2" stroke-dasharray="4 2" />');
+    for (var j = 0; j < totalSt; j++) {
+      var qx = x0 + Math.trunc(((x1 - x0) * j) / Math.max(1, totalSt - 1));
+      var qy = yTop + Math.trunc(((yBot - yTop) * j) / Math.max(1, totalSt - 1));
+      var isCur = (j === st4.stepIdx);
+      parts.push('<circle cx="' + qx + '" cy="' + qy + '" r="' + (isCur ? "8" : "4") + '" fill="' + (isCur ? "var(--amber)" : "var(--indigo)") + '" />');
+      if (isCur) {
+        var curP = states[j];
+        var lbl = lensMode === "kinematic"
+          ? ("Detent " + (totalSt - 1 - j) + "/" + (totalSt - 1))
+          : ("(" + curP[0] + ", " + curP[1] + ")");
+        parts.push('<rect x="' + (qx - 48) + '" y="' + (qy - 30) + '" width="96" height="19" rx="4" fill="var(--amber)" />');
+        parts.push('<text x="' + qx + '" y="' + (qy - 17) + '" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#ffffff">' + lbl + "</text>");
+      }
+    }
+    parts.push('<line x1="312" y1="260" x2="590" y2="260" stroke="var(--sage)" stroke-width="3" />');
+    parts.push('<text x="540" y="278" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="var(--sage)">' + fmtPrimSvgTag("base") + "</text>");
+    parts.push(primHaloSvg("base", 576, 252, 24));
+    if (st4.snapFrames > 0) {
+      parts.push('<rect x="376" y="142" width="152" height="21" rx="5" fill="var(--sage)" />');
+      parts.push('<text x="452" y="156" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#ffffff">SNAP! 0-BIT LOSS</text>');
+    }
+  }
+
+  function renderSvgLab5(parts) {
+    // Top Rig: Counter-Rotating mod-5 & mod-7 Vernier Sieve Rings (y=86)
+    var r5 = st5.vernierStep % 5;
+    var r7 = st5.vernierStep % 7;
+    var open5 = (r5 !== 0);
+    var open7 = (r7 !== 0);
+    var pinpointOpen = open5 && open7;
+    parts.push('<text x="310" y="34" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="var(--indigo)">Dual-Vernier Wheel Sieve (mod 5 &times; mod 7) &rarr; ' + (pinpointOpen ? "APERTURE OPEN" : "BLOCKED BY | TOOTH") + "</text>");
+    for (var s = -3; s <= 3; s++) {
+      var bx = 310 + s * 56;
+      var m5 = (((r5 + s) % 5) + 5) % 5;
+      var m7 = (((r7 - s) % 7) + 7) % 7;
+      var hit5 = (m5 === 0);
+      var hit7 = (m7 === 0);
+      parts.push('<rect x="' + (bx - 22) + '" y="46" width="44" height="20" rx="3" fill="' + (hit5 ? "var(--crimson)" : "var(--sage)") + '" fill-opacity="' + (hit5 ? "35%" : "16%") + '" stroke="' + (hit5 ? "var(--crimson)" : "var(--sage)") + '" stroke-width="2" />');
+      parts.push('<text x="' + bx + '" y="60" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="var(--ink)">' + (hit5 ? "| 5x" : ("r=" + m5)) + "</text>");
+      parts.push('<rect x="' + (bx - 22) + '" y="72" width="44" height="20" rx="3" fill="' + (hit7 ? "var(--crimson)" : "var(--indigo)") + '" fill-opacity="' + (hit7 ? "35%" : "16%") + '" stroke="' + (hit7 ? "var(--crimson)" : "var(--indigo)") + '" stroke-width="2" />');
+      parts.push('<text x="' + bx + '" y="86" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="var(--ink)">' + (hit7 ? "| 7x" : ("r=" + m7)) + "</text>");
+    }
+    parts.push('<rect x="284" y="42" width="52" height="54" rx="5" fill="none" stroke="' + (pinpointOpen ? "var(--sage)" : "var(--crimson)") + '" stroke-width="3" />');
+    parts.push(primHaloSvg("interface", 310, 68, 34));
+
+    // Bottom Rig: Pocklington F > R Fulcrum Balance Beam
+    var pr = st5.presets[st5.presetIdx];
+    var pock = CORE.evalPocklingtonBeam(pr.k, pr.a, pr.w);
+    // Tilt angle: negative (tips left) when F > R, positive (tips right) when F <= R
+    var tiltY = pock.leverTipped ? -22 : 22;
+    var lx1 = 135, ly1 = 204 - tiltY; // Wait: tipping left down means left pan goes LOWER (larger Y)!
+    ly1 = pock.leverTipped ? 226 : 182;
+    var rx2 = 485, ry2 = pock.leverTipped ? 182 : 226;
+
+    // Fulcrum Triangle at (310, 204..268)
+    parts.push('<polygon points="310,204 282,268 338,268" fill="var(--amber)" fill-opacity="28%" stroke="var(--amber)" stroke-width="3" />');
+    parts.push('<text x="310" y="286" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="var(--amber)">' + fmtPrimSvgTag("lever") + " (F &gt; R)</text>");
+    parts.push(primHaloSvg("lever", 310, 236, 40));
+
+    // Balance Beam + Left Pan (Factored F = 2^a) + Right Pan (Cofactor R = k)
+    var beamCol = pock.provenPrime ? "var(--sage)" : (pock.leverTipped ? "var(--crimson)" : "var(--amber)");
+    parts.push('<line x1="' + lx1 + '" y1="' + ly1 + '" x2="' + rx2 + '" y2="' + ry2 + '" stroke="' + beamCol + '" stroke-width="6" stroke-linecap="round" />');
+
+    parts.push('<rect x="' + (lx1 - 54) + '" y="' + (ly1 - 38) + '" width="108" height="32" rx="6" fill="var(--indigo)" stroke="var(--panel)" stroke-width="2" />');
+    parts.push('<text x="' + lx1 + '" y="' + (ly1 - 18) + '" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#ffffff">F = 2^' + pock.a + " = " + pock.F + "</text>");
+
+    parts.push('<rect x="' + (rx2 - 54) + '" y="' + (ry2 - 38) + '" width="108" height="32" rx="6" fill="var(--amber)" stroke="var(--panel)" stroke-width="2" />');
+    parts.push('<text x="' + rx2 + '" y="' + (ry2 - 18) + '" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#ffffff">R = k = ' + pock.R + "</text>");
+
+    // Witness Pawl Lock / Kickout Badge
+    var badgeCol = pock.provenPrime ? "var(--sage)" : "var(--crimson)";
+    var badgeTxt = pock.provenPrime
+      ? ("SNAP! = MESH PRIME (N=" + pock.N + ")")
+      : (pock.leverTipped ? ("POP! WITNESS KICKOUT (N=" + pock.N + " COMPOSITE)") : ("UNDER-LEVERAGED F<=R (N=" + pock.N + " UNPROVEN)"));
+    parts.push('<rect x="150" y="122" width="320" height="22" rx="5" fill="' + badgeCol + '" />');
+    parts.push('<text x="310" y="137" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#ffffff">' + badgeTxt + "</text>");
+    parts.push(primHaloSvg("mesh", lx1, ly1, 36));
+  }
+
+  function renderSvgLab6(parts) {
+    // Top Rig: BLS75 Phi_40(Y) Go/No-Go Inter-Tooth Square Caliper
+    var bls = CORE.evalBls75Phi40(st6.Y, st6.forceSquare);
+    parts.push('<text x="310" y="30" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="var(--indigo)">' +
+      lensText("Inter-Tooth Square Caliper (Y=" + bls.Y + ")", "BLS75 Phi_40(Y=" + bls.Y + ") · / Wedge Caliper", "0x36 Delta_40(" + bls.Y + ") = " + bls.delta40 + " in (" + bls.toothLow + ", " + bls.toothHigh + ")") + "</text>");
+
+    // Two adjacent Square Gear Teeth: M^2 (x=150..255) and (M+1)^2 (x=365..470), Valley (x=255..365)
+    parts.push('<polygon points="130,136 165,78 245,78 270,136" fill="var(--indigo)" fill-opacity="24%" stroke="var(--indigo)" stroke-width="2" />');
+    parts.push('<text x="205" y="114" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="var(--indigo)">M&sup2; = ' + bls.toothLow + "</text>");
+
+    parts.push('<polygon points="350,136 375,78 455,78 490,136" fill="var(--indigo)" fill-opacity="24%" stroke="var(--indigo)" stroke-width="2" />');
+    parts.push('<text x="415" y="114" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="var(--indigo)">(M+1)&sup2; = ' + bls.toothHigh + "</text>");
+
+    // Dropping Wedge Caliper Probe
+    var probeX = bls.trappedInValley ? 332 : 415;
+    var probeY = bls.trappedInValley ? 128 : 76;
+    var probeCol = bls.trappedInValley ? "var(--sage)" : "var(--crimson)";
+    parts.push('<polygon points="' + (probeX - 18) + "," + (probeY - 36) + " " + (probeX + 18) + "," + (probeY - 36) + " " + probeX + "," + probeY + '" fill="' + probeCol + '" stroke="var(--panel)" stroke-width="2" />');
+    parts.push('<text x="' + probeX + '" y="' + (probeY - 42) + '" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="' + probeCol + '">' +
+      (bls.trappedInValley ? ("SNAP! " + bls.delta40 + " VALLEY LOCK") : ("POP! " + bls.delta40 + " TOOTH CLASH")) + "</text>");
+    parts.push(primHaloSvg("wedge", probeX, probeY - 18, 28));
+
+    // Bottom Rig: 48-Tooth Wire48 Chiral16 Circular Detent Gear (center 310, 232)
+    var gx = 310, gy = 232, gr = 56;
+    parts.push('<circle cx="' + gx + '" cy="' + gy + '" r="42" fill="var(--panel-alt)" stroke="var(--line)" stroke-width="2" />');
+    for (var b = 0; b < 48; b++) {
+      var ang = Math.trunc((b * 256) / 48) & 255;
+      var isFault = (st6.isFaulted && b === st6.faultBit);
+      var rTooth = isFault ? (gr + 15) : gr;
+      var tx = gx + Math.trunc((rTooth * CORE.hCos256(ang)) / 1024);
+      var ty = gy + Math.trunc((rTooth * CORE.hSin256(ang)) / 1024);
+      var tCol = isFault ? "var(--crimson)" : (b < 16 ? "var(--indigo)" : "var(--sage)");
+      parts.push('<circle class="wire-tooth" data-tooth="' + b + '" style="cursor:pointer;" cx="' + tx + '" cy="' + ty + '" r="' + (isFault ? "6" : "4") + '" fill="' + tCol + '"><title>Tooth #' + b + ' (Click to inject 1-bit fault)</title></circle>');
+    }
+    var gearMsg = st6.isFaulted
+      ? ("POP! Bit #" + st6.faultBit + " Pried Out — Press Space to Heal")
+      : ("SNAP! Chiral16 Repaired Bit #" + st6.faultBit + " (48/48 OK)");
+    parts.push('<text x="' + gx + '" y="' + (gy + 4) + '" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="' + (st6.isFaulted ? "var(--crimson)" : "var(--sage)") + '">' + (st6.isFaulted ? "FAULT #" + st6.faultBit : "48/48 MESH") + "</text>");
+    parts.push('<text x="' + gx + '" y="310" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="' + (st6.isFaulted ? "var(--crimson)" : "var(--sage)") + '">' + gearMsg + "</text>");
+    parts.push(primHaloSvg("mesh", gx, gy, 64));
+  }
+
+  function renderRigSvg() {
+    var svg = document.getElementById("rig-svg");
+    if (!svg) return;
+    var parts = [];
+    drawGridFloor(parts);
+    if (activeLab === 1) renderSvgLab1(parts);
+    else if (activeLab === 2) renderSvgLab2(parts);
+    else if (activeLab === 3) renderSvgLab3(parts);
+    else if (activeLab === 4) renderSvgLab4(parts);
+    else if (activeLab === 5) renderSvgLab5(parts);
+    else renderSvgLab6(parts);
+    svg.innerHTML = parts.join("");
+
+    if (activeLab === 6) {
+      var teeth = svg.querySelectorAll("[data-tooth]");
+      for (var t = 0; t < teeth.length; t++) {
+        (function (el) {
+          el.addEventListener("click", function () {
+            st6.faultBit = parseInt(el.getAttribute("data-tooth"), 10) || 0;
+            st6.isFaulted = true;
+            renderActiveLabFull();
+          });
+        })(teeth[t]);
+      }
+    }
+  }
+
+  function setEventBadge(txt, cls) {
+    var b = document.getElementById("rig-event-badge");
+    b.textContent = txt;
+    b.className = "badge mono " + cls;
+  }
+
+  function renderKpis(items) {
+    var html = [];
+    for (var i = 0; i < items.length; i++) {
+      html.push(
+        '<div class="kpi-mini">' +
+        '<div class="muted" style="font-size:10px;text-transform:uppercase;">' + items[i][0] + "</div>" +
+        '<div style="font-size:14px;font-weight:700;margin-top:2px;" class="' + (items[i][2] || "") + '">' + items[i][1] + "</div>" +
+        '<div class="muted" style="font-size:10px;margin-top:2px;">' + (items[i][3] || "") + "</div>" +
+        "</div>"
+      );
+    }
+    document.getElementById("lab-kpi-mount").innerHTML = html.join("");
+  }
+
+  function renderActiveLabFull() {
+    var meta = LAB_META[activeLab - 1];
+    document.getElementById("rig-lab-title").textContent = "Lab " + meta.id + " — " + (lensMode === "tech" ? meta.techTitle : meta.kinTitle);
+    document.getElementById("rig-cat-badge").textContent = meta.category;
+
+    var pChips = [];
+    for (var i = 0; i < meta.prims.length; i++) {
+      var pr = PRIM_MAP[meta.prims[i]];
+      if (pr) pChips.push('<span class="badge badge-muted mono">' + fmtPrimSvgTag(pr.id) + "</span>");
+    }
+    document.getElementById("lab-prims-summary").innerHTML = pChips.join("");
+
+    var expBox = document.getElementById("lab-explain-box");
+    var ctrlMount = document.getElementById("lab-controls-mount");
+    var subMount = document.getElementById("lab-subcontrols-mount");
+    subMount.innerHTML = "";
+
+    if (activeLab === 1) {
+      expBox.innerHTML = lensText(
+        "<strong>Mechanical Lesson:</strong> Pushing straight into a 0&deg; flat wall bounces back at 10,000 bps. Sliding a 45&deg; Undercut Wedge beneath the lip and pivoting 90&deg; bypasses the barrier cleanly into 1:1 Mesh.",
+        "<strong>Rosetta Lesson:</strong> Head-on 0&deg; push hits <code class=\"mono zlq-tok\">[ | ]</code> Interface (10,000 bps reflection). Actuate <code class=\"mono zlq-tok\">[ / ]</code> Wedge <span class=\"mono\">*(0,1)</span> + <code class=\"mono zlq-tok\">[ + ]</code> Torque <span class=\"mono\">*(2,0)</span> to lock <code class=\"mono zlq-tok\">[ = ]</code> Mesh.",
+        "<strong>RTL Register Lesson:</strong> Direct <span class=\"mono\">0 deg</span> strobe collides with <span class=\"mono\">|</span> barrier; <span class=\"mono\">P0_inv *(0,1): (15,8)-&gt;(16,15)</span> shifts off-axis, <span class=\"mono\">*(2,0)-&gt;(32,30)</span> lifts lane, and <span class=\"mono\">*(1,1)-&gt;(92,62)</span> locks Pell unit."
+      );
+      ctrlMount.innerHTML =
+        '<button type="button" id="l1-wall" class="btn-crimson">Push 0&deg; Into Wall</button>' +
+        '<button type="button" id="l1-wedge" class="btn-indigo">1. Slide 45&deg; Wedge <span class="kbd mono">Space</span></button>' +
+        '<button type="button" id="l1-torque" class="btn-amber">2. Pivot 90&deg; Torque</button>' +
+        '<button type="button" id="l1-mesh" class="btn-primary">3. Engage 1:1 Mesh</button>' +
+        '<button type="button" id="l1-reset">Reset</button>';
+
+      document.getElementById("l1-wall").onclick = function () {
+        st1.stage = "wall_recoil"; st1.ramX = 278; st1.carrierY = 196; st1.pair = [15, 8]; st1.recoilFrames = 18;
+        setEventBadge("CLANK! 10000 bps RECOIL", "badge-crimson"); renderActiveLabFull();
+      };
+      document.getElementById("l1-wedge").onclick = function () {
+        st1.stage = "wedged"; st1.ramX = 310; st1.carrierY = 196; st1.pair = CORE.z2Mul([15, 8], [0, 1]);
+        setEventBadge("45 deg WEDGE UNDERCUT", "badge-indigo"); renderActiveLabFull();
+      };
+      document.getElementById("l1-torque").onclick = function () {
+        var w = CORE.z2Mul([15, 8], [0, 1]);
+        st1.stage = "torqued"; st1.ramX = 354; st1.carrierY = 96; st1.pair = CORE.z2Mul(w, [2, 0]);
+        setEventBadge("90 deg TORQUE PIVOT", "badge-amber"); renderActiveLabFull();
+      };
+      document.getElementById("l1-mesh").onclick = function () {
+        var t = CORE.z2Mul(CORE.z2Mul([15, 8], [0, 1]), [2, 0]);
+        st1.stage = "meshed"; st1.ramX = 482; st1.carrierY = 96; st1.pair = CORE.z2Mul(t, [1, 1]); st1.snapFrames = 18;
+        setEventBadge("SNAP! 0 bps MESH LOCK", "badge-sage"); renderActiveLabFull();
+      };
+      document.getElementById("l1-reset").onclick = function () {
+        st1 = { stage: "idle", ramX: 78, carrierY: 196, pair: [15, 8], recoilFrames: 0, snapFrames: 0 };
+        setEventBadge("READY", "badge-indigo"); renderActiveLabFull();
+      };
+      var refBps = st1.stage === "wall_recoil" ? "10000 bps (Blocked)" : (st1.stage === "meshed" ? "0 bps (Locked)" : "In Transit");
+      renderKpis([
+        ["Reflection Loss", refBps, st1.stage === "wall_recoil" ? "crimson" : "sage", "0 deg wall vs 45 deg undercut"],
+        [lensText("Carrier State", "Register (a, b)", "Z2 Register"), lensMode === "kinematic" ? st1.stage.toUpperCase() : ("(" + st1.pair[0] + ", " + st1.pair[1] + ")"), "indigo", "N = " + CORE.z2Norm(st1.pair[0], st1.pair[1])]
+      ]);
+    } else if (activeLab === 2) {
+      expBox.innerHTML = lensText(
+        "<strong>Mechanical Lesson:</strong> Climbing 3 unanchored 45&deg; steps reaches 135&deg;, where the Safety Breaker trips open and vents down the vertical exhaust shaft before a 4th step (180&deg;) slams into counterflow.",
+        "<strong>Rosetta Lesson:</strong> Stepping <span class=\"mono\">(3,2) &rarr; (4,3) &rarr; (6,4) &rarr; (8,6)</span> up <code class=\"mono zlq-tok\">[ ^ ]</code> Incline trips <code class=\"mono zlq-tok\">[ ! ]</code> Breaker at 135&deg; (<span class=\"mono\">N=-8</span>), venting down <code class=\"mono zlq-tok\">[ $ ]</code> Becklin to <code class=\"mono zlq-tok\">[ _ ]</code> Base.",
+        "<strong>RTL Register Lesson:</strong> Three consecutive <span class=\"mono\">P0_inv *(0,1)</span> hops trigger <span class=\"mono\">PhaseWatchdog135</span> at <span class=\"mono\">*3 (8,6)</span> prior to <span class=\"mono\">*4 (12,8) == 180 deg</span> sign inversion."
+      );
+      ctrlMount.innerHTML =
+        '<button type="button" id="l2-step" class="btn-primary">Step +45&deg; Hop <span class="kbd mono">Space</span></button>' +
+        '<button type="button" id="l2-crash" class="btn-crimson">Bypass Breaker (*4 Crash)</button>' +
+        '<button type="button" id="l2-reset">Reset *0</button>';
+
+      document.getElementById("l2-step").onclick = function () {
+        if (st2.hops >= 3) {
+          st2.hops = 0; st2.pair = [3, 2]; st2.ventFrames = 0;
+          setEventBadge("VENTED TO BASE (0,0) -> *0", "badge-sage");
+        } else {
+          st2.hops++;
+          st2.pair = CORE.z2Mul(st2.pair, [0, 1]);
+          if (st2.hops === 3) { st2.ventFrames = 24; setEventBadge("TRIP! 135 deg BREAKER", "badge-amber"); }
+          else setEventBadge("HOP *" + st2.hops + " (" + (st2.hops * 45) + " deg)", "badge-indigo");
+        }
+        renderActiveLabFull();
+      };
+      document.getElementById("l2-crash").onclick = function () {
+        st2.hops = 4; st2.pair = [12, 8]; st2.crashFrames = 22;
+        setEventBadge("POP! 180 deg COUNTERFLOW CRASH", "badge-crimson"); renderActiveLabFull();
+      };
+      document.getElementById("l2-reset").onclick = function () {
+        st2 = { hops: 0, pair: [3, 2], crashFrames: 0, ventFrames: 0 };
+        setEventBadge("READY @ *0", "badge-indigo"); renderActiveLabFull();
+      };
+      renderKpis([
+        ["Unanchored Phase", "*" + st2.hops + " (" + (st2.hops * 45) + " deg)", st2.hops === 4 ? "crimson" : (st2.hops === 3 ? "amber" : "sage"), st2.hops === 3 ? "Breaker Tripped -> Venting" : (st2.hops === 4 ? "Counterflow Shatter!" : "Within < 135 deg envelope")],
+        [lensText("Phase Energy Sign", "Register & Norm N", "Z2 Pair / Norm"), lensMode === "kinematic" ? (CORE.z2Norm(st2.pair[0], st2.pair[1]) > 0 ? "Forward (+)" : "Inverted (-)") : ("(" + st2.pair[0] + ", " + st2.pair[1] + ") · N=" + CORE.z2Norm(st2.pair[0], st2.pair[1])), "indigo", " flips sign every 45 deg hop"]
+      ]);
+    } else if (activeLab === 3) {
+      var pr3 = CORE.checkSilverPreload(st3.preloadBps);
+      expBox.innerHTML = lensText(
+        "<strong>Mechanical Lesson:</strong> Exceeding 4,142 bps vertical preload pinches the bearing jaws shut (`BIND!`). Bleeding pressure with the 1,716 bps Pilot Lever frees the shaft, while the 8-Piston Damper absorbs shockwaves cleanly.",
+        "<strong>Rosetta Lesson:</strong> Preload tested via <span class=\"mono\">(num+den)&sup2; &gt; 2&middot;den&sup2;</span> (4142 bps silver ceiling). <code class=\"mono zlq-tok\">[ % ]</code> Lever bleeds 1716 bps <span class=\"mono\">(3,-2)</span>; <code class=\"mono zlq-tok\">[ ? ]</code> Damper runs 8-tap <span class=\"mono\">S20 (-4,3)</span>.",
+        "<strong>RTL Register Lesson:</strong> <span class=\"mono\">dqf8TickDcZ20f</span> bounds worst-case alternating <span class=\"mono\">(&plusmn;20, 0)</span> ripple to <span class=\"mono\">(4497540, 3180240) &le; 8388607 == 2^23 - 1</span> (<span class=\"mono\">int24 PASS</span>)."
+      );
+      ctrlMount.innerHTML =
+        '<button type="button" id="l3-over" class="btn-crimson">Overload 4850 bps (Bind!)</button>' +
+        '<button type="button" id="l3-bleed" class="btn-primary">Bleed 1716 bps Lever <span class="kbd mono">Space</span></button>' +
+        '<button type="button" id="l3-damp" class="btn-indigo">Fire 8-Piston Damper (&plusmn;20)</button>';
+      subMount.innerHTML =
+        '<label class="mono muted" style="font-size:11px;">Vertical Bearing Preload: <strong>' + st3.preloadBps + ' / 10000 bps</strong> (Ceiling: 4142 bps)</label>' +
+        '<input type="range" id="l3-rng" min="1500" max="5800" step="25" value="' + st3.preloadBps + '" />';
+
+      document.getElementById("l3-over").onclick = function () {
+        st3.preloadBps = 4850; setEventBadge("BIND @ r=0! SHAFT SEIZED", "badge-crimson"); renderActiveLabFull();
+      };
+      document.getElementById("l3-bleed").onclick = function () {
+        st3.preloadBps = Math.max(1500, st3.preloadBps - 1716);
+        setEventBadge("SNAP! LEVER BLED -> FREE SPIN", "badge-sage"); renderActiveLabFull();
+      };
+      document.getElementById("l3-damp").onclick = function () {
+        st3.impulseActive = true; st3.waveFrame = 0;
+        setEventBadge("S20 8-PISTON ABSORPTION PASS", "badge-indigo"); renderActiveLabFull();
+      };
+      document.getElementById("l3-rng").oninput = function () {
+        st3.preloadBps = parseInt(this.value, 10) || 3757;
+        setEventBadge(st3.preloadBps > 4142 ? "BIND @ r=0!" : "FREE SPIN OK", st3.preloadBps > 4142 ? "badge-crimson" : "badge-sage");
+        renderActiveLabFull();
+      };
+      renderKpis([
+        ["Bearing Clearance", pr3.boundSeized ? "SEIZED (>4142 bps)" : "CLEAR (<=4142 bps)", pr3.boundSeized ? "crimson" : "sage", "3-Chamber Sum = 10000 bps"],
+        ["8-Piston Peak Excursion", "4,497,540 / 8,388,607", "indigo", "int24 Hardware Headroom PASS"]
+      ]);
+    } else if (activeLab === 4) {
+      expBox.innerHTML = lensText(
+        "<strong>Mechanical Lesson:</strong> The 8-spoke flywheel spins indefinitely at constant energy with zero drift, while the coordinate ratchet steps down to Base floor and rewinds backward to its exact starting tooth.",
+        "<strong>Rosetta Lesson:</strong> <code class=\"mono zlq-tok\">[ @ ]</code> Loop steps 4D <span class=\"mono\">Z[&zeta;_8]</span> across <span class=\"mono\">*0..*7</span> at constant <span class=\"mono\">|z|&sup2;=(302,168)</span>; <code class=\"mono zlq-tok\">[ - ]</code> Diverge rewinds <code class=\"mono zlq-tok\">[ # ]</code> Lattice from <code class=\"mono zlq-tok\">[ _ ]</code> Base <span class=\"mono\">(0,0)</span>.",
+        "<strong>RTL Register Lesson:</strong> Bijective <span class=\"mono\">P0..P4</span> tape contraction &amp; <span class=\"mono\">stepReverseL02</span> replay recover <span class=\"mono\">(" + st4.l02Obj.a + ", " + st4.l02Obj.b + ")</span> bit-identically."
+      );
+      ctrlMount.innerHTML =
+        '<button type="button" id="l4-step-down" class="btn-indigo">Ratchet Down &rarr; Base <span class="kbd mono">Space</span></button>' +
+        '<button type="button" id="l4-rewind" class="btn-primary">Throw Reverse Rewind</button>' +
+        '<button type="button" class="pill-btn mono" data-l4-pair="15,8">(15, 8)</button>' +
+        '<button type="button" class="pill-btn mono" data-l4-pair="22,3">(22, 3) Basal</button>' +
+        '<button type="button" class="pill-btn mono" data-l4-pair="172,120">(172, 120)</button>';
+
+      document.getElementById("l4-step-down").onclick = function () {
+        var maxIx = st4.l02Obj.states.length - 1;
+        if (st4.stepIdx < maxIx) {
+          st4.stepIdx++;
+          setEventBadge(st4.stepIdx === maxIx ? "AT BASE (0, 0)" : ("STEP " + st4.l02Obj.tape[st4.stepIdx - 1]), "badge-indigo");
+        } else {
+          st4.stepIdx = 0; st4.snapFrames = 18;
+          setEventBadge("SNAP! REWOUND TO (" + st4.l02Obj.a + "," + st4.l02Obj.b + ")", "badge-sage");
+        }
+        renderActiveLabFull();
+      };
+      document.getElementById("l4-rewind").onclick = function () {
+        st4.stepIdx = 0; st4.snapFrames = 18;
+        setEventBadge("SNAP! 0-BIT LOSS REWIND", "badge-sage"); renderActiveLabFull();
+      };
+      var p4Btns = ctrlMount.querySelectorAll("[data-l4-pair]");
+      for (var p4 = 0; p4 < p4Btns.length; p4++) {
+        (function (b) {
+          b.onclick = function () {
+            var ab = b.getAttribute("data-l4-pair").split(",");
+            st4.presetPair = [parseInt(ab[0], 10), parseInt(ab[1], 10)];
+            st4.l02Obj = CORE.reduceL02(st4.presetPair[0], st4.presetPair[1]);
+            st4.stepIdx = 0;
+            renderActiveLabFull();
+          };
+        })(p4Btns[p4]);
+      }
+      var curS4 = st4.l02Obj.states[st4.stepIdx];
+      renderKpis([
+        ["Flywheel Energy", lensMode === "kinematic" ? "100% Constant" : "|z|² = (302, 168)", "sage", "8-tick closed quadrature loop"],
+        ["Ratchet Position", "(" + curS4[0] + ", " + curS4[1] + ")", "indigo", "Tape length: " + st4.l02Obj.tape.length + " reversible ops"]
+      ]);
+    } else if (activeLab === 5) {
+      var pr5 = st5.presets[st5.presetIdx];
+      var pock5 = CORE.evalPocklingtonBeam(pr5.k, pr5.a, pr5.w);
+      expBox.innerHTML = lensText(
+        "<strong>Stretch Test A:</strong> Two vernier rings block composite multiples while opening coprime slots. Below, the Fulcrum Beam only tips left when factored mass F outweighs cofactor R (F &gt; R), letting a valid witness pawl lock.",
+        "<strong>Rosetta Lesson:</strong> <code class=\"mono zlq-tok\">[ | ]</code> Teeth block <span class=\"mono\">5x, 7x</span> composites. On <code class=\"mono zlq-tok\">[ % ]</code> Lever Beam (<span class=\"mono\">N = k&middot;2^a + 1</span>), <span class=\"mono\">F = 2^a &gt; R = k</span> tips left so Fermat witness locks <code class=\"mono zlq-tok\">[ = ]</code> Mesh.",
+        "<strong>Number-Theory Lesson:</strong> Pocklington/Proth theorem requires BOTH <span class=\"mono\">F &gt; R (F&sup2; &gt; N)</span> AND <span class=\"mono\">w^((N-1)/2) &equiv; -1 (mod N)</span>: see <span class=\"mono\">N=97</span> (lock), <span class=\"mono\">N=61</span> (<span class=\"mono\">F&lt;R</span> under-leveraged), and <span class=\"mono\">N=49</span> (composite kickout)."
+      );
+      var pBtns = ['<button type="button" id="l5-vernier" class="btn-indigo">Step Vernier Rings <span class="kbd mono">Space</span></button>'];
+      for (var pi5 = 0; pi5 < st5.presets.length; pi5++) {
+        pBtns.push('<button type="button" class="pill-btn mono' + (pi5 === st5.presetIdx ? " btn-primary" : "") + '" data-l5-p="' + pi5 + '">' + st5.presets[pi5].label + "</button>");
+      }
+      ctrlMount.innerHTML = pBtns.join("");
+      document.getElementById("l5-vernier").onclick = function () {
+        st5.vernierStep++;
+        setEventBadge("VERNIER STEP #" + st5.vernierStep, "badge-indigo"); renderActiveLabFull();
+      };
+      var l5List = ctrlMount.querySelectorAll("[data-l5-p]");
+      for (var q5 = 0; q5 < l5List.length; q5++) {
+        (function (btn) {
+          btn.onclick = function () {
+            st5.presetIdx = parseInt(btn.getAttribute("data-l5-p"), 10) || 0;
+            var ev = CORE.evalPocklingtonBeam(st5.presets[st5.presetIdx].k, st5.presets[st5.presetIdx].a, st5.presets[st5.presetIdx].w);
+            setEventBadge(ev.status, ev.provenPrime ? "badge-sage" : "badge-crimson");
+            renderActiveLabFull();
+          };
+        })(l5List[q5]);
+      }
+      renderKpis([
+        ["Fulcrum Leverage (F vs R)", "F=" + pock5.F + (pock5.leverTipped ? " > " : " <= ") + "R=" + pock5.R, pock5.leverTipped ? "sage" : "amber", "F² = " + (pock5.F * pock5.F) + " vs N = " + pock5.N],
+        ["Witness Pawl (w=" + pock5.witness + ")", pock5.prothMinus1 ? "w^((N-1)/2) == -1 (PASS)" : ("Res=" + pock5.halfResidue + " (KICKOUT!)"), pock5.provenPrime ? "sage" : "crimson", pock5.status]
+      ]);
+    } else {
+      var bls6 = CORE.evalBls75Phi40(st6.Y, st6.forceSquare);
+      expBox.innerHTML = lensText(
+        "<strong>Stretch Test B:</strong> The Go/No-Go Wedge Caliper drops cleanly into the valley between consecutive square gear teeth M&sup2; and (M+1)&sup2;, proving non-squareness without square roots. Below, click any of the 48 gear teeth to pry a fault, then press Space to snap it back.",
+        "<strong>Rosetta Lesson:</strong> <code class=\"mono zlq-tok\">[ / ]</code> Wedge drops <span class=\"mono\">&Delta;_40(Y) = Y^8 + 2Y^4 - 3</span> strictly between <span class=\"mono\">(Y^4)&sup2;</span> and <span class=\"mono\">(Y^4+1)&sup2;</span>. Bottom 48-tooth gear heals 1-bit faults into <code class=\"mono zlq-tok\">[ = ]</code> Mesh.",
+        "<strong>Number-Theory &amp; ECC Lesson:</strong> <span class=\"mono\">0x36 BLS75 Phi_40</span> discriminant trap proves <span class=\"mono\">M&sup2; &lt; &Delta;_40(Y) &lt; (M+1)&sup2;</span> in pure integers (<span class=\"mono\">Y=2..8</span>); <span class=\"mono\">Chiral16</span> repairs all <span class=\"mono\">48/48</span> single-bit flips."
+      );
+      var yBtns = [
+        '<button type="button" id="l6-heal" class="btn-primary">' + (st6.isFaulted ? "Release Chiral16 Detent (Heal)" : "Inject Next Tooth Fault") + ' <span class="kbd mono">Space</span></button>',
+        '<button type="button" id="l6-sq" class="' + (st6.forceSquare ? "btn-crimson" : "btn-amber") + '">' + (st6.forceSquare ? "Restore Non-Square Delta_40" : "Test Exact Square (Composite)") + "</button>"
+      ];
+      for (var yv = 2; yv <= 8; yv++) {
+        yBtns.push('<button type="button" class="pill-btn mono' + (!st6.forceSquare && st6.Y === yv ? " btn-indigo" : "") + '" data-l6-y="' + yv + '">Y=' + yv + "</button>");
+      }
+      ctrlMount.innerHTML = yBtns.join("");
+      document.getElementById("l6-heal").onclick = function () {
+        if (st6.isFaulted) {
+          st6.isFaulted = false;
+          setEventBadge("SNAP! REPAIRED BIT #" + st6.faultBit, "badge-sage");
+        } else {
+          st6.faultBit = (st6.faultBit + 7) % 48;
+          st6.isFaulted = true;
+          setEventBadge("POP! FAULT BIT #" + st6.faultBit, "badge-crimson");
+        }
+        renderActiveLabFull();
+      };
+      document.getElementById("l6-sq").onclick = function () {
+        st6.forceSquare = !st6.forceSquare;
+        setEventBadge(st6.forceSquare ? "POP! SQUARE TOOTH CLASH" : "SNAP! VALLEY NON-SQUARE LOCK", st6.forceSquare ? "badge-crimson" : "badge-sage");
+        renderActiveLabFull();
+      };
+      var yEls = ctrlMount.querySelectorAll("[data-l6-y]");
+      for (var yi = 0; yi < yEls.length; yi++) {
+        (function (btn) {
+          btn.onclick = function () {
+            st6.Y = parseInt(btn.getAttribute("data-l6-y"), 10) || 2;
+            st6.forceSquare = false;
+            setEventBadge("VALLEY LOCK Y=" + st6.Y, "badge-sage");
+            renderActiveLabFull();
+          };
+        })(yEls[yi]);
+      }
+      renderKpis([
+        ["Square Tooth Bracket", bls6.toothLow + " < " + bls6.delta40 + " < " + bls6.toothHigh, bls6.trappedInValley ? "sage" : "crimson", bls6.trappedInValley ? "Strictly inside valley (Non-Square)" : "Exact square tooth collision!"],
+        ["Wire48 Chiral16 Gear", CORE.bytes6ToHex12(st6.pkt.bytes), st6.isFaulted ? "crimson" : "sage", st6.isFaulted ? ("Tooth #" + st6.faultBit + " displaced") : "48/48 teeth in = Mesh"]
+      ]);
+    }
+
+    renderScorecardUi();
+    renderRigSvg();
+  }
+
+  // Shared Integer-Tick Animation Loop (requestAnimationFrame throttled cleanly)
+  var tickCounter = 0;
+  function stepAnimationLoop() {
+    tickCounter = (tickCounter + 1) & 1023;
+    var needsDraw = false;
+
+    if (pulseFrames > 0) { pulseFrames--; needsDraw = true; }
+    if (st1.recoilFrames > 0) {
+      st1.recoilFrames--;
+      st1.ramX = Math.max(88, st1.ramX - 9);
+      needsDraw = true;
+    }
+    if (st1.snapFrames > 0) { st1.snapFrames--; needsDraw = true; }
+    if (st2.ventFrames > 0) { st2.ventFrames--; needsDraw = true; }
+    if (st2.crashFrames > 0) { st2.crashFrames--; needsDraw = true; }
+
+    if (activeLab === 3) {
+      var seized = CORE.checkSilverPreload(st3.preloadBps).boundSeized;
+      if (!seized && (tickCounter & 1) === 0) {
+        st3.shaftAngle = (st3.shaftAngle + 5) & 255;
+        needsDraw = true;
+      }
+      if (st3.impulseActive) {
+        st3.waveFrame++;
+        if (st3.waveFrame > 28) st3.impulseActive = false;
+        needsDraw = true;
+      }
+    }
+    if (activeLab === 4) {
+      if ((tickCounter % 18) === 0 && st4.spinning) {
+        st4.z8Tick = (st4.z8Tick + 1) & 7;
+        needsDraw = true;
+      }
+      if (st4.snapFrames > 0) { st4.snapFrames--; needsDraw = true; }
+    }
+
+    if (needsDraw) renderRigSvg();
+    if (typeof requestAnimationFrame === "function") {
+      requestAnimationFrame(stepAnimationLoop);
+    }
+  }
+
+  // Boot & Event Wiring
+  var scEl = document.getElementById("trainer-selfcheck-badge");
+  scEl.textContent = BOOT.pass ? "15 Primitives · 6 Labs · 48/48 ECC OK" : "Self-Check Warning";
+  scEl.className = "badge mono " + (BOOT.pass ? "badge-sage" : "badge-crimson");
+
+  (function initBootPrefs() {
+    var savedTheme = null;
+    try { savedTheme = localStorage.getItem(THEME_STORAGE_KEY); } catch (_e) {}
+    applyTheme(savedTheme === "obsidian", false);
+    loadSavedScorecard();
+  })();
+
+  document.getElementById("btn-lens-cycle").addEventListener("click", cycleLensMode);
+  document.getElementById("btn-theme-toggle").addEventListener("click", function () { applyTheme(!obsidianTheme, true); });
+  document.getElementById("btn-export-scorecard").addEventListener("click", function () {
+    var csv = exportScorecardCsv(lensMode);
+    var blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "dqf_kinematic_scorecard.csv";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  });
+
+  var rateBtns = document.querySelectorAll("[data-rate-val]");
+  for (var rb = 0; rb < rateBtns.length; rb++) {
+    (function (btn) {
+      btn.addEventListener("click", function () {
+        var val = btn.getAttribute("data-rate-val");
+        var cur = scorecardState[activeLab];
+        cur.rating = cur.rating === val ? "" : val;
+        cur.lensUsed = lensMode;
+        saveScorecard();
+        renderLabTabs();
+        renderScorecardUi();
+      });
+    })(rateBtns[rb]);
+  }
+  document.getElementById("inp-lab-note").addEventListener("input", function () {
+    scorecardState[activeLab].notes = this.value;
+    scorecardState[activeLab].lensUsed = lensMode;
+    saveScorecard();
+  });
+
+  function triggerPrimaryLabSpaceAction() {
+    if (activeLab === 1) {
+      if (st1.stage === "idle" || st1.stage === "wall_recoil") document.getElementById("l1-wedge").click();
+      else if (st1.stage === "wedged") document.getElementById("l1-torque").click();
+      else if (st1.stage === "torqued") document.getElementById("l1-mesh").click();
+      else document.getElementById("l1-reset").click();
+    } else if (activeLab === 2) {
+      document.getElementById("l2-step").click();
+    } else if (activeLab === 3) {
+      document.getElementById("l3-bleed").click();
+    } else if (activeLab === 4) {
+      document.getElementById("l4-step-down").click();
+    } else if (activeLab === 5) {
+      document.getElementById("l5-vernier").click();
+    } else if (activeLab === 6) {
+      document.getElementById("l6-heal").click();
+    }
+  }
+
+  document.addEventListener("keydown", function (ev) {
+    var tag = ev.target && ev.target.tagName ? ev.target.tagName.toUpperCase() : "";
+    var inInput = (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT");
+    if (ev.altKey && (ev.key === "m" || ev.key === "M")) {
+      ev.preventDefault(); applyTheme(!obsidianTheme, true); return;
+    }
+    if (ev.altKey && (ev.key === "k" || ev.key === "K")) {
+      ev.preventDefault(); cycleLensMode(); return;
+    }
+    if (ev.altKey && (ev.key === "e" || ev.key === "E")) {
+      ev.preventDefault(); document.getElementById("btn-export-scorecard").click(); return;
+    }
+    if (!inInput) {
+      if (ev.key >= "1" && ev.key <= "6") {
+        ev.preventDefault();
+        activeLab = parseInt(ev.key, 10);
+        renderPalette();
+        renderLabTabs();
+        renderActiveLabFull();
+      } else if (ev.key === " ") {
+        ev.preventDefault();
+        triggerPrimaryLabSpaceAction();
+      }
+    }
+  });
+
+  syncLensButton();
+  renderPalette();
+  renderLabTabs();
+  renderActiveLabFull();
+  if (typeof requestAnimationFrame === "function") {
+    requestAnimationFrame(stepAnimationLoop);
+  }
+})();
+</script>
+</body>
+</html>
