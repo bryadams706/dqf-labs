@@ -10,7 +10,7 @@
   <title>DQF Modular SISO Rosetta Transducer &amp; Quadrature Problem Solver</title>
   <meta name="description" content="4-Channel Modular DQF SISO Cartridge (@dqf/siso-bus..@dqf/problem-solver + @dqf/ui-studio v2). Zero-float, zero-BigInt Kinematic Noun-Verb Transducer &amp; Dual-Thread Problem Solver." />
   <style>
-/* @dqf-skin src/skins/workbench.css (25735 B) */
+/* @dqf-skin src/skins/workbench.css (26307 B) */
 /*
  * @dqf/skin-workbench — Shared Zero-Float Obsidian / Paper Workbench CSS Skin.
  * Invariants (dqf_static_audit.py CORE+UI STRICT):
@@ -281,6 +281,19 @@ select.cmd-pill { width:auto; cursor:pointer; padding:0 6px; color:var(--emerald
 .cmd-popover-grid { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
 @media (max-width:760px) {
   .hide-xs { display:none !important; }
+  header.cmd-bar { position:relative; max-height:none; padding:7px 0; }
+  .cmd-inner { flex-direction:column; align-items:stretch; height:auto; gap:6px; }
+  .cmd-cluster { flex-wrap:wrap; overflow-x:visible; gap:5px; }
+  .cmd-tabs {
+    order:3; width:100%; height:auto; flex-wrap:wrap; gap:4px; padding:4px;
+  }
+  .cmd-tabs button.tab-btn {
+    flex:1 1 auto; justify-content:center; height:26px; padding:4px 8px;
+  }
+  .cmd-right {
+    width:100%; overflow-x:auto; scrollbar-width:none; gap:5px; padding-bottom:1px;
+  }
+  .cmd-right::-webkit-scrollbar { display:none; }
 }
 
 /* Focus / Studio / Bench Pure-CSS View Tiers (Alt+1 / Alt+2 / Alt+3) */
