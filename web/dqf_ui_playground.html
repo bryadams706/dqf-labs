@@ -10,7 +10,7 @@
   <title>DQF UI Playground &amp; Control Kitchen-Sink — @dqf/ui-studio v2 &amp; workbench.css Tuner</title>
   <meta name="description" content="4-Channel Modular DQF UI Playground &amp; Live Zero-Float CSS Token Tuner (@dqf/ui-studio v2 + workbench.css)." />
   <style>
-/* @dqf-skin src/skins/workbench.css (27726 B) */
+/* @dqf-skin src/skins/workbench.css (28607 B) */
 /*
  * @dqf/skin-workbench — Shared Zero-Float Obsidian / Paper Workbench CSS Skin.
  * Invariants (dqf_static_audit.py CORE+UI STRICT):
@@ -514,6 +514,19 @@ button.vis-pill {
 }
 button.vis-pill:last-child { border-right:0; }
 button.vis-pill.active { background:#22d3ee29; color:var(--cyan); }
+.beat-lane { display:grid; grid-template-columns:86px 1fr; align-items:center; gap:6px; margin-bottom:5px; }
+@media (max-width:640px) { .beat-lane { grid-template-columns:1fr; gap:3px; } }
+.beat-cells { display:flex; flex-wrap:wrap; gap:3px; }
+button.beat-cell {
+  min-width:26px; height:28px; padding:2px 4px; border-radius:6px;
+  border:1px solid var(--border); background:var(--deep); color:var(--muted);
+  font-size:10px; font-weight:700; flex:1;
+}
+button.beat-cell.v1 { background:#34d3992b; border-color:var(--emerald); color:var(--emerald); }
+button.beat-cell.v2 { background:#fbbf242b; border-color:var(--amber); color:var(--amber); }
+button.beat-cell.v3 { background:#22d3ee2b; border-color:var(--cyan); color:var(--cyan); }
+button.beat-cell.v4 { background:#fb71852b; border-color:var(--rose); color:var(--rose); }
+button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
   .sim-stage-mobile { max-width:390px !important; margin:0 auto; border:2px dashed var(--amber); border-radius:18px; padding:10px; }
   .sim-stage-tablet { max-width:768px !important; margin:0 auto; border:2px dashed var(--cyan); border-radius:18px; padding:12px; }
   .tuner-row { display:grid; grid-template-columns:118px 1fr 48px; gap:8px; align-items:center; font-size:11px; }
