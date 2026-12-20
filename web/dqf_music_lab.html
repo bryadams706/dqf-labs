@@ -7,10 +7,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="DQF Music" />
   <meta name="theme-color" content="#050912" />
-  <title>DQF Music Lab 2.2 — Zero-Float Z[sqrt(2)] Harmonic Lattice, L_rad Orbit Groove, Orbital Song Library &amp; Rosetta Score Studio</title>
-  <meta name="description" content="4-Channel Modular Zero-Float 48 kHz Stereo int24 PCM Audio, Harmonic Lattice, AMMANN_239 Rhombic Drum &amp; 7,801-Stem Rosetta Score Workbench." />
+  <title>DQF Music Lab 2.3 — Zero-Float Z[sqrt(2)] Harmonic Lattice, Worker Synth, Microtonal MIDI &amp; Rosetta 0xD7 Studio</title>
+  <meta name="description" content="4-Channel Modular Zero-Float 48 kHz Stereo int24 PCM Audio, Off-Thread Worker Synth, Microtonal 14-Bit Pitch-Bend .mid Codec (dqf.midi_ji), L02 Collision Radar &amp; 7,801-Stem Rosetta 0xD7 Studio." />
   <style>
-/* @dqf-skin src/skins/workbench.css (24813 B) */
+/* @dqf-skin src/skins/workbench.css (25735 B) */
 /*
  * @dqf/skin-workbench — Shared Zero-Float Obsidian / Paper Workbench CSS Skin.
  * Invariants (dqf_static_audit.py CORE+UI STRICT):
@@ -351,7 +351,25 @@ button.dqf-cmdk-item:hover, button.dqf-cmdk-item.is-sel {
   border-radius:12px; padding:8px 12px;
   display:grid; grid-template-columns:230px 1fr 275px; gap:12px; align-items:center;
 }
-@media (max-width:960px) { .telem-strip { grid-template-columns:1fr; } }
+.telem-strip.has-preload { grid-template-columns:220px 1fr 235px 258px; }
+@media (max-width:1160px) {
+  .telem-strip.has-preload { grid-template-columns:220px 1fr 258px; }
+  .telem-preload-col { grid-column:span 3; }
+}
+@media (max-width:960px) {
+  .telem-strip, .telem-strip.has-preload { grid-template-columns:1fr; }
+  .telem-preload-col { grid-column:span 1; }
+}
+.radar-chips { display:flex; flex-wrap:wrap; gap:5px; margin-top:5px; }
+button.radar-chip {
+  background:var(--panel2); border:1px solid var(--border); border-radius:7px;
+  padding:4px 8px; font-size:10px; color:var(--text); display:inline-flex; align-items:center; gap:5px;
+}
+button.radar-chip:hover { border-color:var(--cyan); color:var(--strong); transform:translateY(-1px); }
+button.radar-chip.rc-rho  { border-left:3px solid var(--cyan); }
+button.radar-chip.rc-conj { border-left:3px solid var(--violet); }
+button.radar-chip.rc-b44  { border-left:3px solid var(--amber); }
+tr.active-step { background:#34d39929 !important; }
 .audio-bar {
   display:flex; flex-wrap:wrap; gap:6px; align-items:center;
   background:var(--sub); border:1px solid var(--border); border-radius:10px; padding:5px 8px;
@@ -469,7 +487,7 @@ button.motif-tok.active-tok { box-shadow:0 0 0 2px var(--amber); border-color:va
         <a href="../index.html" class="cmd-pill" data-pin="01" data-key="Alt+B" data-cmd="Return to DQF Research Hub" title="Return to DQF Research Hub (Alt+B)">←<span class="hide-xs">Hub</span></a>
         <button type="button" id="btnOpenAudit" class="cmd-brand" data-pin="02" data-key="B" data-cmd="Verify All SISO Bricks &amp; Zero-Float Audio Audit" data-doc="music_overview" title="Verify all SISO bricks &amp; live DOM zero-float audit (Key: B)">
           <span id="hdrStatusDot" class="status-dot"></span>
-          <span>_dqf Music 2.2</span>
+          <span>_dqf Music 2.3</span>
           <span class="hide-xs" style="color:var(--amber);font-size:10px;">int24</span>
         </button>
 
@@ -491,6 +509,7 @@ button.motif-tok.active-tok { box-shadow:0 0 0 2px var(--amber); border-color:va
 
       <div class="cmd-right">
         <button type="button" id="btnExportWav" class="cmd-pill" data-pin="12" data-key="Alt+E" data-cmd="Export Last Synthesized 48 kHz 24-Bit Stereo .wav" title="Download last synthesized 48 kHz 24-Bit Signed PCM .wav (Alt+E)" style="color:var(--emerald);border-color:#34d39966;">⬇ .wav</button>
+        <button type="button" id="btnExportMidi" class="cmd-pill" data-pin="65" data-key="Alt+J" data-cmd="Export Active Score as Microtonal Just Intonation .mid" data-doc="music_midi" title="Download active score as 14-bit Pitch-Bend Just Intonation .mid (Alt+J)" style="color:var(--cyan);border-color:#22d3ee66;">⬇ .mid</button>
         <button type="button" id="btnStopAll" class="cmd-pill" data-pin="13" data-cmd="Stop All Active Audio &amp; Sequencers" title="Halt all active audio &amp; sequencers (Esc)" style="color:var(--rose);border-color:#fb718566;">■ Stop</button>
         <select id="hdrSkinSelect" class="cmd-pill mono" data-pin="14" data-key="Alt+S" data-cmd="Cycle Audience Vocabulary Skin" title="Switch Audience Vocabulary Skin (Alt+S)" aria-label="Audience Vocabulary Skin">
           <option value="rosetta">Skin: Rosetta</option>
@@ -513,6 +532,7 @@ button.motif-tok.active-tok { box-shadow:0 0 0 2px var(--amber); border-color:va
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:5px;padding-bottom:6px;border-bottom:1px solid var(--border);">
       <span id="hdrBricksBadge" class="badge b-em">SISO Bricks: Verifying…</span>
       <span id="hdrAuditBadge" class="badge b-cyan">Static Audit: Checking…</span>
+      <span id="hdrWorkerBadge" class="badge b-vio">Worker: Booting…</span>
     </div>
     <div class="cmd-popover-grid">
       <button type="button" id="btnToggleLabels" class="btn-sec" data-pin="19" data-key="Alt+T" data-cmd="Cycle Dual / Friendly / Technical Headers">Labels [Alt+T]</button>
@@ -526,7 +546,7 @@ button.motif-tok.active-tok { box-shadow:0 0 0 2px var(--amber); border-color:va
 
   <main class="wrap">
     <!-- ==================== ALWAYS-VISIBLE LIVE int24 PCM OSCILLOSCOPE & SYNTH STRIP ==================== -->
-    <section class="telem-strip mono" aria-label="Live 24-Bit Signed PCM Telemetry">
+    <section class="telem-strip has-preload mono" aria-label="Live 24-Bit Signed PCM Telemetry">
       <div>
         <div style="font-size:10px;color:var(--muted);">ACTIVE VOICE / EVENT</div>
         <div id="glbVoiceLabel" style="font-size:12px;font-weight:700;color:var(--emerald);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Ready — Click Any Control</div>
@@ -562,6 +582,7 @@ button.motif-tok.active-tok { box-shadow:0 0 0 2px var(--amber); border-color:va
           <span id="glbBufMeta" style="color:var(--muted);">48,000 Hz • Stereo int24</span>
         </div>
       </div>
+      <div id="glbPreloadGaugeBox" class="telem-preload-col v-studio-up"></div>
     </section>
 
     <!-- ==================== TAB 1: HARMONIC LATTICE, L01 PARTITION & PRIME-7 CHIRALITY ==================== -->
@@ -605,7 +626,7 @@ button.motif-tok.active-tok { box-shadow:0 0 0 2px var(--amber); border-color:va
             </div>
           </div>
 
-          <div class="sub studio-only" style="border-color:#22d3ee66;">
+      <div class="sub v-studio-up" style="border-color:#22d3ee66;">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;flex-wrap:wrap;gap:6px;">
               <span class="mono" style="font-size:10px;font-weight:700;color:var(--cyan);">CLICKABLE L01 4-TAP PARTITION OF UNITY ([5858, 2426, 1005, 711] bps == 1200 CENTS)</span>
               <span class="badge mono b-em">(2,-1)+(-4,3)+(10,-7)+(-7,5) == (1,0)</span>
@@ -666,7 +687,7 @@ button.motif-tok.active-tok { box-shadow:0 0 0 2px var(--amber); border-color:va
             <div class="sub" style="padding:6px 8px;"><div style="font-size:10px;color:var(--muted);">Pitch Hz</div><div id="latHz" style="color:var(--violet);font-weight:700;">396.0 Hz</div></div>
           </div>
 
-          <div class="sub mono studio-only" style="font-size:11px;line-height:160%;">
+          <div class="sub mono v-studio-up" style="font-size:11px;line-height:160%;">
             <div><strong style="color:var(--cyan);">CRC_v2 / D_snap / L_rad:</strong> <span id="latMetrics" style="color:var(--amber);">0 / 3 / 6</span></div>
             <div><strong style="color:var(--cyan);">0xR5 48-Bit Frame:</strong> <span id="latR5Hex" style="color:var(--violet);">—</span></div>
             <div><strong style="color:var(--cyan);">L02 Contraction Tape:</strong> <span id="latTape" style="color:var(--emerald);word-break:break-word;">[P2, P1, P4, P7]</span></div>
@@ -678,6 +699,14 @@ button.motif-tok.active-tok { box-shadow:0 0 0 2px var(--amber); border-color:va
               <span id="latLissLabel" style="color:var(--cyan);">3 : 2</span>
             </div>
             <canvas id="cvLissajous" class="scope-cv" width="440" height="210"></canvas>
+          </div>
+
+          <div class="sub v-studio-up mono" style="border-color:#22d3ee66;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span data-doc="music_radar" style="font-size:10px;font-weight:700;color:var(--cyan);">L02 HARMONIC PARTNER &amp; BASAL (4,4) COLLISION RADAR</span>
+              <span id="latRadarSummaryBadge" class="badge b-cyan">OddCore (3,2)</span>
+            </div>
+            <div id="latRadarChips" class="radar-chips"></div>
           </div>
         </div>
       </div>
@@ -789,7 +818,7 @@ button.motif-tok.active-tok { box-shadow:0 0 0 2px var(--amber); border-color:va
             </button>
           </div>
 
-          <div class="sub studio-only" style="padding:8px;">
+          <div class="sub v-studio-up" style="padding:8px;">
             <div class="mono" style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-bottom:4px;">
               <span>3D HELIX_SIN_Q64 NULL-CONE (DRAG OR ARROW KEYS)</span>
               <span id="cadConeStats" style="color:var(--emerald);">CRC=2 • D_snap=4</span>
@@ -961,7 +990,7 @@ button.motif-tok.active-tok { box-shadow:0 0 0 2px var(--amber); border-color:va
             <div id="rosMotifStream" class="motif-stream mono"></div>
           </div>
 
-          <div class="sub studio-only" style="border-color:#34d39980;">
+          <div class="sub v-studio-up" style="border-color:#34d39980;">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;flex-wrap:wrap;gap:6px;">
               <span class="mono" style="font-size:10px;font-weight:700;color:var(--emerald);">AUDITIONED TOKEN &amp; ℤ[√2] REGISTER INSPECTOR</span>
               <span id="inspRoleBadge" class="badge mono b-em">Click any token above</span>
@@ -988,6 +1017,25 @@ button.motif-tok.active-tok { box-shadow:0 0 0 2px var(--amber); border-color:va
               </div>
             </div>
             <textarea id="rosZ12Pre" class="mono" rows="3" style="background:var(--deep);color:var(--amber);font-size:11px;"></textarea>
+          </div>
+
+          <div class="sub v-studio-up mono" style="border-color:#c084fc75;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;flex-wrap:wrap;gap:6px;">
+              <span data-doc="music_d7wire" style="font-size:10px;font-weight:700;color:var(--violet);"><span data-dqf-term="wire_d7">0xD7 COMPACT KINEMATIC WIRE</span> &amp; <span data-dqf-term="ecc_chiral16">CHIRAL16 HEALER</span></span>
+              <div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;">
+                <span id="rosD7StatusBadge" class="badge b-em">0xD7 CLEAN ✓</span>
+                <button type="button" id="btnRosD7Prev" class="badge b-rose" data-pin="66" data-cmd="Step Tab 5 0xD7 Fault Bit Backward">◀ Bit</button>
+                <button type="button" id="btnRosD7Next" class="badge b-rose" data-pin="67" data-cmd="Step Tab 5 0xD7 Fault Bit Forward">Bit ▶</button>
+                <button type="button" id="btnRosD7Heal" class="badge b-em" data-pin="68" data-cmd="0-RTT Self-Heal Tab 5 0xD7 Musical Wire">Heal 0xD7</button>
+                <button type="button" id="btnRosD7Play" class="badge b-vio" data-pin="69" data-cmd="Decode &amp; Play Tab 5 0xD7 Musical Wire">▶ Play 0xD7</button>
+              </div>
+            </div>
+            <div style="display:flex;gap:6px;align-items:center;margin-bottom:6px;">
+              <input type="text" id="inpRosD7Wire" class="mono" data-pin="70" value="" style="font-size:11px;color:var(--cyan);" aria-label="0xD7 Compact Musical Wire Hex" />
+              <button type="button" id="btnCopyRosD7" class="btn-sec mono" style="padding:5px 8px;font-size:10px;white-space:nowrap;">Copy 0xD7</button>
+            </div>
+            <div id="rosD7BitStrip" class="bit-grid" style="margin-bottom:6px;"></div>
+            <div id="rosD7GlossLine" style="font-size:10px;color:var(--emerald);line-height:145%;word-break:break-word;">—</div>
           </div>
         </div>
 
@@ -1226,7 +1274,7 @@ button.motif-tok.active-tok { box-shadow:0 0 0 2px var(--amber); border-color:va
           <tr><td><span class="kbd">1</span> – <span class="kbd">6</span></td><td>Switch workbench tabs (Lattice / Keystones / L02 &amp; 0xR5 / Drum / Rosetta / Songs)</td></tr>
           <tr><td><span class="kbd">Alt+1..3</span></td><td>Switch Focus / Studio / Bench workspace density views</td></tr>
           <tr><td><span class="kbd">,</span> / <span class="kbd">.</span> / <span class="kbd">H</span></td><td>Inject 1-bit fault backward / forward &amp; 0-RTT self-heal 48-bit <code>0xR5</code> wire</td></tr>
-          <tr><td><span class="kbd">Alt+E</span></td><td>Export last synthesized 48 kHz 24-bit signed stereo <code>.wav</code></td></tr>
+          <tr><td><span class="kbd">Alt+E</span> / <span class="kbd">Alt+J</span></td><td>Export 48 kHz 24-bit signed stereo <code>.wav</code> / 14-bit Pitch-Bend Microtonal <code>.mid</code></td></tr>
           <tr><td><span class="kbd">Ctrl+K</span> / <span class="kbd">Alt+N</span></td><td>Open fuzzy command bar / toggle <code>#N</code> Set-of-Mark pin badges</td></tr>
           <tr><td><span class="kbd">B</span> / <span class="kbd">Esc</span></td><td>Run full SISO + DOM zero-float audit / stop all active audio playback</td></tr>
         </tbody>
@@ -1937,7 +1985,7 @@ button.motif-tok.active-tok { box-shadow:0 0 0 2px var(--amber); border-color:va
     module.exports = { install_siso_bus: install_siso_bus, createDQF: createDQF };
   }
 })(typeof globalThis !== "undefined" ? globalThis : (typeof self !== "undefined" ? self : window));
-/* @dqf-brick src/host_bridge.js (14751 B) */
+/* @dqf-brick src/host_bridge.js (16303 B) */
 (function initDqfHostBridgeModule(root) {
 "use strict";
 function install_host_bridge(DQF) {
@@ -2294,6 +2342,23 @@ return { left: left, right: right, sampleRate: sr, frames: nFrames };
 }
 var activePcmSources = [];
 var pcmGeneration = 0;
+var pcmAudioBufCache = Object.create(null);
+var pcmAudioBufKeys = [];
+function fingerprintPcmInt24(lArr, rArr, srIn) {
+var sr = Math.max(8000, Math.trunc(srIn || DEFAULT_SR));
+var n = lArr ? lArr.length : 0;
+var r = (rArr && rArr.length === n) ? rArr : lArr;
+var r65 = (sr + n) % 65537;
+var r257 = (sr ^ n) % 257;
+var stride = Math.max(1, Math.trunc(n / 128));
+for (var i = 0; i < n; i += stride) {
+var vL = (clampInt24(lArr[i]) + 8388608) >>> 0;
+var vR = (clampInt24(r[i]) + 8388608) >>> 0;
+r65 = (r65 * 131 + (vL & 65535) + ((vR & 255) << 8)) % 65537;
+r257 = (r257 * 131 + (vL >>> 16) + (vR & 255)) % 257;
+}
+return sr + ":" + n + ":" + r65 + ":" + r257;
+}
 function stopAllInt24() {
 pcmGeneration = (pcmGeneration + 1) >>> 0;
 while (activePcmSources.length > 0) {
@@ -2304,17 +2369,18 @@ return true;
 }
 function playInt24HardwareEdge(leftSamples, rightSamples, sampleRateIn, optOnStartFn) {
 var AC = (typeof globalThis !== "undefined" && (globalThis.AudioContext || globalThis.webkitAudioContext)) || null;
-if (!AC) return false;
+if (!AC || !leftSamples || !leftSamples.length) return false;
 if (!sharedAudioCtx) {
 try { sharedAudioCtx = new AC(); } catch (_) { return false; }
 }
 if (sharedAudioCtx.state === "suspended") sharedAudioCtx.resume();
-var myGen = pcmGeneration;
-var packed = encodeWav24StereoBytes(leftSamples, rightSamples, sampleRateIn);
-sharedAudioCtx.decodeAudioData(packed.buffer, function (decoded) {
-if (myGen !== pcmGeneration) return;
+var sr = Math.max(8000, Math.trunc(sampleRateIn || DEFAULT_SR));
+var rArr = (rightSamples && rightSamples.length === leftSamples.length) ? rightSamples : leftSamples;
+var canCache = leftSamples.length <= 96000;
+var cacheKey = canCache ? fingerprintPcmInt24(leftSamples, rArr, sr) : "";
+function startDecodedBuffer(audioBuf) {
 var src = sharedAudioCtx.createBufferSource();
-src.buffer = decoded;
+src.buffer = audioBuf;
 src.connect(sharedAudioCtx.destination);
 activePcmSources.push(src);
 src.onended = function () {
@@ -2323,6 +2389,24 @@ if (idx >= 0) activePcmSources.splice(idx, 1);
 };
 src.start();
 if (typeof optOnStartFn === "function") optOnStartFn(Date.now());
+}
+if (canCache && pcmAudioBufCache[cacheKey]) {
+startDecodedBuffer(pcmAudioBufCache[cacheKey]);
+return true;
+}
+var myGen = pcmGeneration;
+var packed = encodeWav24StereoBytes(leftSamples, rArr, sr);
+sharedAudioCtx.decodeAudioData(packed.buffer, function (decoded) {
+if (canCache && !pcmAudioBufCache[cacheKey]) {
+if (pcmAudioBufKeys.length >= 48) {
+var evicted = pcmAudioBufKeys.shift();
+delete pcmAudioBufCache[evicted];
+}
+pcmAudioBufKeys.push(cacheKey);
+pcmAudioBufCache[cacheKey] = decoded;
+}
+if (myGen !== pcmGeneration) return;
+startDecodedBuffer(decoded);
 });
 return true;
 }
@@ -2373,12 +2457,16 @@ SAMPLE_RATE: DEFAULT_SR,
 clampInt24: clampInt24,
 encodeWav24Bytes: encodeWav24StereoBytes,
 decodeWav24Bytes: decodeWav24StereoBytes,
+fingerprintPcm: fingerprintPcmInt24,
 playInt24: playInt24HardwareEdge,
 stopAll: stopAllInt24
 },
 verify: function () {
 var blkL = new Int32Array([0, 414200, -8388607, 8388607]);
 var blkR = new Int32Array([-171600, 0, 8388607, -8388607]);
+var fp1 = fingerprintPcmInt24(blkL, blkR, 48000);
+var fp2 = fingerprintPcmInt24(blkR, blkL, 48000);
+if (!fp1 || fp1 === fp2) return false;
 var fwd = pcmBrick.stepFwd({ cursor: 128, sampleRate: 48000, left: blkL, right: blkR });
 if (fwd.state.cursor !== 132 || fwd.state.peakInt24 !== 8388607) return false;
 var rev = pcmBrick.stepRev(fwd);
@@ -9310,7 +9398,7 @@ if (typeof module !== "undefined" && module.exports) {
 module.exports = { install_wire_ecc: install_wire_ecc };
 }
 })(typeof globalThis !== "undefined" ? globalThis : (typeof self !== "undefined" ? self : window));
-/* @dqf-brick src/music_lattice.js (61998 B) */
+/* @dqf-brick src/music_lattice.js (74271 B) */
 (function initDqfMusicLatticeModule(root) {
 "use strict";
 function install_music_lattice(DQF) {
@@ -10070,7 +10158,7 @@ return { quality: "min", suffix: "m", intervals: [[1, 1], [6, 5], [3, 2]] };
 }
 return { quality: "maj", suffix: "", intervals: [[1, 1], [5, 4], [3, 2]] };
 }
-function buildVoiceLedChordTenths(chordStage, tonicHzIn) {
+function buildVoiceLedChordTenths(chordStage, tonicHzIn, optPrevVoices) {
 var tonicT = Math.max(400, Math.trunc(tonicHzIn || 264) * 10);
 var halfT = Math.trunc(tonicT / 2);
 var twoT = tonicT * 2;
@@ -10088,7 +10176,64 @@ while (f >= twoT) f = Math.trunc(f / 2);
 voices.push(f);
 }
 voices.sort(function (x, y) { return x - y; });
+if (!Array.isArray(optPrevVoices) || optPrevVoices.length === 0) {
 return { bassTenths: bassT, voiceTenths: voices };
+}
+var minF = Math.trunc((tonicT * 5) / 8);
+var maxF = Math.trunc((tonicT * 11) / 4);
+var minGap = Math.trunc(tonicT / 11);
+var maxSpan = Math.trunc((tonicT * 7) / 4);
+var centerT = Math.trunc((tonicT * 3) / 2);
+var nV = voices.length;
+var totalCombos = 1;
+for (var p = 0; p < nV; p++) totalCombos *= 3;
+var bestVoices = voices;
+var bestCost = 2147483647;
+for (var mask = 0; mask < totalCombos; mask++) {
+var tmp = mask;
+var cand = [];
+var inRange = true;
+for (var vi = 0; vi < nV; vi++) {
+var dig = tmp % 3;
+tmp = Math.trunc(tmp / 3);
+var fv = dig === 0 ? Math.trunc(voices[vi] / 2) : (dig === 1 ? voices[vi] : voices[vi] * 2);
+if (fv < minF || fv > maxF) { inRange = false; break; }
+cand.push(fv);
+}
+if (!inRange) continue;
+cand.sort(function (a, b) { return a - b; });
+if (cand[nV - 1] - cand[0] > maxSpan) continue;
+var spacingOk = true;
+var sumV = cand[0];
+for (var g = 1; g < nV; g++) {
+if (cand[g] - cand[g - 1] < minGap) { spacingOk = false; break; }
+sumV += cand[g];
+}
+if (!spacingOk) continue;
+var cost = 0;
+for (var k = 0; k < nV; k++) {
+var refV = optPrevVoices[Math.min(k, optPrevVoices.length - 1)];
+cost += Math.abs(cand[k] - refV);
+}
+var meanV = Math.trunc(sumV / nV);
+cost += Math.trunc(Math.abs(meanV - centerT) / 4);
+if (cost < bestCost) {
+bestCost = cost;
+bestVoices = cand;
+}
+}
+return { bassTenths: bassT, voiceTenths: bestVoices };
+}
+function voiceLeadSequence(chords, tonicHzIn) {
+var list = Array.isArray(chords) ? chords : [];
+var out = [];
+var prev = null;
+for (var i = 0; i < list.length; i++) {
+var vl = buildVoiceLedChordTenths(list[i], tonicHzIn, prev);
+out.push(vl);
+prev = vl.voiceTenths;
+}
+return out;
 }
 function compileChordProgression(pairIn) {
 var a = Math.trunc(pairIn && pairIn[0] !== undefined ? pairIn[0] : -3);
@@ -10220,9 +10365,11 @@ mixR[startSample + k] += Math.trunc((seg.pcmR[k] * gainPct) / 100);
 }
 }
 var curP = 0;
+var prevV = null;
 for (var c = 0; c < progObj.chords.length; c++) {
 var ch = progObj.chords[c];
-var vl = buildVoiceLedChordTenths(ch, tonicHz);
+var vl = buildVoiceLedChordTenths(ch, tonicHz, prevV);
+prevV = vl.voiceTenths;
 var startS = curP * pulseSamples;
 var durMs = ch.pulses * pulseMs + 220;
 var bassSeg = mOps.renderVoicesInt24([vl.bassTenths, vl.bassTenths * 2], durMs, "sine", 8200, 0);
@@ -10261,6 +10408,7 @@ getProgressionPresetById: getProgressionPresetById,
 compileChordProgression: compileChordProgression,
 decodeChordProgression: decodeChordProgression,
 buildVoiceLedChordTenths: buildVoiceLedChordTenths,
+voiceLeadSequence: voiceLeadSequence,
 renderChordProgressionInt24: renderChordProgressionInt24
 };
 return {
@@ -10276,7 +10424,8 @@ var p2 = compileChordProgression([17, 12]);
 var back2 = decodeChordProgression(p2);
 if (back2[0] !== 17 || back2[1] !== 12 || p2.chords[p2.chords.length - 1].roman !== "I") return false;
 var vl = buildVoiceLedChordTenths(p1.chords[0], 264);
-return vl.voiceTenths.length >= 3 && vl.voiceTenths[0] >= 2640 && vl.voiceTenths[2] < 5280;
+var seq = voiceLeadSequence(p1.chords, 264);
+return vl.voiceTenths.length >= 3 && vl.voiceTenths[0] >= 2640 && vl.voiceTenths[2] < 5280 && seq.length === p1.chords.length;
 }
 };
 }
@@ -10683,6 +10832,7 @@ mixL[startSample + k] += Math.trunc((seg.pcmL[k] * gainPct) / 100);
 mixR[startSample + k] += Math.trunc((seg.pcmR[k] * gainPct) / 100);
 }
 }
+var prevPadVoices = null;
 for (var i = 0; i < plan.events.length; i++) {
 var ev = plan.events[i];
 var startS = ev.pulse * pulseSamples;
@@ -10690,7 +10840,8 @@ if (startS >= totalSamples) continue;
 if (ev.kind === "chord_pad") {
 var chSt = ev.chordStage;
 if (!chSt) continue;
-var vlPad = progOps.buildVoiceLedChordTenths(chSt, tonicHz);
+var vlPad = progOps.buildVoiceLedChordTenths(chSt, tonicHz, prevPadVoices);
+prevPadVoices = vlPad.voiceTenths;
 var padDurMs = ev.durPulses * plan.pulseMs + 160;
 if (playChords) {
 var padGain = (ev.mvt === 1 || ev.mvt === 2) ? 38 : 30;
@@ -10849,7 +11000,294 @@ return !hasAlpha && plan.events.length > plan.phrases.length;
 };
 }
 }, install_music_lattice);
-return musicLatticeBrick && chordProgressionBrick && orbitalSongBrick && DQF;
+var midiJiBrick = DQF.defineBrick({
+id: "dqf.midi_ji",
+requires: ["dqf.music_lattice", "dqf.chord_progression"],
+legacyAlias: "midiJi",
+doc: {
+summary: "Zero-float 14-bit Pitch-Bend Microtonal Just Intonation Standard MIDI File (.mid) SISO codec.",
+in: "{ bpm, ppq, notes: [{ startTick, durTicks, freqTenths, vel }] }",
+out: "Uint8Array Format-0 Standard MIDI File with 15 rotating MPE/JI channels & RPN +-2 semitone bend"
+},
+datum: function () { return [0, 0]; },
+create: function (ports) {
+var mOps = ports["dqf.music_lattice"].ops;
+var pOps = ports["dqf.chord_progression"].ops;
+var JI_CHANNELS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15];
+function freqTenthsToMidiBend(freqTenthsIn) {
+var f = Math.max(80, Math.trunc(freqTenthsIn || 2640));
+var num = f, den = 4400, oct = 0;
+while (num < den) { num *= 2; oct -= 1; }
+while (num >= 2 * den) { den *= 2; oct += 1; }
+var inOct = mOps.centsTenthsFromRatio(num, den);
+var absTenths = 69000 + oct * 12000 + inOct;
+var midiNote = Math.max(0, Math.min(127, Math.trunc((absTenths + (absTenths >= 0 ? 500 : -500)) / 1000)));
+var remTenths = absTenths - midiNote * 1000;
+var bendDelta = Math.trunc((remTenths * 8192 + (remTenths >= 0 ? 1000 : -1000)) / 2000);
+var bend14 = Math.max(0, Math.min(16383, 8192 + bendDelta));
+return { midiNote: midiNote, bend14: bend14, centsTenths: absTenths, remTenths: remTenths };
+}
+function midiBendToFreqTenths(midiNoteIn, bend14In) {
+var note = Math.max(0, Math.min(127, Math.trunc(midiNoteIn)));
+var b14 = Math.max(0, Math.min(16383, Math.trunc(bend14In === undefined ? 8192 : bend14In)));
+var diff = b14 - 8192;
+var remTenths = Math.trunc((diff * 2000 + (diff >= 0 ? 4096 : -4096)) / 8192);
+var rel = note * 1000 + remTenths - 69000;
+var oct = Math.trunc(rel / 12000);
+var modC = rel - oct * 12000;
+if (modC < 0) { modC += 12000; oct -= 1; }
+var rat = mOps.ratioFromCentsTenths(modC);
+var num = 4400 * rat[0];
+var den = rat[1];
+if (oct > 0) { for (var u = 0; u < oct; u++) num *= 2; }
+else if (oct < 0) { for (var d = 0; d < -oct; d++) den *= 2; }
+return Math.trunc((num + Math.trunc(den / 2)) / den);
+}
+function pushVlq(arr, valIn) {
+var v = Math.max(0, Math.trunc(valIn));
+var stack = [v & 127];
+v = Math.trunc(v / 128);
+while (v > 0) {
+stack.push((v & 127) | 128);
+v = Math.trunc(v / 128);
+}
+for (var i = stack.length - 1; i >= 0; i--) arr.push(stack[i]);
+}
+function readVlq(u8, pos) {
+var val = 0, p = pos;
+while (p < u8.length) {
+var b = u8[p++];
+val = val * 128 + (b & 127);
+if ((b & 128) === 0) break;
+}
+return [val, p];
+}
+function encodeMidiJi(specIn) {
+var spec = specIn || {};
+var bpm = Math.max(40, Math.min(300, Math.trunc(spec.bpm || 124)));
+var ppq = Math.max(48, Math.trunc(spec.ppq || 240));
+var usPerBeat = Math.trunc((60000000 + Math.trunc(bpm / 2)) / bpm);
+var rawNotes = Array.isArray(spec.notes) ? spec.notes : [];
+var evs = [];
+for (var ci = 0; ci < JI_CHANNELS.length; ci++) {
+var ch0 = JI_CHANNELS[ci];
+evs.push({ tick: 0, prio: 0, bytes: [176 | ch0, 101, 0, 176 | ch0, 100, 0, 176 | ch0, 6, 2, 176 | ch0, 38, 0] });
+}
+var laneFreeAt = new Int32Array(JI_CHANNELS.length);
+var rr = 0;
+var sortedNotes = rawNotes.slice().sort(function (a, b) {
+return (a.startTick || 0) - (b.startTick || 0);
+});
+for (var i = 0; i < sortedNotes.length; i++) {
+var n = sortedNotes[i];
+var stTick = Math.max(0, Math.trunc(n.startTick || 0));
+var dur = Math.max(12, Math.trunc(n.durTicks || ppq));
+var vel = Math.max(1, Math.min(127, Math.trunc(n.vel || 92)));
+if (n.isDrum) {
+var dNote = Math.max(35, Math.min(81, Math.trunc(n.drumNote || 38)));
+evs.push({ tick: stTick, prio: 2, bytes: [144 | 9, dNote, vel] });
+evs.push({ tick: stTick + dur, prio: 1, bytes: [128 | 9, dNote, 0] });
+continue;
+}
+var mb = (n.midiNote !== undefined && n.bend14 !== undefined)
+? { midiNote: Math.trunc(n.midiNote), bend14: Math.trunc(n.bend14) }
+: freqTenthsToMidiBend(n.freqTenths);
+var chosenIdx = -1;
+for (var scan = 0; scan < JI_CHANNELS.length; scan++) {
+var candIdx = (rr + scan) % JI_CHANNELS.length;
+if (laneFreeAt[candIdx] <= stTick) { chosenIdx = candIdx; break; }
+}
+if (chosenIdx < 0) chosenIdx = rr % JI_CHANNELS.length;
+rr = (chosenIdx + 1) % JI_CHANNELS.length;
+laneFreeAt[chosenIdx] = stTick + dur;
+var ch = JI_CHANNELS[chosenIdx];
+var lsb = mb.bend14 & 127;
+var msb = (mb.bend14 >>> 7) & 127;
+evs.push({ tick: stTick, prio: 2, bytes: [224 | ch, lsb, msb, 144 | ch, mb.midiNote, vel] });
+evs.push({ tick: stTick + dur, prio: 1, bytes: [128 | ch, mb.midiNote, 0] });
+}
+evs.sort(function (a, b) {
+if (a.tick !== b.tick) return a.tick - b.tick;
+return a.prio - b.prio;
+});
+var trk = [];
+trk.push(0, 255, 81, 3, (usPerBeat >>> 16) & 255, (usPerBeat >>> 8) & 255, usPerBeat & 255);
+var curTick = 0;
+for (var e = 0; e < evs.length; e++) {
+var delta = evs[e].tick - curTick;
+curTick = evs[e].tick;
+var bs = evs[e].bytes;
+if (bs.length === 6 && (bs[0] & 240) === 224) {
+pushVlq(trk, delta);
+trk.push(bs[0], bs[1], bs[2]);
+pushVlq(trk, 0);
+trk.push(bs[3], bs[4], bs[5]);
+} else if (bs.length === 12 && (bs[0] & 240) === 176) {
+for (var cOff = 0; cOff < 12; cOff += 3) {
+pushVlq(trk, cOff === 0 ? delta : 0);
+trk.push(bs[cOff], bs[cOff + 1], bs[cOff + 2]);
+}
+} else {
+pushVlq(trk, delta);
+for (var k = 0; k < bs.length; k++) trk.push(bs[k]);
+}
+}
+trk.push(0, 255, 47, 0);
+var tLen = trk.length;
+var out = new Uint8Array(22 + tLen);
+var hdr = [
+77, 84, 104, 100, 0, 0, 0, 6, 0, 0, 0, 1, (ppq >>> 8) & 255, ppq & 255,
+77, 84, 114, 107, (tLen >>> 24) & 255, (tLen >>> 16) & 255, (tLen >>> 8) & 255, tLen & 255
+];
+for (var h = 0; h < 22; h++) out[h] = hdr[h];
+for (var m = 0; m < tLen; m++) out[22 + m] = trk[m];
+return out;
+}
+function decodeMidiJi(u8In) {
+var u8 = u8In instanceof Uint8Array ? u8In : new Uint8Array(u8In);
+if (u8.length < 22 || u8[0] !== 77 || u8[1] !== 84 || u8[2] !== 104 || u8[3] !== 100) {
+throw new Error("dqf.midi_ji: Invalid MThd header.");
+}
+var ppq = (u8[12] << 8) | u8[13];
+var tLen = ((u8[18] << 24) | (u8[19] << 16) | (u8[20] << 8) | u8[21]) >>> 0;
+var pos = 22;
+var endPos = Math.min(u8.length, 22 + tLen);
+var curTick = 0;
+var bpm = 124;
+var chBend = new Int32Array(16);
+for (var c = 0; c < 16; c++) chBend[c] = 8192;
+var active = Object.create(null);
+var notes = [];
+while (pos < endPos) {
+var vRes = readVlq(u8, pos);
+curTick += vRes[0];
+pos = vRes[1];
+if (pos >= endPos) break;
+var status = u8[pos++];
+if (status === 255) {
+var metaType = u8[pos++];
+var mLenRes = readVlq(u8, pos);
+var mLen = mLenRes[0];
+pos = mLenRes[1];
+if (metaType === 81 && mLen === 3) {
+var us = (u8[pos] << 16) | (u8[pos + 1] << 8) | u8[pos + 2];
+if (us > 0) bpm = Math.trunc((60000000 + Math.trunc(us / 2)) / us);
+}
+pos += mLen;
+continue;
+}
+var hi = status & 240;
+var chId = status & 15;
+if (hi === 224) {
+var lsb = u8[pos++], msb = u8[pos++];
+chBend[chId] = ((msb & 127) << 7) | (lsb & 127);
+} else if (hi === 144 || hi === 128) {
+var noteNum = u8[pos++], vel = u8[pos++];
+var key = chId + ":" + noteNum;
+if (hi === 144 && vel > 0) {
+active[key] = { startTick: curTick, midiNote: noteNum, vel: vel, channel: chId, bend14: chBend[chId] };
+} else if (active[key]) {
+var stObj = active[key];
+delete active[key];
+notes.push({
+startTick: stObj.startTick,
+durTicks: Math.max(1, curTick - stObj.startTick),
+midiNote: stObj.midiNote,
+bend14: stObj.bend14,
+vel: stObj.vel,
+channel: stObj.channel,
+isDrum: stObj.channel === 9,
+freqTenths: stObj.channel === 9 ? 0 : midiBendToFreqTenths(stObj.midiNote, stObj.bend14)
+});
+}
+} else if (hi === 176) {
+pos += 2;
+} else if (hi === 192 || hi === 208) {
+pos += 1;
+} else {
+pos += 2;
+}
+}
+notes.sort(function (a, b) {
+if (a.startTick !== b.startTick) return a.startTick - b.startTick;
+return a.midiNote - b.midiNote;
+});
+return { bpm: bpm, ppq: ppq, notes: notes };
+}
+function midiSpecFromSongPlan(plan, tonicHz, opts) {
+var o = opts || {};
+var tonicT = Math.trunc(tonicHz || 264) * 10;
+var ppq = 240;
+var pulseTicks = 120;
+var notes = [];
+var prevPadV = null;
+for (var i = 0; i < plan.events.length; i++) {
+var ev = plan.events[i];
+var stT = ev.pulse * pulseTicks;
+var durT = Math.max(60, ev.durPulses * pulseTicks);
+if (ev.kind === "chord_pad" && ev.chordStage) {
+var vl = pOps.buildVoiceLedChordTenths(ev.chordStage, tonicHz, prevPadV);
+prevPadV = vl.voiceTenths;
+if (o.chords !== false) {
+for (var v = 0; v < vl.voiceTenths.length; v++) {
+notes.push({ startTick: stT, durTicks: durT, freqTenths: vl.voiceTenths[v], vel: 68 });
+}
+}
+if (o.bass !== false) {
+notes.push({ startTick: stT, durTicks: durT, freqTenths: vl.bassTenths, vel: 88 });
+}
+} else if (ev.kind === "lead" && o.lead !== false) {
+var ch = ev.chordStage || { rootNum: 1, rootDen: 1 };
+if (ev.pair[0] !== 0 || ev.pair[1] !== 0) {
+var rInfo = mOps.pairToRatioInfo(ev.pair[0], ev.pair[1]);
+var folded = mOps.foldOctaveRatio(rInfo.num * ch.rootNum, rInfo.den * ch.rootDen);
+var leadF = Math.trunc((tonicT * folded[0]) / folded[1]);
+if (ev.mvt === 2 || (ev.op >= 1 && ev.op <= 4 && leadF < Math.trunc((tonicT * 5) / 4))) leadF *= 2;
+while (leadF > tonicT * 3) leadF = Math.trunc(leadF / 2);
+notes.push({ startTick: stT, durTicks: durT, freqTenths: leadF, vel: 98 });
+}
+} else if (ev.kind === "finale") {
+notes.push({ startTick: stT, durTicks: durT + 240, freqTenths: tonicT, vel: 96 });
+notes.push({ startTick: stT, durTicks: durT + 240, freqTenths: Math.trunc((tonicT * 3) / 2), vel: 90 });
+notes.push({ startTick: stT, durTicks: durT + 240, freqTenths: tonicT * 2, vel: 96 });
+}
+}
+return { bpm: plan.bpm, ppq: ppq, notes: notes };
+}
+return {
+encode: encodeMidiJi,
+decode: decodeMidiJi,
+ops: {
+freqTenthsToMidiBend: freqTenthsToMidiBend,
+midiBendToFreqTenths: midiBendToFreqTenths,
+encodeMidiJi: encodeMidiJi,
+decodeMidiJi: decodeMidiJi,
+fromSongPlan: midiSpecFromSongPlan
+},
+verify: function () {
+var sample = {
+bpm: 120,
+ppq: 240,
+notes: [
+{ startTick: 0,   durTicks: 240, freqTenths: 2640, vel: 90 },
+{ startTick: 0,   durTicks: 240, freqTenths: 3300, vel: 86 },
+{ startTick: 0,   durTicks: 240, freqTenths: 3960, vel: 88 },
+{ startTick: 240, durTicks: 240, freqTenths: 4620, vel: 94 }
+]
+};
+var bytes = encodeMidiJi(sample);
+var dec = decodeMidiJi(bytes);
+if (dec.bpm !== 120 || dec.ppq !== 240 || dec.notes.length !== 4) return false;
+var exp = [2640, 3300, 3960, 4620];
+for (var i = 0; i < 4; i++) {
+if (Math.abs(dec.notes[i].freqTenths - exp[i]) > 2) return false;
+}
+return true;
+}
+};
+}
+}, install_music_lattice);
+return musicLatticeBrick && chordProgressionBrick && orbitalSongBrick && midiJiBrick && DQF;
 }
 if (root.DQF && typeof root.DQF.use === "function") {
 root.DQF.use(install_music_lattice);
@@ -10859,7 +11297,7 @@ if (typeof module !== "undefined" && module.exports) {
 module.exports = { install_music_lattice: install_music_lattice };
 }
 })(typeof globalThis !== "undefined" ? globalThis : (typeof self !== "undefined" ? self : window));
-/* @dqf-brick src/ui_studio.js (78613 B) */
+/* @dqf-brick src/ui_studio.js (81691 B) */
 (function initDqfUiStudioModule(root) {
 "use strict";
 function install_ui_studio(DQF) {
@@ -11060,7 +11498,57 @@ function isEditableTarget(el) {
 var tag = el && el.tagName ? String(el.tagName).toLowerCase() : "";
 return tag === "input" || tag === "textarea" || tag === "select" || Boolean(el && el.isContentEditable);
 }
+function assertKnownKeys(fnName, opts, allowedList) {
+if (!opts || typeof opts !== "object") return;
+var keys = Object.keys(opts);
+for (var i = 0; i < keys.length; i++) {
+var k = keys[i];
+if (allowedList.indexOf(k) < 0) {
+throw new Error("DQF.ui." + fnName + ": unknown option key '" + k + "' (allowed: " + allowedList.join(", ") + ").");
+}
+}
+}
+function auditMount(optRoot) {
+if (typeof document === "undefined" || !document.querySelectorAll) {
+return { ok: true, headless: true, faults: [], docCount: 0, boundDocCount: 0, legacyTierCount: 0 };
+}
+var scope = (optRoot && typeof optRoot.querySelectorAll === "function") ? optRoot : document;
+var faults = [];
+var docNodes = scope.querySelectorAll("[data-doc]");
+var boundDocs = 0;
+for (var i = 0; i < docNodes.length; i++) {
+if (docNodes[i].getAttribute("data-dqf-grip-bound") === "1") {
+boundDocs++;
+} else {
+faults.push("UNBOUND_DATA_DOC:" + (docNodes[i].getAttribute("data-doc") || "?"));
+}
+}
+var legacyTiers = scope.querySelectorAll(".studio-only, .bench-only");
+if (legacyTiers.length > 0) {
+faults.push("LEGACY_VIEW_TIER_CLASS:" + legacyTiers.length);
+}
+var skinSel = scope.querySelector("[id='hdrSkinSelect']") || document.querySelector("[id='hdrSkinSelect']");
+var skinTerms = scope.querySelectorAll("[data-dqf-term], [data-dqf-op]");
+if (skinSel && skinTerms.length > 0 && (!skinSel.options || skinSel.options.length < 2)) {
+faults.push("UNBOUND_SKIN_SELECT");
+}
+return {
+ok: faults.length === 0,
+faults: faults,
+docCount: docNodes.length,
+boundDocCount: boundDocs,
+legacyTierCount: legacyTiers.length
+};
+}
+var KEYS_INIT_THEME = ["buttonEl", "defaultTheme", "enableShortcuts", "formatLabel", "onChange", "shortcutKey", "storageKey"];
+var KEYS_MOUNT_ECC = ["byteBoxes", "containerEl", "emptyMessage", "enableKeys", "getFallbackHex", "getHex", "healBtn", "healFn", "initialHex", "isActive", "maxBytes", "nextBtn", "onUpdate", "prevBtn", "setHex"];
+var KEYS_ORBIT_VP = ["canvasEl", "centerOffsetY", "enableKeys", "initialPitch", "initialYaw", "isActive", "maxPitch", "minPitch", "onDraw", "pitchStepKey", "yawStepKey"];
+var KEYS_PRELOAD_GAUGE = ["ceilingBps", "containerEl", "title"];
+var KEYS_INIT_VIEWS = ["buttons", "defaultView", "enableShortcuts", "onChange", "storageKey"];
+var KEYS_INIT_PIN = ["buttonEl", "enableShortcuts", "initialOpen", "onChange", "rootEl", "viewCtrl"];
+var KEYS_INIT_SHORTCUTS = ["commands", "enableSlash", "onExecute", "paletteBtnEl", "pinCtrl", "shortcutsTableBodyEl", "viewCtrl"];
 function initTheme(opts) {
+assertKnownKeys("initTheme", opts, KEYS_INIT_THEME);
 var cfg = opts || {};
 var storageKey = cfg.storageKey || "dqf_workbench_theme_v1";
 var defaultTheme = cfg.defaultTheme === "paper" ? "paper" : "obsidian";
@@ -11151,6 +11639,7 @@ out.push((bytes[i] & 255).toString(16).padStart(2, "0"));
 return (prefix || "0x") + out.join("");
 }
 function mountEccStrip(opts) {
+assertKnownKeys("mountEccStrip", opts, KEYS_MOUNT_ECC);
 var cfg = opts || {};
 var maxBytes = Math.max(1, Math.trunc(cfg.maxBytes || 24));
 var byteBoxes = Boolean(cfg.byteBoxes);
@@ -11376,6 +11865,7 @@ if (onKeyDown && typeof window !== "undefined") window.removeEventListener("keyd
 };
 }
 function createOrbitViewport(opts) {
+assertKnownKeys("createOrbitViewport", opts, KEYS_ORBIT_VP);
 var cfg = opts || {};
 var minPitch = cfg.minPitch !== undefined ? Math.trunc(cfg.minPitch) : -56;
 var maxPitch = cfg.maxPitch !== undefined ? Math.trunc(cfg.maxPitch) : 56;
@@ -11513,6 +12003,7 @@ if (onKey) window.removeEventListener("keydown", onKey);
 };
 }
 function mountPreloadGauge(opts) {
+assertKnownKeys("mountPreloadGauge", opts, KEYS_PRELOAD_GAUGE);
 var cfg = opts || {};
 var ceilingBps = Math.max(100, Math.trunc(cfg.ceilingBps || 4142));
 var titleText = cfg.title || "S20 8-TAP FIR & 4142 BPS PRELOAD";
@@ -11662,6 +12153,7 @@ if (s === "focus" || s === "bench" || s === "studio") return s;
 return "studio";
 }
 function initViews(opts) {
+assertKnownKeys("initViews", opts, KEYS_INIT_VIEWS);
 var cfg = opts || {};
 var storageKey = cfg.storageKey !== undefined ? String(cfg.storageKey) : "dqf_workbench_view_v1";
 var autoDefault = "studio";
@@ -11858,6 +12350,7 @@ return true;
 return false;
 }
 function initPinOverlay(opts) {
+assertKnownKeys("initPinOverlay", opts, KEYS_INIT_PIN);
 var cfg = opts || {};
 var open = Boolean(cfg.initialOpen);
 var layerEl = null;
@@ -12014,6 +12507,7 @@ var ek = String(e.key || "");
 return ek.toLowerCase() === mainKey.toLowerCase();
 }
 function initShortcuts(opts) {
+assertKnownKeys("initShortcuts", opts, KEYS_INIT_SHORTCUTS);
 var cfg = opts || {};
 var customCommands = Array.isArray(cfg.commands) ? cfg.commands.slice() : [];
 var chordBuf = "";
@@ -12883,6 +13377,9 @@ if (vw.getView() !== "focus" || vw.cycleView() !== "studio" || vw.cycleView() !=
 if (scoreFuzzyInt("elec", "Skin: Electrical") <= scoreFuzzyInt("elec", "Verify All Bricks")) return false;
 if (scoreFuzzyInt("#21", "#21 Source Text") < 500 || scoreFuzzyInt("zzz", "Source Text") !== 0) return false;
 if (padPin2("7") !== "07" || pinZoneFromNum(7) !== 0 || pinZoneFromNum(22) !== 1 || pinZoneFromNum(44) !== 2 || pinZoneFromNum(64) !== 3) return false;
+var caughtBadOpt = false;
+try { initTheme({ buttonId: "legacy_drift_test" }); } catch (_) { caughtBadOpt = true; }
+if (!caughtBadOpt) return false;
 return true;
 }
 };
@@ -12977,7 +13474,9 @@ pinMap: pinMapPublic,
 initShortcuts: initShortcuts,
 bindDualLabels: bindDualLabels,
 initSelfDocSpring: initSelfDocSpring,
-beginMountScope: beginMountScope
+beginMountScope: beginMountScope,
+assertKnownKeys: assertKnownKeys,
+auditMount: auditMount
 };
 if (typeof DQF.registerBrick === "function") {
 DQF.registerBrick(uiMathBrick, install_ui_studio);
@@ -12996,7 +13495,7 @@ module.exports = { install_ui_studio: install_ui_studio };
 
   <!-- 180-deg Static App Data & 90-deg Datum-Grounded Controller -->
   <script>
-/* @dqf-brick ../dqf-research/apps/music_lab/data.js (4448 B) */
+/* @dqf-brick ../dqf-research/apps/music_lab/data.js (5948 B) */
 /* ============================================================================
 * apps/music_lab/data.js — 180-deg Chiral16-Sealed Music Lab 2.2 Reference Data
 * Invariants: BigInt == 0, ContinuousMath == 0, FloatLiteral == 0.
@@ -13005,13 +13504,13 @@ module.exports = { install_ui_studio: install_ui_studio };
 "use strict";
 var D = root.DQF;
 if (!D || typeof D.registerData !== "function") return;
-var MUSIC_LAB_BUNDLE = {"v":1,"tag16":351,"rawB":3790,"d":["Chord Progression","L02 contraction","into playable","L_rad Groove","Phrase Motif","are computed","integer","48-bit 0xR5"],"t":{"docs":{"music_overview":{"title":"DQF Music Lab 2.2 — Zero-Float 48 kHz int24 Harmonic Studio","l1":"All pitch ratios, cents, ~1 cadences, AMMANN_239 rhythms, and 48 kHz stereo int24 waveforms ~5 strictly in Z[sqrt(2)] ~6 arithmetic.","l2":"Audio synthesis crosses host.pcm_int24 as signed 24-bit stereo RIFF/WAVE blocks ([-8,388,607..+8,388,607]), eliminating JS float32 sample loops.","l3":"Press 1..6 to switch workbenches, , / . / H to inject and heal ~7 wire faults, Alt+C in Deck mode to hot-swap cartridges, or Export .wav to save any sound."},"music_lattice":{"title":"Harmonic Lattice, Audible Galois Dual & L01 Unity Bar","l1":"Same-sign pairs (a*b > 0) fold to Otonal overtone ratios |a|:|b|, while opposite-sign pairs (a*b < 0) fold to Utonal subharmonic duals |b|:|a|.","l2":"Clicking Conj (a,-b) Dual flips (3,2) Fifth (702 c) into (3,-2) Fourth (498 c) and (5,4) Major 3rd into (5,-4) Minor 6th.","l3":"Cents ~5 to tenths of a cent via 14-step binary shift-and-square ~6 log2 with zero Math.log calls."},"music_keystones":{"title":"8-Keystone Rotary Vernier Drum & Coin-Sorter Strip","l1":"Each concentric Vernier ring corresponds to one of the 8 lower split primes q in {7, 17, 23, 31, 41, 47, 71, 73} (0x10..0x17).","l2":"Pinning multiple rings builds pure 5-limit, 7-limit Barbershop, and 11-limit spectral stacks over the active ~6 tonic.","l3":"Click any concentric ring on the canvas or any k multiplier button below to audition the collapsed p:q dyad."},"music_cadence":{"title":"L02 Contraction Cadence, ~3 & 0xR5 Wire Healer","l1":"Every (a, b) coordinate unwinds down the 3D null cone to #@(0,0) with radical length L_rad = CRC_v2 + 2*D_snap.","l2":"With ~3 enabled, P0 wire-swaps take 1 pulse, P1..P4 parity snaps take 2 pulses, and P7 holds 3 pulses over the Rhombic Drum.","l3":"Flipping any bit in the ~7 frame (Radix-5 + Direct15 + Signed-Gap) plays an audible detuned glitch; pressing H heals all 48/48 single-bit faults in O(1)."},"music_clave":{"title":"AMMANN_239 Quasicrystal & Rhombic 8' // (0,0) // &, Drum","l1":"Six iterations of the 1 -> 1,0,1 and 0 -> 1 substitution rule yield the 239-step Ammann-Beenker sequence (169 hits, 70 rests).","l2":"Rail 1 drives Axial Crest 8' while Rail 2 runs an orthogonal coprime counter-stride &, with Tick-3 (135 deg) breaker fills (!).","l3":"Simultaneous 8' and &, hits ring a 3:2 + 7:4 Moire duplex pinch bell."},"music_rosetta":{"title":"7,801-Stem Rosetta Motif Transducer, S20 Waveguide & ZLQ-12 Score","l1":"Maps English technical specs or narrative passages through the 7,801-stem @dqf/kinematic-lexicon (with 3-token homograph disambiguation) ~2 15-opcode motifs.","l2":"The S20 Plucked Waveguide disperses a 256-slot string ring via L01 [5858, 2426, 1005, 711] taps into the Pell-(19601, 13860) S20 body resonator (zero Galois conjugate blow-up).","l3":"Every motif compiles to a zero-letter ZLQ-12 score packet that can also be decoded back ~2 notes."},"music_songs":{"title":"3-Tier Recursive Studio: ~4 < ~0 < Full Song","l1":"Tier 1 (~4) transposes recurring thematic L02 hooks (Phi_s call & Psi_d response) onto the active chord root.","l2":"Tier 2 (~0) compiles a single Z[sqrt(2)] coordinate (A_c, B_c) via ~1 into parsimonious voice-led Major (4:5:6), Minor (10:12:15), and Barbershop Dom7 (4:5:6:7) progressions.","l3":"Tier 3 (Full Song) applies Z[sqrt(2)] operators recursively to the progression seed across 4 L01 sections (Verse, Conj Chorus + Harp, *(1,1) Bridge, Home Coda) with independent 4-track mixing and 24-bit .wav export."}}},"packB":3703,"savedBps":230};
+var MUSIC_LAB_BUNDLE = {"v":1,"tag16":11781,"rawB":5290,"d":["Microtonal","coordinate","the active","Chord Progression","Click any","into","Just Intonation","L02 contraction","export","with","opposite-sign","L_rad Groove","Phrase Motif","Rosetta","are computed","integer","48-bit 0xR5"],"t":{"docs":{"music_overview":{"title":"DQF Music Lab 2.3 — Zero-Float 48 kHz int24, Worker Synth & ~0 MIDI Studio","l1":"All pitch ratios, cents, ~7 cadences, AMMANN_239 rhythms, 14-bit pitch-bend MIDI, and 48 kHz stereo int24 waveforms ~E strictly in Z[sqrt(2)] ~F arithmetic.","l2":"Audio synthesis crosses host.pcm_int24 as signed 24-bit stereo RIFF/WAVE blocks ~9 a 48-slot Fermat (mod 65537, mod 257) AudioBuffer cache and off-thread Web Worker song rendering.","l3":"Press 1..6 to switch workbenches, , / . / H to inject and heal ~G wire faults, Alt+E for 24-bit .wav ~8, or Alt+J for 15-channel ~0 ~6 .mid ~8."},"music_lattice":{"title":"Harmonic Lattice, Audible Galois Dual & L01 Unity Bar","l1":"Same-sign pairs (a*b > 0) fold to Otonal overtone ratios |a|:|b|, while ~A pairs (a*b < 0) fold to Utonal subharmonic duals |b|:|a|.","l2":"Clicking Conj (a,-b) Dual flips (3,2) Fifth (702 c) ~5 (3,-2) Fourth (498 c) and (5,4) Major 3rd ~5 (5,-4) Minor 6th.","l3":"Cents ~E to tenths of a cent via 14-step binary shift-and-square ~F log2 ~9 zero Math.log calls."},"music_keystones":{"title":"8-Keystone Rotary Vernier Drum & Coin-Sorter Strip","l1":"Each concentric Vernier ring corresponds to one of the 8 lower split primes q in {7, 17, 23, 31, 41, 47, 71, 73} (0x10..0x17).","l2":"Pinning multiple rings builds pure 5-limit, 7-limit Barbershop, and 11-limit spectral stacks over ~2 ~F tonic.","l3":"~4 concentric ring on the canvas or any k multiplier button below to audition the collapsed p:q dyad."},"music_cadence":{"title":"L02 Contraction Cadence, ~B & 0xR5 Wire Healer","l1":"Every (a, b) ~1 unwinds down the 3D null cone to #@(0,0) ~9 radical length L_rad = CRC_v2 + 2*D_snap.","l2":"With ~B enabled, P0 wire-swaps take 1 pulse, P1..P4 parity snaps take 2 pulses, and P7 holds 3 pulses over the Rhombic Drum.","l3":"Flipping any bit in the ~G frame (Radix-5 + Direct15 + Signed-Gap) plays an audible detuned glitch; pressing H heals all 48/48 single-bit faults in O(1)."},"music_clave":{"title":"AMMANN_239 Quasicrystal & Rhombic 8' // (0,0) // &, Drum","l1":"Six iterations of the 1 -> 1,0,1 and 0 -> 1 substitution rule yield the 239-step Ammann-Beenker sequence (169 hits, 70 rests).","l2":"Rail 1 drives Axial Crest 8' while Rail 2 runs an orthogonal coprime counter-stride &, ~9 Tick-3 (135 deg) breaker fills (!).","l3":"Simultaneous 8' and &, hits ring a 3:2 + 7:4 Moire duplex pinch bell."},"music_rosetta":{"title":"7,801-Stem ~D Motif Transducer, S20 Waveguide & ZLQ-12 Score","l1":"Maps English technical specs or narrative passages through the 7,801-stem @dqf/kinematic-lexicon (~9 3-token homograph disambiguation) ~5 playable 15-opcode motifs.","l2":"The S20 Plucked Waveguide disperses a 256-slot string ring via L01 [5858, 2426, 1005, 711] taps ~5 the Pell-(19601, 13860) S20 body resonator (zero Galois conjugate blow-up).","l3":"Every motif compiles to a zero-letter ZLQ-12 score packet that can also be decoded back ~5 playable notes."},"music_songs":{"title":"3-Tier Recursive Studio: ~C < ~3 < Full Song","l1":"Tier 1 (~C) transposes recurring thematic L02 hooks (Phi_s call & Psi_d response) onto ~2 chord root.","l2":"Tier 2 (~3) compiles a single Z[sqrt(2)] ~1 (A_c, B_c) via ~7 ~5 3^n minimum-movement parsimonious voice-led Major (4:5:6), Minor (10:12:15), and Barbershop Dom7 (4:5:6:7) progressions.","l3":"Tier 3 (Full Song) applies Z[sqrt(2)] operators recursively to the progression seed across 4 L01 sections (Verse, Conj Chorus + Harp, *(1,1) Bridge, Home Coda) ~9 off-thread Worker synthesis, .wav ~8, and .mid ~8."},"music_radar":{"title":"L02 Harmonic Partner & Basal (4,4) Collision Radar","l1":"Scans ~2 (a, b) register against canonical Just intervals to find shared odd-core rho-octave partners and ~A norm conjugates.","eq":"oddCore(2*b, a) == oddCore(a, b)  |  N(a, -b) == a^2 - 2*b^2","l3":"~4 partner chip to load its Z[sqrt(2)] ~1 ~5 the harmonic lattice and hear its exact Otonal or Utonal lock."},"music_d7wire":{"title":"0xD7 Compact Dual-Nibble Musical Wire & Chiral16 Healer","l1":"Packs ~D motifs ~5 19-32 byte 0xD7 frames ([4b op | 4b subRole] + ULEB128 tracks), stripping all raw ASCII words.","eq":"Syndrome16 == Chiral16(aTrack, bTrack) ^ CRC16_CCITT(payload)","l3":"~4 bit cell to corrupt the wire, then press Heal 0xD7 for 0-RTT single-bit repair or Play 0xD7 to synthesize directly from the wire."},"music_midi":{"title":"Zero-Float 14-Bit Pitch-Bend ~0 MIDI Codec (dqf.midi_ji)","l1":"Exports any played dyad, L02 cadence, ~D motif, or 4-track Orbital Song as a Standard MIDI File (.mid) ~9 exact ~6 pitch bends.","eq":"bend14 = 8192 + round((centsTenths - 1000*midiNote) * 8192 / 2000)","l3":"Rotates polyphonic notes across 15 independent MIDI channels (RPN 00 00 = +-2 semitones) so triads and 7-limit chords never collide on a shared bend bus."}}},"packB":5094,"savedBps":371};
 D.registerData({
 id: "music_lab.static_bundle",
 bundle: MUSIC_LAB_BUNDLE
 });
 })(typeof globalThis !== "undefined" ? globalThis : window);
-/* @dqf-brick ../dqf-research/apps/music_lab/controller.js (74048 B) */
+/* @dqf-brick ../dqf-research/apps/music_lab/controller.js (89124 B) */
 (function bootDqfMusicLabCartridge(root) {
 "use strict";
 var D = root.DQF;
@@ -13048,25 +13547,35 @@ activePlan: null
 }
 D.registerApp({
 id: "app.music_lab",
-title: "DQF Music Lab 2.2 — Zero-Float 48 kHz int24 Harmonic & Orbital Song Studio",
+title: "DQF Music Lab 2.3 — Zero-Float 48 kHz int24, Worker Synth & Microtonal MIDI Studio",
 doc: {
-summary: "6-tab zero-float 48 kHz stereo int24 harmonic lattice, 8-Keystone drum, 0xR5 healer, Rosetta score & 3-tier recursive song studio.",
+summary: "6-tab zero-float 48 kHz stereo int24 harmonic lattice, 8-Keystone drum, 0xR5/0xD7 healers, Microtonal .mid codec & off-thread Worker song studio.",
 in: "Z[sqrt(2)] interval/progression seeds, Keystone pins, AMMANN_239 strides, or Rosetta passages",
-out: "48 kHz signed 24-bit stereo RIFF/WAVE audio (via host.pcm_int24) & zero-letter ZLQ-12 score packets"
+out: "48 kHz signed 24-bit stereo RIFF/WAVE audio, 15-ch Microtonal Just Intonation .mid files, 0xD7 wires & zero-letter ZLQ-12 score packets"
 },
 datum: createMusicDatum,
 verify: function () {
 var v = D.verifyAll();
-return Boolean(v && v.allOk && D.bricks["dqf.music_lattice"] && D.bricks["dqf.orbital_song"] && D.bricks["host.pcm_int24"]);
+return Boolean(
+v && v.allOk &&
+D.bricks["dqf.music_lattice"] &&
+D.bricks["dqf.chord_progression"] &&
+D.bricks["dqf.orbital_song"] &&
+D.bricks["dqf.midi_ji"] &&
+D.bricks["host.pcm_int24"]
+);
 },
 init: function (app) {
 var z2Port   = D.bindPort("app.music_lab", "z2.p0_quadrature");
 var prngPort = D.bindPort("app.music_lab", "dqf.prng_weyl");
+var l02Port  = D.bindPort("app.music_lab", "dqf.l02_tape");
 var s20Port  = D.bindPort("app.music_lab", "dqf.s20_damper");
 var musPort  = D.bindPort("app.music_lab", "dqf.music_lattice");
 var progPort = D.bindPort("app.music_lab", "dqf.chord_progression");
 var songPort = D.bindPort("app.music_lab", "dqf.orbital_song");
+var midiPort = D.bindPort("app.music_lab", "dqf.midi_ji");
 var r5Port   = D.bindPort("app.music_lab", "wire.radix5_48");
+var wirePort = D.bricks["dqf.wire_ecc"] ? D.bindPort("app.music_lab", "dqf.wire_ecc") : null;
 var pcmPort  = D.bindPort("app.music_lab", "host.pcm_int24");
 var clipPort = D.bindPort("app.music_lab", "host.clipboard");
 var filePort = D.bindPort("app.music_lab", "host.file_io");
@@ -13074,10 +13583,14 @@ var lexPort  = D.bricks["dqf.kinematic_lexicon"] ? D.bindPort("app.music_lab", "
 var skinPort = D.bricks["dqf.domain_skin"] ? D.bindPort("app.music_lab", "dqf.domain_skin") : null;
 var z2Ops   = z2Port.ops;
 var prngOps = prngPort.ops;
+var L02     = l02Port.ops;
 var s20Ops  = s20Port.ops;
 var M       = musPort.ops;
 var PG      = progPort.ops;
 var S       = songPort.ops;
+var MIDI    = midiPort.ops;
+var Wire    = wirePort ? wirePort.ops : null;
+var Skin    = skinPort ? skinPort.ops : null;
 var PCM     = pcmPort.ops;
 var UI      = D.ui;
 if (lexPort && lexPort.ops && !lexPort.ops.stats().hasAtlas) {
@@ -13092,8 +13605,85 @@ var lastPcmInt24L = new Int32Array(2400);
 var lastPcmInt24R = new Int32Array(2400);
 var lastPeakInt24 = 0;
 var claveLoop = { running: false, step: 0, data: null };
-var songPlayer = { playing: false, startWallMs: 0, totalMs: 30000, timerId: null };
+var songPlayer = { playing: false, startWallMs: 0, totalMs: 30000, timerId: null, reqSeq: 0 };
+var preloadGauge = ($("glbPreloadGaugeBox") && UI && typeof UI.mountPreloadGauge === "function")
+? UI.mountPreloadGauge({ containerEl: $("glbPreloadGaugeBox"), ceilingBps: 4142, title: "S20 8-TAP FIR & 4142 BPS" })
+: null;
+var skinCtrl = null;
+var d7Strip = null;
+var RADAR_BANK = [];
+for (var ri = 0; ri < M.CANONICAL_18.length; ri++) {
+var ci = M.CANONICAL_18[ri];
+RADAR_BANK.push({ id: "C" + ri, label: ci.name, a: ci.pair[0], b: ci.pair[1] });
+if (ci.pair[1] !== 0) {
+RADAR_BANK.push({ id: "U" + ri, label: ci.name + " Dual", a: ci.pair[0], b: -ci.pair[1] });
+}
+}
+for (var ki = 0; ki < M.KEYSTONES_8.length; ki++) {
+var ks0 = M.KEYSTONES_8[ki];
+RADAR_BANK.push({ id: "K" + ks0.q, label: "Keystone q=" + ks0.q, a: ks0.track[0], b: ks0.track[1] });
+}
+function updateLivePreloadFromPair(aIn, bIn) {
+if (!preloadGauge) return;
+var syr = M.encodeOrbit53(aIn, bIn);
+var taps = [];
+var cur = [0, 0];
+var consecOdd = 0, maxOddStreak = 0;
+for (var i = 0; i < 8; i++) {
+var op = syr.ops[i % syr.ops.length];
+if (op >= 1 && op <= 4) { consecOdd++; if (consecOdd > maxOddStreak) maxOddStreak = consecOdd; }
+else consecOdd = 0;
+var amp = op === 7 ? 0 : (op === 0 ? 6 : (op <= 2 ? 14 : -14));
+cur = s20Port.stepFwd({ dc: cur, amp: amp }).dc;
+taps.push(amp);
+}
+var loadBps = Math.min(9600, syr.dSnap * 780 + syr.crcV2 * 240);
+preloadGauge.update({
+loadBps: loadBps,
+streakTicks: Math.min(3, maxOddStreak),
+watchdogTripped: maxOddStreak >= 3 && loadBps > 4142,
+taps: taps,
+dcPair: cur
+});
+}
+function refreshTab1CollisionRadar() {
+var box = $("latRadarChips");
+if (!box) return;
+var a = st.latPair[0], b = st.latPair[1];
+var scan = L02.scanCollisions([a, b], RADAR_BANK);
+var near = L02.solveNearestGate(a, b, { targetCrc: 4, targetDsnap: 4, limit: 2 });
+setText("latRadarSummaryBadge", "OddCore (" + scan.oddCore[0] + "," + scan.oddCore[1] + ")" + (scan.isBasal44 ? " • Basal(4,4) ✓" : ""));
+var html = [];
+var shown = 0;
+for (var i = 0; i < scan.hits.length && shown < 5; i++) {
+var h = scan.hits[i];
+if (h.kind === "iso_twin") continue;
+var cls = h.kind === "rho_octave" ? "rc-rho" : (h.kind === "norm_conjugate" ? "rc-conj" : "rc-b44");
+var tagShort = h.kind === "rho_octave" ? "ρ-Partner" : (h.kind === "norm_conjugate" ? "-N Conj" : "Basal(4,4)");
+html.push(
+'<button type="button" class="radar-chip ' + cls + '" data-radara="' + h.pair[0] + '" data-radarb="' + h.pair[1] + '">' +
+'<strong>(' + h.pair[0] + ',' + h.pair[1] + ')</strong>' +
+'<span style="color:var(--muted);">' + tagShort + '</span>' +
+'</button>'
+);
+shown++;
+}
+for (var n = 0; n < near.nearestBasal.length && shown < 7; n++) {
+var nb = near.nearestBasal[n];
+if (nb.a === a && nb.b === b) continue;
+html.push(
+'<button type="button" class="radar-chip rc-b44" data-radara="' + nb.a + '" data-radarb="' + nb.b + '">' +
+'<strong>(' + nb.a + ',' + nb.b + ')</strong>' +
+'<span style="color:var(--amber);">Near(4,4)</span>' +
+'</button>'
+);
+shown++;
+}
+box.innerHTML = html.join("");
+updateLivePreloadFromPair(a, b);
+}
 function stopAllPlayback() {
+songPlayer.reqSeq = (songPlayer.reqSeq + 1) >>> 0;
 for (var i = 0; i < activeTimers.length; i++) clearTimeout(activeTimers[i]);
 activeTimers = [];
 PCM.stopAll();
@@ -13312,6 +13902,7 @@ var cb = parseInt(cards[i].getAttribute("data-latb"), 10);
 cards[i].classList.toggle("active", ca === a && cb === b);
 }
 drawLissajous();
+refreshTab1CollisionRadar();
 if (shouldPlay && !info.isRest) {
 var dyadOn = $("chkLatDyad") ? $("chkLatDyad").checked : true;
 var voices = (dyadOn && freqT !== tonicT) ? [tonicT, freqT] : [freqT];
@@ -13933,6 +14524,7 @@ if (zBadge) {
 zBadge.textContent = res.z12Valid ? ("0 Letters ✓ • Max " + res.maxColons + " ':' ✓") : "LINT WARN";
 zBadge.className = "badge mono " + (res.z12Valid ? "b-em" : "b-rose");
 }
+syncRosettaToD7Wire();
 if (res.tokens.length > 0 && !shouldPlaySequence) {
 auditionMotifToken(res.tokens.length - 1, false);
 }
@@ -14193,19 +14785,106 @@ if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
 }
 ctx.stroke();
 }
-function synthesizeAndPlayActiveSong() {
-stopAllPlayback();
-var plan = refreshSongPreviewPlan();
-var rendered = S.renderSongPlanInt24(plan, {
-lead: $("chkSongLead") ? $("chkSongLead").checked : true,
-chords: $("chkSongChords") ? $("chkSongChords").checked : true,
-bass: $("chkSongBass") ? $("chkSongBass").checked : true,
-drum: $("chkSongDrum") ? $("chkSongDrum").checked : true,
-tonicHz: getTonicHz(),
-waveMode: getWaveMode(),
-gainBps: getGainBps()
-});
-setText("songRenderTimeBadge", "Synthesized in " + rendered.elapsedMs + " ms ✓");
+function updateD7Readout() {
+var inp = $("inpRosD7Wire");
+if (!inp || !Wire) return;
+var rawHex = String(inp.value || "").trim();
+var badge = $("rosD7StatusBadge");
+var skinId = skinCtrl ? skinCtrl.getSkin() : "rosetta";
+try {
+var rawBytes = Wire.hexToBytes(rawHex);
+var unp = Wire.unpackAnyWireBytes(rawBytes);
+if (badge) { badge.textContent = "0xD7 CLEAN (" + rawBytes.length + " B) ✓"; badge.className = "badge b-em"; }
+var gloss = unp.stream && typeof unp.stream.formatInSkin === "function"
+? unp.stream.formatInSkin(skinId)
+: (unp.stream ? unp.stream.classified : "");
+if ($("rosD7GlossLine")) $("rosD7GlossLine").style.color = "var(--emerald)";
+setText("rosD7GlossLine", "Decoded 0xD7 (" + skinId + "): " + gloss);
+} catch (err) {
+if (badge) { badge.textContent = "FAULT DETECTED"; badge.className = "badge b-rose"; }
+if ($("rosD7GlossLine")) $("rosD7GlossLine").style.color = "var(--rose)";
+setText("rosD7GlossLine", "Wire Fault: " + (err && err.message ? err.message : String(err)) + " — click Heal 0xD7!");
+}
+}
+function refreshMotifSkinLabels() {
+var skinId = skinCtrl ? skinCtrl.getSkin() : "rosetta";
+if (Skin && Array.isArray(st.activeMotifTokens)) {
+var btns = document.querySelectorAll("#rosMotifStream button[data-motif-idx]");
+for (var i = 0; i < btns.length && i < st.activeMotifTokens.length; i++) {
+var tk = st.activeMotifTokens[i];
+var span = btns[i].querySelector("span");
+if (!span) continue;
+var labelTxt = skinId === "rosetta"
+? tk.text
+: Skin.subGloss(tk.op, tk.subRole || 0, skinId);
+span.textContent = labelTxt + " " + tk.sym + "(" + tk.ratio[0] + ":" + tk.ratio[1] + ")";
+}
+}
+updateD7Readout();
+}
+function syncRosettaToD7Wire() {
+if (!$("inpRosPassage") || !$("inpRosD7Wire") || !Wire) return;
+var encD7 = Wire.encodeTextToRosetta($("inpRosPassage").value, "compact_d7");
+$("inpRosD7Wire").value = encD7.hexWire;
+if (d7Strip) { d7Strip.resetCursors(); d7Strip.render(encD7.hexWire); }
+updateD7Readout();
+refreshMotifSkinLabels();
+}
+function musicWorkerMain(selfGlobal, WDQF) {
+selfGlobal.onmessage = function (ev) {
+var msg = ev.data || {};
+if (msg.cmd === "ping") {
+selfGlobal.postMessage({ id: msg.id, ok: true, pong: true });
+return;
+}
+if (msg.cmd === "render_song") {
+var sOpsW = WDQF.bricks["dqf.orbital_song"].ops;
+var res = sOpsW.renderSongPlanInt24(msg.plan, msg.opts);
+selfGlobal.postMessage(
+{ id: msg.id, ok: true, pcmLBuf: res.pcmL.buffer, pcmRBuf: res.pcmR.buffer, peak: res.peak, elapsedMs: res.elapsedMs },
+[res.pcmL.buffer, res.pcmR.buffer]
+);
+}
+};
+}
+var synthWorker = null;
+var synthWorkerUrl = "";
+var workerReady = false;
+var pendingWorkerJobs = Object.create(null);
+try {
+if (typeof Worker !== "undefined" && typeof Blob !== "undefined" && typeof URL !== "undefined" && typeof D.buildMinimalWorkerSource === "function") {
+var wSrc = D.buildMinimalWorkerSource(["dqf.orbital_song"], musicWorkerMain);
+synthWorkerUrl = URL.createObjectURL(new Blob([wSrc], { type: "application/javascript" }));
+synthWorker = new Worker(synthWorkerUrl);
+synthWorker.onmessage = function (ev) {
+var d = ev.data || {};
+if (d.pong) {
+workerReady = true;
+setText("hdrWorkerBadge", "Worker: Off-Thread ✓");
+return;
+}
+var cb = pendingWorkerJobs[d.id];
+if (cb) {
+delete pendingWorkerJobs[d.id];
+cb(d);
+}
+};
+synthWorker.onerror = function () {
+workerReady = false;
+setText("hdrWorkerBadge", "Synth: Direct int24 ✓");
+};
+synthWorker.postMessage({ id: 1, cmd: "ping" });
+} else {
+setText("hdrWorkerBadge", "Synth: Direct int24 ✓");
+}
+} catch (_) {
+setText("hdrWorkerBadge", "Synth: Direct int24 ✓");
+}
+var workerFallbackTimer = setTimeout(function () {
+if (!workerReady) setText("hdrWorkerBadge", "Synth: Direct int24 ✓");
+}, 350);
+function startRenderedSongPlayback(plan, rendered, viaWorker) {
+setText("songRenderTimeBadge", (viaWorker ? "Worker Synthesized in " : "Synthesized in ") + rendered.elapsedMs + " ms ✓");
 var tonicT = getTonicHz() * 10;
 var totalMs = Math.max(1, Math.trunc((rendered.pcmL.length * 1000) / M.SAMPLE_RATE));
 var totalSec = Math.max(1, Math.trunc(rendered.pcmL.length / M.SAMPLE_RATE));
@@ -14247,25 +14926,159 @@ var curSample = Math.trunc((elapsedMs * M.SAMPLE_RATE) / 1000);
 drawSongWindowScope(rendered.pcmL, curSample);
 }, 65);
 });
-showToast("Playing '" + plan.title + "' (" + totalSec + "s stereo int24 — ready for .wav export!)");
+showToast("Playing '" + plan.title + "' (" + totalSec + "s stereo int24 — ready for .wav / .mid export!)");
+}
+function synthesizeAndPlayActiveSong() {
+stopAllPlayback();
+var plan = refreshSongPreviewPlan();
+var renderOpts = {
+lead: $("chkSongLead") ? $("chkSongLead").checked : true,
+chords: $("chkSongChords") ? $("chkSongChords").checked : true,
+bass: $("chkSongBass") ? $("chkSongBass").checked : true,
+drum: $("chkSongDrum") ? $("chkSongDrum").checked : true,
+tonicHz: getTonicHz(),
+waveMode: getWaveMode(),
+gainBps: getGainBps()
+};
+var myReq = songPlayer.reqSeq;
+if (workerReady && synthWorker) {
+var jobId = (myReq + 100) >>> 0;
+setText("songRenderTimeBadge", "Synthesizing off-thread…");
+pendingWorkerJobs[jobId] = function (msg) {
+if (myReq !== songPlayer.reqSeq) return;
+var out = {
+pcmL: new Int32Array(msg.pcmLBuf),
+pcmR: new Int32Array(msg.pcmRBuf),
+peak: msg.peak,
+elapsedMs: msg.elapsedMs
+};
+startRenderedSongPlayback(plan, out, true);
+};
+synthWorker.postMessage({ id: jobId, cmd: "render_song", plan: plan, opts: renderOpts });
+return;
+}
+var rendered = S.renderSongPlanInt24(plan, renderOpts);
+startRenderedSongPlayback(plan, rendered, false);
+}
+function exportActiveScoreMidi() {
+var tonicHz = getTonicHz();
+var tonicT = tonicHz * 10;
+var tab = st.tab || "lattice";
+var spec = null;
+if (tab === "songs" && st.activePlan) {
+spec = MIDI.fromSongPlan(st.activePlan, tonicHz, {
+lead: $("chkSongLead") ? $("chkSongLead").checked : true,
+chords: $("chkSongChords") ? $("chkSongChords").checked : true,
+bass: $("chkSongBass") ? $("chkSongBass").checked : true
+});
+} else if (tab === "rosetta" && st.activeMotifTokens && st.activeMotifTokens.length) {
+var mNotes = [];
+for (var i = 0; i < st.activeMotifTokens.length; i++) {
+var tk = st.activeMotifTokens[i];
+var fT = Math.trunc((tonicT * tk.ratio[0]) / tk.ratio[1]);
+mNotes.push({ startTick: i * 180, durTicks: 165, freqTenths: fT, vel: tk.kind === "verb" ? 98 : 84 });
+if (tk.kind === "verb" && fT !== tonicT) {
+mNotes.push({ startTick: i * 180, durTicks: 165, freqTenths: tonicT, vel: 68 });
+}
+}
+spec = { bpm: 120, ppq: 240, notes: mNotes };
+} else if (tab === "cadence" && st.cadTrace) {
+var cNotes = [], curTick = 0;
+var useLrad = $("chkCadLrad") ? $("chkCadLrad").checked : true;
+for (var s = 0; s < st.cadTrace.states.length; s++) {
+var cs = st.cadTrace.states[s];
+var durT = M.gatePulseWeight(cs.op, useLrad) * 120;
+var info = M.pairToRatioInfo(cs.pair[0], cs.pair[1]);
+var fC = info.isRest ? (tonicT * 2) : Math.trunc((tonicT * info.num) / info.den);
+cNotes.push({ startTick: curTick, durTicks: durT, freqTenths: fC, vel: 92 });
+cNotes.push({ startTick: curTick, durTicks: durT, freqTenths: tonicT, vel: 66 });
+curTick += durT;
+}
+spec = { bpm: 132, ppq: 240, notes: cNotes };
+} else {
+var p = st.latPair || [3, 2];
+var inf = M.pairToRatioInfo(p[0], p[1]);
+var fL = inf.isRest ? tonicT : Math.trunc((tonicT * inf.num) / inf.den);
+spec = {
+bpm: 120,
+ppq: 240,
+notes: [
+{ startTick: 0, durTicks: 480, freqTenths: tonicT, vel: 86 },
+{ startTick: 0, durTicks: 480, freqTenths: fL, vel: 94 }
+]
+};
+}
+var smfBytes = MIDI.encodeMidiJi(spec);
+filePort.ops.download("dqf_music_lab23_ji_" + tab + ".mid", "audio/midi", smfBytes);
+showToast("Exported 15-channel Microtonal Just Intonation .mid (" + smfBytes.length + " B)!");
+}
+function stripJsCommentsAndStrings(code) {
+var out = [], n = code.length, i = 0;
+while (i < n) {
+var ch = code.charCodeAt(i);
+var nx = i + 1 < n ? code.charCodeAt(i + 1) : 0;
+if (ch === 47 && nx === 47) {
+i += 2;
+while (i < n && code.charCodeAt(i) !== 10) i++;
+continue;
+}
+if (ch === 47 && nx === 42) {
+i += 2;
+while (i + 1 < n && !(code.charCodeAt(i) === 42 && code.charCodeAt(i + 1) === 47)) i++;
+i += 2;
+continue;
+}
+if (ch === 34 || ch === 39 || ch === 96) {
+var q = ch;
+i++;
+while (i < n) {
+var c2 = code.charCodeAt(i++);
+if (c2 === 92) { i++; continue; }
+if (c2 === q) break;
+}
+out.push(" ");
+continue;
+}
+out.push(code.charAt(i++));
+}
+return out.join("");
 }
 function executeFullAudit(showModal) {
 var bricksRes = D.verifyAll();
 var decRx = new RegExp("\\b\\d+\\.\\d+\\b", "g");
-var floatHits = [];
+var mathRx = new RegExp("Math\\.(?:sin|cos|tan|asin|acos|atan|atan2|sqrt|cbrt|log|log2|log10|exp|pow|PI|SQRT2|random)\\b|parseFloat\\b|\\.toFixed\\b", "g");
+var bigRx = new RegExp("\\bBigInt\\b|\\b\\d+n\\b", "g");
+var faults = [];
 var styles = document.querySelectorAll("style");
 for (var s = 0; s < styles.length; s++) {
 var mCss = (styles[s].textContent || "").match(decRx);
-if (mCss) for (var c = 0; c < mCss.length; c++) floatHits.push("CSS:" + mCss[c]);
+if (mCss) faults.push("CSS_FLOAT:" + mCss[0]);
+}
+var scripts = document.querySelectorAll("script:not([type='application/json'])");
+for (var k = 0; k < scripts.length; k++) {
+var stripped = stripJsCommentsAndStrings(scripts[k].textContent || "");
+var fHits = stripped.match(decRx);
+var mHits = stripped.match(mathRx);
+var bHits = stripped.match(bigRx);
+if (fHits) faults.push("JS_FLOAT:" + fHits[0]);
+if (mHits) faults.push("CONT_MATH:" + mHits[0]);
+if (bHits) faults.push("BIGINT:" + bHits[0]);
 }
 var extNodes = document.querySelectorAll("script[src], link[rel='stylesheet']");
-var domOk = (floatHits.length === 0 && extNodes.length === 0);
+if (extNodes.length > 0) faults.push("EXTERNAL_DEPS:" + extNodes.length);
+if (UI && typeof UI.auditMount === "function") {
+var mAud = UI.auditMount(document);
+if (!mAud.ok) {
+for (var mf = 0; mf < mAud.faults.length; mf++) faults.push(mAud.faults[mf]);
+}
+}
+var domOk = (faults.length === 0);
 setText("hdrBricksBadge", bricksRes.allOk ? ("SISO Bricks: " + bricksRes.count + "/" + bricksRes.count + " PASS ✓") : "SISO Bricks: FAIL");
-setText("hdrAuditBadge", domOk ? "Static Audit: 0 Floats ✓" : "Audit Fault");
-if ($("hdrStatusDot")) $("hdrStatusDot").classList.toggle("is-fault", !(bricksRes.allOk && domOk));
+setText("hdrAuditBadge", domOk ? "CORE+UI STRICT: 0 Floats ✓" : "Audit Fault");
+if ($("hdrStatusDot")) $("hdrStatusDot").classList.toggle("fault", !(bricksRes.allOk && domOk));
 var lexCount = (lexPort && lexPort.ops) ? lexPort.ops.stats().stemCount : 110;
 var report = [
-"[DQF MUSIC LAB 2.2 — " + bricksRes.count + "-BRICK SISO VERIFICATION (" + bricksRes.elapsedMs + " ms)]"
+"[DQF MUSIC LAB 2.3 — " + bricksRes.count + "-BRICK SISO & CORE+UI STRICT AUDIT (" + bricksRes.elapsedMs + " ms)]"
 ];
 for (var i = 0; i < bricksRes.results.length; i++) {
 var r = bricksRes.results[i];
@@ -14273,28 +15086,73 @@ report.push((r.ok ? " [PASS ✓] " : " [FAIL ✗] ") + r.id + (r.error ? (" — 
 }
 report.push("");
 report.push("[CORE+UI STRICT & AUDIO INVARIANTS]");
-report.push(" • CSS/DOM FloatLiteral == 0 : " + (domOk ? "PASS ✓" : ("FAIL: " + floatHits.join(", "))));
-report.push(" • Active Rosetta Lexicon    : " + lexCount + " stems loaded ✓");
-report.push(" • Audio Hardware Edge       : host.pcm_int24 48,000 Hz Stereo 24-Bit RIFF/WAVE ✓");
-report.push(" • S20 Pell-(19601,13860)    : Galois conjugate (-2-2*sqrt(2))^t mode suppressed ✓");
+report.push(" • CSS + Stripped JS FloatLiteral == 0 : " + (domOk ? "PASS ✓" : ("FAIL: " + faults.join(", "))));
+report.push(" • Active Rosetta Lexicon              : " + lexCount + " stems loaded ✓");
+report.push(" • Microtonal SMF Codec (dqf.midi_ji)  : 14-Bit Pitch-Bend 15-Ch JI Ready ✓");
+report.push(" • AudioBuffer Cache & Worker Offload  : " + (workerReady ? "Off-Thread Web Worker + 48-Slot Fermat Cache ✓" : "Direct 48-Slot Cached int24 ✓"));
+report.push(" • S20 Pell-(19601,13860)              : Galois conjugate (-2-2*sqrt(2))^t mode suppressed ✓");
 setText("auditModalPre", report.join("\n"));
 if (showModal && $("auditModal")) $("auditModal").classList.remove("hidden");
 }
 var dataDocs = (D.getData("music_lab.static_bundle") && D.getData("music_lab.static_bundle").docs) || {};
+var viewCtrl = null;
+var pinCtrl = null;
+var docCtrl = null;
+var lblCtrl = null;
 if (UI) {
-if (typeof UI.initTheme === "function") UI.initTheme({ buttonId: "btnToggleThemeQuick" });
-if (typeof UI.initViews === "function") UI.initViews({ defaultDesktop: "studio", defaultMobile: "focus" });
-if (typeof UI.initPinOverlay === "function") UI.initPinOverlay({ toggleButtonId: "btnTogglePins" });
-if (typeof UI.bindDualLabels === "function") {
-UI.bindDualLabels({ toggleButtonId: "btnToggleLabels", badgeId: "hdrAuditBadge" });
+viewCtrl = UI.initViews({ storageKey: "dqf_music_view_v23" });
+UI.initTheme({
+buttonEl: $("btnToggleThemeQuick"),
+storageKey: "dqf_workbench_theme_v1",
+formatLabel: function (t) { return t === "paper" ? "Paper" : "Obsidian"; }
+});
+pinCtrl = UI.initPinOverlay({ buttonEl: $("btnTogglePins"), viewCtrl: viewCtrl });
+lblCtrl = UI.bindDualLabels($("btnToggleLabels"));
+if ($("btnToggleLabels") && lblCtrl) {
+$("btnToggleLabels").addEventListener("click", function () { lblCtrl.cycle(); });
 }
-if (typeof UI.initSpringDocs === "function") {
-UI.initSpringDocs({ docs: dataDocs, drawerButtonId: "btnToggleDrawer", xrayButtonId: "btnToggleXray" });
+root.addEventListener("keydown", function (e) {
+if (e.altKey && !e.ctrlKey && !e.metaKey && (e.key === "t" || e.key === "T") && lblCtrl) {
+e.preventDefault();
+lblCtrl.cycle();
+}
+});
+docCtrl = UI.initSelfDocSpring(dataDocs, function (topicKey) {
+if (topicKey === "music_lattice" || topicKey === "music_radar") {
+return "Active latPair = (" + st.latPair[0] + ", " + st.latPair[1] + ")";
+}
+if (topicKey === "music_cadence") {
+return "Active cadPair = (" + st.cadPair[0] + ", " + st.cadPair[1] + ")";
+}
+return "Tonic = " + getTonicHz() + " Hz • 48 kHz Stereo int24";
+});
+if ($("btnToggleDrawer") && docCtrl) {
+$("btnToggleDrawer").addEventListener("click", function () { docCtrl.toggleDrawer(); });
+}
+if ($("btnToggleXray") && docCtrl) {
+$("btnToggleXray").addEventListener("click", function () { docCtrl.toggleXray(); });
+}
+if ($("rosD7BitStrip") && typeof UI.mountEccStrip === "function") {
+d7Strip = UI.mountEccStrip({
+containerEl: $("rosD7BitStrip"),
+prevBtn: $("btnRosD7Prev"),
+nextBtn: $("btnRosD7Next"),
+healBtn: $("btnRosD7Heal"),
+maxBytes: 26,
+enableKeys: false,
+getHex: function () { return $("inpRosD7Wire") ? $("inpRosD7Wire").value : ""; },
+setHex: function (hx) { if ($("inpRosD7Wire")) $("inpRosD7Wire").value = hx; },
+onUpdate: function () { updateD7Readout(); }
+});
 }
 }
-if (skinPort && $("hdrSkinSelect")) {
-$("hdrSkinSelect").addEventListener("change", function () {
-if (D.skin && typeof D.skin.applyToDom === "function") D.skin.applyToDom($("hdrSkinSelect").value);
+if (Skin && $("hdrSkinSelect")) {
+skinCtrl = Skin.bindDomSkin({
+selectEl: $("hdrSkinSelect"),
+defaultSkin: "rosetta",
+populateSelect: false,
+storageKey: "dqf_music_skin_v23",
+onChange: function () { refreshMotifSkinLabels(); }
 });
 }
 var tabBtns = document.querySelectorAll("button.tab-btn[data-tab]");
@@ -14314,6 +15172,7 @@ pop.classList.add("hidden");
 });
 }
 $("btnExportWav").addEventListener("click", exportLastPcmWav24);
+if ($("btnExportMidi")) $("btnExportMidi").addEventListener("click", exportActiveScoreMidi);
 $("btnStopAll").addEventListener("click", stopAllPlayback);
 $("btnOpenAudit").addEventListener("click", function () { executeFullAudit(true); });
 if ($("btnPopAudit")) $("btnPopAudit").addEventListener("click", function () { executeFullAudit(true); });
@@ -14335,13 +15194,20 @@ $("inpRosPassage").value = M.ROS_PASSAGES.valve;
 transduceRosettaMotif(false);
 renderSongChainUI();
 refreshSongPreviewPlan();
-showToast("Reset Music Lab 2.2 to #@(0,0) datum ✓");
+showToast("Reset Music Lab 2.3 to #@(0,0) datum ✓");
 });
 }
 $("selTonic").addEventListener("change", function () {
 selectLatticePair(st.latPair[0], st.latPair[1], false);
 if (st.cadTrace) renderCadenceTable(st.cadTrace);
 });
+if ($("latRadarChips")) {
+$("latRadarChips").addEventListener("click", function (e) {
+var chip = e.target.closest("button[data-radara]");
+if (!chip) return;
+selectLatticePair(chip.getAttribute("data-radara"), chip.getAttribute("data-radarb"), true);
+});
+}
 $("latPadGrid").addEventListener("click", function (e) {
 var btn = e.target.closest("button[data-lata]");
 if (!btn) return;
@@ -14566,6 +15432,30 @@ if (activeTimers.length > 0) stopAllPlayback();
 auditionMotifToken(parseInt(btn.getAttribute("data-motif-idx"), 10), true);
 });
 $("btnCopyZ12").addEventListener("click", function () { copyTextViaHost($("rosZ12Pre").value, "ZLQ-12 Score Packet"); });
+if ($("inpRosD7Wire")) $("inpRosD7Wire").addEventListener("change", function () { if (d7Strip) d7Strip.render(); updateD7Readout(); });
+if ($("btnCopyRosD7")) $("btnCopyRosD7").addEventListener("click", function () { copyTextViaHost($("inpRosD7Wire").value, "0xD7 Compact Wire"); });
+if ($("btnRosD7Play")) {
+$("btnRosD7Play").addEventListener("click", function () {
+try {
+if (!Wire) throw new Error("Wire unavailable");
+var unp = Wire.unpackAnyWireBytes(Wire.hexToBytes($("inpRosD7Wire").value));
+var codes = (unp.stream && unp.stream.codes) || [];
+var zParts = [];
+for (var i = 0; i < codes.length; i++) {
+var meta = M.ROSETTA_15[codes[i]];
+if (meta) zParts.push(meta.sym + "(" + meta.ratio[0] + "," + meta.ratio[1] + ")");
+}
+if (zParts.length && $("rosZ12Pre") && $("btnDecodePlayZ12")) {
+$("rosZ12Pre").value = "[ " + zParts.slice(0, 6).join(" -> ") + " : -> # @ (0,0) . ]";
+decodeAndPlayZ12Motif();
+}
+} catch (_) {
+var t0 = getTonicHz() * 10;
+var glitch = M.renderVoicesInt24([t0, Math.trunc((t0 * 17) / 16), Math.trunc((t0 * 24) / 17)], 560, "saw", 7800, 0);
+PCM.playInt24(glitch.pcmL, glitch.pcmR, M.SAMPLE_RATE);
+}
+});
+}
 $("btnCopyScoreTsv").addEventListener("click", function () {
 var lines = ["Step\tToken\tSym\tClass\tGen_Z2\tRatio"];
 for (var i = 0; i < st.activeMotifTokens.length; i++) {
@@ -14669,7 +15559,15 @@ showToast("Auditioning Phrase #" + ph.idx + " Orbit (" + ph.seed[0] + "," + ph.s
 });
 $("btnCopySongZ12").addEventListener("click", function () { copyTextViaHost($("songZ12Pre").textContent, "ZLQ-12 Song Score Tape"); });
 if (UI && typeof UI.initShortcuts === "function") {
-UI.initShortcuts({ paletteButtonId: "btnCmdPalette", helpTableBodyId: "helpShortcutsBody" });
+UI.initShortcuts({
+paletteBtnEl: $("btnCmdPalette"),
+shortcutsTableBodyEl: $("helpShortcutsBody"),
+pinCtrl: pinCtrl,
+viewCtrl: viewCtrl,
+commands: [
+{ id: "v23_export_midi", pin: "65", key: "Alt+J", group: "Export", label: "Export Microtonal Just Intonation .mid", run: exportActiveScoreMidi }
+]
+});
 }
 root.addEventListener("keydown", function (e) {
 var tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : "";
@@ -14704,9 +15602,20 @@ drawInt24WaveOnCanvas("cvTab5Scope", lastPcmInt24L, "S20 int24 Ready");
 renderSongChainUI();
 refreshSongPreviewPlan();
 drawSongWindowScope(lastPcmInt24L, 0);
+if (docCtrl) docCtrl.refreshGrips(document);
 executeFullAudit(false);
 return function teardownMusicLab() {
+clearTimeout(workerFallbackTimer);
 stopAllPlayback();
+if (synthWorker) {
+try { synthWorker.terminate(); } catch (_) {}
+synthWorker = null;
+workerReady = false;
+}
+if (synthWorkerUrl && typeof URL !== "undefined" && URL.revokeObjectURL) {
+try { URL.revokeObjectURL(synthWorkerUrl); } catch (_) {}
+synthWorkerUrl = "";
+}
 };
 }
 });

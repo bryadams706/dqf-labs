@@ -10,7 +10,7 @@
   <title>DQF Modular SISO Rosetta Transducer &amp; Quadrature Problem Solver</title>
   <meta name="description" content="4-Channel Modular DQF SISO Cartridge (@dqf/siso-bus..@dqf/problem-solver + @dqf/ui-studio v2). Zero-float, zero-BigInt Kinematic Noun-Verb Transducer &amp; Dual-Thread Problem Solver." />
   <style>
-/* @dqf-skin src/skins/workbench.css (24813 B) */
+/* @dqf-skin src/skins/workbench.css (25735 B) */
 /*
  * @dqf/skin-workbench — Shared Zero-Float Obsidian / Paper Workbench CSS Skin.
  * Invariants (dqf_static_audit.py CORE+UI STRICT):
@@ -351,7 +351,25 @@ button.dqf-cmdk-item:hover, button.dqf-cmdk-item.is-sel {
   border-radius:12px; padding:8px 12px;
   display:grid; grid-template-columns:230px 1fr 275px; gap:12px; align-items:center;
 }
-@media (max-width:960px) { .telem-strip { grid-template-columns:1fr; } }
+.telem-strip.has-preload { grid-template-columns:220px 1fr 235px 258px; }
+@media (max-width:1160px) {
+  .telem-strip.has-preload { grid-template-columns:220px 1fr 258px; }
+  .telem-preload-col { grid-column:span 3; }
+}
+@media (max-width:960px) {
+  .telem-strip, .telem-strip.has-preload { grid-template-columns:1fr; }
+  .telem-preload-col { grid-column:span 1; }
+}
+.radar-chips { display:flex; flex-wrap:wrap; gap:5px; margin-top:5px; }
+button.radar-chip {
+  background:var(--panel2); border:1px solid var(--border); border-radius:7px;
+  padding:4px 8px; font-size:10px; color:var(--text); display:inline-flex; align-items:center; gap:5px;
+}
+button.radar-chip:hover { border-color:var(--cyan); color:var(--strong); transform:translateY(-1px); }
+button.radar-chip.rc-rho  { border-left:3px solid var(--cyan); }
+button.radar-chip.rc-conj { border-left:3px solid var(--violet); }
+button.radar-chip.rc-b44  { border-left:3px solid var(--amber); }
+tr.active-step { background:#34d39929 !important; }
 .audio-bar {
   display:flex; flex-wrap:wrap; gap:6px; align-items:center;
   background:var(--sub); border:1px solid var(--border); border-radius:10px; padding:5px 8px;
@@ -1834,7 +1852,7 @@ button.motif-tok.active-tok { box-shadow:0 0 0 2px var(--amber); border-color:va
     module.exports = { install_siso_bus: install_siso_bus, createDQF: createDQF };
   }
 })(typeof globalThis !== "undefined" ? globalThis : (typeof self !== "undefined" ? self : window));
-/* @dqf-brick src/host_bridge.js (14751 B) */
+/* @dqf-brick src/host_bridge.js (16303 B) */
 (function initDqfHostBridgeModule(root) {
 "use strict";
 function install_host_bridge(DQF) {
@@ -2191,6 +2209,23 @@ return { left: left, right: right, sampleRate: sr, frames: nFrames };
 }
 var activePcmSources = [];
 var pcmGeneration = 0;
+var pcmAudioBufCache = Object.create(null);
+var pcmAudioBufKeys = [];
+function fingerprintPcmInt24(lArr, rArr, srIn) {
+var sr = Math.max(8000, Math.trunc(srIn || DEFAULT_SR));
+var n = lArr ? lArr.length : 0;
+var r = (rArr && rArr.length === n) ? rArr : lArr;
+var r65 = (sr + n) % 65537;
+var r257 = (sr ^ n) % 257;
+var stride = Math.max(1, Math.trunc(n / 128));
+for (var i = 0; i < n; i += stride) {
+var vL = (clampInt24(lArr[i]) + 8388608) >>> 0;
+var vR = (clampInt24(r[i]) + 8388608) >>> 0;
+r65 = (r65 * 131 + (vL & 65535) + ((vR & 255) << 8)) % 65537;
+r257 = (r257 * 131 + (vL >>> 16) + (vR & 255)) % 257;
+}
+return sr + ":" + n + ":" + r65 + ":" + r257;
+}
 function stopAllInt24() {
 pcmGeneration = (pcmGeneration + 1) >>> 0;
 while (activePcmSources.length > 0) {
@@ -2201,17 +2236,18 @@ return true;
 }
 function playInt24HardwareEdge(leftSamples, rightSamples, sampleRateIn, optOnStartFn) {
 var AC = (typeof globalThis !== "undefined" && (globalThis.AudioContext || globalThis.webkitAudioContext)) || null;
-if (!AC) return false;
+if (!AC || !leftSamples || !leftSamples.length) return false;
 if (!sharedAudioCtx) {
 try { sharedAudioCtx = new AC(); } catch (_) { return false; }
 }
 if (sharedAudioCtx.state === "suspended") sharedAudioCtx.resume();
-var myGen = pcmGeneration;
-var packed = encodeWav24StereoBytes(leftSamples, rightSamples, sampleRateIn);
-sharedAudioCtx.decodeAudioData(packed.buffer, function (decoded) {
-if (myGen !== pcmGeneration) return;
+var sr = Math.max(8000, Math.trunc(sampleRateIn || DEFAULT_SR));
+var rArr = (rightSamples && rightSamples.length === leftSamples.length) ? rightSamples : leftSamples;
+var canCache = leftSamples.length <= 96000;
+var cacheKey = canCache ? fingerprintPcmInt24(leftSamples, rArr, sr) : "";
+function startDecodedBuffer(audioBuf) {
 var src = sharedAudioCtx.createBufferSource();
-src.buffer = decoded;
+src.buffer = audioBuf;
 src.connect(sharedAudioCtx.destination);
 activePcmSources.push(src);
 src.onended = function () {
@@ -2220,6 +2256,24 @@ if (idx >= 0) activePcmSources.splice(idx, 1);
 };
 src.start();
 if (typeof optOnStartFn === "function") optOnStartFn(Date.now());
+}
+if (canCache && pcmAudioBufCache[cacheKey]) {
+startDecodedBuffer(pcmAudioBufCache[cacheKey]);
+return true;
+}
+var myGen = pcmGeneration;
+var packed = encodeWav24StereoBytes(leftSamples, rArr, sr);
+sharedAudioCtx.decodeAudioData(packed.buffer, function (decoded) {
+if (canCache && !pcmAudioBufCache[cacheKey]) {
+if (pcmAudioBufKeys.length >= 48) {
+var evicted = pcmAudioBufKeys.shift();
+delete pcmAudioBufCache[evicted];
+}
+pcmAudioBufKeys.push(cacheKey);
+pcmAudioBufCache[cacheKey] = decoded;
+}
+if (myGen !== pcmGeneration) return;
+startDecodedBuffer(decoded);
 });
 return true;
 }
@@ -2270,12 +2324,16 @@ SAMPLE_RATE: DEFAULT_SR,
 clampInt24: clampInt24,
 encodeWav24Bytes: encodeWav24StereoBytes,
 decodeWav24Bytes: decodeWav24StereoBytes,
+fingerprintPcm: fingerprintPcmInt24,
 playInt24: playInt24HardwareEdge,
 stopAll: stopAllInt24
 },
 verify: function () {
 var blkL = new Int32Array([0, 414200, -8388607, 8388607]);
 var blkR = new Int32Array([-171600, 0, 8388607, -8388607]);
+var fp1 = fingerprintPcmInt24(blkL, blkR, 48000);
+var fp2 = fingerprintPcmInt24(blkR, blkL, 48000);
+if (!fp1 || fp1 === fp2) return false;
 var fwd = pcmBrick.stepFwd({ cursor: 128, sampleRate: 48000, left: blkL, right: blkR });
 if (fwd.state.cursor !== 132 || fwd.state.peakInt24 !== 8388607) return false;
 var rev = pcmBrick.stepRev(fwd);
@@ -14563,7 +14621,7 @@ if (typeof module !== "undefined" && module.exports) {
 module.exports = { install_agent_link: install_agent_link };
 }
 })(typeof globalThis !== "undefined" ? globalThis : (typeof self !== "undefined" ? self : window));
-/* @dqf-brick src/ui_studio.js (78613 B) */
+/* @dqf-brick src/ui_studio.js (81691 B) */
 (function initDqfUiStudioModule(root) {
 "use strict";
 function install_ui_studio(DQF) {
@@ -14764,7 +14822,57 @@ function isEditableTarget(el) {
 var tag = el && el.tagName ? String(el.tagName).toLowerCase() : "";
 return tag === "input" || tag === "textarea" || tag === "select" || Boolean(el && el.isContentEditable);
 }
+function assertKnownKeys(fnName, opts, allowedList) {
+if (!opts || typeof opts !== "object") return;
+var keys = Object.keys(opts);
+for (var i = 0; i < keys.length; i++) {
+var k = keys[i];
+if (allowedList.indexOf(k) < 0) {
+throw new Error("DQF.ui." + fnName + ": unknown option key '" + k + "' (allowed: " + allowedList.join(", ") + ").");
+}
+}
+}
+function auditMount(optRoot) {
+if (typeof document === "undefined" || !document.querySelectorAll) {
+return { ok: true, headless: true, faults: [], docCount: 0, boundDocCount: 0, legacyTierCount: 0 };
+}
+var scope = (optRoot && typeof optRoot.querySelectorAll === "function") ? optRoot : document;
+var faults = [];
+var docNodes = scope.querySelectorAll("[data-doc]");
+var boundDocs = 0;
+for (var i = 0; i < docNodes.length; i++) {
+if (docNodes[i].getAttribute("data-dqf-grip-bound") === "1") {
+boundDocs++;
+} else {
+faults.push("UNBOUND_DATA_DOC:" + (docNodes[i].getAttribute("data-doc") || "?"));
+}
+}
+var legacyTiers = scope.querySelectorAll(".studio-only, .bench-only");
+if (legacyTiers.length > 0) {
+faults.push("LEGACY_VIEW_TIER_CLASS:" + legacyTiers.length);
+}
+var skinSel = scope.querySelector("[id='hdrSkinSelect']") || document.querySelector("[id='hdrSkinSelect']");
+var skinTerms = scope.querySelectorAll("[data-dqf-term], [data-dqf-op]");
+if (skinSel && skinTerms.length > 0 && (!skinSel.options || skinSel.options.length < 2)) {
+faults.push("UNBOUND_SKIN_SELECT");
+}
+return {
+ok: faults.length === 0,
+faults: faults,
+docCount: docNodes.length,
+boundDocCount: boundDocs,
+legacyTierCount: legacyTiers.length
+};
+}
+var KEYS_INIT_THEME = ["buttonEl", "defaultTheme", "enableShortcuts", "formatLabel", "onChange", "shortcutKey", "storageKey"];
+var KEYS_MOUNT_ECC = ["byteBoxes", "containerEl", "emptyMessage", "enableKeys", "getFallbackHex", "getHex", "healBtn", "healFn", "initialHex", "isActive", "maxBytes", "nextBtn", "onUpdate", "prevBtn", "setHex"];
+var KEYS_ORBIT_VP = ["canvasEl", "centerOffsetY", "enableKeys", "initialPitch", "initialYaw", "isActive", "maxPitch", "minPitch", "onDraw", "pitchStepKey", "yawStepKey"];
+var KEYS_PRELOAD_GAUGE = ["ceilingBps", "containerEl", "title"];
+var KEYS_INIT_VIEWS = ["buttons", "defaultView", "enableShortcuts", "onChange", "storageKey"];
+var KEYS_INIT_PIN = ["buttonEl", "enableShortcuts", "initialOpen", "onChange", "rootEl", "viewCtrl"];
+var KEYS_INIT_SHORTCUTS = ["commands", "enableSlash", "onExecute", "paletteBtnEl", "pinCtrl", "shortcutsTableBodyEl", "viewCtrl"];
 function initTheme(opts) {
+assertKnownKeys("initTheme", opts, KEYS_INIT_THEME);
 var cfg = opts || {};
 var storageKey = cfg.storageKey || "dqf_workbench_theme_v1";
 var defaultTheme = cfg.defaultTheme === "paper" ? "paper" : "obsidian";
@@ -14855,6 +14963,7 @@ out.push((bytes[i] & 255).toString(16).padStart(2, "0"));
 return (prefix || "0x") + out.join("");
 }
 function mountEccStrip(opts) {
+assertKnownKeys("mountEccStrip", opts, KEYS_MOUNT_ECC);
 var cfg = opts || {};
 var maxBytes = Math.max(1, Math.trunc(cfg.maxBytes || 24));
 var byteBoxes = Boolean(cfg.byteBoxes);
@@ -15080,6 +15189,7 @@ if (onKeyDown && typeof window !== "undefined") window.removeEventListener("keyd
 };
 }
 function createOrbitViewport(opts) {
+assertKnownKeys("createOrbitViewport", opts, KEYS_ORBIT_VP);
 var cfg = opts || {};
 var minPitch = cfg.minPitch !== undefined ? Math.trunc(cfg.minPitch) : -56;
 var maxPitch = cfg.maxPitch !== undefined ? Math.trunc(cfg.maxPitch) : 56;
@@ -15217,6 +15327,7 @@ if (onKey) window.removeEventListener("keydown", onKey);
 };
 }
 function mountPreloadGauge(opts) {
+assertKnownKeys("mountPreloadGauge", opts, KEYS_PRELOAD_GAUGE);
 var cfg = opts || {};
 var ceilingBps = Math.max(100, Math.trunc(cfg.ceilingBps || 4142));
 var titleText = cfg.title || "S20 8-TAP FIR & 4142 BPS PRELOAD";
@@ -15366,6 +15477,7 @@ if (s === "focus" || s === "bench" || s === "studio") return s;
 return "studio";
 }
 function initViews(opts) {
+assertKnownKeys("initViews", opts, KEYS_INIT_VIEWS);
 var cfg = opts || {};
 var storageKey = cfg.storageKey !== undefined ? String(cfg.storageKey) : "dqf_workbench_view_v1";
 var autoDefault = "studio";
@@ -15562,6 +15674,7 @@ return true;
 return false;
 }
 function initPinOverlay(opts) {
+assertKnownKeys("initPinOverlay", opts, KEYS_INIT_PIN);
 var cfg = opts || {};
 var open = Boolean(cfg.initialOpen);
 var layerEl = null;
@@ -15718,6 +15831,7 @@ var ek = String(e.key || "");
 return ek.toLowerCase() === mainKey.toLowerCase();
 }
 function initShortcuts(opts) {
+assertKnownKeys("initShortcuts", opts, KEYS_INIT_SHORTCUTS);
 var cfg = opts || {};
 var customCommands = Array.isArray(cfg.commands) ? cfg.commands.slice() : [];
 var chordBuf = "";
@@ -16587,6 +16701,9 @@ if (vw.getView() !== "focus" || vw.cycleView() !== "studio" || vw.cycleView() !=
 if (scoreFuzzyInt("elec", "Skin: Electrical") <= scoreFuzzyInt("elec", "Verify All Bricks")) return false;
 if (scoreFuzzyInt("#21", "#21 Source Text") < 500 || scoreFuzzyInt("zzz", "Source Text") !== 0) return false;
 if (padPin2("7") !== "07" || pinZoneFromNum(7) !== 0 || pinZoneFromNum(22) !== 1 || pinZoneFromNum(44) !== 2 || pinZoneFromNum(64) !== 3) return false;
+var caughtBadOpt = false;
+try { initTheme({ buttonId: "legacy_drift_test" }); } catch (_) { caughtBadOpt = true; }
+if (!caughtBadOpt) return false;
 return true;
 }
 };
@@ -16681,7 +16798,9 @@ pinMap: pinMapPublic,
 initShortcuts: initShortcuts,
 bindDualLabels: bindDualLabels,
 initSelfDocSpring: initSelfDocSpring,
-beginMountScope: beginMountScope
+beginMountScope: beginMountScope,
+assertKnownKeys: assertKnownKeys,
+auditMount: auditMount
 };
 if (typeof DQF.registerBrick === "function") {
 DQF.registerBrick(uiMathBrick, install_ui_studio);
