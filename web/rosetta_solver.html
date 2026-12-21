@@ -14979,7 +14979,7 @@ module.exports = { install_wire_ecc: install_wire_ecc };
     module.exports = { install_problem_solver: install_problem_solver };
   }
 })(typeof globalThis !== "undefined" ? globalThis : (typeof self !== "undefined" ? self : window));
-/* @dqf-brick src/agent_link.js (32360 B) */
+/* @dqf-brick src/agent_link.js (32366 B) */
 (function initDqfAgentLinkModule(root) {
 "use strict";
 function install_agent_link(DQF) {
@@ -15520,7 +15520,7 @@ var speechWords = [];
 for (var v = 0; v < chRes.visualTokens.length; v++) {
 var vt = chRes.visualTokens[v];
 if (vt.role === "speech") {
-speechWords.push(String(vt.raw || "").replace(/^[^A-Za-z']+|[^A-Za-z']+$/g, "").toLowerCase());
+speechWords.push(String(vt.raw || "").replace(/^[^A-Za-z\x27]+|[^A-Za-z\x27]+$/g, "").toLowerCase());
 }
 }
 var spCursor = 0;
@@ -15955,7 +15955,7 @@ if (typeof module !== "undefined" && module.exports) {
 module.exports = { install_agent_link: install_agent_link };
 }
 })(typeof globalThis !== "undefined" ? globalThis : (typeof self !== "undefined" ? self : window));
-/* @dqf-brick src/ui_studio.js (97228 B) */
+/* @dqf-brick src/ui_studio.js (97231 B) */
 (function initDqfUiStudioModule(root) {
 "use strict";
 function install_ui_studio(DQF) {
@@ -18299,7 +18299,7 @@ box.innerHTML =
 '</div>' +
 rows.join("") +
 '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;">' +
-'<input type="text" data-dqffbk-inp="1" placeholder="Feature request or wish…" value="' + stF.feature.replace(/"/g, "&quot;") + '" style="flex:1;min-width:150px;font-size:11px;padding:5px 8px;" />' +
+'<input type="text" data-dqffbk-inp="1" placeholder="Feature request or wish…" value="' + stF.feature.replace(/\x22/g, "&quot;") + '" style="flex:1;min-width:150px;font-size:11px;padding:5px 8px;" />' +
 '<button type="button" class="btn-sec mono" data-dqffbk-act="copy" style="padding:5px 9px;font-size:11px;">Copy</button>' +
 '<button type="button" class="btn-sec mono" data-dqffbk-act="share" style="padding:5px 9px;font-size:11px;color:var(--cyan,#22d3ee);">Share</button>' +
 '</div>';
