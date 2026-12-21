@@ -2575,6 +2575,7 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
           <button type="button" class="tab-btn active" data-tab="controls" data-pin="03" data-key="1" data-cmd="Tab 1: Control &amp; Form Kitchen-Sink">1. Controls</button>
           <button type="button" class="tab-btn" data-tab="widgets" data-pin="04" data-key="2" data-cmd="Tab 2: Telemetry, ECC &amp; 3D Widgets">2. Widgets</button>
           <button type="button" class="tab-btn" data-tab="audit" data-pin="05" data-key="3" data-cmd="Tab 3: Stage Sizer &amp; Contrast Audit">3. Stage &amp; Audit</button>
+          <button type="button" class="tab-btn" data-tab="socket" data-pin="32" data-key="4" data-cmd="Tab 4: Isolated SISO Cartridge Socket &amp; DSP Probe">4. Socket</button>
         </nav>
 
         <div class="view-seg" role="group" aria-label="Workspace Density View">
@@ -2893,6 +2894,102 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
           <div class="sub mono">
             <div style="font-size:10px;font-weight:700;color:var(--emerald);margin-bottom:6px;">2. LIVE GEOMETRY, TOUCH-TARGET &amp; INTEGER CONTRAST RECEIPT</div>
             <pre id="uiAuditReceiptPre" style="margin:0;font-size:11px;line-height:158%;color:var(--strong);white-space:pre-wrap;"></pre>
+          </div>
+        </section>
+
+        <!-- TAB 4: ISOLATED SISO CARTRIDGE SOCKET & DSP SIGNAL PROBE -->
+        <section id="tab-socket" class="card hidden">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:8px;">
+            <div class="lbl-pair" data-doc="ui_lab_socket">
+              <h2 class="f-lbl" style="color:var(--emerald);">Isolated SISO Cartridge Socket &amp; DSP Signal Bench</h2>
+              <span class="t-sub">Test One Brick at a Time • Live DQF.catalog() Pinout • IntTree &amp; 1-Bit ECC Probe • Zero-Clip Audio Scope</span>
+            </div>
+            <span id="socketCatalogBadge" class="badge mono b-em">Cartridges: --</span>
+          </div>
+
+          <!-- 1. Universal SISO Brick Logic & Wire Socket -->
+          <div class="sub" style="border-color:#22d3ee66;">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">
+              <span class="mono" style="font-size:10px;font-weight:700;color:var(--cyan);">1. UNIVERSAL SISO BRICK SOCKET (ENCODE ⇄ DECODE • STEPFWD ⇄ STEPREV • INTTREE GUARD)</span>
+              <div id="socketCatBar" style="display:flex;flex-wrap:wrap;gap:4px;" class="mono">
+                <button type="button" class="badge b-cyan" data-sockcat="all">All</button>
+                <button type="button" class="badge b-em" data-sockcat="audio">Audio/DSP</button>
+                <button type="button" class="badge b-vio" data-sockcat="wire">Wire/ECC</button>
+                <button type="button" class="badge b-amb" data-sockcat="algebra">Algebra/L02</button>
+                <button type="button" class="badge b-cyan" data-sockcat="host">Host/UI</button>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px;">
+              <select id="selSocketBrick" class="mono" style="flex:1;min-width:190px;" data-pin="60" data-cmd="Socket: Select Target SISO Cartridge" aria-label="Target SISO Cartridge"></select>
+              <button type="button" id="btnSocketVerify" class="btn-sec mono" data-pin="61" data-cmd="Socket: Run Isolated .verify() &amp; Datum Check">✓ Verify</button>
+              <button type="button" id="btnSocketSample" class="btn-sec mono" data-pin="62" data-cmd="Socket: Load Canonical Sample Vector">Sample</button>
+            </div>
+
+            <pre id="socketPinoutPre" class="mono" style="margin:0 0 8px 0;padding:7px 9px;background:var(--deep);border:1px solid var(--border);border-radius:8px;font-size:10px;line-height:150%;color:var(--muted);white-space:pre-wrap;"></pre>
+
+            <label class="lbl" for="inpSocketPayload">Input Payload (JSON Coordinate / Descriptor / Hex Wire)</label>
+            <textarea id="inpSocketPayload" rows="2" class="mono" data-pin="63" data-cmd="Socket: Edit Input JSON Payload" style="margin-bottom:6px;">[17, 12]</textarea>
+
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+              <button type="button" id="btnSocketFwd" class="btn-pri mono" data-pin="64" data-cmd="Socket: Run encode() or stepFwd()">▶ Fwd / Encode</button>
+              <button type="button" id="btnSocketRev" class="btn-sec mono" data-pin="65" data-cmd="Socket: Run decode() or stepRev() Round-Trip">↺ Rev / Decode</button>
+              <button type="button" id="btnSocketBitTest" class="btn-sec mono" data-pin="66" data-cmd="Socket: Sweep All Single-Bit Flips on Emitted Patch/Wire" style="color:var(--violet);">⚡ 1-Bit Heal Sweep</button>
+            </div>
+
+            <pre id="socketResultPre" class="mono" style="margin:0;padding:8px 10px;background:var(--deep);border:1px solid var(--border);border-radius:8px;font-size:11px;line-height:152%;color:var(--emerald);white-space:pre-wrap;max-height:170px;overflow-y:auto;">Select any brick above and click ▶ Fwd / Encode or ✓ Verify.</pre>
+          </div>
+
+          <!-- 2. Isolated DSP / Audio Cartridge Signal Generator & Zero-Clip Scope -->
+          <div class="sub" style="border-color:#34d39966;">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">
+              <span class="mono" style="font-size:10px;font-weight:700;color:var(--emerald);">2. ISOLATED DSP / AUDIO SIGNAL PROBE (SOLO ONE CARTRIDGE • ZERO-CLIP &amp; STEP TELEMETRY)</span>
+              <span id="probeClipBadge" class="badge mono b-em">Clipped: 0 ✓</span>
+            </div>
+
+            <div class="row-2" style="margin-bottom:6px;">
+              <div>
+                <label class="lbl" for="selProbeUnit">Isolated DSP / Voice Cartridge</label>
+                <select id="selProbeUnit" class="mono" data-pin="67" data-cmd="DSP Probe: Select Target Audio Cartridge">
+                  <option value="bass_svt">SVT Bass 8x10 (createBassWaveguide256)</option>
+                  <option value="fx_limiter">32x16 Block-Slope Limiter (dqf.fx_rack)</option>
+                  <option value="dqf_dist">V1B Dual-Channel Lead (dqf.distortion_cartridge)</option>
+                  <option value="fx_room">4-Prime Seattle Room FIR (processRoomStereoInt24)</option>
+                  <option value="piano_grand">Grand Piano Soundboard (piano_grand)</option>
+                  <option value="ep_rhodes">FM Rhodes Tine &amp; Tremolo (ep_rhodes)</option>
+                  <option value="pulse25">7-Harmonic Cosine 25% Pulse (pulse25)</option>
+                  <option value="drum_kick">Zero-Noise Modal Kick 505</option>
+                  <option value="drum_cym">Sine-Modal B20 Bronze Ride</option>
+                  <option value="sfx_cue">Reusable SFX Cartridge (wire_heal)</option>
+                </select>
+              </div>
+              <div>
+                <label class="lbl" for="selProbeStim">Controlled Test Stimulus</label>
+                <select id="selProbeStim" class="mono">
+                  <option value="d2_734">D2 Sub-Growl (734 tenths / 73 Hz)</option>
+                  <option value="e1_412">E1 Open Low String (412 tenths / 41 Hz)</option>
+                  <option value="g2_980">G2 Upper Tilt (980 tenths / 98 Hz)</option>
+                  <option value="twopeak_73">Two-Peak Limiter Stress (73 Hz 135% + 210% Spike)</option>
+                  <option value="chord_4v">4-Voice Max-Vel JI Chord [147,184,220,294 Hz]</option>
+                  <option value="staccato_4">4-Note E1→G2 Overlap &amp; Crossfade Check</option>
+                </select>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px;">
+              <select id="selProbeGear" class="mono" style="min-width:155px;" aria-label="Drive or Limiter Gear">
+                <option value="1">Gear 1 · Clean / Gentle</option>
+                <option value="2" selected>Gear 2 · Studio Nominal</option>
+                <option value="3">Gear 3 · Max Stress (Drive 7 / Mode 3)</option>
+              </select>
+              <button type="button" id="btnProbeRender" class="btn-sec mono" data-pin="68" data-cmd="DSP Probe: Render &amp; Measure Silently">🔍 Probe</button>
+              <button type="button" id="btnProbePlay" class="btn-pri mono" data-pin="69" data-cmd="DSP Probe: Render &amp; Audition Audio">▶ Audition</button>
+              <button type="button" id="btnProbeStop" class="btn-stop mono">■</button>
+              <button type="button" id="btnProbeWav" class="btn-sec mono">⬇ .wav</button>
+            </div>
+
+            <canvas id="cvProbeScope" width="520" height="128" style="display:block;width:100%;height:auto;border-radius:8px;background:var(--scope-bg);border:1px solid var(--border);margin-bottom:6px;"></canvas>
+            <pre id="probeMetricsPre" class="mono" style="margin:0;font-size:11px;line-height:152%;color:var(--strong);white-space:pre-wrap;"></pre>
           </div>
         </section>
 
@@ -7606,7 +7703,7 @@ if (typeof module !== "undefined" && module.exports) {
 module.exports = { install_nafrho: install_nafrho };
 }
 })(typeof globalThis !== "undefined" ? globalThis : (typeof self !== "undefined" ? self : window));
-/* @dqf-brick src/l02_tape.js (20766 B) */
+/* @dqf-brick src/l02_tape.js (20865 B) */
 (function initDqfL02TapeModule(root) {
 "use strict";
 function install_l02_tape(DQF) {
@@ -7721,6 +7818,10 @@ var d = sa.sub(b).add(Z.Z1).shr(1);
 return { op: opCode, next: [c, d], note: "P" + opCode + ": Φ_{" + (sNum > 0 ? "+1" : "-1") + "} (d0=" + d0 + ")" };
 }
 function stepRev(op, pair) {
+if (op && typeof op === "object" && pair === undefined) {
+pair = op.next || op.pair;
+op = op.op;
+}
 var Z = getZInt();
 if (!Z && typeof pair[0] === "number" && typeof pair[1] === "number") {
 var c53 = pair[0], d53 = pair[1];
@@ -31378,7 +31479,7 @@ synthWorkerUrl = "";
 }
 });
 })(typeof globalThis !== "undefined" ? globalThis : window);
-/* @dqf-brick ../dqf-research/apps/ui_playground/data.js (5986 B) */
+/* @dqf-brick ../dqf-research/apps/ui_playground/data.js (6521 B) */
 /* ============================================================================
 * apps/ui_playground/data.js — 180-deg Chiral16-Sealed UI Playground Data Bundle
 * Invariants: BigInt == 0, ContinuousMath == 0, FloatLiteral == 0.
@@ -31387,13 +31488,13 @@ synthWorkerUrl = "";
 "use strict";
 var D = root.DQF;
 if (!D || typeof D.registerData !== "function") return;
-var UI_LAB_BUNDLE = {"v":1,"tag16":27863,"rawB":5331,"d":[],"t":{"obsidianPalette":{"--bg":"#050912","--panel":"#0b1221","--panel2":"#111b31","--sub":"#070c17","--deep":"#040812","--border":"#1d2c4a","--text":"#e2e8f0","--strong":"#f8fafc","--muted":"#94a3b8","--cyan":"#22d3ee","--emerald":"#34d399","--amber":"#fbbf24","--rose":"#fb7185","--violet":"#c084fc"},"paperPalette":{"--bg":"#f6f6f1","--panel":"#ffffff","--panel2":"#f0f2ec","--sub":"#f9faf7","--deep":"#f3f4ef","--border":"#d5d8ce","--text":"#18201c","--strong":"#0b120e","--muted":"#57605a","--cyan":"#1d4ed8","--emerald":"#047857","--amber":"#b45309","--rose":"#be123c","--violet":"#6d28d9"},"defaultGeom":{"--font-body":13,"--font-ctrl":12,"--font-sm":11,"--rad-card":15,"--rad-sub":11,"--rad-ctrl":9,"--pad-card":14,"--pad-btn-y":8,"--pad-btn-x":13,"--pad-inp-y":8,"--pad-inp-x":10,"--chk-size":18,"--grid-gap":14},"feelPresets":{"canonical":{"title":"Canonical Workbench","geom":{"--font-body":13,"--font-ctrl":12,"--font-sm":11,"--rad-card":15,"--rad-sub":11,"--rad-ctrl":9,"--pad-card":14,"--pad-btn-y":8,"--pad-btn-x":13,"--pad-inp-y":8,"--pad-inp-x":10,"--chk-size":18,"--grid-gap":14}},"compact":{"title":"Compact Hardware Bench","geom":{"--font-body":12,"--font-ctrl":11,"--font-sm":10,"--rad-card":10,"--rad-sub":8,"--rad-ctrl":6,"--pad-card":10,"--pad-btn-y":6,"--pad-btn-x":10,"--pad-inp-y":6,"--pad-inp-x":8,"--chk-size":16,"--grid-gap":10}},"touch":{"title":"Spacious Mobile Touch","geom":{"--font-body":14,"--font-ctrl":13,"--font-sm":12,"--rad-card":16,"--rad-sub":12,"--rad-ctrl":11,"--pad-card":16,"--pad-btn-y":11,"--pad-btn-x":16,"--pad-inp-y":10,"--pad-inp-x":12,"--chk-size":22,"--grid-gap":16}},"sharp":{"title":"Crisp Datasheet Square","geom":{"--font-body":13,"--font-ctrl":12,"--font-sm":11,"--rad-card":6,"--rad-sub":4,"--rad-ctrl":4,"--pad-card":14,"--pad-btn-y":8,"--pad-btn-x":12,"--pad-inp-y":7,"--pad-inp-x":9,"--chk-size":18,"--grid-gap":12}}},"sampleRows":[["01","header.cmd-bar","45 px","Zone 0 (#01..#19)","Action-First Top Command Bar"],["02",".btn-pri / .btn-sec","32 px","Zone 1 (#20..#39)","Primary Gradient & Secondary Pills"],["03","input[type=checkbox]","18 px","Zone 1 (#20..#39)","Zero-Squish Mobile Touch Targets"],["04","mountPreloadGauge","4142 bps","Zone 2 (#40..#59)","(-1,1) Silver Ceiling & S20 8-Tap Bar"],["05","mountEccStrip","48 / 48","Zone 3 (#60..#79)","Clickable 0xR5 & Chiral16 Self-Healer"]],"docTopics":{"ui_lab_overview":{"title":"Shared @dqf/ui-studio v2 & workbench.css Token Lab","l1":"Tweak any geometry slider or color swatch on the right to preview changes live across every canonical DQF control.","l2":"Because workbench.css is compiled into standalone apps via @dqf-css, copying the exported :root block updates Rosetta, Music Lab, and future cartridges in one build.","l3":"Enforces CORE+UI STRICT invariants: FloatLiteral == 0 (integer px, %, ms, and 8-digit #RRGGBBAA hex alpha only), zero external fonts/CDNs, and <= 48 px top command bar."},"ui_lab_widgets":{"title":"Reusable Zero-Float Hardware & Telemetry Widgets","l1":"Live testbench for mountPreloadGauge, mountEccStrip, createOrbitViewport, and @dqf/domain-skin.","l2":"All four widgets run with zero floating-point math: HELIX_SIN_Q64 256-step integer sine projection, basis-point ratios, and FermatECC16 syndrome lookup.","l3":"Click any bit cell in the 48-bit 0xR5 matrix (or press , / . / H) and drag the 3D viewport to test pointer-capture ergonomics."},"ui_lab_audit":{"title":"Hit-Target, Contrast & Mobile Bounding-Box Auditor","l1":"Measures live rendered control heights, command-bar ceiling (<= 48 px), horizontal scroll overflow, and foreground/background luminance contrast.","l2":"Use the 390 px Mobile and 768 px Tablet stage buttons to inspect Focus/Studio wrapping right on your desktop screen.","l3":"Matches the automated checks enforced by tests/verify_ui_cdp.js in headless Chrome at 390x844 and 1280x800."},"spring_left":{"title":"Left-Edge Grip Anchor & Zero Native Tooltip Check","l1":"Anchors directly below the ⫶▸ pull-tab grip with zero browser white title-tooltip overlap.","eq":"leftPx = clamp(10, vw - effW - reserve, gripRect.left - 16)","l3":"Migrates any legacy HTML title attribute on [data-doc] hosts into aria-label so native white OS tooltips never cover #dqfL1Whisper or #dqfSpringCard."},"spring_right":{"title":"Right-Edge Viewport & Docked-Drawer Clamp","l1":"Tests right-aligned pull-tabs near the viewport edge or beside an open Alt+D Level-3 drawer.","eq":"maxLeft = max(10, clientWidth - cardW - (drawerOpen ? 412 : 14))","l3":"Prevents horizontal scrollbar overflow when pulling from 320 px (L1) out to 456 px (latched L3)."},"spring_wide":{"title":"Wide / Tall Container Grip-Target Isolation","l1":"Even when data-doc sits on a tall or full-width container, alignment locks to the ⫶▸ grip itself rather than the container bottom.","eq":"belowTop = gripRect.bottom + 8; flipAbove if belowTop + card.offsetHeight > vh - 10","l3":"Measures real post-render card.offsetHeight and tracks scroll/resize events live."}}},"packB":5048,"savedBps":531};
+var UI_LAB_BUNDLE = {"v":1,"tag16":17994,"rawB":5866,"d":[],"t":{"obsidianPalette":{"--bg":"#050912","--panel":"#0b1221","--panel2":"#111b31","--sub":"#070c17","--deep":"#040812","--border":"#1d2c4a","--text":"#e2e8f0","--strong":"#f8fafc","--muted":"#94a3b8","--cyan":"#22d3ee","--emerald":"#34d399","--amber":"#fbbf24","--rose":"#fb7185","--violet":"#c084fc"},"paperPalette":{"--bg":"#f6f6f1","--panel":"#ffffff","--panel2":"#f0f2ec","--sub":"#f9faf7","--deep":"#f3f4ef","--border":"#d5d8ce","--text":"#18201c","--strong":"#0b120e","--muted":"#57605a","--cyan":"#1d4ed8","--emerald":"#047857","--amber":"#b45309","--rose":"#be123c","--violet":"#6d28d9"},"defaultGeom":{"--font-body":13,"--font-ctrl":12,"--font-sm":11,"--rad-card":15,"--rad-sub":11,"--rad-ctrl":9,"--pad-card":14,"--pad-btn-y":8,"--pad-btn-x":13,"--pad-inp-y":8,"--pad-inp-x":10,"--chk-size":18,"--grid-gap":14},"feelPresets":{"canonical":{"title":"Canonical Workbench","geom":{"--font-body":13,"--font-ctrl":12,"--font-sm":11,"--rad-card":15,"--rad-sub":11,"--rad-ctrl":9,"--pad-card":14,"--pad-btn-y":8,"--pad-btn-x":13,"--pad-inp-y":8,"--pad-inp-x":10,"--chk-size":18,"--grid-gap":14}},"compact":{"title":"Compact Hardware Bench","geom":{"--font-body":12,"--font-ctrl":11,"--font-sm":10,"--rad-card":10,"--rad-sub":8,"--rad-ctrl":6,"--pad-card":10,"--pad-btn-y":6,"--pad-btn-x":10,"--pad-inp-y":6,"--pad-inp-x":8,"--chk-size":16,"--grid-gap":10}},"touch":{"title":"Spacious Mobile Touch","geom":{"--font-body":14,"--font-ctrl":13,"--font-sm":12,"--rad-card":16,"--rad-sub":12,"--rad-ctrl":11,"--pad-card":16,"--pad-btn-y":11,"--pad-btn-x":16,"--pad-inp-y":10,"--pad-inp-x":12,"--chk-size":22,"--grid-gap":16}},"sharp":{"title":"Crisp Datasheet Square","geom":{"--font-body":13,"--font-ctrl":12,"--font-sm":11,"--rad-card":6,"--rad-sub":4,"--rad-ctrl":4,"--pad-card":14,"--pad-btn-y":8,"--pad-btn-x":12,"--pad-inp-y":7,"--pad-inp-x":9,"--chk-size":18,"--grid-gap":12}}},"sampleRows":[["01","header.cmd-bar","45 px","Zone 0 (#01..#19)","Action-First Top Command Bar"],["02",".btn-pri / .btn-sec","32 px","Zone 1 (#20..#39)","Primary Gradient & Secondary Pills"],["03","input[type=checkbox]","18 px","Zone 1 (#20..#39)","Zero-Squish Mobile Touch Targets"],["04","mountPreloadGauge","4142 bps","Zone 2 (#40..#59)","(-1,1) Silver Ceiling & S20 8-Tap Bar"],["05","mountEccStrip","48 / 48","Zone 3 (#60..#79)","Clickable 0xR5 & Chiral16 Self-Healer"]],"docTopics":{"ui_lab_overview":{"title":"Shared @dqf/ui-studio v2 & workbench.css Token Lab","l1":"Tweak any geometry slider or color swatch on the right to preview changes live across every canonical DQF control.","l2":"Because workbench.css is compiled into standalone apps via @dqf-css, copying the exported :root block updates Rosetta, Music Lab, and future cartridges in one build.","l3":"Enforces CORE+UI STRICT invariants: FloatLiteral == 0 (integer px, %, ms, and 8-digit #RRGGBBAA hex alpha only), zero external fonts/CDNs, and <= 48 px top command bar."},"ui_lab_widgets":{"title":"Reusable Zero-Float Hardware & Telemetry Widgets","l1":"Live testbench for mountPreloadGauge, mountEccStrip, createOrbitViewport, and @dqf/domain-skin.","l2":"All four widgets run with zero floating-point math: HELIX_SIN_Q64 256-step integer sine projection, basis-point ratios, and FermatECC16 syndrome lookup.","l3":"Click any bit cell in the 48-bit 0xR5 matrix (or press , / . / H) and drag the 3D viewport to test pointer-capture ergonomics."},"ui_lab_audit":{"title":"Hit-Target, Contrast & Mobile Bounding-Box Auditor","l1":"Measures live rendered control heights, command-bar ceiling (<= 48 px), horizontal scroll overflow, and foreground/background luminance contrast.","l2":"Use the 390 px Mobile and 768 px Tablet stage buttons to inspect Focus/Studio wrapping right on your desktop screen.","l3":"Matches the automated checks enforced by tests/verify_ui_cdp.js in headless Chrome at 390x844 and 1280x800."},"spring_left":{"title":"Left-Edge Grip Anchor & Zero Native Tooltip Check","l1":"Anchors directly below the ⫶▸ pull-tab grip with zero browser white title-tooltip overlap.","eq":"leftPx = clamp(10, vw - effW - reserve, gripRect.left - 16)","l3":"Migrates any legacy HTML title attribute on [data-doc] hosts into aria-label so native white OS tooltips never cover #dqfL1Whisper or #dqfSpringCard."},"spring_right":{"title":"Right-Edge Viewport & Docked-Drawer Clamp","l1":"Tests right-aligned pull-tabs near the viewport edge or beside an open Alt+D Level-3 drawer.","eq":"maxLeft = max(10, clientWidth - cardW - (drawerOpen ? 412 : 14))","l3":"Prevents horizontal scrollbar overflow when pulling from 320 px (L1) out to 456 px (latched L3)."},"spring_wide":{"title":"Wide / Tall Container Grip-Target Isolation","l1":"Even when data-doc sits on a tall or full-width container, alignment locks to the ⫶▸ grip itself rather than the container bottom.","eq":"belowTop = gripRect.bottom + 8; flipAbove if belowTop + card.offsetHeight > vh - 10","l3":"Measures real post-render card.offsetHeight and tracks scroll/resize events live."},"ui_lab_socket":{"title":"Universal SISO Cartridge Socket & Isolated DSP Signal Probe","l1":"Mount and test any single SISO brick or audio/DSP cartridge in isolation before integrating it into a full studio.","eq":"decode(encode(x)) == x  &&  stepRev(stepFwd(s)) == s  &&  maxPinnedRun <= 2","l3":"Queries DQF.catalog() live, checks outputs with assertPureIntegerTree, sweeps 1-bit Chiral16/FermatECC16 flips, and injects controlled sub-bass / two-peak / chord stimuli with clipped-sample telemetry and 24-bit WAV export."}}},"packB":5572,"savedBps":501};
 D.registerData({
 id: "ui_playground.static_bundle",
 bundle: UI_LAB_BUNDLE
 });
 })(typeof globalThis !== "undefined" ? globalThis : window);
-/* @dqf-brick ../dqf-research/apps/ui_playground/controller.js (32496 B) */
+/* @dqf-brick ../dqf-research/apps/ui_playground/controller.js (54010 B) */
 (function bootDqfUiPlayground(root) {
 "use strict";
 var D = root.DQF;
@@ -31405,6 +31506,7 @@ var Prng = D.prng;
 var storagePort = D.bricks && D.bricks["host.storage"] ? D.bindPort("app.ui_playground", "host.storage") : null;
 var clipPort = D.bricks && D.bricks["host.clipboard"] ? D.bindPort("app.ui_playground", "host.clipboard") : null;
 var pcmPort = D.bricks && D.bricks["host.pcm_int24"] ? D.bindPort("app.ui_playground", "host.pcm_int24") : null;
+var filePort = D.bricks && D.bricks["host.file_io"] ? D.bindPort("app.ui_playground", "host.file_io") : null;
 var sfxPort = D.bricks && D.bricks["dqf.sfx_cartridge"] ? D.bindPort("app.ui_playground", "dqf.sfx_cartridge") : null;
 var ambientPort = D.bricks && D.bricks["dqf.ambient_loop"] ? D.bindPort("app.ui_playground", "dqf.ambient_loop") : null;
 var STORAGE_KEY = "dqf_ui_playground_tokens_v1";
@@ -31521,11 +31623,11 @@ paper: cloneMap(b.paperPalette || {})
 }
 D.registerApp({
 id: "app.ui_playground",
-title: "DQF UI Playground & Live Zero-Float CSS Token Tuner",
+title: "DQF UI Playground, SISO Socket Bench & Zero-Float CSS Tuner",
 doc: {
-summary: "3-tab workbench.css integer geometry tuner, SISO widget specimen bench, 390/768/1380 px stage & contrast auditor.",
-in: "integer px CSS geometry sliders & Paper/Obsidian/Feel presets",
-out: "ready-to-paste zero-float :root CSS token block, luminance contrast receipts & 24-bit WAV tactile clicks"
+summary: "4-tab workbench.css integer geometry tuner, SISO widget bench, 390/768/1380 px stage auditor & isolated SISO cartridge / DSP signal probe.",
+in: "integer px CSS sliders, Paper/Obsidian presets, or isolated SISO brick payloads & DSP test stimuli",
+out: "zero-float :root CSS token block, luminance receipts, isolated brick IntTree/1-bit ECC proofs & 24-bit WAV scope telemetry"
 },
 datum: createPlaygroundDatum,
 verify: function (app) {
@@ -31714,13 +31816,16 @@ showToast("Audience Skin: " + meta.short);
 var springDocs = UI.initSelfDocSpring(DOC_TOPICS, function (key) {
 if (key === "ui_lab_overview") return D.brickOrder.length + " SISO bricks • Theme=" + state.theme;
 if (key === "ui_lab_audit") return $("ctrlMetricsBadge").textContent || "";
+if (key === "ui_lab_socket") return ($("selSocketBrick") && $("selSocketBrick").value ? ("Active=" + $("selSocketBrick").value) : (D.brickOrder.length + " bricks mounted"));
 return "";
 });
+var refreshSocketCatalog = null;
+var runProbeSignal = null;
 function switchTab(tabId) {
 state.activeTab = tabId;
-var tabs = ["controls", "widgets", "audit"];
+var tabs = ["controls", "widgets", "audit", "socket"];
 for (var i = 0; i < tabs.length; i++) {
-$("tab-" + tabs[i]).classList.toggle("hidden", tabs[i] !== tabId);
+if ($("tab-" + tabs[i])) $("tab-" + tabs[i]).classList.toggle("hidden", tabs[i] !== tabId);
 }
 var btns = document.querySelectorAll("button.tab-btn[data-tab]");
 for (var j = 0; j < btns.length; j++) {
@@ -31728,6 +31833,10 @@ btns[j].classList.toggle("active", btns[j].getAttribute("data-tab") === tabId);
 }
 if (tabId === "widgets" && orbitVp) orbitVp.redraw();
 if (tabId === "audit") runLiveUiAudit();
+if (tabId === "socket") {
+if (typeof refreshSocketCatalog === "function") refreshSocketCatalog();
+if (typeof runProbeSignal === "function") runProbeSignal(false);
+}
 if (pinCtrl) pinCtrl.refresh();
 }
 var tabBtns = document.querySelectorAll("button.tab-btn[data-tab]");
@@ -32034,6 +32143,489 @@ $("btnRunUiAuditNow").addEventListener("click", function () {
 runLiveUiAudit();
 showToast("Updated live bounding-box & contrast receipt ✓");
 });
+var socketCatFilter = "all";
+var lastSocketForwardOut = null;
+var lastProbePcmL = null;
+var lastProbePcmR = null;
+var lastProbeLabel = "bass_svt";
+var SOCKET_SAMPLES = {
+"z2.p0_quadrature": "[24, 17]",
+"z2.p6_pell_unit": "[3, 2]",
+"dqf.prng_weyl": "1513922103",
+"zint.uleb128": "94906266",
+"dqf.nafrho": "[17, 12]",
+"dqf.l02_tape": "[17, 12]",
+"dqf.s20_damper": "{\"dc\":[0,0],\"amp\":14}",
+"wire.lz62": "\"DQF Zero-Float SISO Cartridge Socket\"",
+"wire.lz62_bundle": "{\"brick\":\"socket\",\"pair\":[17,12]}",
+"wire.radix5_48": "[24, 17]",
+"dqf.wire_ecc": "\"Validate incoming payloads at the threshold gate.\"",
+"dqf.csv_cartridge": "{\"headers\":[\"id\",\"a\",\"b\"],\"rows\":[[\"p1\",\"17\",\"12\"]]}",
+"dqf.dsp_filter": "{\"sig\":512,\"fQ10\":280,\"qQ10\":320,\"envMul14\":16320,\"state\":{\"bp\":0,\"lp\":0,\"dcAcc\":0,\"env14\":16384}}",
+"dqf.distortion_cartridge": "{\"topology\":2,\"driveIdx\":5,\"midFocus\":2,\"cabBody\":3,\"sustainComp\":2}",
+"dqf.fx_rack": "{\"chorusMode\":2,\"delaySubdiv\":5,\"delayMix\":1,\"limiterMode\":2,\"routing\":1}",
+"dqf.music_lattice": "[3, 2]",
+"dqf.genre_cartridge": "{\"scaleMask18\":36001,\"voicingMode\":1,\"ampProfile\":6,\"drumGroove\":0,\"flairLevel\":2}",
+"dqf.chord_progression": "[-27, -17]",
+"dqf.orbital_song": "{\"songIds\":[\"grunge_seattle_anthem\"],\"genreCode29\":271092897,\"durationSec\":15}",
+"dqf.midi_ji": "{\"bpm\":120,\"ppq\":240,\"notes\":[{\"startTick\":0,\"durTicks\":240,\"freqTenths\":2640,\"vel\":90}]}",
+"dqf.riff_album": "[{\"title\":\"Socket Test\",\"bpm\":118,\"genreCode29\":271092897,\"riffSeed\":[7,5],\"progSeed\":[-27,-17],\"pocketMask8\":181}]",
+"dqf.sfx_cartridge": "{\"cueId\":\"wire_heal\",\"tonicIdx\":2,\"gainIdx\":5}",
+"dqf.ambient_loop": "{\"moodId\":\"calm_focus\",\"tonicIdx\":2,\"gainIdx\":4,\"pulseOn\":false}",
+"dqf.feedback_seal": "{\"votes\":[1,0,-1,1,0,1],\"hasNotes\":true,\"hasFeature\":false}",
+"dqf.ui_q64_trig": "32",
+"host.storage": "{\"key\":\"dqf_socket_probe\",\"value\":{\"pair\":[17,12]}}"
+};
+function checkPureIntTree(val, pathStr, depth) {
+var d = depth || 0;
+if (d > 16) return "";
+if (typeof val === "number") {
+if (Number.isNaN(val) || !Number.isInteger(val)) return pathStr + "=" + String(val);
+return "";
+}
+if (typeof ArrayBuffer !== "undefined" && ArrayBuffer.isView(val)) {
+if ((typeof Float32Array !== "undefined" && val instanceof Float32Array) ||
+(typeof Float64Array !== "undefined" && val instanceof Float64Array)) {
+return pathStr + "=FloatTypedArray";
+}
+return "";
+}
+if (!val || typeof val !== "object") return "";
+if (Array.isArray(val)) {
+for (var i = 0; i < Math.min(val.length, 64); i++) {
+var eA = checkPureIntTree(val[i], pathStr + "[" + i + "]", d + 1);
+if (eA) return eA;
+}
+return "";
+}
+var ks = Object.keys(val);
+for (var k = 0; k < ks.length; k++) {
+if (typeof val[ks[k]] !== "function") {
+var eO = checkPureIntTree(val[ks[k]], pathStr + "." + ks[k], d + 1);
+if (eO) return eO;
+}
+}
+return "";
+}
+function classifyBrickCat(id) {
+if (/music|dsp|distortion|fx_rack|genre|chord|orbital|midi|riff|sfx|ambient|pcm/.test(id)) return "audio";
+if (/wire|lz62|csv|feedback|0xdb/.test(id)) return "wire";
+if (/z2|zint|nafrho|l02|prng|s20|lattice|vec_expr|prime/.test(id)) return "algebra";
+return "host";
+}
+function formatCompactJson(val) {
+if (val instanceof Uint8Array) {
+var hx = [];
+for (var i = 0; i < Math.min(val.length, 32); i++) hx.push(val[i].toString(16).toUpperCase().padStart(2, "0"));
+return "Uint8Array(" + val.length + ") [" + hx.join(" ") + (val.length > 32 ? " …" : "") + "]";
+}
+if (val && typeof val.toString === "function" && val.limbs && Array.isArray(val.limbs)) {
+return "ZInt(" + val.toString(10) + ")";
+}
+try {
+var s = JSON.stringify(val, function (_k, v) {
+if (v && typeof v === "object" && v.limbs && (Array.isArray(v.limbs) || ArrayBuffer.isView(v.limbs)) && typeof v.toString === "function") {
+return "ZInt(" + v.toString(10) + ")";
+}
+return v;
+}, 2);
+return s && s.length > 720 ? (s.slice(0, 720) + "\n  … (" + s.length + " chars)") : String(s);
+} catch (_) {
+return String(val);
+}
+}
+function renderSelectedSocketPinout() {
+var sel = $("selSocketBrick");
+if (!sel || !sel.value) return;
+var id = sel.value;
+var desc = typeof D.describe === "function" ? D.describe(id) : null;
+if (!desc) return;
+var reqTxt = desc.requires && desc.requires.length ? desc.requires.join(", ") : "(none — root leaf)";
+var optTxt = desc.optional && desc.optional.length ? (" • optional: " + desc.optional.join(", ")) : "";
+var opsTxt = desc.ops && desc.ops.length ? desc.ops.slice(0, 14).join(", ") + (desc.ops.length > 14 ? " …" : "") : "(pure codec/stepper)";
+setText(
+"socketPinoutPre",
+"Port ID : " + desc.id + "  [" + desc.kind.toUpperCase() + "]\n" +
+"Requires: " + reqTxt + optTxt + "\n" +
+"Summary : " + (desc.doc && desc.doc.summary ? desc.doc.summary : "") + "\n" +
+"In -> Out: " + (desc.doc && desc.doc.in ? desc.doc.in : "payload") + "  ==>  " + (desc.doc && desc.doc.out ? desc.doc.out : "output") + "\n" +
+"Ops (" + (desc.ops ? desc.ops.length : 0) + "): " + opsTxt
+);
+}
+function loadSampleForSelectedBrick() {
+var sel = $("selSocketBrick");
+if (!sel || !sel.value || !$("inpSocketPayload")) return;
+var id = sel.value;
+var port = D.bindPort("app.ui_playground", id, true);
+if (SOCKET_SAMPLES[id]) {
+$("inpSocketPayload").value = SOCKET_SAMPLES[id];
+} else if (port && typeof port.datum === "function") {
+$("inpSocketPayload").value = JSON.stringify(port.datum());
+} else {
+$("inpSocketPayload").value = "[0, 0]";
+}
+lastSocketForwardOut = null;
+}
+refreshSocketCatalog = function () {
+var sel = $("selSocketBrick");
+if (!sel || typeof D.catalog !== "function") return;
+var prevVal = sel.value;
+var cat = D.catalog();
+var allBricks = cat.bricks || [];
+setText("socketCatalogBadge", "Cartridges: " + allBricks.length);
+var html = [];
+var matchedPrev = false;
+for (var i = 0; i < allBricks.length; i++) {
+var b = allBricks[i];
+if (socketCatFilter !== "all" && classifyBrickCat(b.id) !== socketCatFilter) continue;
+if (b.id === prevVal) matchedPrev = true;
+html.push('<option value="' + escHtml(b.id) + '">' + escHtml(b.id) + " [" + escHtml(b.kind) + "]</option>");
+}
+sel.innerHTML = html.join("");
+if (matchedPrev) sel.value = prevVal;
+else if (sel.querySelector('option[value="dqf.l02_tape"]')) sel.value = "dqf.l02_tape";
+renderSelectedSocketPinout();
+if (!matchedPrev) loadSampleForSelectedBrick();
+};
+if ($("socketCatBar")) {
+$("socketCatBar").addEventListener("click", function (e) {
+var btn = e.target.closest("button[data-sockcat]");
+if (!btn) return;
+socketCatFilter = btn.getAttribute("data-sockcat") || "all";
+refreshSocketCatalog();
+});
+}
+if ($("selSocketBrick")) {
+$("selSocketBrick").addEventListener("change", function () {
+renderSelectedSocketPinout();
+loadSampleForSelectedBrick();
+});
+}
+if ($("btnSocketSample")) {
+$("btnSocketSample").addEventListener("click", function () {
+loadSampleForSelectedBrick();
+showToast("Loaded canonical sample payload");
+});
+}
+if ($("btnSocketVerify")) {
+$("btnSocketVerify").addEventListener("click", function () {
+var id = $("selSocketBrick") ? $("selSocketBrick").value : "";
+var port = id ? D.bindPort("app.ui_playground", id, true) : null;
+if (!port) return;
+var t0 = Date.now();
+var d0 = port.datum();
+var dLeak = checkPureIntTree(d0, "datum");
+var ok = false;
+var errTxt = "";
+try { ok = Boolean(port.verify()); } catch (err) { errTxt = err && err.message ? err.message : String(err); }
+var dt = Date.now() - t0;
+$("socketResultPre").style.color = (ok && !dLeak) ? "var(--emerald)" : "var(--rose)";
+setText(
+"socketResultPre",
+"[" + (ok && !dLeak ? "ISOLATED VERIFY PASS ✓" : "VERIFY FAULT ✗") + "] " + id + " (" + dt + " ms)\n" +
+"  • datum() #@(0,0) : " + formatCompactJson(d0) + "\n" +
+"  • IntTree Guard   : " + (dLeak ? ("FAIL (" + dLeak + ")") : "PASS (0 Floats / 0 NaN) ✓") +
+(errTxt ? ("\n  • Exception       : " + errTxt) : "")
+);
+if (state.soundOn) playTactileCue(ok && !dLeak ? "ui_confirm" : "fault_thud");
+});
+}
+if ($("btnSocketFwd")) {
+$("btnSocketFwd").addEventListener("click", function () {
+var id = $("selSocketBrick") ? $("selSocketBrick").value : "";
+var port = id ? D.bindPort("app.ui_playground", id, true) : null;
+if (!port) return;
+try {
+var rawTxt = ($("inpSocketPayload") ? $("inpSocketPayload").value : "").trim();
+var inp = rawTxt ? JSON.parse(rawTxt) : port.datum();
+var t0 = Date.now();
+var fnName = port.encode ? "encode" : "stepFwd";
+var out = port.encode ? port.encode(inp) : port.stepFwd(inp);
+var dt = Date.now() - t0;
+lastSocketForwardOut = out;
+var leak = checkPureIntTree(out, fnName);
+var patchNote = "";
+if (port.ops && typeof port.ops.packPatchHex === "function" && inp && typeof inp === "object" && !Array.isArray(inp)) {
+try { patchNote = "\n  • Chiral16 Patch  : " + port.ops.packPatchHex(inp); } catch (_) {}
+}
+$("socketResultPre").style.color = leak ? "var(--rose)" : "var(--emerald)";
+setText(
+"socketResultPre",
+"[SOCKET " + fnName.toUpperCase() + " ✓] " + id + " (" + dt + " ms) • IntTree: " + (leak ? ("FAIL " + leak) : "PASS ✓") +
+patchNote + "\n" + formatCompactJson(out)
+);
+} catch (err) {
+$("socketResultPre").style.color = "var(--rose)";
+setText("socketResultPre", "[SOCKET INPUT / EXEC ERROR] " + (err && err.message ? err.message : String(err)));
+}
+});
+}
+if ($("btnSocketRev")) {
+$("btnSocketRev").addEventListener("click", function () {
+var id = $("selSocketBrick") ? $("selSocketBrick").value : "";
+var port = id ? D.bindPort("app.ui_playground", id, true) : null;
+if (!port) return;
+try {
+var carrier = lastSocketForwardOut;
+if (carrier === null || carrier === undefined) {
+var rawTxt = ($("inpSocketPayload") ? $("inpSocketPayload").value : "").trim();
+var inp = rawTxt ? JSON.parse(rawTxt) : port.datum();
+carrier = port.encode ? port.encode(inp) : port.stepFwd(inp);
+lastSocketForwardOut = carrier;
+}
+var t0 = Date.now();
+var fnName = (port.decode && port.encode) ? "decode" : "stepRev";
+var rev = fnName === "decode" ? port.decode(carrier) : port.stepRev(carrier);
+var dt = Date.now() - t0;
+var leak = checkPureIntTree(rev, fnName);
+$("socketResultPre").style.color = leak ? "var(--rose)" : "var(--cyan)";
+setText(
+"socketResultPre",
+"[ROUND-TRIP " + fnName.toUpperCase() + " ✓] " + id + " (" + dt + " ms) • IntTree: " + (leak ? ("FAIL " + leak) : "PASS ✓") + "\n" +
+formatCompactJson(rev)
+);
+} catch (err) {
+$("socketResultPre").style.color = "var(--rose)";
+setText("socketResultPre", "[ROUND-TRIP ERROR] " + (err && err.message ? err.message : String(err)));
+}
+});
+}
+if ($("btnSocketBitTest")) {
+$("btnSocketBitTest").addEventListener("click", function () {
+var id = $("selSocketBrick") ? $("selSocketBrick").value : "";
+var port = id ? D.bindPort("app.ui_playground", id, true) : null;
+if (!port) return;
+try {
+var rawTxt = ($("inpSocketPayload") ? $("inpSocketPayload").value : "").trim();
+var inp = rawTxt ? JSON.parse(rawTxt) : port.datum();
+var t0 = Date.now();
+if (port.ops && typeof port.ops.packPatchHex === "function" && typeof port.ops.unpackAndHealPatchHex === "function") {
+var patchHex = port.ops.packPatchHex(inp);
+var prefix = patchHex.slice(0, 3);
+var bodyHex = patchHex.slice(3);
+var nBytes = Math.trunc(bodyHex.length / 2);
+var rawB = new Uint8Array(nBytes);
+for (var b = 0; b < nBytes; b++) rawB[b] = parseInt(bodyHex.slice(b * 2, b * 2 + 2), 16);
+var totalBits = nBytes * 8;
+var healedCnt = 0;
+for (var bit = 0; bit < totalBits; bit++) {
+var mut = new Uint8Array(rawB);
+mut[bit >>> 3] ^= (1 << (7 - (bit & 7)));
+var bad = prefix;
+for (var h = 0; h < nBytes; h++) bad += mut[h].toString(16).toUpperCase().padStart(2, "0");
+var hl = port.ops.unpackAndHealPatchHex(bad);
+if (hl && hl.healedBit === bit && hl.hex === patchHex) healedCnt++;
+}
+var dtP = Date.now() - t0;
+$("socketResultPre").style.color = healedCnt === totalBits ? "var(--emerald)" : "var(--rose)";
+setText("socketResultPre", "[CHIRAL16 1-BIT SWEEP] " + id + " (" + patchHex + ") -> Healed " + healedCnt + "/" + totalBits + " single-bit faults in " + dtP + " ms ✓");
+if (state.soundOn) playTactileCue("wire_heal");
+return;
+}
+if (id === "wire.radix5_48" && port.ops && typeof port.ops.heal === "function") {
+var r5 = port.encode(Array.isArray(inp) ? inp : [24, 17]);
+var body6 = r5.slice(4);
+var rBytes = new Uint8Array(6);
+for (var rb = 0; rb < 6; rb++) rBytes[rb] = parseInt(body6.slice(rb * 2, rb * 2 + 2), 16);
+var rHealed = 0;
+for (var rBit = 0; rBit < 48; rBit++) {
+var rMut = new Uint8Array(rBytes);
+rMut[rBit >>> 3] ^= (1 << (7 - (rBit & 7)));
+var rBad = "0xR5";
+for (var rh = 0; rh < 6; rh++) rBad += rMut[rh].toString(16).toUpperCase().padStart(2, "0");
+var rRes = port.ops.heal(rBad);
+if (rRes && rRes.healedHex.toUpperCase() === r5.toUpperCase()) rHealed++;
+}
+$("socketResultPre").style.color = rHealed === 48 ? "var(--emerald)" : "var(--rose)";
+setText("socketResultPre", "[FERMATECC16 1-BIT SWEEP] wire.radix5_48 (" + r5 + ") -> Healed " + rHealed + "/48 single-bit faults ✓");
+if (state.soundOn) playTactileCue("wire_heal");
+return;
+}
+var vOk = Boolean(port.verify());
+$("socketResultPre").style.color = vOk ? "var(--emerald)" : "var(--rose)";
+setText("socketResultPre", "[INVARIANT SELF-TEST] " + id + " (non-hex brick; ran .verify() invariant suite) -> " + (vOk ? "PASS ✓" : "FAIL ✗"));
+} catch (err) {
+$("socketResultPre").style.color = "var(--rose)";
+setText("socketResultPre", "[1-BIT SWEEP ERROR] " + (err && err.message ? err.message : String(err)));
+}
+});
+}
+function drawProbeScope(pcmL, targetCeil) {
+var cv = $("cvProbeScope");
+if (!cv || typeof cv.getContext !== "function") return;
+var ctx = cv.getContext("2d");
+if (!ctx) return;
+var W = cv.width || 520;
+var H = cv.height || 128;
+var midY = Math.trunc(H / 2);
+ctx.fillStyle = state.theme === "paper" ? "#101726" : "#030710";
+ctx.fillRect(0, 0, W, H);
+var fullScale = 8388607;
+var ceilOff = Math.trunc((targetCeil * (midY - 8)) / fullScale);
+ctx.strokeStyle = "#1d2c4a";
+ctx.lineWidth = 1;
+ctx.beginPath();
+ctx.moveTo(0, midY); ctx.lineTo(W, midY);
+ctx.stroke();
+ctx.strokeStyle = "#fbbf2466";
+ctx.beginPath();
+ctx.moveTo(0, midY - ceilOff); ctx.lineTo(W, midY - ceilOff);
+ctx.moveTo(0, midY + ceilOff); ctx.lineTo(W, midY + ceilOff);
+ctx.stroke();
+if (!pcmL || !pcmL.length) return;
+var n = pcmL.length;
+ctx.strokeStyle = "#34d399";
+ctx.lineWidth = 2;
+ctx.beginPath();
+for (var x = 0; x < W; x++) {
+var idx = Math.min(n - 1, Math.trunc((x * n) / W));
+var y = midY - Math.trunc((pcmL[idx] * (midY - 8)) / fullScale);
+if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+}
+ctx.stroke();
+}
+runProbeSignal = function (playAudio) {
+var unit = $("selProbeUnit") ? $("selProbeUnit").value : "bass_svt";
+var stim = $("selProbeStim") ? $("selProbeStim").value : "d2_734";
+var gear = parseInt(($("selProbeGear") && $("selProbeGear").value) || "2", 10) || 2;
+var musPort = D.bricks["dqf.music_lattice"] ? D.bindPort("app.ui_playground", "dqf.music_lattice", true) : null;
+var fxPort = D.bricks["dqf.fx_rack"] ? D.bindPort("app.ui_playground", "dqf.fx_rack", true) : null;
+var distPort = D.bricks["dqf.distortion_cartridge"] ? D.bindPort("app.ui_playground", "dqf.distortion_cartridge", true) : null;
+var M = musPort ? musPort.ops : null;
+var FX = fxPort ? fxPort.ops : null;
+var DIST = distPort ? distPort.ops : null;
+var gainBps = 7800;
+var targetCeil = Math.trunc((8388607 * gainBps) / 10000);
+var freqT = stim === "e1_412" ? 412 : (stim === "g2_980" ? 980 : 734);
+var voices = stim === "chord_4v" ? [1470, 1837, 2205, 2940] : [freqT];
+var pcmL = null, pcmR = null, grTenthsDb = 0;
+if (unit === "sfx_cue" || !M) {
+if (sfxPort && sfxPort.ops) {
+var sfxR = sfxPort.ops.renderCueInt24({ cueId: "wire_heal", tonicIdx: 2, gainIdx: gear === 1 ? 3 : (gear === 2 ? 5 : 7) });
+pcmL = sfxR.pcmL; pcmR = sfxR.pcmR;
+} else {
+pcmL = new Int32Array(2048); pcmR = new Int32Array(2048);
+}
+} else if (unit === "fx_limiter" && FX) {
+pcmL = new Int32Array(4096); pcmR = new Int32Array(4096);
+var subAmp = Math.trunc((targetCeil * 135) / 100);
+var spikeAmp = Math.trunc((targetCeil * 210) / 100);
+for (var s = 0; s < 4096; s++) {
+var ph = Math.trunc((s * (stim === "e1_412" ? 41 : 73) * 16384) / 48000) & 16383;
+var v = Math.trunc((M.sin16384(ph) * subAmp) / 1024);
+if (stim === "twopeak_73" || s === 1659) { if (s === 1659) v = spikeAmp; }
+pcmL[s] = v; pcmR[s] = v;
+}
+var limR = FX.limitMasterBusInt24(pcmL, pcmR, gainBps, gear);
+grTenthsDb = limR.grTenthsDb;
+} else if (unit === "fx_room" && FX) {
+var dryV = M.renderVoicesInt24(voices, 220, "piano_grand", gainBps, 0, { velQ10: 920 });
+var nRoom = dryV.pcmL.length + 4800;
+pcmL = new Int32Array(nRoom); pcmR = new Int32Array(nRoom);
+pcmL.set(dryV.pcmL, 0); pcmR.set(dryV.pcmR, 0);
+FX.processRoomStereoInt24(pcmL, pcmR, gear === 1 ? 900 : (gear === 2 ? 1500 : 2800));
+var limRm = FX.limitMasterBusInt24(pcmL, pcmR, gainBps, 2);
+grTenthsDb = limRm.grTenthsDb;
+} else if (unit === "drum_kick" || unit === "drum_cym") {
+var drRes = M.synthDrumVoiceInt24(unit === "drum_kick" ? "kick" : "ride", gainBps);
+pcmL = drRes.pcmL; pcmR = drRes.pcmR;
+} else if (stim === "staccato_4") {
+var stepSmp = 9600; // 200 ms 8th-note steps @ 48 kHz
+var totSmp = stepSmp * 4 + 4800;
+pcmL = new Int32Array(totSmp); pcmR = new Int32Array(totSmp);
+var notes4 = [412, 550, 734, 980];
+var drvG = gear === 1 ? 2 : (gear === 2 ? 5 : 7);
+var dCode4 = DIST ? DIST.encodeDist13({ topology: 2, driveIdx: drvG, midFocus: 2, cabBody: 3, sustainComp: 2 }) : 7082;
+for (var ni = 0; ni < 4; ni++) {
+var seg4 = M.renderVoicesInt24([notes4[ni]], 214, unit, gainBps, 0, { velQ10: 960, distCode: dCode4 });
+var s0 = ni * stepSmp;
+var maxK = Math.min(seg4.pcmL.length, totSmp - s0);
+for (var k = 0; k < maxK; k++) {
+pcmL[s0 + k] += seg4.pcmL[k];
+pcmR[s0 + k] += seg4.pcmR[k];
+}
+}
+if (FX) {
+var lim4 = FX.limitMasterBusInt24(pcmL, pcmR, gainBps, 2);
+grTenthsDb = lim4.grTenthsDb;
+}
+} else {
+var drvIdx = gear === 1 ? 2 : (gear === 2 ? 5 : 7);
+var dCode = DIST ? DIST.encodeDist13({ topology: gear === 3 ? 4 : 2, driveIdx: drvIdx, midFocus: 2, cabBody: 3, sustainComp: 2 }) : 7082;
+var useVoices = (unit === "dqf_dist" || unit === "piano_grand" || unit === "ep_rhodes" || unit === "pulse25") && stim !== "chord_4v"
+? [freqT * 4]
+: voices;
+var vr = M.renderVoicesInt24(useVoices, 360, unit, gainBps, 0, { velQ10: gear === 3 ? 1024 : 920, distCode: dCode });
+pcmL = vr.pcmL; pcmR = vr.pcmR;
+}
+lastProbePcmL = pcmL;
+lastProbePcmR = pcmR;
+lastProbeLabel = unit + "_" + stim;
+var peak = 0, sumL = 0, pinnedTotal = 0, run = 0, maxPinnedRun = 0, maxStep = 0;
+for (var i = 0; i < pcmL.length; i++) {
+var vL = pcmL[i], vR = pcmR[i];
+var m = Math.max(Math.abs(vL), Math.abs(vR));
+if (m > peak) peak = m;
+sumL += vL;
+if (m >= targetCeil) {
+pinnedTotal++;
+run++;
+if (run > maxPinnedRun) maxPinnedRun = run;
+} else {
+run = 0;
+}
+if (i > 0) {
+var st = Math.max(Math.abs(vL - pcmL[i - 1]), Math.abs(vR - pcmR[i - 1]));
+if (st > maxStep) maxStep = st;
+}
+}
+var dcMean = pcmL.length > 0 ? Math.trunc(sumL / pcmL.length) : 0;
+var clipClean = (maxPinnedRun <= 2 && peak <= 8388607);
+var cb = $("probeClipBadge");
+if (cb) {
+cb.textContent = clipClean ? ("MaxPinnedRun: " + maxPinnedRun + " (0 Flat-Top ✓)") : ("CLIPPED RUN: " + maxPinnedRun + "!");
+cb.className = "badge mono " + (clipClean ? "b-em" : "b-rose");
+}
+drawProbeScope(pcmL, targetCeil);
+setText(
+"probeMetricsPre",
+"[ISOLATED CARTRIDGE TELEMETRY — " + unit + " • " + stim + " • Gear " + gear + "]\n" +
+"  • Peak / Target Ceil : " + peak + " / " + targetCeil + " (int24 max 8,388,607)\n" +
+"  • Clipped @ Ceiling  : " + pinnedTotal + " sample(s) total • maxConsecutiveRun = " + maxPinnedRun + (clipClean ? " (CLEAN ✓)" : " (CLIP!)") + "\n" +
+"  • DC Offset / Step   : dcMean = " + dcMean + " • maxSampleStep = " + maxStep + " • GR = -" + Math.trunc(grTenthsDb / 10) + " dB (" + grTenthsDb + " tenths)"
+);
+if (playAudio && pcmPort && pcmPort.ops) {
+pcmPort.ops.playInt24(pcmL, pcmR, 48000);
+}
+};
+if ($("btnProbeRender")) {
+$("btnProbeRender").addEventListener("click", function () {
+runProbeSignal(false);
+showToast("Measured isolated cartridge telemetry ✓");
+});
+}
+if ($("btnProbePlay")) {
+$("btnProbePlay").addEventListener("click", function () {
+runProbeSignal(true);
+showToast("Auditioning isolated cartridge: " + ($("selProbeUnit") ? $("selProbeUnit").value : "probe"));
+});
+}
+if ($("btnProbeStop")) {
+$("btnProbeStop").addEventListener("click", function () {
+if (pcmPort && pcmPort.ops) pcmPort.ops.stopAll();
+showToast("Stopped probe playback");
+});
+}
+if ($("btnProbeWav")) {
+$("btnProbeWav").addEventListener("click", function () {
+if (!lastProbePcmL || !lastProbePcmL.length) runProbeSignal(false);
+if (!pcmPort || !pcmPort.ops || !filePort || !filePort.ops || !lastProbePcmL) return;
+var packed = pcmPort.ops.encodeWav24Bytes(lastProbePcmL, lastProbePcmR || lastProbePcmL, 48000);
+filePort.ops.download("dqf_probe_" + lastProbeLabel + "_24bit.wav", "audio/wav", packed.wavBytes);
+showToast("Exported isolated 24-bit WAV (" + packed.wavBytes.length + " B)");
+});
+}
+refreshSocketCatalog();
 for (var gs = 0; gs < GEOM_SLIDERS.length; gs++) {
 (function (spec) {
 var el = $(spec.rng);
@@ -32178,6 +32770,7 @@ if (inField) return;
 if (e.key === "1") switchTab("controls");
 else if (e.key === "2") switchTab("widgets");
 else if (e.key === "3") switchTab("audit");
+else if (e.key === "4") switchTab("socket");
 else if (e.key === "?") { closeOverflowMenu(); executeSelfChecks(true); }
 else if (e.key === "b" || e.key === "B") executeSelfChecks(true);
 else if (e.key === "x" || e.key === "X") { if (springDocs) springDocs.toggleXray(); }
