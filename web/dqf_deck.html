@@ -7,10 +7,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="DQF Deck" />
   <meta name="theme-color" content="#050912" />
-  <title>DQF Unified SISO Cartridge Deck 1.4.18 — Shared Base (_) Kernel &amp; Master Lexicon Shell</title>
+  <title>DQF Unified SISO Cartridge Deck 1.4.19 — Shared Base (_) Kernel &amp; Master Lexicon Shell</title>
   <meta name="description" content="Single-File Offline DQF Multi-Cartridge Deck: Loads workbench.css, WasmALU, and the 7,801-stem Master Lexicon Atlas once and hot-swaps registered DQF.registerApp cartridges in < 5 ms." />
   <style>
-/* @dqf-skin src/skins/workbench.css (30997 B) */
+/* @dqf-skin src/skins/workbench.css (32363 B) */
 /*
  * @dqf/skin-workbench — Shared Zero-Float Obsidian / Paper Workbench CSS Skin.
  * Invariants (dqf_static_audit.py CORE+UI STRICT):
@@ -24,6 +24,11 @@
   --hdr-bg:#050912f2; --scope-bg:#030710;
   --verb-bg:#34d39924; --verb-bd:#34d3998c; --verb-tx:#34d399;
   --noun-bg:#22d3ee21; --noun-bd:#22d3ee85; --noun-tx:#22d3ee;
+  --act-go:#34d399; --act-go-bg:#34d39924; --act-go-bd:#34d39973;
+  --act-stop:#fb7185; --act-stop-bg:#fb718524; --act-stop-bd:#fb718573;
+  --act-edit:#38bdf8; --act-edit-bg:#070c17; --act-edit-ring:#22d3ee33;
+  --act-latch:#fbbf24; --act-latch-bg:#fbbf2424; --act-latch-bd:#fbbf2473;
+  --act-neutral:#cbd5e1; --act-neutral-bg:#121c33; --act-neutral-bd:#1d2c4a;
   --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-6:24px;
   --font-body:13px; --font-ctrl:12px; --font-sm:11px;
   --rad-card:15px; --rad-sub:11px; --rad-ctrl:9px; --rad-pill:7px;
@@ -37,6 +42,11 @@ body.theme-paper {
   --hdr-bg:#f6f6f1f2; --scope-bg:#101726;
   --verb-bg:#d1fae5; --verb-bd:#059669; --verb-tx:#065f46;
   --noun-bg:#dbeafe; --noun-bd:#2563eb; --noun-tx:#1e40af;
+  --act-go:#166534; --act-go-bg:#dcfce7; --act-go-bd:#16a34a73;
+  --act-stop:#b91c1c; --act-stop-bg:#fee2e2; --act-stop-bd:#dc262666;
+  --act-edit:#1d4ed8; --act-edit-bg:#ffffff; --act-edit-ring:#1d4ed826;
+  --act-latch:#92400e; --act-latch-bg:#fef3c7; --act-latch-bd:#d9770666;
+  --act-neutral:#334155; --act-neutral-bg:#f8fafc; --act-neutral-bd:#cbd5e1;
 }
 *, *::before, *::after { box-sizing:border-box; }
 body {
@@ -149,7 +159,7 @@ input[type="checkbox"], input[type="radio"] {
   width:var(--chk-size); height:var(--chk-size); min-width:var(--chk-size); padding:0; margin:2px 0 0 0;
   flex:0 0 var(--chk-size); accent-color:var(--cyan); cursor:pointer;
 }
-input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):focus, select:focus, textarea:focus { border-color:var(--cyan); box-shadow:0 0 0 2px #22d3ee26; }
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):focus, select:focus, textarea:focus { border-color:var(--act-edit); box-shadow:0 0 0 2px var(--act-edit-ring); }
 button { font-family:inherit; cursor:pointer; transition:all 140ms ease; }
 .btn-pri {
   background:linear-gradient(90deg, var(--cyan), var(--emerald)); color:#041019;
@@ -162,9 +172,21 @@ body.theme-paper .btn-pri { color:#ffffff; }
 }
 .btn-sec:hover { border-color:var(--cyan); color:var(--strong); }
 .btn-sec.active-lens { border-color:var(--cyan); background:#22d3ee24; color:var(--cyan); font-weight:700; }
-.btn-stop {
-  background:#fb718526; color:var(--rose); border:1px solid #fb71856b;
+.btn-go {
+  background:var(--act-go-bg); color:var(--act-go); border:1px solid var(--act-go-bd);
   border-radius:var(--rad-ctrl); padding:6px 10px; font-weight:700; font-size:var(--font-sm);
+}
+.btn-stop {
+  background:var(--act-stop-bg); color:var(--act-stop); border:1px solid var(--act-stop-bd);
+  border-radius:var(--rad-ctrl); padding:6px 10px; font-weight:700; font-size:var(--font-sm);
+}
+.btn-latch {
+  background:var(--act-latch-bg); color:var(--act-latch); border:1px solid var(--act-latch-bd);
+  border-radius:var(--rad-ctrl); padding:6px 10px; font-weight:700; font-size:var(--font-sm);
+}
+.btn-neutral {
+  background:var(--act-neutral-bg); color:var(--act-neutral); border:1px solid var(--act-neutral-bd);
+  border-radius:var(--rad-ctrl); padding:6px 10px; font-weight:600; font-size:var(--font-sm);
 }
 
 .presets-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; }
@@ -608,7 +630,7 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
   <div class="deck-strip mono" role="navigation" aria-label="DQF Cartridge Deck Switcher">
     <div class="wrap deck-inner">
       <div class="deck-pills">
-        <span style="color:var(--cyan);font-weight:700;">_dqf Deck 1.4.18</span>
+        <span style="color:var(--cyan);font-weight:700;">_dqf Deck 1.4.19</span>
         <div id="deckAppButtons" class="deck-pills"></div>
       </div>
       <div id="deckTelemetryBadge" style="color:var(--muted);font-size:10px;">Shared Base (_) • Alt+C Switch</div>
@@ -629,7 +651,7 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
         <button type="button" id="btnRunSelfCheck" class="cmd-brand" data-pin="02" data-key="B" data-cmd="Verify All SISO Bricks &amp; Seams" data-doc="siso_pipe" aria-label="Verify all registered SISO bricks &amp; composite DQF.pipe seams (Key: B)">
           <span id="hdrStatusDot" class="status-dot"></span>
           <span><span class="hide-xs">_dqf </span>Rosetta</span>
-          <span style="color:var(--amber);font-size:10px;">12.56.5</span>
+          <span style="color:var(--amber);font-size:10px;">12.56.6</span>
           <span id="hdrChiralBadge" class="hide-xs" style="color:var(--violet);font-size:10px;">#0000</span>
         </button>
 
@@ -1304,10 +1326,10 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
         <button type="button" id="btnOpenAudit" class="cmd-brand" data-pin="02" data-key="B" data-cmd="Verify All SISO Bricks &amp; Zero-Float Audio Audit" data-doc="music_overview">
           <span id="hdrStatusDot" class="status-dot"></span>
           <span><span class="hide-xs">_dqf </span>Music</span>
-          <span style="color:var(--amber);font-size:10px;">3.7.17</span>
+          <span style="color:var(--amber);font-size:10px;">3.7.18</span>
         </button>
 
-        <nav class="cmd-tabs" aria-label="DQF Music Lab 3.7.17 Workbenches">
+        <nav class="cmd-tabs" aria-label="DQF Music Lab 3.7.18 Workbenches">
           <button type="button" class="tab-btn active" data-tab="lattice" data-pin="03" data-key="1" data-cmd="Tab 1: Harmonic Lattice &amp; Prime-7">1. Lattice</button>
           <button type="button" class="tab-btn" data-tab="keystone" data-pin="04" data-key="2" data-cmd="Tab 2: 8-Keystone Overtone Drum">2. Keystones</button>
           <button type="button" class="tab-btn" data-tab="cadence" data-pin="05" data-key="3" data-cmd="Tab 3: L02 Cadence &amp; 0xR5 Wire Healer">3. L02 &amp; 0xR5</button>
@@ -2072,7 +2094,7 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
               <h2 class="f-lbl" style="color:var(--amber);">3-Tier Genre Riff, Chord Progression &amp; Multi-Form Song Studio</h2>
               <span class="t-sub">Fractal Hierarchy: 3+1 Genre Riff (a_r,b_r) ⊂ Interactive CX1 / L02 Chords ⊂ 8 Whole-Bar Song Forms (up to 5m • 800 BPM)</span>
             </div>
-            <span id="songRenderTimeBadge" class="badge mono b-em">v3.7.17 PX1 Producer + QA ✓</span>
+            <span id="songRenderTimeBadge" class="badge mono b-em">v3.7.18 PX1 Producer + QA ✓</span>
           </div>
 
           <div class="row-2" style="align-items:stretch;">
@@ -2957,7 +2979,7 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
         <button type="button" id="btnRunSelfCheck" class="cmd-brand" data-pin="02" data-key="B" data-cmd="Verify All SISO Bricks &amp; UI Audit" data-doc="ui_lab_overview" aria-label="Verify registered SISO bricks &amp; UI geometry audit (Key: B)">
           <span id="hdrStatusDot" class="status-dot"></span>
           <span><span class="hide-xs">_dqf </span>UI Lab</span>
-          <span style="color:var(--amber);font-size:10px;">2.1.17</span>
+          <span style="color:var(--amber);font-size:10px;">2.1.18</span>
           <span id="hdrWireBadge" class="hide-xs" style="color:var(--violet);font-size:10px;">0xR5</span>
         </button>
 
@@ -3029,11 +3051,14 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
             <label class="lbl" style="color:var(--cyan);">1. Action Button Hierarchy &amp; Active Lens Pills</label>
             <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
               <button type="button" id="btnDemoPri" class="btn-pri" data-pin="20" data-cmd="Specimen: Trigger Primary Action">Primary Action →</button>
+              <button type="button" id="btnDemoGo" class="btn-go mono" data-cmd="Specimen: UI-02 Semantic GO / Confirm">[▶] Go / Confirm</button>
+              <button type="button" id="btnDemoLatch" class="btn-latch mono" data-cmd="Specimen: UI-02 Semantic Latch / Caution">[!] Latch / Mode</button>
               <button type="button" id="btnDemoSec" class="btn-sec mono" data-pin="21" data-cmd="Specimen: Trigger Secondary Action">Secondary Pill</button>
+              <button type="button" id="btnDemoNeutral" class="btn-neutral mono" data-cmd="Specimen: UI-02 Semantic Neutral Info">Neutral Info</button>
               <button type="button" id="btnDemoLensA" class="btn-sec mono active-lens" data-pin="22" data-cmd="Specimen: Toggle Lens A">Active Lens ✓</button>
               <button type="button" id="btnDemoLensB" class="btn-sec mono" data-pin="23" data-cmd="Specimen: Toggle Lens B">Alt Lens</button>
               <button type="button" id="btnDemoModal" class="btn-sec mono" data-pin="24" data-cmd="Specimen: Open Sample Modal Dialog" style="color:var(--violet);">Open Modal</button>
-              <button type="button" id="btnDemoStop" class="btn-stop" data-pin="25" data-cmd="Specimen: Trigger Stop / Destructive Action">Stop / Reset</button>
+              <button type="button" id="btnDemoStop" class="btn-stop" data-pin="25" data-cmd="Specimen: Trigger Stop / Destructive Action">[■] Stop / Reset</button>
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:5px;" class="mono">
               <span class="badge b-em">PASS ✓ (#45CD)</span>
@@ -31351,7 +31376,7 @@ showToast("Copied " + label);
 }
 D.registerApp({
 id: "app.rosetta_solver",
-title: "DQF Modular SISO Rosetta Transducer 12.56.5 & Quadrature Problem Solver",
+title: "DQF Modular SISO Rosetta Transducer 12.56.6 & Quadrature Problem Solver",
 doc: {
 summary: "5-tab 4-channel Rosetta kinematic transducer, 10-profile prose re-skinner, Dual-Thread Problem Solver & 0xDB Agent Studio.",
 in: "English text, Z[sqrt(2)] coordinates, 0xD6..0xDB / 0xR5 hex wires, or ZLQ-12 packets",
@@ -32936,7 +32961,7 @@ executeBrickSelfChecks(false);
 "use strict";
 var D = root.DQF;
 if (!D || typeof D.registerData !== "function") return;
-var MUSIC_LAB_BUNDLE = {"v":1,"tag16":63014,"rawB":11015,"d":["1-Bit Self-Healing","Chiral16","into","with","Click any","integer","Pre-Release","while","Karplus triangular","active","coordinate","upstroke fret-mute","Chord Progression","L_rad","fresh composition","39k Cold-Clipper","Cartridge","Glue Compressor","pure monophonic","Song","ratios","dual-mic SM57","opposite-sign","Beat Hi-Hats","Drum","Quasicrystal","Rosetta","shimmer","steel-string","through","Genre","Replay Same","exact","pitch","scaleMask18"],"t":{"docs":{"music_overview":{"title":"DQF Music Lab 3.7.17 — Staged Phi_s<->Psi_d ~J Producer (PX1), ~6 4142 bps QA, L02 ~D Grooves & GX1 Gravity","l1":"All ~X ~K, cents, ~8 ~S plucks, magnetic pickup comb apertures, 39k cold-clipper tube triodes, EL34 B+ rail sag, power-chord walls, and 48 kHz stereo int24 waveforms run strictly in Z[sqrt(2)] ~5 arithmetic.","l2":"Features ~I Karplus ~S waveguides (14 ms tension chirp, 258 Hz body wood thunk, passive 2.15..2.85 kHz LC coil resonance, ~L/R-121 4x12 spread, down/~B articulation) ~2 C^1 8:5 tube distortion.","l3":"Press 1..6 to switch workbenches, click Synthesize & Play ~J for a ~E (or ~V to re-hear it), R on Tab 6 to roll a random genre+song, Alt+E for 24-bit .wav, or Alt+J for 15-ch .mid."},"music_lattice":{"title":"Harmonic Lattice, Audible Galois Dual & L01 Unity Bar","l1":"Same-sign pairs (a*b > 0) fold to Otonal overtone ~K |a|:|b|, ~7 ~M pairs (a*b < 0) fold to Utonal subharmonic duals |b|:|a|.","l2":"Clicking Conj (a,-b) Dual flips (3,2) Fifth (702 c) ~2 (3,-2) Fourth (498 c) and (5,4) Major 3rd ~2 (5,-4) Minor 6th.","l3":"Cents are computed to tenths of a cent via 14-step binary shift-and-square ~5 log2 ~3 zero Math.log calls."},"music_keystones":{"title":"8-Keystone Rotary Vernier ~O & Coin-Sorter Strip","l1":"Each concentric Vernier ring corresponds to one of the 8 lower split primes q in {7, 17, 23, 31, 41, 47, 71, 73} (0x10..0x17).","l2":"Pinning multiple rings builds pure 5-limit, 7-limit Barbershop, and 11-limit spectral stacks over the ~9 ~5 tonic.","l3":"~4 concentric ring on the canvas or any k multiplier button below to audition the collapsed p:q dyad."},"music_cadence":{"title":"L02 Contraction Cadence, ~D Groove & 0xR5 Wire Healer","l1":"Every (a, b) ~A unwinds down the 3D null cone to #@(0,0) ~3 radical length ~D = CRC_v2 + 2*D_snap.","l2":"With ~D Groove enabled, P0 wire-swaps take 1 pulse, P1..P4 parity snaps take 2 pulses, and P7 holds 3 pulses over the Rhombic ~O.","l3":"Flipping any bit in the 48-bit 0xR5 frame (Radix-5 + Direct15 + Signed-Gap) plays an audible detuned glitch; pressing H heals all 48/48 single-bit faults in O(1)."},"music_clave":{"title":"AMMANN_239 ~P & Rhombic 8' // (0,0) // &, ~O","l1":"Six iterations of the 1 -> 1,0,1 and 0 -> 1 substitution rule yield the 239-step Ammann-Beenker sequence (169 hits, 70 rests).","l2":"Rail 1 drives Axial Crest 8' ~7 Rail 2 runs an orthogonal coprime counter-stride &, ~3 Tick-3 (135 deg) breaker fills (!).","l3":"Simultaneous 8' and &, hits ring a 3:2 + 7:4 Moire duplex pinch bell."},"music_rosetta":{"title":"7,801-Stem ~Q Motif Transducer, S20 Waveguide & ZLQ-12 Score","l1":"Maps English technical specs or narrative passages ~T the 7,801-stem @dqf/kinematic-lexicon (~3 3-token homograph disambiguation) ~2 playable 15-opcode motifs.","l2":"The S20 Plucked Waveguide disperses a 256-slot string ring via L01 [5858, 2426, 1005, 711] taps ~2 the Pell-(19601, 13860) S20 body resonator (zero Galois conjugate blow-up).","l3":"Every motif compiles to a zero-letter ZLQ-12 score packet that can also be decoded back ~2 playable notes."},"music_songs":{"title":"3-Tier Recursive Studio: 3+1 ~U Riff < Locked ~C < 8 Whole-Bar ~J Forms (15s..5m, 40..800 BPM)","l1":"Tier 1 (~U Riff & Ditty Dice) sieves Z[sqrt(2)] seeds ~T 18-bit scale masks ~2 3+1 riff bars, ~7 Synthesize & Play ~J rolls a ~E inside your ~9 ~U & Rig (and ~V replays the ~W ~9 seeds).","l2":"Tier 2 (~C) locks any chosen preset or custom (A_c, B_c) ~A across genre and song-card switches until explicitly returned to Auto.","l3":"Tier 3 (Whole-Bar ~J Form) quantizes every section to ~5 bars (8p in 4/4, 12p in 12/8, 7p in 7/8) across 8 archetypes (Quiet/Loud, Modern Pop, Chorus-First, 12-Bar I-IV-V7 Blues, Build->Drop, 32-Bar AABA, Arcade Loop & Post-Rock Arch) ~3 per-section 4-bit stem layering."},"music_genre":{"title":"29-Bit ~U ~G (dqf.genre_cartridge), L02 ~D / Iso-~D Groove Engine & Reversible Riff Dice","l1":"Packs [18b ~Y | 3b voicingMode | 3b ampProfile | 3b drumGroove | 2b flairLevel] ~2 one bijective 29-bit signed Int32 descriptor, pairing ~3 Tab 3 L02 ~D gate grooves (P0 = 1p wire-swap chug, P1..P4 = 2p parity-snap power stab, P7 = #@(0,0) lock) and Iso-~D twin counter-grooves.","eq":"code29 = ~Y | (voicing << 18) | (amp << 21) | (drum << 24) | (flair << 27)","l3":"Use Prev/Next Idea (invertible Weyl stepRev/stepFwd ~3 0-byte history), tap steps 1..8 to sculpt the syncopated pocket, or press A..K to jam ~9 scale ~K live."},"music_drumkit":{"title":"Pre-Cached 9-Piece ~O 505 & Acoustic >3850 Hz 14in New ~N (dqf.music_lattice)","l1":"Kick 505 saturates only the 2.5 ms beater snap before relaxing to a pure 24-bit-phase sine sub-tail, Snare 505 modulates wire rattle by drumhead excursion, and 14in New ~N run Bessel-null cross-PM ~T a 2-pole >3850 Hz high-pass (0 boxy 2.6 kHz honk).","l2":"Synthesizes B20 bronze cymbals + ~W 7:4 (984/1722 Hz) ride bell ~3 mixU32 noise avalanche & L01 open-hat pedal choke (0% guitar/bass ducking), ~7 Tick-3 Bar-4 fills cascade Left -> Center -> Right.","l3":"~4 cell in the 4-lane matrix to cycle articulations, test Temporal ~P 5:2 / 7:3 / 3:2 breathing ~K up to 800 BPM, or lock your beat to Tab 6 songs."},"music_radar":{"title":"L02 Harmonic Partner & Basal (4,4) Collision Radar","l1":"Scans the ~9 (a, b) register against canonical Just intervals to find shared odd-core rho-octave partners and ~M norm conjugates.","eq":"oddCore(2*b, a) == oddCore(a, b)  |  N(a, -b) == a^2 - 2*b^2","l3":"~4 partner chip to load its Z[sqrt(2)] ~A ~2 the harmonic lattice and hear its ~W Otonal or Utonal lock."},"music_d7wire":{"title":"0xD7 Compact Dual-Nibble Musical Wire & ~1 Healer","l1":"Packs ~Q motifs ~2 19-32 byte 0xD7 frames ([4b op | 4b subRole] + ULEB128 tracks), stripping all raw ASCII words.","eq":"Syndrome16 == ~1(aTrack, bTrack) ^ CRC16_CCITT(payload)","l3":"~4 bit cell to corrupt the wire, then press Heal 0xD7 for 0-RTT single-bit repair or Play 0xD7 to synthesize directly from the wire."},"music_midi":{"title":"Zero-Float 14-Bit Pitch-Bend Microtonal MIDI Codec (dqf.midi_ji)","l1":"Exports any played dyad, L02 cadence, ~Q motif, or 4-track Orbital ~J as a Standard MIDI File (.mid) ~3 ~W Just Intonation ~X bends.","eq":"bend14 = 8192 + round((centsTenths - 1000*midiNote) * 8192 / 2000)","l3":"Rotates polyphonic notes across 15 independent MIDI channels (RPN 00 00 = +-2 semitones) so triads and 7-limit chords never collide on a shared bend bus."},"music_distortion":{"title":"Karplus Steel-String Pluck, LC Pickup Resonance, JCM800 ~F & EL34 B+ Sag (dqf.distortion_cartridge)","l1":"Feeds one ~I ~8 steel string (~3 14 ms pluck-tension ~X chirp, 258 Hz wood thunk, passive LC pickup coil peak & down/~B choke) ~2 the ~F + EL34 B+ Sag head and ~L/R-121 cab.","eq":"code13 = 4096 | topo | (drive << 3) | (mid << 6) | (cab << 8) | (comp << 10)  [DX1 ~1 32/32 ~0]","l3":"Adjust Lead Mix (-50% Tucked, -38% Balanced default, -25% Forward, or Solo Boost) and Lead Attack (#97/#98) over Grand Piano / Rhodes comping, ~O 505, and 4-string SVT bass."},"music_fxrack":{"title":"SSL G-Bus ~H (>135 Hz HPF), 6-Stage Bi-Phase Phaser & Sparse Throw Delay (dqf.fx_rack)","l1":"Combines a >135 Hz sidechain-high-passed SSL VCA Bus ~H (18 ms attack / 112 ms release gluing Lead, Power Chords & Snare ~3out sub-bass pumping), 4/6-stage Bi-Phase phaser, clean-only sparse throw delay, and 256-sample lookahead ceiling.","eq":"code14 = 8192 | chorus | (delaySub << 2) | (delayMix << 5) | (limiter << 7) | (routing << 9)  [FX1 ~1 32/32 ~0]","l3":"Dynamic pocket ducking tucks repeats down ~7 the lead picks and blooms in Bar-2 breathing rests, ~7 the 256-sample (5333 us) O(1) convex-hull lookahead brickwall limiter catches drum spikes ~3 0 overshoot."},"music_cymbal":{"title":"12-Mode Chladni B20 Bronze Crash & Chaotic Energy-Cascade ~G (dqf.cymbal_cartridge)","l1":"Models 12 coprime inharmonic Chladni plate modes (4 flexural bow, 4 cup/bell mid, 4 high ~R) coupled via nonlinear bow-to-edge FM turbulence and 2-stage prime Schroeder allpass diffusers (149/389 & 257/521 samples).","eq":"code12 = 12288 | alloy | (bloom << 3) | (decay << 5) | (~R << 7) | (turb << 9) | (bell << 11)  [CY1 ~1 32/32 ~0]","l3":"Swelling bloom10 = (envSlow14 - envRise14) >> 4 cascades stick energy ~2 edge ~R over 8..78 ms ~3 crest >= 4x meanAbs, ~7 Chorus 2 and Bridge entries automatically alternate a wider bell-bark partner crash."},"music_gravity":{"title":"16-Bit Dual-Well Potential-Field Gravity & DQF Transition ~G (dqf.gravity_cartridge • GX1)","l1":"Bends L02 melodic and rhythmic orbits gently via ~5 potential wells (Anthem Hook, Pedal Drone, Dream Add9, Phrygian Tension, Pell Arch, Syncopated Push, Sparse Breathing) ~3out dictating fixed notes, so every seed still composes a unique song.","eq":"code16 = wellA | (pullA << 3) | (wellB << 5) | (pullB << 8) | (topo << 10) | (bal << 12) | (trans << 14)  [GX1 32/32 1-Bit Heal]","l3":"Wire Well A and Well B in Parallel (L01 58:42 superposition), Series (Well A pocket/trajectory -> Well B ~X landing), or Verse <-> Chorus Split, paired ~3 4 DQF Transitions: Stop-Time Vacuum, Psi_d Time-Reversed B20 Cymbal Swell + Chiral Wedge, AMMANN_239 3:2 Metric Shear Stabs, or L01 Geometric Accelerando + Neck Slide."},"music_producer":{"title":"12-Bit Staged Multi-Track ~J Producer & ~6 QA Gate (dqf.song_producer • PX1)","l1":"Builds songs in 3 symbolic studio passes (< 2 ms): Pass 1 tracks Stage 1 ~O+SVT Bass PocketGrid -> Stage 2 Rhythm/Keys Comping -> Stage 3 Call-and-Response Lead; Pass 2 runs L02 decodeFull (Psi_d) backward from section downbeats to stitch dynamic fills and walkups.","eq":"code12 = 16384 | passes | (drumBass << 2) | (rhythm << 4) | (lead << 6) | (fillArc << 8) | (qa << 10)  [PX1 32/32 1-Bit Heal]","l3":"Pass 3 (~6 QA) enforces the S20 4142 bps rhythmic density ceiling (thinning muddy 1-pulse chatter ~2 2-pulse sustains), lifts masked Chorus hooks, smooths accidental cliff jumps, and seals CLASS-12 zero-detune consonance before audio synthesis."}}},"packB":10529,"savedBps":441};
+var MUSIC_LAB_BUNDLE = {"v":1,"tag16":51711,"rawB":11015,"d":["1-Bit Self-Healing","Chiral16","into","with","Click any","integer","Pre-Release","while","Karplus triangular","active","coordinate","upstroke fret-mute","Chord Progression","L_rad","fresh composition","39k Cold-Clipper","Cartridge","Glue Compressor","pure monophonic","Song","ratios","dual-mic SM57","opposite-sign","Beat Hi-Hats","Drum","Quasicrystal","Rosetta","shimmer","steel-string","through","Genre","Replay Same","exact","pitch","scaleMask18"],"t":{"docs":{"music_overview":{"title":"DQF Music Lab 3.7.18 — Staged Phi_s<->Psi_d ~J Producer (PX1), ~6 4142 bps QA, L02 ~D Grooves & GX1 Gravity","l1":"All ~X ~K, cents, ~8 ~S plucks, magnetic pickup comb apertures, 39k cold-clipper tube triodes, EL34 B+ rail sag, power-chord walls, and 48 kHz stereo int24 waveforms run strictly in Z[sqrt(2)] ~5 arithmetic.","l2":"Features ~I Karplus ~S waveguides (14 ms tension chirp, 258 Hz body wood thunk, passive 2.15..2.85 kHz LC coil resonance, ~L/R-121 4x12 spread, down/~B articulation) ~2 C^1 8:5 tube distortion.","l3":"Press 1..6 to switch workbenches, click Synthesize & Play ~J for a ~E (or ~V to re-hear it), R on Tab 6 to roll a random genre+song, Alt+E for 24-bit .wav, or Alt+J for 15-ch .mid."},"music_lattice":{"title":"Harmonic Lattice, Audible Galois Dual & L01 Unity Bar","l1":"Same-sign pairs (a*b > 0) fold to Otonal overtone ~K |a|:|b|, ~7 ~M pairs (a*b < 0) fold to Utonal subharmonic duals |b|:|a|.","l2":"Clicking Conj (a,-b) Dual flips (3,2) Fifth (702 c) ~2 (3,-2) Fourth (498 c) and (5,4) Major 3rd ~2 (5,-4) Minor 6th.","l3":"Cents are computed to tenths of a cent via 14-step binary shift-and-square ~5 log2 ~3 zero Math.log calls."},"music_keystones":{"title":"8-Keystone Rotary Vernier ~O & Coin-Sorter Strip","l1":"Each concentric Vernier ring corresponds to one of the 8 lower split primes q in {7, 17, 23, 31, 41, 47, 71, 73} (0x10..0x17).","l2":"Pinning multiple rings builds pure 5-limit, 7-limit Barbershop, and 11-limit spectral stacks over the ~9 ~5 tonic.","l3":"~4 concentric ring on the canvas or any k multiplier button below to audition the collapsed p:q dyad."},"music_cadence":{"title":"L02 Contraction Cadence, ~D Groove & 0xR5 Wire Healer","l1":"Every (a, b) ~A unwinds down the 3D null cone to #@(0,0) ~3 radical length ~D = CRC_v2 + 2*D_snap.","l2":"With ~D Groove enabled, P0 wire-swaps take 1 pulse, P1..P4 parity snaps take 2 pulses, and P7 holds 3 pulses over the Rhombic ~O.","l3":"Flipping any bit in the 48-bit 0xR5 frame (Radix-5 + Direct15 + Signed-Gap) plays an audible detuned glitch; pressing H heals all 48/48 single-bit faults in O(1)."},"music_clave":{"title":"AMMANN_239 ~P & Rhombic 8' // (0,0) // &, ~O","l1":"Six iterations of the 1 -> 1,0,1 and 0 -> 1 substitution rule yield the 239-step Ammann-Beenker sequence (169 hits, 70 rests).","l2":"Rail 1 drives Axial Crest 8' ~7 Rail 2 runs an orthogonal coprime counter-stride &, ~3 Tick-3 (135 deg) breaker fills (!).","l3":"Simultaneous 8' and &, hits ring a 3:2 + 7:4 Moire duplex pinch bell."},"music_rosetta":{"title":"7,801-Stem ~Q Motif Transducer, S20 Waveguide & ZLQ-12 Score","l1":"Maps English technical specs or narrative passages ~T the 7,801-stem @dqf/kinematic-lexicon (~3 3-token homograph disambiguation) ~2 playable 15-opcode motifs.","l2":"The S20 Plucked Waveguide disperses a 256-slot string ring via L01 [5858, 2426, 1005, 711] taps ~2 the Pell-(19601, 13860) S20 body resonator (zero Galois conjugate blow-up).","l3":"Every motif compiles to a zero-letter ZLQ-12 score packet that can also be decoded back ~2 playable notes."},"music_songs":{"title":"3-Tier Recursive Studio: 3+1 ~U Riff < Locked ~C < 8 Whole-Bar ~J Forms (15s..5m, 40..800 BPM)","l1":"Tier 1 (~U Riff & Ditty Dice) sieves Z[sqrt(2)] seeds ~T 18-bit scale masks ~2 3+1 riff bars, ~7 Synthesize & Play ~J rolls a ~E inside your ~9 ~U & Rig (and ~V replays the ~W ~9 seeds).","l2":"Tier 2 (~C) locks any chosen preset or custom (A_c, B_c) ~A across genre and song-card switches until explicitly returned to Auto.","l3":"Tier 3 (Whole-Bar ~J Form) quantizes every section to ~5 bars (8p in 4/4, 12p in 12/8, 7p in 7/8) across 8 archetypes (Quiet/Loud, Modern Pop, Chorus-First, 12-Bar I-IV-V7 Blues, Build->Drop, 32-Bar AABA, Arcade Loop & Post-Rock Arch) ~3 per-section 4-bit stem layering."},"music_genre":{"title":"29-Bit ~U ~G (dqf.genre_cartridge), L02 ~D / Iso-~D Groove Engine & Reversible Riff Dice","l1":"Packs [18b ~Y | 3b voicingMode | 3b ampProfile | 3b drumGroove | 2b flairLevel] ~2 one bijective 29-bit signed Int32 descriptor, pairing ~3 Tab 3 L02 ~D gate grooves (P0 = 1p wire-swap chug, P1..P4 = 2p parity-snap power stab, P7 = #@(0,0) lock) and Iso-~D twin counter-grooves.","eq":"code29 = ~Y | (voicing << 18) | (amp << 21) | (drum << 24) | (flair << 27)","l3":"Use Prev/Next Idea (invertible Weyl stepRev/stepFwd ~3 0-byte history), tap steps 1..8 to sculpt the syncopated pocket, or press A..K to jam ~9 scale ~K live."},"music_drumkit":{"title":"Pre-Cached 9-Piece ~O 505 & Acoustic >3850 Hz 14in New ~N (dqf.music_lattice)","l1":"Kick 505 saturates only the 2.5 ms beater snap before relaxing to a pure 24-bit-phase sine sub-tail, Snare 505 modulates wire rattle by drumhead excursion, and 14in New ~N run Bessel-null cross-PM ~T a 2-pole >3850 Hz high-pass (0 boxy 2.6 kHz honk).","l2":"Synthesizes B20 bronze cymbals + ~W 7:4 (984/1722 Hz) ride bell ~3 mixU32 noise avalanche & L01 open-hat pedal choke (0% guitar/bass ducking), ~7 Tick-3 Bar-4 fills cascade Left -> Center -> Right.","l3":"~4 cell in the 4-lane matrix to cycle articulations, test Temporal ~P 5:2 / 7:3 / 3:2 breathing ~K up to 800 BPM, or lock your beat to Tab 6 songs."},"music_radar":{"title":"L02 Harmonic Partner & Basal (4,4) Collision Radar","l1":"Scans the ~9 (a, b) register against canonical Just intervals to find shared odd-core rho-octave partners and ~M norm conjugates.","eq":"oddCore(2*b, a) == oddCore(a, b)  |  N(a, -b) == a^2 - 2*b^2","l3":"~4 partner chip to load its Z[sqrt(2)] ~A ~2 the harmonic lattice and hear its ~W Otonal or Utonal lock."},"music_d7wire":{"title":"0xD7 Compact Dual-Nibble Musical Wire & ~1 Healer","l1":"Packs ~Q motifs ~2 19-32 byte 0xD7 frames ([4b op | 4b subRole] + ULEB128 tracks), stripping all raw ASCII words.","eq":"Syndrome16 == ~1(aTrack, bTrack) ^ CRC16_CCITT(payload)","l3":"~4 bit cell to corrupt the wire, then press Heal 0xD7 for 0-RTT single-bit repair or Play 0xD7 to synthesize directly from the wire."},"music_midi":{"title":"Zero-Float 14-Bit Pitch-Bend Microtonal MIDI Codec (dqf.midi_ji)","l1":"Exports any played dyad, L02 cadence, ~Q motif, or 4-track Orbital ~J as a Standard MIDI File (.mid) ~3 ~W Just Intonation ~X bends.","eq":"bend14 = 8192 + round((centsTenths - 1000*midiNote) * 8192 / 2000)","l3":"Rotates polyphonic notes across 15 independent MIDI channels (RPN 00 00 = +-2 semitones) so triads and 7-limit chords never collide on a shared bend bus."},"music_distortion":{"title":"Karplus Steel-String Pluck, LC Pickup Resonance, JCM800 ~F & EL34 B+ Sag (dqf.distortion_cartridge)","l1":"Feeds one ~I ~8 steel string (~3 14 ms pluck-tension ~X chirp, 258 Hz wood thunk, passive LC pickup coil peak & down/~B choke) ~2 the ~F + EL34 B+ Sag head and ~L/R-121 cab.","eq":"code13 = 4096 | topo | (drive << 3) | (mid << 6) | (cab << 8) | (comp << 10)  [DX1 ~1 32/32 ~0]","l3":"Adjust Lead Mix (-50% Tucked, -38% Balanced default, -25% Forward, or Solo Boost) and Lead Attack (#97/#98) over Grand Piano / Rhodes comping, ~O 505, and 4-string SVT bass."},"music_fxrack":{"title":"SSL G-Bus ~H (>135 Hz HPF), 6-Stage Bi-Phase Phaser & Sparse Throw Delay (dqf.fx_rack)","l1":"Combines a >135 Hz sidechain-high-passed SSL VCA Bus ~H (18 ms attack / 112 ms release gluing Lead, Power Chords & Snare ~3out sub-bass pumping), 4/6-stage Bi-Phase phaser, clean-only sparse throw delay, and 256-sample lookahead ceiling.","eq":"code14 = 8192 | chorus | (delaySub << 2) | (delayMix << 5) | (limiter << 7) | (routing << 9)  [FX1 ~1 32/32 ~0]","l3":"Dynamic pocket ducking tucks repeats down ~7 the lead picks and blooms in Bar-2 breathing rests, ~7 the 256-sample (5333 us) O(1) convex-hull lookahead brickwall limiter catches drum spikes ~3 0 overshoot."},"music_cymbal":{"title":"12-Mode Chladni B20 Bronze Crash & Chaotic Energy-Cascade ~G (dqf.cymbal_cartridge)","l1":"Models 12 coprime inharmonic Chladni plate modes (4 flexural bow, 4 cup/bell mid, 4 high ~R) coupled via nonlinear bow-to-edge FM turbulence and 2-stage prime Schroeder allpass diffusers (149/389 & 257/521 samples).","eq":"code12 = 12288 | alloy | (bloom << 3) | (decay << 5) | (~R << 7) | (turb << 9) | (bell << 11)  [CY1 ~1 32/32 ~0]","l3":"Swelling bloom10 = (envSlow14 - envRise14) >> 4 cascades stick energy ~2 edge ~R over 8..78 ms ~3 crest >= 4x meanAbs, ~7 Chorus 2 and Bridge entries automatically alternate a wider bell-bark partner crash."},"music_gravity":{"title":"16-Bit Dual-Well Potential-Field Gravity & DQF Transition ~G (dqf.gravity_cartridge • GX1)","l1":"Bends L02 melodic and rhythmic orbits gently via ~5 potential wells (Anthem Hook, Pedal Drone, Dream Add9, Phrygian Tension, Pell Arch, Syncopated Push, Sparse Breathing) ~3out dictating fixed notes, so every seed still composes a unique song.","eq":"code16 = wellA | (pullA << 3) | (wellB << 5) | (pullB << 8) | (topo << 10) | (bal << 12) | (trans << 14)  [GX1 32/32 1-Bit Heal]","l3":"Wire Well A and Well B in Parallel (L01 58:42 superposition), Series (Well A pocket/trajectory -> Well B ~X landing), or Verse <-> Chorus Split, paired ~3 4 DQF Transitions: Stop-Time Vacuum, Psi_d Time-Reversed B20 Cymbal Swell + Chiral Wedge, AMMANN_239 3:2 Metric Shear Stabs, or L01 Geometric Accelerando + Neck Slide."},"music_producer":{"title":"12-Bit Staged Multi-Track ~J Producer & ~6 QA Gate (dqf.song_producer • PX1)","l1":"Builds songs in 3 symbolic studio passes (< 2 ms): Pass 1 tracks Stage 1 ~O+SVT Bass PocketGrid -> Stage 2 Rhythm/Keys Comping -> Stage 3 Call-and-Response Lead; Pass 2 runs L02 decodeFull (Psi_d) backward from section downbeats to stitch dynamic fills and walkups.","eq":"code12 = 16384 | passes | (drumBass << 2) | (rhythm << 4) | (lead << 6) | (fillArc << 8) | (qa << 10)  [PX1 32/32 1-Bit Heal]","l3":"Pass 3 (~6 QA) enforces the S20 4142 bps rhythmic density ceiling (thinning muddy 1-pulse chatter ~2 2-pulse sustains), lifts masked Chorus hooks, smooths accidental cliff jumps, and seals CLASS-12 zero-detune consonance before audio synthesis."}}},"packB":10529,"savedBps":441};
 D.registerData({
 id: "music_lab.static_bundle",
 bundle: MUSIC_LAB_BUNDLE
@@ -33034,7 +33059,7 @@ activePlan: null
 }
 D.registerApp({
 id: "app.music_lab",
-title: "DQF Music Lab 3.7.17 — Staged Phi_s<->Psi_d Song Producer (PX1), Pre-Release 4142 bps QA, L02 L_rad Grooves & GX1 Gravity",
+title: "DQF Music Lab 3.7.18 — Staged Phi_s<->Psi_d Song Producer (PX1), Pre-Release 4142 bps QA, L02 L_rad Grooves & GX1 Gravity",
 doc: {
 summary: "6-tab zero-float 48 kHz stereo int24 harmonic studio: 4-branch Hadamard plate B20 crash cymbal cartridge (CY1), band-passed & chord-quenched Z[sqrt(2)] delay, 8 whole-bar song forms & 4-Stem Console.",
 in: "Z[sqrt(2)] interval/riff/progression seeds, 29-bit genre cartridges, 13-bit distortion cartridges, 12-bit FX descriptors, Alnico pickup modes, Keystone pins, AMMANN_239 strides, or Rosetta passages",
@@ -36509,7 +36534,7 @@ $("inpRosPassage").value = M.ROS_PASSAGES.valve;
 transduceRosettaMotif(false);
 renderSongChainUI();
 refreshSongPreviewPlan();
-showToast("Reset Music Lab 3.7.17 to #@(0,0) datum ✓");
+showToast("Reset Music Lab 3.7.18 to #@(0,0) datum ✓");
 });
 }
 $("selTonic").addEventListener("change", function () {
@@ -37786,7 +37811,7 @@ id: "ui_playground.static_bundle",
 bundle: UI_LAB_BUNDLE
 });
 })(typeof globalThis !== "undefined" ? globalThis : window);
-/* @dqf-brick ../dqf-research/apps/ui_playground/controller.js (55661 B) */
+/* @dqf-brick ../dqf-research/apps/ui_playground/controller.js (56240 B) */
 (function bootDqfUiPlayground(root) {
 "use strict";
 var D = root.DQF;
@@ -37915,7 +37940,7 @@ paper: cloneMap(b.paperPalette || {})
 }
 D.registerApp({
 id: "app.ui_playground",
-title: "DQF UI Playground 2.1.17, SISO Socket Bench, Alt+F Wiring & Zero-Float CSS Tuner",
+title: "DQF UI Playground 2.1.18, SISO Socket Bench, Alt+F Wiring & Zero-Float CSS Tuner",
 doc: {
 summary: "4-tab workbench.css integer geometry tuner, SISO widget bench, 390/768/1380 px stage auditor & isolated SISO cartridge / DSP signal probe.",
 in: "integer px CSS sliders, Paper/Obsidian presets, or isolated SISO brick payloads & DSP test stimuli",
@@ -38193,6 +38218,24 @@ $("btnDemoStop").addEventListener("click", function () {
 if (state.soundOn) playTactileCue("fault_thud");
 showToast("Stop / Reset Specimen Triggered");
 });
+if ($("btnDemoGo")) {
+$("btnDemoGo").addEventListener("click", function () {
+if (state.soundOn) playTactileCue("ui_confirm");
+showToast("UI-02 Semantic GO (--act-go) Triggered ✓");
+});
+}
+if ($("btnDemoLatch")) {
+$("btnDemoLatch").addEventListener("click", function () {
+if (state.soundOn) playTactileCue("ui_tick");
+showToast("UI-02 Semantic LATCH (--act-latch) Armed!");
+});
+}
+if ($("btnDemoNeutral")) {
+$("btnDemoNeutral").addEventListener("click", function () {
+if (state.soundOn) playTactileCue("ui_tick");
+showToast("UI-02 Semantic NEUTRAL (--act-neutral) Selected");
+});
+}
 $("demoPresetGrid").addEventListener("click", function (e) {
 var btn = e.target.closest("button[data-dpreset]");
 if (!btn) return;

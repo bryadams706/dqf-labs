@@ -7,10 +7,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="DQF UI Lab" />
   <meta name="theme-color" content="#050912" />
-  <title>DQF UI Playground 2.1.17 &amp; SISO Socket Bench — @dqf/ui-studio v2 &amp; workbench.css Tuner</title>
+  <title>DQF UI Playground 2.1.18 &amp; SISO Socket Bench — @dqf/ui-studio v2 &amp; workbench.css Tuner</title>
   <meta name="description" content="4-Channel Modular DQF UI Playground &amp; Live Zero-Float CSS Token Tuner (@dqf/ui-studio v2 + workbench.css)." />
   <style>
-/* @dqf-skin src/skins/workbench.css (30997 B) */
+/* @dqf-skin src/skins/workbench.css (32363 B) */
 /*
  * @dqf/skin-workbench — Shared Zero-Float Obsidian / Paper Workbench CSS Skin.
  * Invariants (dqf_static_audit.py CORE+UI STRICT):
@@ -24,6 +24,11 @@
   --hdr-bg:#050912f2; --scope-bg:#030710;
   --verb-bg:#34d39924; --verb-bd:#34d3998c; --verb-tx:#34d399;
   --noun-bg:#22d3ee21; --noun-bd:#22d3ee85; --noun-tx:#22d3ee;
+  --act-go:#34d399; --act-go-bg:#34d39924; --act-go-bd:#34d39973;
+  --act-stop:#fb7185; --act-stop-bg:#fb718524; --act-stop-bd:#fb718573;
+  --act-edit:#38bdf8; --act-edit-bg:#070c17; --act-edit-ring:#22d3ee33;
+  --act-latch:#fbbf24; --act-latch-bg:#fbbf2424; --act-latch-bd:#fbbf2473;
+  --act-neutral:#cbd5e1; --act-neutral-bg:#121c33; --act-neutral-bd:#1d2c4a;
   --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-6:24px;
   --font-body:13px; --font-ctrl:12px; --font-sm:11px;
   --rad-card:15px; --rad-sub:11px; --rad-ctrl:9px; --rad-pill:7px;
@@ -37,6 +42,11 @@ body.theme-paper {
   --hdr-bg:#f6f6f1f2; --scope-bg:#101726;
   --verb-bg:#d1fae5; --verb-bd:#059669; --verb-tx:#065f46;
   --noun-bg:#dbeafe; --noun-bd:#2563eb; --noun-tx:#1e40af;
+  --act-go:#166534; --act-go-bg:#dcfce7; --act-go-bd:#16a34a73;
+  --act-stop:#b91c1c; --act-stop-bg:#fee2e2; --act-stop-bd:#dc262666;
+  --act-edit:#1d4ed8; --act-edit-bg:#ffffff; --act-edit-ring:#1d4ed826;
+  --act-latch:#92400e; --act-latch-bg:#fef3c7; --act-latch-bd:#d9770666;
+  --act-neutral:#334155; --act-neutral-bg:#f8fafc; --act-neutral-bd:#cbd5e1;
 }
 *, *::before, *::after { box-sizing:border-box; }
 body {
@@ -149,7 +159,7 @@ input[type="checkbox"], input[type="radio"] {
   width:var(--chk-size); height:var(--chk-size); min-width:var(--chk-size); padding:0; margin:2px 0 0 0;
   flex:0 0 var(--chk-size); accent-color:var(--cyan); cursor:pointer;
 }
-input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):focus, select:focus, textarea:focus { border-color:var(--cyan); box-shadow:0 0 0 2px #22d3ee26; }
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):focus, select:focus, textarea:focus { border-color:var(--act-edit); box-shadow:0 0 0 2px var(--act-edit-ring); }
 button { font-family:inherit; cursor:pointer; transition:all 140ms ease; }
 .btn-pri {
   background:linear-gradient(90deg, var(--cyan), var(--emerald)); color:#041019;
@@ -162,9 +172,21 @@ body.theme-paper .btn-pri { color:#ffffff; }
 }
 .btn-sec:hover { border-color:var(--cyan); color:var(--strong); }
 .btn-sec.active-lens { border-color:var(--cyan); background:#22d3ee24; color:var(--cyan); font-weight:700; }
-.btn-stop {
-  background:#fb718526; color:var(--rose); border:1px solid #fb71856b;
+.btn-go {
+  background:var(--act-go-bg); color:var(--act-go); border:1px solid var(--act-go-bd);
   border-radius:var(--rad-ctrl); padding:6px 10px; font-weight:700; font-size:var(--font-sm);
+}
+.btn-stop {
+  background:var(--act-stop-bg); color:var(--act-stop); border:1px solid var(--act-stop-bd);
+  border-radius:var(--rad-ctrl); padding:6px 10px; font-weight:700; font-size:var(--font-sm);
+}
+.btn-latch {
+  background:var(--act-latch-bg); color:var(--act-latch); border:1px solid var(--act-latch-bd);
+  border-radius:var(--rad-ctrl); padding:6px 10px; font-weight:700; font-size:var(--font-sm);
+}
+.btn-neutral {
+  background:var(--act-neutral-bg); color:var(--act-neutral); border:1px solid var(--act-neutral-bd);
+  border-radius:var(--rad-ctrl); padding:6px 10px; font-weight:600; font-size:var(--font-sm);
 }
 
 .presets-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; }
@@ -596,7 +618,7 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
         <button type="button" id="btnRunSelfCheck" class="cmd-brand" data-pin="02" data-key="B" data-cmd="Verify All SISO Bricks &amp; UI Audit" data-doc="ui_lab_overview" aria-label="Verify registered SISO bricks &amp; UI geometry audit (Key: B)">
           <span id="hdrStatusDot" class="status-dot"></span>
           <span><span class="hide-xs">_dqf </span>UI Lab</span>
-          <span style="color:var(--amber);font-size:10px;">2.1.17</span>
+          <span style="color:var(--amber);font-size:10px;">2.1.18</span>
           <span id="hdrWireBadge" class="hide-xs" style="color:var(--violet);font-size:10px;">0xR5</span>
         </button>
 
@@ -668,11 +690,14 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
             <label class="lbl" style="color:var(--cyan);">1. Action Button Hierarchy &amp; Active Lens Pills</label>
             <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
               <button type="button" id="btnDemoPri" class="btn-pri" data-pin="20" data-cmd="Specimen: Trigger Primary Action">Primary Action →</button>
+              <button type="button" id="btnDemoGo" class="btn-go mono" data-cmd="Specimen: UI-02 Semantic GO / Confirm">[▶] Go / Confirm</button>
+              <button type="button" id="btnDemoLatch" class="btn-latch mono" data-cmd="Specimen: UI-02 Semantic Latch / Caution">[!] Latch / Mode</button>
               <button type="button" id="btnDemoSec" class="btn-sec mono" data-pin="21" data-cmd="Specimen: Trigger Secondary Action">Secondary Pill</button>
+              <button type="button" id="btnDemoNeutral" class="btn-neutral mono" data-cmd="Specimen: UI-02 Semantic Neutral Info">Neutral Info</button>
               <button type="button" id="btnDemoLensA" class="btn-sec mono active-lens" data-pin="22" data-cmd="Specimen: Toggle Lens A">Active Lens ✓</button>
               <button type="button" id="btnDemoLensB" class="btn-sec mono" data-pin="23" data-cmd="Specimen: Toggle Lens B">Alt Lens</button>
               <button type="button" id="btnDemoModal" class="btn-sec mono" data-pin="24" data-cmd="Specimen: Open Sample Modal Dialog" style="color:var(--violet);">Open Modal</button>
-              <button type="button" id="btnDemoStop" class="btn-stop" data-pin="25" data-cmd="Specimen: Trigger Stop / Destructive Action">Stop / Reset</button>
+              <button type="button" id="btnDemoStop" class="btn-stop" data-pin="25" data-cmd="Specimen: Trigger Stop / Destructive Action">[■] Stop / Reset</button>
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:5px;" class="mono">
               <span class="badge b-em">PASS ✓ (#45CD)</span>
@@ -22815,7 +22840,7 @@ id: "ui_playground.static_bundle",
 bundle: UI_LAB_BUNDLE
 });
 })(typeof globalThis !== "undefined" ? globalThis : window);
-/* @dqf-brick ../dqf-research/apps/ui_playground/controller.js (55661 B) */
+/* @dqf-brick ../dqf-research/apps/ui_playground/controller.js (56240 B) */
 (function bootDqfUiPlayground(root) {
 "use strict";
 var D = root.DQF;
@@ -22944,7 +22969,7 @@ paper: cloneMap(b.paperPalette || {})
 }
 D.registerApp({
 id: "app.ui_playground",
-title: "DQF UI Playground 2.1.17, SISO Socket Bench, Alt+F Wiring & Zero-Float CSS Tuner",
+title: "DQF UI Playground 2.1.18, SISO Socket Bench, Alt+F Wiring & Zero-Float CSS Tuner",
 doc: {
 summary: "4-tab workbench.css integer geometry tuner, SISO widget bench, 390/768/1380 px stage auditor & isolated SISO cartridge / DSP signal probe.",
 in: "integer px CSS sliders, Paper/Obsidian presets, or isolated SISO brick payloads & DSP test stimuli",
@@ -23222,6 +23247,24 @@ $("btnDemoStop").addEventListener("click", function () {
 if (state.soundOn) playTactileCue("fault_thud");
 showToast("Stop / Reset Specimen Triggered");
 });
+if ($("btnDemoGo")) {
+$("btnDemoGo").addEventListener("click", function () {
+if (state.soundOn) playTactileCue("ui_confirm");
+showToast("UI-02 Semantic GO (--act-go) Triggered ✓");
+});
+}
+if ($("btnDemoLatch")) {
+$("btnDemoLatch").addEventListener("click", function () {
+if (state.soundOn) playTactileCue("ui_tick");
+showToast("UI-02 Semantic LATCH (--act-latch) Armed!");
+});
+}
+if ($("btnDemoNeutral")) {
+$("btnDemoNeutral").addEventListener("click", function () {
+if (state.soundOn) playTactileCue("ui_tick");
+showToast("UI-02 Semantic NEUTRAL (--act-neutral) Selected");
+});
+}
 $("demoPresetGrid").addEventListener("click", function (e) {
 var btn = e.target.closest("button[data-dpreset]");
 if (!btn) return;

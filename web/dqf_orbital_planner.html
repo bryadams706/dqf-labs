@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="DQF Planner" />
   <meta name="theme-color" content="#1e3a8a" />
-  <title>DQF Orbital Planner v3 — 3-Lobe Rotor Balance, 64x15m Stretch Containers &amp; Squeeze-Film Pressure Engine</title>
+  <title>DQF Orbital Planner 3.1.1 — 3-Lobe Rotor Balance, Adaptive S20 Check-In &amp; 64x15m Stretch Engine</title>
   <style>
     :root {
       --bg: #f6f6f1;
@@ -43,8 +43,18 @@
       --crimson-bg: #fee2e2;
       --crimson-bd: #f3b4b4;
       --crimson-ink: #7f1d1d;
+      --act-go: #166534; --act-go-bg: #dcfce7; --act-go-bd: #16a34a73;
+      --act-stop: #b91c1c; --act-stop-bg: #fee2e2; --act-stop-bd: #dc262666;
+      --act-edit: #1d4ed8; --act-edit-ring: #1d4ed826;
+      --act-latch: #92400e; --act-latch-bg: #fef3c7; --act-latch-bd: #d9770666;
+      --act-neutral: #334155; --act-neutral-bg: #f8fafc; --act-neutral-bd: #cbd5e1;
     }
     body.theme-obsidian {
+      --act-go: #34d399; --act-go-bg: #34d39924; --act-go-bd: #34d39973;
+      --act-stop: #fb7185; --act-stop-bg: #fb718524; --act-stop-bd: #fb718573;
+      --act-edit: #38bdf8; --act-edit-ring: #22d3ee33;
+      --act-latch: #fbbf24; --act-latch-bg: #fbbf2424; --act-latch-bd: #fbbf2473;
+      --act-neutral: #cbd5e1; --act-neutral-bg: #121c33; --act-neutral-bd: #1d2c4a;
       --bg: #050912;
       --panel: #0c1323;
       --panel-alt: #10192e;
@@ -476,7 +486,7 @@
   <div class="topbar">
     <div class="topbar-row">
       <div>
-        <div class="title-main">DQF <span class="mono">Z2RegisterALU</span> Orbital Planner v3 &mdash; <code class="zlq-tok mono">[1 | 8' | &amp;,]</code> 3-Lobe Rotor, <span class="mono">64&times;15m</span> Stretch &amp; Squeeze-Film Engine</div>
+        <div class="title-main">DQF <span class="mono">Z2RegisterALU</span> Orbital Planner 3.1.1 &mdash; <code class="zlq-tok mono">[1 | 8' | &amp;,]</code> 3-Lobe Rotor, <span class="mono">64&times;15m</span> Stretch &amp; Adaptive S20 Check-In</div>
         <div class="muted" style="font-size: 12px;">
           100% Discrete Integer Math (<span class="mono">ContinuousMath == 0</span> &middot; Body <code class="zlq-tok mono">[1]</code> / Brain <code class="zlq-tok mono">[8']</code> / External <code class="zlq-tok mono">[&amp;,]</code> &middot; <span class="mono">2500..4142 bps</span> Float &middot; Canonical <span class="mono">L02 Wire48</span>)
         </div>
@@ -797,6 +807,35 @@
         </div>
       </div>
     </div>
+  </div>
+
+  <!-- ORB-01 INTELLIGENT HOUSEHOLD/CONTEXT PROFILE & MORNING/EVENING S20 CHECK-IN + FBK-02 FOOTER -->
+  <div class="card" style="margin-top:12px;">
+    <div class="card-hdr">
+      <div>
+        <span class="card-title">Adaptive <span class="mono">S20</span> Morning / Evening Check-In &amp; Context Profile (<span class="mono">ORB-01</span>)</span>
+        <span id="orb01-status-badge" class="badge badge-sage mono" style="margin-left:6px;">WFH Standard &middot; &lt;= 26 Drive Blocks</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+        <select id="orb01-profile-sel" style="width:auto;padding:4px 8px;border-radius:6px;border:1px solid var(--input-bd);background:var(--input-bg);color:var(--ink);font-size:12px;">
+          <option value="wfh" selected>Context: WFH Home Studio + Gym Gear (0m Commute)</option>
+          <option value="office">Context: In-Office Day (+45m AM/PM Commute Dampers &middot; 5:45 PM Body [1])</option>
+          <option value="recovery">Context: Low-Sleep / Recovery Day (&lt;= 18 Drive Blocks + Extra $ Vent)</option>
+          <option value="sunday_off">Context: Monthly Sunday Reset (0 Deep Sprints &middot; Family + Rest)</option>
+        </select>
+        <button type="button" id="btn-orb01-morning" style="background:var(--act-go-bg);color:var(--act-go);border:1px solid var(--act-go-bd);font-weight:700;">[&rtrif;] Morning Anchor (Body [1] + / Wedge)</button>
+        <button type="button" id="btn-orb01-evening" style="background:var(--act-latch-bg);color:var(--act-latch);border:1px solid var(--act-latch-bd);font-weight:700;">[?] Evening S20 Rebalance (&lt;= 4142 bps)</button>
+      </div>
+    </div>
+    <details style="margin-top:4px;padding-top:8px;border-top:1px dashed var(--line);">
+      <summary style="cursor:pointer;font-weight:600;font-size:12px;">Feedback &amp; Feature Request (<span id="fbk1-orb-seal" class="mono">FBK10000807E</span> &middot; Chiral16 1-Bit Self-Healing)</summary>
+      <div id="fbk1-orb-rows" style="margin-top:8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;"></div>
+      <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;">
+        <input id="fbk1-orb-note" type="text" style="flex:1;min-width:180px;padding:6px 8px;border-radius:6px;border:1px solid var(--input-bd);background:var(--input-bg);color:var(--ink);" placeholder="Suggest a schedule rule, morning check-in tweak, or CSV profile idea..." />
+        <button type="button" id="fbk1-orb-copy" class="mono" style="background:var(--act-go-bg);color:var(--act-go);border:1px solid var(--act-go-bd);font-weight:700;">[+] Copy FBK1</button>
+        <button type="button" id="fbk1-orb-reset" class="mono" style="background:var(--act-stop-bg);color:var(--act-stop);border:1px solid var(--act-stop-bd);font-weight:700;">[x] Clear</button>
+      </div>
+    </details>
   </div>
 </div>
 
@@ -2099,7 +2138,7 @@
     function csvEscape(s) {
       var str = String(s === undefined || s === null ? "" : s);
       if (str.indexOf(",") >= 0 || str.indexOf('"') >= 0 || str.indexOf("\n") >= 0) {
-        return '"' + str.replace(/"/g, '""') + '"';
+        return '"' + str.replace(/\x22/g, '""') + '"';
       }
       return str;
     }
@@ -2582,7 +2621,7 @@
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+      .replace(/\x22/g, "&quot;");
   }
 
   function tasksOnDate(ymd) {
@@ -4074,6 +4113,164 @@
   wireEvents();
   renderAll();
   if (state.popPulseFrames > 0) triggerKineticAnimation(state.popPulseFrames, null);
+
+  // ORB-01 Adaptive Morning/Evening S20 Check-In & FBK-02 Universal Chiral16 Feedback Strip
+  var orbProfSel = document.getElementById("orb01-profile-sel");
+  var orbBadge = document.getElementById("orb01-status-badge");
+  try {
+    var svProf = localStorage.getItem("dqf_orb01_profile_v1");
+    if (svProf && orbProfSel) orbProfSel.value = svProf;
+  } catch (_op) {}
+  function syncOrb01Badge(noteOpt) {
+    if (!orbBadge || !orbProfSel) return;
+    var pv = orbProfSel.value;
+    var cap = pv === "recovery" ? 18 : (pv === "sunday_off" ? 8 : 26);
+    orbBadge.textContent = (noteOpt ? (noteOpt + " · ") : "") + "Cap <= " + cap + " Drive Blk (" + CORE.blocksToBps(cap) + " bps)";
+    try { localStorage.setItem("dqf_orb01_profile_v1", pv); } catch (_sp) {}
+  }
+  if (orbProfSel) orbProfSel.addEventListener("change", function () { syncOrb01Badge("Profile Updated"); });
+  syncOrb01Badge("");
+
+  if (document.getElementById("btn-orb01-morning")) {
+    document.getElementById("btn-orb01-morning").addEventListener("click", function () {
+      var pv = orbProfSel ? orbProfSel.value : "wfh";
+      var ymd = state.selectedDate || hostTodayYmd;
+      var dayTasks = state.tasks.filter(function (t) { return t.date === ymd; });
+      var hasBody = dayTasks.some(function (t) { return t.node === "body"; });
+      if (!hasBody) {
+        state.tasks.push({
+          id: "orb01_b_" + Date.now(),
+          date: ymd,
+          title: pv === "office" ? "5:45 PM Post-Commute Body [1] Training + Walk" : "Morning Body [1] Anchor & Mobility",
+          noun: "$",
+          verb: "=",
+          node: "body",
+          sector: pv === "office" ? 5 : 1,
+          blocks15: 2,
+          done: false
+        });
+      }
+      if (pv === "office" && !dayTasks.some(function (t) { return t.title.indexOf("Commute Damper") >= 0; })) {
+        state.tasks.push({
+          id: "orb01_c_" + (Date.now() + 1),
+          date: ymd,
+          title: "AM + PM 45m Commute Damper Buffer",
+          noun: "~",
+          verb: "?",
+          node: "external",
+          sector: 0,
+          blocks15: 3,
+          done: false
+        });
+      }
+      saveState();
+      renderAll();
+      syncOrb01Badge("Morning Body [1] Seated ✓");
+    });
+  }
+
+  if (document.getElementById("btn-orb01-evening")) {
+    document.getElementById("btn-orb01-evening").addEventListener("click", function () {
+      var pv = orbProfSel ? orbProfSel.value : "wfh";
+      var capBlk = pv === "recovery" ? 18 : (pv === "sunday_off" ? 8 : 26);
+      var ymd = state.selectedDate || hostTodayYmd;
+      var activeSum = 0, parked = 0;
+      for (var i = 0; i < state.tasks.length; i++) {
+        var tk = state.tasks[i];
+        if (tk.date !== ymd || tk.sector < 0) continue;
+        var b = Math.max(1, Math.trunc(tk.blocks15 || 1));
+        if (activeSum + b > capBlk && tk.noun !== "$") {
+          tk.sector = -1;
+          tk.verb = "-";
+          parked++;
+        } else {
+          activeSum += b;
+        }
+      }
+      saveState();
+      renderAll();
+      syncOrb01Badge(parked > 0 ? ("Parked " + parked + " overflow task(s) to Standby ✓") : "S20 Envelope Balanced ✓");
+    });
+  }
+
+  function crc16OrbFbk(pay2) {
+    var crc = 65535;
+    for (var i = 0; i < 2; i++) {
+      crc ^= ((pay2[i] & 255) << 8);
+      for (var b = 0; b < 8; b++) crc = (crc & 32768) ? (((crc << 1) ^ 4129) & 65535) : ((crc << 1) & 65535);
+    }
+    return (crc ^ 32897) & 65535;
+  }
+  function encodeOrbFbk1(votes, hasFeat) {
+    var w16 = 0;
+    for (var i = 0; i < 6 && i < votes.length; i++) w16 |= ((votes[i] > 0 ? 1 : (votes[i] < 0 ? 2 : 0)) << (i * 2));
+    if (hasFeat) w16 |= (1 << 13);
+    var p = [(w16 >>> 8) & 255, w16 & 255];
+    var tg = crc16OrbFbk(p);
+    var arr = [p[0], p[1], (tg >>> 8) & 255, tg & 255];
+    var s = "FBK1";
+    for (var k = 0; k < 4; k++) s += arr[k].toString(16).toUpperCase().padStart(2, "0");
+    return s;
+  }
+  var orbFbkSecs = ["4-Tier Pressure Orrery", "3-Lobe Rotor & 64x15m Slots", "ORB-01 S20 Check-In", "14-Col CSV / Wire48"];
+  var orbFbkVotes = [0, 0, 0, 0, 0, 0];
+  try {
+    var svOrbF = JSON.parse(localStorage.getItem("dqf_fbk1_orbital_v1") || "null");
+    if (svOrbF && Array.isArray(svOrbF.votes)) orbFbkVotes = svOrbF.votes.slice(0, 6);
+    if (svOrbF && svOrbF.note && document.getElementById("fbk1-orb-note")) document.getElementById("fbk1-orb-note").value = svOrbF.note;
+  } catch (_of) {}
+  function renderOrbFbk1() {
+    var rEl = document.getElementById("fbk1-orb-rows"), nEl = document.getElementById("fbk1-orb-note"), sEl = document.getElementById("fbk1-orb-seal");
+    if (!rEl || !sEl) return;
+    sEl.textContent = encodeOrbFbk1(orbFbkVotes, Boolean(nEl && nEl.value.trim()));
+    var h = [];
+    for (var i = 0; i < orbFbkSecs.length; i++) {
+      var v = orbFbkVotes[i] || 0;
+      h.push(
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:4px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;">' +
+          '<span style="font-size:11px;">' + orbFbkSecs[i] + '</span>' +
+          '<span style="display:inline-flex;gap:4px;">' +
+            '<button type="button" data-ofbk="' + i + ':1" style="padding:2px 7px;font-size:11px;' + (v === 1 ? "background:var(--act-go-bg);color:var(--act-go);border-color:var(--act-go-bd);font-weight:700;" : "") + '">+ Keep</button>' +
+            '<button type="button" data-ofbk="' + i + ':-1" style="padding:2px 7px;font-size:11px;' + (v === -1 ? "background:var(--act-latch-bg);color:var(--act-latch);border-color:var(--act-latch-bd);font-weight:700;" : "") + '">- Tweak</button>' +
+          '</span>' +
+        '</div>'
+      );
+    }
+    rEl.innerHTML = h.join("");
+    try { localStorage.setItem("dqf_fbk1_orbital_v1", JSON.stringify({ votes: orbFbkVotes, note: nEl ? nEl.value : "" })); } catch (_sof) {}
+  }
+  if (document.getElementById("fbk1-orb-rows")) {
+    document.getElementById("fbk1-orb-rows").addEventListener("click", function (e) {
+      var t = e.target && e.target.getAttribute ? e.target.getAttribute("data-ofbk") : "";
+      if (!t) return;
+      var p = t.split(":"), idx = parseInt(p[0], 10), val = parseInt(p[1], 10);
+      orbFbkVotes[idx] = orbFbkVotes[idx] === val ? 0 : val;
+      renderOrbFbk1();
+    });
+  }
+  if (document.getElementById("fbk1-orb-note")) document.getElementById("fbk1-orb-note").addEventListener("input", renderOrbFbk1);
+  if (document.getElementById("fbk1-orb-copy")) {
+    document.getElementById("fbk1-orb-copy").addEventListener("click", function () {
+      var nt = document.getElementById("fbk1-orb-note") ? document.getElementById("fbk1-orb-note").value.trim() : "";
+      var sl = encodeOrbFbk1(orbFbkVotes, Boolean(nt));
+      var pkt = "[FBK-ORBITAL] DQF Orbital Planner 3.1.1 (" + sl + ")\nFeature / Idea: " + (nt || "None");
+      if (navigator.clipboard) navigator.clipboard.writeText(pkt);
+      var b = document.getElementById("fbk1-orb-copy");
+      b.textContent = "Copied " + sl + "!";
+      setTimeout(function () { b.textContent = "[+] Copy FBK1"; }, 1400);
+    });
+  }
+  if (document.getElementById("fbk1-orb-reset")) {
+    document.getElementById("fbk1-orb-reset").addEventListener("click", function () {
+      orbFbkVotes = [0, 0, 0, 0, 0, 0];
+      if (document.getElementById("fbk1-orb-note")) document.getElementById("fbk1-orb-note").value = "";
+      renderOrbFbk1();
+    });
+  }
+  renderOrbFbk1();
+  window.__DQF_APP_VERIFY__ = function () {
+    return { allOk: Boolean(sc && sc.pass && encodeOrbFbk1([0, 0, 0, 0, 0, 0], false).indexOf("FBK1") === 0), count: 2, appId: "app.dqf_orbital_planner_3_1_1" };
+  };
 })();
 </script>
 </body>
