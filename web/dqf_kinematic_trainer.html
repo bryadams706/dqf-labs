@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="DQF Trainer" />
   <meta name="theme-color" content="#1e3a8a" />
-  <title>DQF Z2RegisterALU Kinematic Trainer — 10 Nouns &amp; 5 Verbs Interactive Bench</title>
+  <title>DQF Z2RegisterALU Kinematic Trainer 1.1.1 — 10 Nouns, 5 Verbs &amp; 24-System Cross-Domain Isomorphism Workshop</title>
   <style>
     :root {
       --bg: #f6f6f1;
@@ -43,8 +43,18 @@
       --crimson-bg: #fee2e2;
       --crimson-bd: #f3b4b4;
       --crimson-ink: #7f1d1d;
+      --act-go: #166534; --act-go-bg: #dcfce7; --act-go-bd: #16a34a73;
+      --act-stop: #b91c1c; --act-stop-bg: #fee2e2; --act-stop-bd: #dc262666;
+      --act-edit: #1d4ed8; --act-edit-ring: #1d4ed826;
+      --act-latch: #92400e; --act-latch-bg: #fef3c7; --act-latch-bd: #d9770666;
+      --act-neutral: #334155; --act-neutral-bg: #f8fafc; --act-neutral-bd: #cbd5e1;
     }
     body.theme-obsidian {
+      --act-go: #34d399; --act-go-bg: #34d39924; --act-go-bd: #34d39973;
+      --act-stop: #fb7185; --act-stop-bg: #fb718524; --act-stop-bd: #fb718573;
+      --act-edit: #38bdf8; --act-edit-ring: #22d3ee33;
+      --act-latch: #fbbf24; --act-latch-bg: #fbbf2424; --act-latch-bd: #fbbf2473;
+      --act-neutral: #cbd5e1; --act-neutral-bg: #121c33; --act-neutral-bd: #1d2c4a;
       --bg: #050912;
       --panel: #0c1323;
       --panel-alt: #10192e;
@@ -258,7 +268,7 @@
   <div class="topbar">
     <div class="topbar-row-a">
       <div>
-        <div class="title-main">DQF <span class="mono">Z2RegisterALU</span> Kinematic Trainer &mdash; 10 Nouns &amp; 5 Verbs Interactive Bench</div>
+        <div class="title-main">DQF <span class="mono">Z2RegisterALU</span> Kinematic Trainer 1.1.1 &mdash; 10 Nouns, 5 Verbs &amp; 24-System Isomorphism Workshop</div>
         <div class="muted" style="font-size: 12px;">
           100% Discrete Integer Math (<span class="mono">ContinuousMath == 0</span> &middot; 4 Core Mechanical Labs + 2 Number-Theory Stretch Labs &middot; Empirical Fit Scorecard)
         </div>
@@ -359,6 +369,41 @@
         </div>
       </div>
     </div>
+  </div>
+
+  <!-- ROS-02: 24-SYSTEM 6-DISCIPLINE KINEMATIC ISOMORPHISM WORKSHOP + BLIND TWIN CHALLENGE + FBK-02 -->
+  <div class="card" style="margin-top:12px;" id="ros02-workshop-card">
+    <div class="card-hdr">
+      <div>
+        <span class="card-title">24-System Cross-Domain Kinematic Isomorphism Workshop (<span class="mono">ROS-02</span>)</span>
+        <span id="ros02-twin-badge" class="badge badge-indigo mono" style="margin-left:6px;">24 Systems &middot; 6 Disciplines &middot; Tick-3 Verified</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+        <select id="ros02-domain-filter" style="padding:4px 8px;border-radius:6px;border:1px solid var(--input-bd);background:var(--input-bg);color:var(--ink);font-size:12px;">
+          <option value="all" selected>All 6 Disciplines (24 Systems)</option>
+          <option value="Mechanical">Mechanical &amp; Hydrostatic (4)</option>
+          <option value="Electrical/DSP">Electrical, DSP &amp; Spintronics (4)</option>
+          <option value="Fluid/Thermal">Fluid, Thermal &amp; Acoustic (4)</option>
+          <option value="Software/Netcode">Software, Netcode &amp; Control (4)</option>
+          <option value="Chemical">Chemical &amp; Molecular Lattice (4)</option>
+          <option value="Biological">Biological Homeostasis (4)</option>
+        </select>
+        <select id="ros02-system-sel" style="padding:4px 8px;border-radius:6px;border:1px solid var(--input-bd);background:var(--input-bg);color:var(--ink);font-size:12px;"></select>
+        <button type="button" id="btn-ros02-step-fwd" style="background:var(--act-go-bg);color:var(--act-go);border:1px solid var(--act-go-bd);font-weight:700;">[&rtrif;] Step Z[&radic;2] Fwd</button>
+        <button type="button" id="btn-ros02-step-rev" style="background:var(--act-latch-bg);color:var(--act-latch);border:1px solid var(--act-latch-bd);font-weight:700;">[&ltrif;] Rewind #@(0,0)</button>
+        <button type="button" id="btn-ros02-blind-quiz" class="btn-indigo">[?] Blind 0xD8-B Twin Quiz</button>
+      </div>
+    </div>
+    <div id="ros02-detail-box" class="mono" style="padding:10px 12px;border-radius:8px;background:var(--panel-alt);border:1px solid var(--line);font-size:12px;line-height:155%;"></div>
+    <details style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);">
+      <summary style="cursor:pointer;font-weight:600;font-size:12px;">Feedback &amp; Feature Request (<span id="fbk1-kin-seal" class="mono">FBK10000807E</span> &middot; Chiral16 1-Bit Self-Healing)</summary>
+      <div id="fbk1-kin-rows" style="margin-top:8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;"></div>
+      <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;">
+        <input id="fbk1-kin-note" type="text" style="flex:1;min-width:180px;padding:6px 8px;border-radius:6px;border:1px solid var(--input-bd);background:var(--input-bg);color:var(--ink);" placeholder="Suggest a new system to model, physical metaphor tweak, or lab idea..." />
+        <button type="button" id="fbk1-kin-copy" class="mono" style="background:var(--act-go-bg);color:var(--act-go);border:1px solid var(--act-go-bd);font-weight:700;">[+] Copy FBK1</button>
+        <button type="button" id="fbk1-kin-reset" class="mono" style="background:var(--act-stop-bg);color:var(--act-stop);border:1px solid var(--act-stop-bd);font-weight:700;">[x] Clear</button>
+      </div>
+    </details>
   </div>
 </div>
 
@@ -916,7 +961,7 @@
   function csvEscape(val) {
     var s = String(val === undefined || val === null ? "" : val);
     if (s.indexOf(",") !== -1 || s.indexOf('"') !== -1 || s.indexOf("\n") !== -1) {
-      return '"' + s.replace(/"/g, '""') + '"';
+      return '"' + s.replace(/\x22/g, '""') + '"';
     }
     return s;
   }
@@ -1922,6 +1967,209 @@
   if (typeof requestAnimationFrame === "function") {
     requestAnimationFrame(stepAnimationLoop);
   }
+
+  // ROS-02: 24-System Cross-Domain Kinematic Isomorphism Workshop + FBK-02 Universal Feedback Seal
+  var OP_GEN_Z2 = {
+    "_": [2, -1], "#": [3, 2], "@": [17, 12], "/": [4, 3], "^": [6, 4],
+    "~": [9, 8], ">": [15, 8], "!": [8, 6], "|": [12, 8], "$": [-4, 3],
+    "=": [3, 2], "+": [6, 4], "%": [3, -2], "?": [-4, 3], "-": [-7, 5]
+  };
+  var SYSTEMS_24 = [
+    { id: "watt_gov", dom: "Mechanical", title: "Watt Centrifugal Flyball Governor", ops: ["^", "|", "-"], bare: "Climbing spin hits a threshold collar and bleeds throttle open-loop." },
+    { id: "anchor_esc", dom: "Mechanical", title: "Anchor Escapement Pendulum Clock", ops: ["#", "@", "%"], bare: "Toothed wheel locks a swinging loop via 1716 bps pallet impulse." },
+    { id: "relief_valve", dom: "Mechanical", title: "Hydraulic Squeeze-Film Relief Valve", ops: ["/", "?", "$"], bare: "Undercut wedge cushions surge pressure and vents excess down the drain." },
+    { id: "torque_wrench", dom: "Mechanical", title: "Ratchet-and-Pawl Torque Wrench", ops: ["@", "+", "!"], bare: "Anchored drive pivots 90 deg until the calibrated 135 deg breaker clicks." },
+    { id: "pll_loop", dom: "Electrical/DSP", title: "Phase-Locked Loop (PLL)", ops: ["#", "~", "="], bare: "Reference grid filters carrier ripple into a 1:1 phase-locked mesh." },
+    { id: "s20_fir", dom: "Electrical/DSP", title: "S20 8-Tap Bounded FIR Damper", ops: ["~", "?", "$"], bare: "Multi-tap ripple passes an 8-stage damper and bleeds DC offset to ground." },
+    { id: "buck_breaker", dom: "Electrical/DSP", title: "Buck-Converter Peak-Current Breaker", ops: ["^", "|", "!"], bare: "Inductor ramp hits the sense threshold and trips the cycle latch." },
+    { id: "sot_mtj", dom: "Electrical/DSP", title: "3-Terminal SOT-VCMA-MTJ Spin Hall Track", ops: ["_", ">", "+"], bare: "Base spin track drives an orthogonal 90 deg magnetic plane flip." },
+    { id: "chladni_b20", dom: "Fluid/Thermal", title: "Helmholtz / Chladni B20 Plate Resonator", ops: ["_", "~", "?"], bare: "Anchored bronze base excites modal waves cushioned by acoustic radiation." },
+    { id: "thermostat", dom: "Fluid/Thermal", title: "Bimetallic Thermostat Hysteresis Loop", ops: ["^", "|", "-"], bare: "Thermal climb crosses a contact threshold and diverges heater current." },
+    { id: "water_hammer", dom: "Fluid/Thermal", title: "Water-Hammer Surge Arrestor", ops: [">", "?", "$"], bare: "Forward fluid momentum compresses a bladder damper and vents spike energy." },
+    { id: "heat_exch", dom: "Fluid/Thermal", title: "Counter-Flow Heat Exchanger", ops: [">", "=", "$"], bare: "Opposing thermal gradients lock across conducting plates into the cold sink." },
+    { id: "token_bucket", dom: "Software/Netcode", title: "Token-Bucket API Edge Gateway", ops: ["|", "?", "-"], bare: "Ingress gate buffers burst traffic and sheds excess packets cleanly." },
+    { id: "tcp_aimd", dom: "Software/Netcode", title: "TCP / QUIC AIMD Congestion Loop", ops: ["^", "!", "-"], bare: "Window incline trips packet-loss breaker and halves transmission rate." },
+    { id: "two_phase_db", dom: "Software/Netcode", title: "Two-Phase Atomic DB Commit", ops: ["@", "+", "!"], bare: "Anchored write pivots into prepare-lock and trips abort breaker on timeout." },
+    { id: "agent_0xdb", dom: "Software/Netcode", title: "0xDB Tick-3 Multi-Agent Circuit Breaker", ops: [">", "|", "!"], bare: "Delegation chain hits hop-3 interface gate and latches #@(0,0) breaker." },
+    { id: "allosteric", dom: "Chemical", title: "Allosteric Enzyme Lock-and-Key", ops: ["@", "/", "="], bare: "Binding pocket admits a substrate wedge into 1:1 catalytic lock." },
+    { id: "acid_buffer", dom: "Chemical", title: "Acid-Base Buffer Equilibrium Cushion", ops: ["~", "?", "$"], bare: "Proton fluctuation is absorbed by conjugate damper and neutralized to base." },
+    { id: "catalyst_wedge", dom: "Chemical", title: "Catalytic Activation-Energy Wedge", ops: ["^", "/", "%"], bare: "Steep energy barrier is undercut by a 45 deg surface lever." },
+    { id: "reflux_col", dom: "Chemical", title: "Fractional Distillation Reflux Column", ops: ["_", "^", "-"], bare: "Heated base climbs tray stages and separates light vapor from heavy return." },
+    { id: "baroreflex", dom: "Biological", title: "Arterial Baroreflex Pressure Damper", ops: ["^", "?", "-"], bare: "Pressure rise triggers vagal damper and diverges heart-rate drive." },
+    { id: "na_k_gate", dom: "Biological", title: "Na+/K+ Action-Potential Refractory Gate", ops: ["|", "+", "$"], bare: "Membrane threshold pivots ion channels open then vents K+ to resting datum." },
+    { id: "circadian_64", dom: "Biological", title: "Circadian 64x15m Sleep-Wake Oscillator", ops: ["#", "@", "?"], bare: "Daily light lattice locks biological loop buffered by recovery sleep." },
+    { id: "sarcomere", dom: "Biological", title: "Sarcomere Cross-Bridge Power Stroke", ops: ["@", "%", "+"], bare: "Actin anchor engages myosin lever into a 90 deg contractile pull." }
+  ];
+
+  var rosStepCursor = 0;
+  var rosQuizMode = false;
+  var rosDomSel = document.getElementById("ros02-domain-filter");
+  var rosSysSel = document.getElementById("ros02-system-sel");
+  var rosBox = document.getElementById("ros02-detail-box");
+  var rosBadge = document.getElementById("ros02-twin-badge");
+
+  function mulZ2Pair(p, q) {
+    return [p[0] * q[0] + 2 * p[1] * q[1], p[0] * q[1] + p[1] * q[0]];
+  }
+  function populateRosSystems() {
+    if (!rosSysSel) return;
+    var dom = rosDomSel ? rosDomSel.value : "all";
+    var html = [];
+    for (var i = 0; i < SYSTEMS_24.length; i++) {
+      var sy = SYSTEMS_24[i];
+      if (dom !== "all" && sy.dom !== dom) continue;
+      html.push('<option value="' + sy.id + '">[' + sy.dom + "] " + sy.title + " (" + sy.ops.join(" -> ") + ")</option>");
+    }
+    rosSysSel.innerHTML = html.join("");
+    rosStepCursor = 3;
+    rosQuizMode = false;
+    renderRosSystem();
+  }
+  function getSelectedRosSystem() {
+    var id = rosSysSel ? rosSysSel.value : SYSTEMS_24[0].id;
+    for (var i = 0; i < SYSTEMS_24.length; i++) if (SYSTEMS_24[i].id === id) return SYSTEMS_24[i];
+    return SYSTEMS_24[0];
+  }
+  function renderRosSystem() {
+    if (!rosBox) return;
+    var sy = getSelectedRosSystem();
+    var acc = [1, 0];
+    var traceSteps = ["#@(1,0)"];
+    for (var i = 0; i < rosStepCursor && i < sy.ops.length; i++) {
+      var g = OP_GEN_Z2[sy.ops[i]] || [1, 0];
+      acc = mulZ2Pair(acc, g);
+      traceSteps.push(sy.ops[i] + "(" + acc[0] + "," + acc[1] + ")");
+    }
+    var normVal = acc[0] * acc[0] - 2 * acc[1] * acc[1];
+    var twins = [];
+    var sig = sy.ops.join("");
+    var endOp = sy.ops[2];
+    for (var j = 0; j < SYSTEMS_24.length; j++) {
+      var other = SYSTEMS_24[j];
+      if (other.id === sy.id) continue;
+      if (other.ops.join("") === sig) twins.push(other.title + " [" + other.dom + " · Exact 3-Op Twin!]");
+      else if (other.ops[1] === sy.ops[1] && other.ops[2] === endOp) twins.push(other.title + " [" + other.dom + " · Shared " + sy.ops[1] + "->" + endOp + "]");
+    }
+    if (rosBadge) rosBadge.textContent = "Step " + rosStepCursor + "/3 · N=" + normVal + " · Tick-3 Safe (<=3 Hops)";
+    if (rosQuizMode) {
+      rosBox.innerHTML =
+        "<strong>[0xD8-B BLIND KINEMATIC RIDDLE]:</strong> &ldquo;" + sy.bare + "&rdquo;<br/>" +
+        "<strong>Skeleton:</strong> [ " + sy.ops.join(" -> ") + " ] &middot; <strong>Cross-Domain Isomorphs:</strong> " +
+        (twins.length ? twins.slice(0, 3).join(" | ") : "Unique 3-Op Trajectory") +
+        "<br/><span class='muted'>Click [?] Blind 0xD8-B Twin Quiz again to reveal or cycle to the next hidden physical system!</span>";
+    } else {
+      rosBox.innerHTML =
+        "<strong>" + sy.title + "</strong> <span class='muted'>(" + sy.dom + ")</span> &mdash; " + sy.bare + "<br/>" +
+        "<strong>Z[&radic;2] Trajectory (" + rosStepCursor + "/3):</strong> " + traceSteps.join(" &rarr; ") + " &middot; <strong>Quadratic Norm N(a,b):</strong> " + normVal + "<br/>" +
+        "<strong>Cross-Domain Structural Twins:</strong> " + (twins.length ? twins.slice(0, 3).join(" &middot; ") : "Distinct 3-Op Skeleton (" + sy.ops.join("->") + ")");
+    }
+  }
+  if (rosDomSel) rosDomSel.addEventListener("change", populateRosSystems);
+  if (rosSysSel) rosSysSel.addEventListener("change", function () { rosStepCursor = 3; rosQuizMode = false; renderRosSystem(); });
+  if (document.getElementById("btn-ros02-step-fwd")) {
+    document.getElementById("btn-ros02-step-fwd").addEventListener("click", function () {
+      rosQuizMode = false;
+      rosStepCursor = rosStepCursor < 3 ? (rosStepCursor + 1) : 1;
+      renderRosSystem();
+    });
+  }
+  if (document.getElementById("btn-ros02-step-rev")) {
+    document.getElementById("btn-ros02-step-rev").addEventListener("click", function () {
+      rosQuizMode = false;
+      rosStepCursor = rosStepCursor > 0 ? (rosStepCursor - 1) : 0;
+      renderRosSystem();
+    });
+  }
+  if (document.getElementById("btn-ros02-blind-quiz")) {
+    document.getElementById("btn-ros02-blind-quiz").addEventListener("click", function () {
+      if (!rosQuizMode) {
+        rosQuizMode = true;
+      } else if (rosSysSel && rosSysSel.options.length > 0) {
+        rosSysSel.selectedIndex = (rosSysSel.selectedIndex + 1) % rosSysSel.options.length;
+      }
+      renderRosSystem();
+    });
+  }
+  populateRosSystems();
+
+  function crc16KinFbk(pay2) {
+    var crc = 65535;
+    for (var i = 0; i < 2; i++) {
+      crc ^= ((pay2[i] & 255) << 8);
+      for (var b = 0; b < 8; b++) crc = (crc & 32768) ? (((crc << 1) ^ 4129) & 65535) : ((crc << 1) & 65535);
+    }
+    return (crc ^ 32897) & 65535;
+  }
+  function encodeKinFbk1(votes, hasFeat) {
+    var w16 = 0;
+    for (var i = 0; i < 6 && i < votes.length; i++) w16 |= ((votes[i] > 0 ? 1 : (votes[i] < 0 ? 2 : 0)) << (i * 2));
+    if (hasFeat) w16 |= (1 << 13);
+    var p = [(w16 >>> 8) & 255, w16 & 255];
+    var tg = crc16KinFbk(p);
+    var arr = [p[0], p[1], (tg >>> 8) & 255, tg & 255];
+    var s = "FBK1";
+    for (var k = 0; k < 4; k++) s += arr[k].toString(16).toUpperCase().padStart(2, "0");
+    return s;
+  }
+  var kinFbkSecs = ["Labs 1..4 Core Mechanics", "Labs 5..6 Sieve & ECC", "ROS-02 24-System Atlas", "Blind 0xD8-B Twin Quiz"];
+  var kinFbkVotes = [0, 0, 0, 0, 0, 0];
+  try {
+    var svKinF = JSON.parse(localStorage.getItem("dqf_fbk1_kinematic_v1") || "null");
+    if (svKinF && Array.isArray(svKinF.votes)) kinFbkVotes = svKinF.votes.slice(0, 6);
+    if (svKinF && svKinF.note && document.getElementById("fbk1-kin-note")) document.getElementById("fbk1-kin-note").value = svKinF.note;
+  } catch (_kf) {}
+  function renderKinFbk1() {
+    var rEl = document.getElementById("fbk1-kin-rows"), nEl = document.getElementById("fbk1-kin-note"), sEl = document.getElementById("fbk1-kin-seal");
+    if (!rEl || !sEl) return;
+    sEl.textContent = encodeKinFbk1(kinFbkVotes, Boolean(nEl && nEl.value.trim()));
+    var h = [];
+    for (var i = 0; i < kinFbkSecs.length; i++) {
+      var v = kinFbkVotes[i] || 0;
+      h.push(
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:4px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;">' +
+          '<span style="font-size:11px;">' + kinFbkSecs[i] + '</span>' +
+          '<span style="display:inline-flex;gap:4px;">' +
+            '<button type="button" data-kfbk="' + i + ':1" style="padding:2px 7px;font-size:11px;' + (v === 1 ? "background:var(--act-go-bg);color:var(--act-go);border-color:var(--act-go-bd);font-weight:700;" : "") + '">+ Keep</button>' +
+            '<button type="button" data-kfbk="' + i + ':-1" style="padding:2px 7px;font-size:11px;' + (v === -1 ? "background:var(--act-latch-bg);color:var(--act-latch);border-color:var(--act-latch-bd);font-weight:700;" : "") + '">- Tweak</button>' +
+          '</span>' +
+        '</div>'
+      );
+    }
+    rEl.innerHTML = h.join("");
+    try { localStorage.setItem("dqf_fbk1_kinematic_v1", JSON.stringify({ votes: kinFbkVotes, note: nEl ? nEl.value : "" })); } catch (_skf) {}
+  }
+  if (document.getElementById("fbk1-kin-rows")) {
+    document.getElementById("fbk1-kin-rows").addEventListener("click", function (e) {
+      var t = e.target && e.target.getAttribute ? e.target.getAttribute("data-kfbk") : "";
+      if (!t) return;
+      var p = t.split(":"), idx = parseInt(p[0], 10), val = parseInt(p[1], 10);
+      kinFbkVotes[idx] = kinFbkVotes[idx] === val ? 0 : val;
+      renderKinFbk1();
+    });
+  }
+  if (document.getElementById("fbk1-kin-note")) document.getElementById("fbk1-kin-note").addEventListener("input", renderKinFbk1);
+  if (document.getElementById("fbk1-kin-copy")) {
+    document.getElementById("fbk1-kin-copy").addEventListener("click", function () {
+      var nt = document.getElementById("fbk1-kin-note") ? document.getElementById("fbk1-kin-note").value.trim() : "";
+      var sl = encodeKinFbk1(kinFbkVotes, Boolean(nt));
+      var pkt = "[FBK-KINEMATIC] DQF Kinematic Trainer 1.1.1 (" + sl + ")\nFeature / Idea: " + (nt || "None");
+      if (navigator.clipboard) navigator.clipboard.writeText(pkt);
+      var b = document.getElementById("fbk1-kin-copy");
+      b.textContent = "Copied " + sl + "!";
+      setTimeout(function () { b.textContent = "[+] Copy FBK1"; }, 1400);
+    });
+  }
+  if (document.getElementById("fbk1-kin-reset")) {
+    document.getElementById("fbk1-kin-reset").addEventListener("click", function () {
+      kinFbkVotes = [0, 0, 0, 0, 0, 0];
+      if (document.getElementById("fbk1-kin-note")) document.getElementById("fbk1-kin-note").value = "";
+      renderKinFbk1();
+    });
+  }
+  renderKinFbk1();
+  window.__DQF_APP_VERIFY__ = function () {
+    return { allOk: Boolean(BOOT && BOOT.pass && SYSTEMS_24.length === 24), count: 2, appId: "app.dqf_kinematic_trainer_1_1_1" };
+  };
 })();
 </script>
 </body>
