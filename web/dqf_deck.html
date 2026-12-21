@@ -10,7 +10,7 @@
   <title>DQF Unified SISO Cartridge Deck — Shared Base (_) Kernel &amp; Master Lexicon Shell</title>
   <meta name="description" content="Single-File Offline DQF Multi-Cartridge Deck: Loads workbench.css, WasmALU, and the 7,801-stem Master Lexicon Atlas once and hot-swaps registered DQF.registerApp cartridges in < 5 ms." />
   <style>
-/* @dqf-skin src/skins/workbench.css (28607 B) */
+/* @dqf-skin src/skins/workbench.css (28687 B) */
 /*
  * @dqf/skin-workbench — Shared Zero-Float Obsidian / Paper Workbench CSS Skin.
  * Invariants (dqf_static_audit.py CORE+UI STRICT):
@@ -177,8 +177,9 @@ button.p-btn {
 button.p-btn:hover, button.p-btn.active { background:#22d3ee29; color:var(--cyan); border-color:var(--cyan); }
 
 .row-2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.row-3 { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; }
 .row-4 { display:grid; grid-template-columns:repeat(4, 1fr); gap:7px; }
-@media (max-width:720px) { .row-2 { grid-template-columns:1fr; } .row-4 { grid-template-columns:repeat(2, 1fr); } }
+@media (max-width:720px) { .row-2, .row-3 { grid-template-columns:1fr; } .row-4 { grid-template-columns:repeat(2, 1fr); } }
 
 table { width:100%; border-collapse:collapse; font-size:11px; }
 th, td { padding:6px 8px; text-align:left; border-bottom:1px solid var(--border); vertical-align:top; }
@@ -1252,11 +1253,11 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
         <a href="../index.html" class="cmd-pill" data-pin="01" data-key="Alt+B" data-cmd="Return to DQF Research Hub" title="Return to DQF Research Hub (Alt+B)">←<span class="hide-xs">Hub</span></a>
         <button type="button" id="btnOpenAudit" class="cmd-brand" data-pin="02" data-key="B" data-cmd="Verify All SISO Bricks &amp; Zero-Float Audio Audit" data-doc="music_overview">
           <span id="hdrStatusDot" class="status-dot"></span>
-          <span>_dqf Music 2.7</span>
+          <span>_dqf Music 2.8</span>
           <span class="hide-xs" style="color:var(--amber);font-size:10px;">int24</span>
         </button>
 
-        <nav class="cmd-tabs" aria-label="DQF Music Lab 2.7 Workbenches">
+        <nav class="cmd-tabs" aria-label="DQF Music Lab 2.8 Workbenches">
           <button type="button" class="tab-btn active" data-tab="lattice" data-pin="03" data-key="1" data-cmd="Tab 1: Harmonic Lattice &amp; Prime-7">1. Lattice</button>
           <button type="button" class="tab-btn" data-tab="keystone" data-pin="04" data-key="2" data-cmd="Tab 2: 8-Keystone Overtone Drum">2. Keystones</button>
           <button type="button" class="tab-btn" data-tab="cadence" data-pin="05" data-key="3" data-cmd="Tab 3: L02 Cadence &amp; 0xR5 Wire Healer">3. L02 &amp; 0xR5</button>
@@ -1341,8 +1342,11 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
             <option value="297">D4 (297 Hz)</option>
             <option value="440">A4 Reference (440 Hz)</option>
           </select>
-          <select id="selWave" data-pin="21" data-cmd="Select 48 kHz int24 Synth Engine" title="48 kHz Signed int24 Waveform, 4x12 Stereo Fuzz/Wah, Picked SVT Bass &amp; Bounded S20 Waveguide" aria-label="Synth Waveform">
+          <select id="selWave" data-pin="21" data-cmd="Select 48 kHz int24 Synth Engine" title="48 kHz Signed int24 Waveform, Grand Piano, Rhodes EP, DQF Distortion Cartridge, 4x12 Fuzz/Wah &amp; S20 Waveguide" aria-label="Synth Waveform">
             <option value="s20" selected>S20 Plucked</option>
+            <option value="piano_grand">Grand Piano (3-Str + S20)</option>
+            <option value="ep_rhodes">Rhodes Suitcase EP</option>
+            <option value="dqf_dist">DQF Distortion Cartridge</option>
             <option value="fuzz">90s Fuzz + 4x12 Cab</option>
             <option value="wall_fuzz">Siamese Stereo Wall</option>
             <option value="wah">Zero-Float Wah Lead</option>
@@ -1935,7 +1939,7 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
               <h2 class="f-lbl" style="color:var(--amber);">3-Tier Genre Riff, Chord Progression &amp; 5-Min Song Studio</h2>
               <span class="t-sub">Fractal Hierarchy: 3+1 Genre Riff (a_r,b_r) ⊂ Locked Chord Progression (A_c,B_c) ⊂ 7/11-Section Song (up to 5m • 800 BPM)</span>
             </div>
-            <span id="songRenderTimeBadge" class="badge mono b-em">v2.7 Engine Ready ✓</span>
+            <span id="songRenderTimeBadge" class="badge mono b-em">v2.8 Piano + Dist Ready ✓</span>
           </div>
 
           <!-- Reversible Weyl Full-Song Randomizer & 17-Key Studio Shift Bar -->
@@ -2040,6 +2044,97 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
                 <span id="scaleCountReadout" style="color:var(--cyan);">6 Degrees</span>
               </div>
               <div id="activeScalePills" class="scale-pill-bar mono"></div>
+            </div>
+          </div>
+
+          <!-- Studio Rig: Grand Piano Rhythm Comping & DQF Distortion Lead Cartridge (v2.8) -->
+          <div class="sub" style="border-color:#22d3ee80;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;flex-wrap:wrap;gap:6px;">
+              <span class="mono" data-doc="music_distortion" style="font-size:10px;font-weight:700;color:var(--cyan);">STUDIO RIG — GRAND PIANO / RHODES COMPING + 13-BIT DQF DISTORTION LEAD CARTRIDGE</span>
+              <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
+                <span id="distCodeBadge" class="badge mono b-rose">DX11BAA56A7</span>
+                <button type="button" id="btnAuditionDistLead" class="badge mono b-cyan" data-pin="87" data-cmd="Audition Active Studio Rig (Piano Comp + DQF Distortion Lead)">▶ Audition Rig</button>
+              </div>
+            </div>
+            <div class="row-3 mono" style="margin-bottom:7px;">
+              <div>
+                <label class="lbl" for="selStudioRig">Rhythm / Lead Studio Split</label>
+                <select id="selStudioRig" data-pin="88">
+                  <option value="piano_lead" selected>Grand Piano Rhythm + Distorted Lead</option>
+                  <option value="rhodes_lead">Rhodes Suitcase EP + Distorted Lead</option>
+                  <option value="dual_piano">Dual-Hand Grand Piano (Clean L + R)</option>
+                  <option value="genre_native">Full Guitar / Synth Stack (v2.7 Native)</option>
+                </select>
+              </div>
+              <div>
+                <label class="lbl" for="selPianoComp">Left-Hand Piano Comping</label>
+                <select id="selPianoComp" data-pin="89">
+                  <option value="auto" selected>Auto (Arp → Off-Pocket → Rock)</option>
+                  <option value="pocket_answer">Off-Pocket Syncopated Answers</option>
+                  <option value="arp_pedal">Damper-Pedal 1-3-5-8 Arpeggios</option>
+                  <option value="driving_rock">Driving Rolled Rock Chords</option>
+                </select>
+              </div>
+              <div>
+                <label class="lbl" for="selDistPreset">DQF Distortion Topology</label>
+                <select id="selDistPreset" data-pin="90">
+                  <option value="chebyshev_sing" selected>Chebyshev T2+T3 JI Singing Lead</option>
+                  <option value="silver_tube">(-1,1) Silver Class-A Tube</option>
+                  <option value="pell_oct_fuzz">Pell Full-Wave Octave Fuzz</option>
+                  <option value="siamese_lead">Siamese 2-Stage Big-Muff Wall</option>
+                  <option value="tight_modern">Tight Drop-Tune Modern Lead</option>
+                  <option value="bypass_native">Bypass (Genre Native Amp)</option>
+                </select>
+              </div>
+            </div>
+            <div class="row-4 mono" style="margin-bottom:7px;">
+              <div>
+                <label class="lbl" for="selDistDrive">Drive Gear</label>
+                <select id="selDistDrive">
+                  <option value="1">2 • Edge Breakup</option>
+                  <option value="3">4 • Classic Crunch</option>
+                  <option value="5" selected>6 • Singing Sustain</option>
+                  <option value="7">8 • Molten Saturation</option>
+                </select>
+              </div>
+              <div>
+                <label class="lbl" for="selDistMid">Mid-Focus SVF</label>
+                <select id="selDistMid">
+                  <option value="0">0 • Flat Full-Range</option>
+                  <option value="1">1 • Warm 650 Hz</option>
+                  <option value="2" selected>2 • Vocal 820 Hz</option>
+                  <option value="3">3 • Solo Cut 980 Hz</option>
+                </select>
+              </div>
+              <div>
+                <label class="lbl" for="selDistCab">Cab &amp; S20 Body</label>
+                <select id="selDistCab">
+                  <option value="0">0 • Direct Bright</option>
+                  <option value="1">1 • Tight 4x12 Cone</option>
+                  <option value="2">2 • Warm S20 Wood</option>
+                  <option value="3" selected>3 • 4x12 + S20 Pell</option>
+                </select>
+              </div>
+              <div>
+                <label class="lbl" for="selDistComp">Sustain Bloom</label>
+                <select id="selDistComp">
+                  <option value="0">0 • Raw Dynamics</option>
+                  <option value="1">1 • Gentle Sag</option>
+                  <option value="2" selected>2 • Singing Bloom</option>
+                  <option value="3">3 • Endless Feedback</option>
+                </select>
+              </div>
+            </div>
+            <div class="mono" style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;padding:5px 7px;border-radius:8px;background:var(--panel2);border:1px solid var(--border);font-size:11px;">
+              <label style="display:flex;align-items:center;gap:5px;color:var(--rose);cursor:pointer;">
+                <input type="checkbox" id="chkAlwaysDistLead" />
+                <span>Distorted Lead on Quiet Verses Too</span>
+              </label>
+              <div style="display:flex;align-items:center;gap:4px;">
+                <input type="text" id="inpDistPatchHex" class="mono" value="DX11BAA56A7" aria-label="32-Bit Self-Healing DX1 Distortion Patch Code" style="font-size:10px;padding:3px 6px;max-width:136px;color:var(--rose);" />
+                <button type="button" id="btnCopyDistPatch" class="btn-sec mono" style="padding:3px 7px;font-size:10px;">Copy DX1</button>
+                <button type="button" id="btnLoadDistPatch" class="btn-sec mono" style="padding:3px 7px;font-size:10px;color:var(--emerald);">Heal &amp; Load</button>
+              </div>
             </div>
           </div>
 
@@ -16652,7 +16747,7 @@ if (typeof module !== "undefined" && module.exports) {
 module.exports = { install_agent_link: install_agent_link };
 }
 })(typeof globalThis !== "undefined" ? globalThis : (typeof self !== "undefined" ? self : window));
-/* @dqf-brick src/music_lattice.js (148349 B) */
+/* @dqf-brick src/music_lattice.js (174962 B) */
 (function initDqfMusicLatticeModule(root) {
 "use strict";
 function install_music_lattice(DQF) {
@@ -17019,9 +17114,284 @@ return true;
 };
 }
 }, install_music_lattice);
+var DIST_DRIVE_GEARS_8 = [1150, 1450, 1800, 2200, 2700, 3300, 4000, 4800];
+var DIST_MID_FQ10_4 = [0, 72, 102, 138];
+var DIST_WG_DAMP_4 = [9948, 9962, 9972, 9980];
+var DISTORTION_PRESETS_6 = [
+{ id: "chebyshev_sing", title: "Chebyshev T2+T3 JI Singing Lead", topology: 2, driveIdx: 5, midFocus: 2, cabBody: 3, sustainComp: 2 },
+{ id: "silver_tube",    title: "(-1,1) Silver Class-A Tube",      topology: 1, driveIdx: 3, midFocus: 1, cabBody: 2, sustainComp: 1 },
+{ id: "pell_oct_fuzz",  title: "Pell Full-Wave Octave Fuzz",      topology: 3, driveIdx: 6, midFocus: 2, cabBody: 3, sustainComp: 3 },
+{ id: "siamese_lead",   title: "Siamese 2-Stage Big-Muff Wall",   topology: 4, driveIdx: 6, midFocus: 1, cabBody: 1, sustainComp: 2 },
+{ id: "tight_modern",   title: "Tight Drop-Tune Modern Lead",     topology: 5, driveIdx: 5, midFocus: 3, cabBody: 1, sustainComp: 2 },
+{ id: "bypass_native",  title: "Bypass (Genre / Synth Native)",   topology: 0, driveIdx: 2, midFocus: 0, cabBody: 1, sustainComp: 0 }
+];
+var distortionCartridgeBrick = DQF.defineBrick({
+id: "dqf.distortion_cartridge",
+requires: ["dqf.dsp_filter"],
+legacyAlias: "distortionCartridge",
+doc: {
+summary: "Bijective 13-bit zero-float 2x-oversampled L01-decimated distortion cartridge (Silver Tube, Chebyshev T2+T3, Pell Octave Fuzz, Siamese Wall & Modern Lead) with 32-bit DX1 Chiral16 1-bit self-healing patch code.",
+in: "{ topology: 0..5, driveIdx: 0..7, midFocus: 0..3, cabBody: 0..3, sustainComp: 0..3 }",
+out: "13-bit integer cartridge code (4096..8191) & 48 kHz Q10 stereo nonlinear waveshaper"
+},
+datum: function () { return [0, 0]; },
+create: function (ports) {
+var dspOps = ports["dqf.dsp_filter"].ops;
+function encodeDist13(spec) {
+var s = spec || {};
+var topo = Math.max(0, Math.min(5, Math.trunc(s.topology !== undefined ? s.topology : 2)));
+var drive = Math.max(0, Math.min(7, Math.trunc(s.driveIdx !== undefined ? s.driveIdx : 5)));
+var mid = Math.max(0, Math.min(3, Math.trunc(s.midFocus !== undefined ? s.midFocus : 2)));
+var cab = Math.max(0, Math.min(3, Math.trunc(s.cabBody !== undefined ? s.cabBody : 3)));
+var comp = Math.max(0, Math.min(3, Math.trunc(s.sustainComp !== undefined ? s.sustainComp : 2)));
+return cleanZero(4096 | topo | (drive << 3) | (mid << 6) | (cab << 8) | (comp << 10));
+}
+function decodeDist13(codeIn) {
+var w = Math.trunc(codeIn || 0);
+if (w < 4096 || w >= 8192 || (w & 7) > 5) {
+throw new RangeError("dqf.distortion_cartridge: invalid 13-bit descriptor " + w);
+}
+return {
+topology: w & 7,
+driveIdx: (w >>> 3) & 7,
+midFocus: (w >>> 6) & 3,
+cabBody: (w >>> 8) & 3,
+sustainComp: (w >>> 10) & 3
+};
+}
+function crc16Dx1(b0, b1) {
+var crc = 65535;
+var arr = [b0 & 255, b1 & 255];
+for (var i = 0; i < 2; i++) {
+crc ^= (arr[i] << 8);
+for (var b = 0; b < 8; b++) {
+crc = (crc & 32768) ? (((crc << 1) ^ 4129) & 65535) : ((crc << 1) & 65535);
+}
+}
+return (crc ^ 32897) & 65535;
+}
+function packPatchHex(codeOrSpec) {
+var w = typeof codeOrSpec === "number" ? Math.trunc(codeOrSpec) : encodeDist13(codeOrSpec);
+decodeDist13(w);
+var b0 = (w >>> 8) & 255;
+var b1 = w & 255;
+var tag = crc16Dx1(b0, b1);
+var bytes = [b0, b1, (tag >>> 8) & 255, tag & 255];
+var out = "DX1";
+for (var i = 0; i < 4; i++) out += bytes[i].toString(16).toUpperCase().padStart(2, "0");
+return out;
+}
+function unpackAndHealPatchHex(hexStr) {
+var clean = String(hexStr || "").trim().replace(/^DX1/i, "").replace(/[^0-9A-Fa-f]/g, "");
+if (clean.length !== 8) throw new Error("dqf.distortion_cartridge: expected 8 hex digits after DX1.");
+var buf = new Uint8Array(4);
+for (var i = 0; i < 4; i++) buf[i] = parseInt(clean.slice(i * 2, i * 2 + 2), 16);
+function valid(b) {
+var wChk = (b[0] << 8) | b[1];
+if (wChk < 4096 || wChk >= 8192 || (wChk & 7) > 5) return false;
+return crc16Dx1(b[0], b[1]) === ((b[2] << 8) | b[3]);
+}
+var healedBit = -1;
+if (!valid(buf)) {
+for (var bit = 0; bit < 32; bit++) {
+buf[bit >>> 3] ^= (1 << (7 - (bit & 7)));
+if (valid(buf)) { healedBit = bit; break; }
+buf[bit >>> 3] ^= (1 << (7 - (bit & 7)));
+}
+if (healedBit < 0) throw new Error("dqf.distortion_cartridge: unrecoverable >1-bit DX1 fault.");
+}
+var wOk = (buf[0] << 8) | buf[1];
+return { code: wOk, spec: decodeDist13(wOk), healedBit: healedBit, hex: packPatchHex(wOk) };
+}
+function shapeNonlinearQ10(xIn, topo, driveQ10) {
+var x = Math.trunc(xIn || 0);
+if (x === 0 || topo === 0) return x;
+var u = Math.trunc((x * driveQ10) / 1024);
+if (topo === 1) {
+var ub = u + 170;
+var sat = Math.trunc((ub * 1480) / (960 + Math.abs(ub))) - 222;
+return Math.max(-1450, Math.min(1450, sat));
+}
+if (topo === 2) {
+var z = Math.trunc((u * 1024) / (900 + Math.abs(u)));
+var z2 = Math.trunc((z * z) / 1024);
+var z3 = Math.trunc((z2 * z) / 1024);
+var cubicT3 = (3 * z - z3) >> 1;
+var evenT2 = z2 >> 1;
+return Math.max(-1450, Math.min(1450, Math.trunc((cubicT3 * 1080 + evenT2 * 560) / 1024)));
+}
+if (topo === 3) {
+var zp = Math.trunc((u * 1024) / (760 + Math.abs(u)));
+var rect = Math.abs(zp) * 2;
+var core = Math.trunc((u * 1120) / (980 + Math.abs(u)));
+return Math.max(-1650, Math.min(1650, Math.trunc((rect * 860 + core * 680) / 1024)));
+}
+if (topo === 4) {
+var ub4 = u + 48;
+var s1 = Math.trunc((ub4 * 1680) / (740 + Math.abs(ub4))) - 102;
+var s2 = Math.trunc((s1 * 1780) / (720 + Math.abs(s1)));
+return Math.max(-1450, Math.min(1450, s2));
+}
+var sm = Math.trunc((u * 1720) / (680 + Math.abs(u)));
+var z2m = Math.trunc((sm * Math.abs(sm)) / 2048);
+return Math.max(-1450, Math.min(1450, Math.trunc((sm * 920 + z2m * 220) / 1024)));
+}
+function createRigState() {
+return {
+preLpL: 0, preLpR: 0,
+midSvfL: { bp: 0, lp: 0, hp: 0 }, midSvfR: { bp: 0, lp: 0, hp: 0 },
+env10: 0, prevInL: 0, prevInR: 0,
+prevY0L: 0, prevY1L: 0, prevY0R: 0, prevY1R: 0,
+dcAccL: 0, dcAccR: 0,
+thBpL: 0, thLpL: 0, thBpR: 0, thLpR: 0,
+prBpL: 0, prLpL: 0, prBpR: 0, prLpR: 0,
+cone1L: 0, cone2L: 0, cone1R: 0, cone2R: 0,
+firRing: new Int8Array(8), firPtr: 0, dcA: 0, dcB: 0
+};
+}
+function stepStereoQ10(stRig, inL, inR, cfgIn) {
+var cfg = cfgIn || { topology: 2, driveIdx: 5, midFocus: 2, cabBody: 3, sustainComp: 2 };
+if (cfg.topology === 0) return [cleanZero(Math.trunc(inL)), cleanZero(Math.trunc(inR))];
+var xL = Math.trunc(inL || 0), xR = Math.trunc(inR || 0);
+stRig.preLpL += (xL - stRig.preLpL) >> 5;
+stRig.preLpR += (xR - stRig.preLpR) >> 5;
+var tightCut = cfg.topology === 5 ? 820 : (cfg.midFocus >= 2 ? 700 : 520);
+var fL = xL - ((stRig.preLpL * tightCut) >> 10);
+var fR = xR - ((stRig.preLpR * tightCut) >> 10);
+if (cfg.midFocus > 0) {
+var mfQ10 = DIST_MID_FQ10_4[cfg.midFocus];
+dspOps.stepSvfQ10(fL, stRig.midSvfL, mfQ10, 340);
+dspOps.stepSvfQ10(fR, stRig.midSvfR, mfQ10 + 6, 340);
+var mBoost = 280 + cfg.midFocus * 150;
+fL += (stRig.midSvfL.bp * mBoost) >> 10;
+fR += (stRig.midSvfR.bp * mBoost) >> 10;
+}
+var pkIn = Math.max(Math.abs(fL), Math.abs(fR));
+if (pkIn > stRig.env10) stRig.env10 += (pkIn - stRig.env10) >> 4;
+else stRig.env10 -= stRig.env10 >> 9;
+if (cfg.sustainComp > 0 && pkIn > 8) {
+var liftQ10 = 1024 + Math.trunc((cfg.sustainComp * 320 * (1024 - Math.min(960, stRig.env10))) / 1024);
+fL = Math.trunc((fL * liftQ10) / 1024);
+fR = Math.trunc((fR * liftQ10) / 1024);
+}
+var drvQ10 = DIST_DRIVE_GEARS_8[cfg.driveIdx] || 2700;
+var m0L = (stRig.prevInL + fL) >> 1, m1L = fL;
+var m0R = (stRig.prevInR + fR) >> 1, m1R = fR;
+stRig.prevInL = fL; stRig.prevInR = fR;
+var y0L = shapeNonlinearQ10(m0L, cfg.topology, drvQ10);
+var y1L = shapeNonlinearQ10(m1L, cfg.topology, drvQ10);
+var y0R = shapeNonlinearQ10(m0R, cfg.topology, drvQ10);
+var y1R = shapeNonlinearQ10(m1R, cfg.topology, drvQ10);
+var decL = Math.trunc((5858 * y1L + 2426 * y0L + 1005 * stRig.prevY1L + 711 * stRig.prevY0L) / 10000);
+var decR = Math.trunc((5858 * y1R + 2426 * y0R + 1005 * stRig.prevY1R + 711 * stRig.prevY0R) / 10000);
+stRig.prevY0L = y0L; stRig.prevY1L = y1L;
+stRig.prevY0R = y0R; stRig.prevY1R = y1R;
+var dcL = dspOps.stepDcBlockQ18(decL, stRig.dcAccL);
+var dcR = dspOps.stepDcBlockQ18(decR, stRig.dcAccR);
+stRig.dcAccL = dcL[1]; stRig.dcAccR = dcR[1];
+var acL = dcL[0], acR = dcR[0];
+var thHiL = acL - stRig.thLpL - ((420 * stRig.thBpL) >> 10);
+stRig.thBpL += (16 * thHiL) >> 10; stRig.thLpL += (16 * stRig.thBpL) >> 10;
+var thHiR = acR - stRig.thLpR - ((420 * stRig.thBpR) >> 10);
+stRig.thBpR += (16 * thHiR) >> 10; stRig.thLpR += (16 * stRig.thBpR) >> 10;
+var prHiL = acL - stRig.prLpL - ((520 * stRig.prBpL) >> 10);
+stRig.prBpL += (290 * prHiL) >> 10; stRig.prLpL += (290 * stRig.prBpL) >> 10;
+var prHiR = acR - stRig.prLpR - ((520 * stRig.prBpR) >> 10);
+stRig.prBpR += (290 * prHiR) >> 10; stRig.prLpR += (290 * stRig.prBpR) >> 10;
+var cabCut = cfg.cabBody === 0 ? 480 : 380;
+var cabInL = acL + ((stRig.thBpL * 380 + stRig.prBpL * 340) >> 10);
+var cabInR = acR + ((stRig.thBpR * 380 + stRig.prBpR * 340) >> 10);
+stRig.cone1L += ((cabInL - stRig.cone1L) * cabCut) >> 10;
+stRig.cone2L += ((stRig.cone1L - stRig.cone2L) * cabCut) >> 10;
+stRig.cone1R += ((cabInR - stRig.cone1R) * cabCut) >> 10;
+stRig.cone2R += ((stRig.cone1R - stRig.cone2R) * cabCut) >> 10;
+var outL = stRig.cone2L, outR = stRig.cone2R;
+if (cfg.cabBody >= 2) {
+var mono20 = Math.max(-20, Math.min(20, Math.trunc((outL + outR) / 96)));
+var old20 = stRig.firRing[stRig.firPtr];
+stRig.firRing[stRig.firPtr] = mono20;
+stRig.firPtr = (stRig.firPtr + 1) & 7;
+var na = 4 * stRig.dcB - 2 * stRig.dcA + 3 * mono20 - 860928 * old20;
+var nb = 2 * stRig.dcA - 2 * stRig.dcB - 2 * mono20 + 608768 * old20;
+stRig.dcA = na; stRig.dcB = nb;
+var s20Body = projectDc8PellQ10([na, nb], 42);
+var wet = cfg.cabBody === 2 ? 420 : 260;
+outL = Math.trunc((outL * (1024 - wet) + s20Body * wet) / 1024);
+outR = Math.trunc((outR * (1024 - wet) + s20Body * wet) / 1024);
+}
+return [
+cleanZero(Math.max(-1800, Math.min(1800, Math.trunc((outL * 860) / 1024)))),
+cleanZero(Math.max(-1800, Math.min(1800, Math.trunc((outR * 860) / 1024))))
+];
+}
+function getPresetById(id) {
+for (var i = 0; i < DISTORTION_PRESETS_6.length; i++) {
+if (DISTORTION_PRESETS_6[i].id === id) return DISTORTION_PRESETS_6[i];
+}
+return DISTORTION_PRESETS_6[0];
+}
+return {
+encode: encodeDist13,
+decode: decodeDist13,
+ops: {
+DISTORTION_PRESETS_6: DISTORTION_PRESETS_6,
+DIST_WG_DAMP_4: DIST_WG_DAMP_4,
+getPresetById: getPresetById,
+encodeDist13: encodeDist13,
+decodeDist13: decodeDist13,
+packPatchHex: packPatchHex,
+unpackAndHealPatchHex: unpackAndHealPatchHex,
+shapeNonlinearQ10: shapeNonlinearQ10,
+createRigState: createRigState,
+stepStereoQ10: stepStereoQ10
+},
+verify: function () {
+var count = 0;
+for (var t = 0; t <= 5; t++) {
+for (var d = 0; d < 8; d++) {
+for (var m = 0; m < 4; m++) {
+for (var c = 0; c < 4; c++) {
+for (var s = 0; s < 4; s++) {
+var code = encodeDist13({ topology: t, driveIdx: d, midFocus: m, cabBody: c, sustainComp: s });
+var dec = decodeDist13(code);
+if (dec.topology !== t || dec.driveIdx !== d || dec.midFocus !== m || dec.cabBody !== c || dec.sustainComp !== s) return false;
+count++;
+}
+}
+}
+}
+}
+if (count !== 3072) return false;
+var patch = packPatchHex(DISTORTION_PRESETS_6[0]);
+var raw = new Uint8Array(4);
+for (var bi = 0; bi < 4; bi++) raw[bi] = parseInt(patch.slice(3 + bi * 2, 5 + bi * 2), 16);
+for (var bit = 0; bit < 32; bit++) {
+var mut = new Uint8Array(raw);
+mut[bit >>> 3] ^= (1 << (7 - (bit & 7)));
+var corrupt = "DX1";
+for (var h = 0; h < 4; h++) corrupt += mut[h].toString(16).toUpperCase().padStart(2, "0");
+var healed = unpackAndHealPatchHex(corrupt);
+if (healed.healedBit !== bit || healed.hex !== patch) return false;
+}
+for (var tp = 1; tp <= 5; tp++) {
+var rig = createRigState();
+var cfgT = { topology: tp, driveIdx: 5, midFocus: 2, cabBody: 3, sustainComp: 2 };
+var zPair = stepStereoQ10(rig, 0, 0, cfgT);
+if (zPair[0] !== 0 || zPair[1] !== 0) return false;
+for (var n = 0; n < 256; n++) {
+var ex = ((n & 15) < 8) ? 720 : -720;
+var outP = stepStereoQ10(rig, ex, -ex, cfgT);
+if (Math.abs(outP[0]) > 1800 || Math.abs(outP[1]) > 1800) return false;
+}
+}
+return true;
+}
+};
+}
+}, install_music_lattice);
 var musicLatticeBrick = DQF.defineBrick({
 id: "dqf.music_lattice",
-requires: ["z2.p0_quadrature", "dqf.l02_tape", "dqf.prng_weyl", "dqf.s20_damper", "dqf.dsp_filter"],
+requires: ["z2.p0_quadrature", "dqf.l02_tape", "dqf.prng_weyl", "dqf.s20_damper", "dqf.dsp_filter", "dqf.distortion_cartridge"],
 optional: ["dqf.kinematic_lexicon", "wire.radix5_48"],
 legacyAlias: "music",
 doc: {
@@ -17037,6 +17407,7 @@ var prngPort = ports["dqf.prng_weyl"];
 var prngOps = prngPort.ops;
 var s20Ops = ports["dqf.s20_damper"].ops;
 var dspOps = ports["dqf.dsp_filter"].ops;
+var distOps = ports["dqf.distortion_cartridge"].ops;
 function encodeOrbit53(aIn, bIn) {
 var a = Math.trunc(aIn), b = Math.trunc(bIn);
 z2Ops.guardSq53(a, b);
@@ -17070,6 +17441,209 @@ lspin: lspin,
 reachedZero: (cur[0] === 0 && cur[1] === 0),
 formatted: l02Port.ops.format(ops)
 };
+}
+function createPianoWaveguide256() {
+var tbl = new Int32Array(256);
+for (var m = 0; m < 256; m++) {
+var p = m * 64;
+var harm = Math.trunc((
+sin16384(p) * 560 +
+sin16384((p * 2) & 16383) * 290 +
+sin16384((p * 3) & 16383) * 175 +
+sin16384((p * 4) & 16383) * 104 +
+sin16384((p * 5) & 16383) * 58 +
+sin16384((p * 6) & 16383) * 32
+) / 1024);
+tbl[m] = Math.max(-1024, Math.min(1024, harm));
+}
+return tbl;
+}
+function renderStudioInstrumentInt24(freqTenthsArr, durationMs, mode, gainBps, panBias, optArtic) {
+var nSamples = Math.max(256, Math.trunc((SAMPLE_RATE * durationMs) / 1000));
+var pcmL = new Int32Array(nSamples);
+var pcmR = new Int32Array(nSamples);
+var nV = freqTenthsArr ? freqTenthsArr.length : 0;
+if (nV === 0) return { pcmL: pcmL, pcmR: pcmR, peak: 0 };
+var artic = optArtic || {};
+var isPiano = (mode === "piano_grand");
+var isRhodes = (mode === "ep_rhodes");
+var isCart = (mode === "dqf_dist");
+var distCfg = isCart ? distOps.decodeDist13(artic.distCode || distOps.encodeDist13(distOps.DISTORTION_PRESETS_6[0])) : null;
+var distRig = isCart ? distOps.createRigState() : null;
+var slideFromT = (isCart && artic.slideFromTenths > 0) ? Math.trunc(artic.slideFromTenths) : 0;
+var slideSamples = slideFromT > 0 ? Math.min(Math.trunc(nSamples / 3), Math.trunc((SAMPLE_RATE * 52) / 1000)) : 0;
+var rollStep = (isPiano || isRhodes)
+? (artic.rollSamples !== undefined ? Math.trunc(artic.rollSamples) : (nV > 1 ? 320 : 0))
+: 0;
+var velQ10 = Math.max(380, Math.min(1024, Math.trunc(artic.velQ10 || 900)));
+var phC = new Int32Array(nV), phL = new Int32Array(nV), phR = new Int32Array(nV);
+var incC = new Int32Array(nV), incL = new Int32Array(nV), incR = new Int32Array(nV);
+var incStart = slideSamples > 0 ? new Int32Array(nV) : null;
+var onset = new Int32Array(nV);
+var hamEnv14 = new Int32Array(nV), fastEnv14 = new Int32Array(nV), slowEnv14 = new Int32Array(nV);
+var wgA = [], wgB = [], wgFlip = new Uint8Array(nV);
+var wgDamp = isPiano ? 9974 : (isCart && distCfg ? (distOps.DIST_WG_DAMP_4[distCfg.sustainComp] || 9962) : 9954);
+var baseTbl = isPiano ? createPianoWaveguide256() : null;
+for (var v = 0; v < nV; v++) {
+var step = Math.trunc((freqTenthsArr[v] * 16777216) / (SAMPLE_RATE * 10));
+incC[v] = step;
+incL[v] = step - Math.max(1, step >> 11);
+incR[v] = step + Math.max(1, step >> (isCart ? 9 : 10));
+if (incStart) {
+var sT = v === 0 ? slideFromT : Math.max(80, Math.trunc((freqTenthsArr[v] * slideFromT) / Math.max(1, freqTenthsArr[0])));
+incStart[v] = Math.trunc((sT * 16777216) / (SAMPLE_RATE * 10));
+}
+phL[v] = ((v + 1) * 2097152) & 16777215;
+phR[v] = ((v + 2) * 3145728) & 16777215;
+onset[v] = v * rollStep;
+hamEnv14[v] = 16384;
+fastEnv14[v] = 16384;
+slowEnv14[v] = 16384;
+if (isPiano) {
+wgA.push(Int32Array.from(baseTbl));
+wgB.push(new Int32Array(256));
+} else if (isCart) {
+wgA.push(createPluckedWaveguide256(v));
+wgB.push(new Int32Array(256));
+}
+}
+var atkSamples = Math.max(12, Math.trunc((SAMPLE_RATE * (isPiano ? 3 : 4)) / 1000));
+var tailFade = Math.max(128, Math.trunc((SAMPLE_RATE * 22) / 1000));
+var normDiv = nV <= 1 ? 1024 : (nV === 2 ? 1448 : (nV === 3 ? 1774 : 2048));
+var hammerSvfL = { bp: 0, lp: 0, hp: 0 }, hammerSvfR = { bp: 0, lp: 0, hp: 0 };
+var firRing = new Int8Array(8), firPtr = 0, dcA = 0, dcB = 0;
+var rngPick = 2271560481, pickSnap14 = 16384;
+var panL = panBias < 0 ? 1024 : (panBias > 0 ? 780 : 960);
+var panR = panBias > 0 ? 1024 : (panBias < 0 ? 780 : 960);
+var vibDelay = Math.trunc((SAMPLE_RATE * 120) / 1000);
+var peak = 0;
+for (var i = 0; i < nSamples; i++) {
+var sumL = 0, sumR = 0, maxHam14 = 0;
+var slidePermil = 1000;
+if (slideSamples > 0 && i < slideSamples) {
+var remSl = slideSamples - i;
+var remPct = Math.trunc((remSl * 100) / slideSamples);
+slidePermil = 1000 - Math.trunc((remPct * remPct * remPct) / 1000);
+}
+var vibPpm = (isCart && nV === 1 && i > vibDelay)
+? sin256(Math.trunc(((i - vibDelay) * 1408) / SAMPLE_RATE) & 255)
+: 0;
+for (var k = 0; k < nV; k++) {
+var localI = i - onset[k];
+if (localI < 0) continue;
+var vAtk10 = localI < atkSamples ? Math.trunc((localI * 1024) / atkSamples) : 1024;
+var h14 = hamEnv14[k];
+if (h14 > maxHam14) maxHam14 = h14;
+var cInc = incC[k];
+if (incStart && slidePermil < 1000) {
+cInc = incStart[k] + Math.trunc(((incC[k] - incStart[k]) * slidePermil) / 1000);
+}
+var lInc = cInc - Math.max(1, cInc >> 11);
+var rInc = cInc + Math.max(1, cInc >> (isCart ? 9 : 10));
+if (vibPpm !== 0) {
+var dInc = Math.trunc((cInc * vibPpm) / 131072);
+cInc += dInc; lInc += dInc; rInc += dInc;
+}
+var pC = (phC[k] >>> 10) & 16383;
+var pL = (phL[k] >>> 10) & 16383;
+var pR = (phR[k] >>> 10) & 16383;
+var vSigL = 0, vSigR = 0;
+if (isPiano) {
+var tbl = wgFlip[k] === 0 ? wgA[k] : wgB[k];
+var iC = pC >>> 6, fC = pC & 63;
+var sC = tbl[iC] + Math.trunc(((tbl[(iC + 1) & 255] - tbl[iC]) * fC) / 64);
+var iL = pL >>> 6, fL = pL & 63;
+var sL = tbl[iL] + Math.trunc(((tbl[(iL + 1) & 255] - tbl[iL]) * fL) / 64);
+var iR = pR >>> 6, fR = pR & 63;
+var sR = tbl[iR] + Math.trunc(((tbl[(iR + 1) & 255] - tbl[iR]) * fR) / 64);
+var knock = (sin16384((pC * 4) & 16383) * (h14 >> 4)) >> 11;
+var pEnv10 = ((fastEnv14[k] >> 4) * 380 + (slowEnv14[k] >> 4) * 644) >> 10;
+var rawPL = ((sC * 540 + sL * 364 + sR * 120) >> 10) + knock;
+var rawPR = ((sC * 540 + sR * 364 + sL * 120) >> 10) + knock;
+vSigL = (rawPL * pEnv10 * vAtk10) >> 20;
+vSigR = (rawPR * pEnv10 * vAtk10) >> 20;
+hamEnv14[k] = (h14 * 16180) >> 14;
+fastEnv14[k] = (fastEnv14[k] * 16372) >> 14;
+slowEnv14[k] = (slowEnv14[k] * 16382) >> 14;
+} else if (isRhodes) {
+var reed = (sin16384(pC) * 760 + sin16384((pC * 2) & 16383) * 264) >> 10;
+var tine = (((sin16384((pC * 4) & 16383) * 300 + sin16384((pC * 6) & 16383) * 190) >> 10) * (h14 >> 4)) >> 10;
+var rEnv10 = ((fastEnv14[k] >> 4) * 280 + (slowEnv14[k] >> 4) * 744) >> 10;
+var rRaw = ((reed + tine) * rEnv10 * vAtk10) >> 20;
+var rWarm = Math.trunc(((rRaw + 60) * 1360) / (920 + Math.abs(rRaw + 60))) - 83;
+vSigL = rWarm;
+vSigR = rWarm;
+hamEnv14[k] = (h14 * 16260) >> 14;
+fastEnv14[k] = (fastEnv14[k] * 16375) >> 14;
+slowEnv14[k] = (slowEnv14[k] * 16382) >> 14;
+} else {
+var tblD = wgFlip[k] === 0 ? wgA[k] : wgB[k];
+var idC = pC >>> 6, fdC = pC & 63;
+var sdC = tblD[idC] + Math.trunc(((tblD[(idC + 1) & 255] - tblD[idC]) * fdC) / 64);
+var idR = pR >>> 6, fdR = pR & 63;
+var sdR = tblD[idR] + Math.trunc(((tblD[(idR + 1) & 255] - tblD[idR]) * fdR) / 64);
+vSigL = (sdC * vAtk10) >> 10;
+vSigR = ((distCfg && distCfg.topology === 4 ? sdR : sdC) * vAtk10) >> 10;
+}
+sumL += vSigL;
+sumR += vSigR;
+var nxtC = phC[k] + cInc;
+if ((isPiano || isCart) && nxtC >= 16777216) {
+if (wgFlip[k] === 0) { stepWaveguideIntoL01(wgA[k], wgB[k], wgDamp); wgFlip[k] = 1; }
+else { stepWaveguideIntoL01(wgB[k], wgA[k], wgDamp); wgFlip[k] = 0; }
+}
+phC[k] = nxtC & 16777215;
+phL[k] = (phL[k] + lInc) & 16777215;
+phR[k] = (phR[k] + rInc) & 16777215;
+}
+var avgL = Math.trunc((sumL * 1024) / normDiv);
+var avgR = Math.trunc((sumR * 1024) / normDiv);
+if (isPiano) {
+var fCutQ10 = 118 + Math.trunc((((maxHam14 >> 4) * 230 * velQ10) >> 10) / 1024);
+dspOps.stepSvfQ10(avgL, hammerSvfL, fCutQ10, 420);
+dspOps.stepSvfQ10(avgR, hammerSvfR, fCutQ10 + 4, 420);
+avgL = hammerSvfL.lp;
+avgR = hammerSvfR.lp;
+var mono20 = Math.max(-20, Math.min(20, Math.trunc((avgL + avgR) / 88)));
+var old20 = firRing[firPtr];
+firRing[firPtr] = mono20;
+firPtr = (firPtr + 1) & 7;
+var na = 4 * dcB - 2 * dcA + 3 * mono20 - 860928 * old20;
+var nb = 2 * dcA - 2 * dcB - 2 * mono20 + 608768 * old20;
+dcA = na; dcB = nb;
+var sbQ10 = projectDc8PellQ10([dcA, dcB], 44);
+avgL = Math.trunc(((avgL * 640 + sbQ10 * 384) * velQ10) >> 20);
+avgR = Math.trunc(((avgR * 640 + sbQ10 * 384) * velQ10) >> 20);
+} else if (isRhodes) {
+var trem = sin256(Math.trunc((i * 1024) / SAMPLE_RATE) & 255);
+var gL = 880 + ((trem * 144) >> 10);
+var gR = 880 - ((trem * 144) >> 10);
+avgL = Math.trunc((avgL * gL * velQ10) >> 20);
+avgR = Math.trunc((avgR * gR * velQ10) >> 20);
+} else if (isCart && distRig && distCfg) {
+if (pickSnap14 > 64) {
+rngPick = prngPort.stepFwd(rngPick);
+var mixedPick = prngOps.mixU32(rngPick);
+var pSnap = (((mixedPick & 1023) - 512) * (pickSnap14 >> 4)) >> 10;
+avgL += (pSnap * 260) >> 10;
+avgR -= (pSnap * 230) >> 10;
+pickSnap14 = (pickSnap14 * 16260) >> 14;
+}
+var shaped = distOps.stepStereoQ10(distRig, avgL, avgR, distCfg);
+avgL = shaped[0];
+avgR = shaped[1];
+}
+var endEnv10 = (nSamples - i < tailFade) ? Math.trunc(((nSamples - i) * 1024) / tailFade) : 1024;
+var rawL24 = Math.trunc((Math.trunc((avgL * endEnv10 * 7600) / 1024) * gainBps) / 10000);
+var rawR24 = Math.trunc((Math.trunc((avgR * endEnv10 * 7600) / 1024) * gainBps) / 10000);
+var outSL = Math.max(-INT24_MAX, Math.min(INT24_MAX, Math.trunc((rawL24 * panL) / 1024)));
+var outSR = Math.max(-INT24_MAX, Math.min(INT24_MAX, Math.trunc((rawR24 * panR) / 1024)));
+pcmL[i] = outSL;
+pcmR[i] = outSR;
+var mag = Math.max(Math.abs(outSL), Math.abs(outSR));
+if (mag > peak) peak = mag;
+}
+return { pcmL: pcmL, pcmR: pcmR, peak: peak };
 }
 function createPluckedWaveguide256(voiceIdx) {
 var tbl = new Int32Array(256);
@@ -17106,6 +17680,9 @@ stepWaveguideIntoL01(tblIn, nxt, 9920);
 return nxt;
 }
 function renderVoicesInt24(freqTenthsArr, durationMs, waveMode, gainBps, panBias, optArtic) {
+if (waveMode === "piano_grand" || waveMode === "ep_rhodes" || waveMode === "dqf_dist") {
+return renderStudioInstrumentInt24(freqTenthsArr, durationMs, waveMode, gainBps, panBias, optArtic);
+}
 var nSamples = Math.max(256, Math.trunc((SAMPLE_RATE * durationMs) / 1000));
 var pcmL = new Int32Array(nSamples);
 var pcmR = new Int32Array(nSamples);
@@ -17885,6 +18462,10 @@ for (var dk = 0; dk < drumKinds9.length; dk++) {
 var dChk = synthDrumVoiceInt24(drumKinds9[dk], 8600);
 if (!dChk.pcmL.length || dChk.peak <= 1000000 || dChk.peak >= INT24_MAX) return false;
 }
+var pnoChk = renderVoicesInt24([1470, 1837, 2205], 120, "piano_grand", 8200, -1);
+var rhoChk = renderVoicesInt24([1470, 2205], 120, "ep_rhodes", 8200, 0);
+var dstChk = renderVoicesInt24([2940], 120, "dqf_dist", 8200, 1, { slideFromTenths: 2640 });
+if (pnoChk.peak <= 0 || pnoChk.peak >= INT24_MAX || rhoChk.peak <= 0 || rhoChk.peak >= INT24_MAX || dstChk.peak <= 0 || dstChk.peak >= INT24_MAX) return false;
 var svtChk = renderVoicesInt24([735, 1470], 120, "bass_svt", 8200, 0);
 var wahChk = renderVoicesInt24([2940], 120, "wah", 8200, 0, { slideFromTenths: 2640 });
 if (svtChk.peak <= 0 || svtChk.peak >= INT24_MAX || wahChk.peak <= 0 || wahChk.peak >= INT24_MAX) return false;
@@ -18516,8 +19097,9 @@ var startS = curP * pulseSamples;
 var durMs = ch.pulses * pulseMs + 220;
 var bassSeg = mOps.renderVoicesInt24([vl.bassTenths, vl.bassTenths * 2], durMs, "sine", 8200, 0);
 mixSeg(bassSeg, startS, 46);
-var padSeg = mOps.renderVoicesInt24(vl.voiceTenths, durMs, "sine", 8000, 0);
-mixSeg(padSeg, startS, 42);
+var isKeyProg = (wMode === "piano_grand" || wMode === "ep_rhodes");
+var padSeg = mOps.renderVoicesInt24(vl.voiceTenths, durMs, isKeyProg ? wMode : "sine", 8000, isKeyProg ? -1 : 0);
+mixSeg(padSeg, startS, isKeyProg ? 52 : 42);
 for (var v = 0; v < vl.voiceTenths.length; v++) {
 var arpOffset = startS + Math.trunc((v * pulseSamples) / 2);
 if (arpOffset < totalSamples) {
@@ -18735,6 +19317,38 @@ stride: 2,
 terminal: "T3",
 desc: "A2 baritone w/ locked (1,1)+(3,2) open-string pedal drones -> heavy arena chorus crash",
 seeds: [[16, 15], [6, -5], [9, 8], [3, 2], [4, 3]]
+},
+{
+id: "piano_chebyshev_ballad",
+num: "14",
+title: "14 • Grand Piano & Chebyshev Lead",
+bpm: 116,
+genreId: "alt_indie90s",
+rigMode: "piano_lead",
+distPreset: "chebyshev_sing",
+progSeed: [-10, -3],
+progLabel: "VI → bIII → iv → I",
+clavePreset: "win32",
+stride: 2,
+terminal: "T1",
+desc: "3-string JI Grand Piano comping + right-hand octave verses -> 2x L01 Chebyshev T2+T3 singing chorus lead",
+seeds: [[9, 8], [5, 4], [3, 2], [15, 8], [4, 3]]
+},
+{
+id: "rhodes_pell_blues",
+num: "15",
+title: "15 • Rhodes EP & Pell Octave Fuzz",
+bpm: 112,
+genreId: "chicago_blues",
+rigMode: "rhodes_lead",
+distPreset: "pell_oct_fuzz",
+progSeed: [4, 7],
+progLabel: "II7 → bVII7 → v → I",
+clavePreset: "iter3",
+stride: 3,
+terminal: "T2",
+desc: "Suitcase Rhodes EP 7-limit Barbershop comping + picked SVT bass -> Pell full-wave octave fuzz solo",
+seeds: [[7, 6], [5, 4], [3, 2], [7, 4], [4, 3]]
 }
 ];
 function getSongMetaById(id) {
@@ -18745,7 +19359,7 @@ return SONG_LIBRARY_6[0];
 }
 var orbitalSongBrick = DQF.defineBrick({
 id: "dqf.orbital_song",
-requires: ["z2.p0_quadrature", "dqf.l02_tape", "dqf.prng_weyl", "dqf.s20_damper", "dqf.dsp_filter", "dqf.music_lattice", "dqf.chord_progression", "dqf.genre_cartridge"],
+requires: ["z2.p0_quadrature", "dqf.l02_tape", "dqf.prng_weyl", "dqf.s20_damper", "dqf.dsp_filter", "dqf.distortion_cartridge", "dqf.music_lattice", "dqf.chord_progression", "dqf.genre_cartridge"],
 legacyAlias: "orbitalSong",
 doc: {
 summary: "Macro-Orbit conserved 7-section cyclic 3+1 stencil riff & 4-movement orbital JI song compiler.",
@@ -19236,11 +19850,21 @@ var mixL = new Int32Array(totalSamples);
 var mixR = new Int32Array(totalSamples);
 var cache = Object.create(null);
 var drumCache = Object.create(null);
-function getCachedVoice(freqs, durMs, mode, pan, optSlideFromT) {
+var rigMode = o.rigMode || "genre_native";
+var pianoComp = o.pianoComp || "auto";
+var distCode = Math.trunc(o.distCode || 7082);
+var alwaysDistLead = Boolean(o.alwaysDistLead);
+var pocketMask8Opt = Math.trunc(o.pocketMask8 || 181) & 255;
+var useKeyboardRhythm = (rigMode === "piano_lead" || rigMode === "rhodes_lead" || rigMode === "dual_piano");
+var rhythmKeyWave = (rigMode === "rhodes_lead") ? "ep_rhodes" : "piano_grand";
+var hasActiveDistCart = (distCode >= 4096 && (distCode & 7) > 0);
+function getCachedVoice(freqs, durMs, mode, pan, optSlideFromT, optVelQ10) {
 var slideT = Math.trunc(optSlideFromT || 0);
-var key = freqs.join(",") + "|" + durMs + "|" + mode + "|" + pan + "|" + slideT;
+var velQ = Math.trunc(optVelQ10 || 900);
+var dTag = (mode === "dqf_dist") ? distCode : 0;
+var key = freqs.join(",") + "|" + durMs + "|" + mode + "|" + pan + "|" + slideT + "|" + velQ + "|" + dTag;
 if (!cache[key]) {
-cache[key] = mOps.renderVoicesInt24(freqs, durMs, mode, 8500, pan, slideT > 0 ? { slideFromTenths: slideT } : null);
+cache[key] = mOps.renderVoicesInt24(freqs, durMs, mode, 8500, pan, { slideFromTenths: slideT, velQ10: velQ, distCode: distCode });
 }
 return cache[key];
 }
@@ -19264,7 +19888,7 @@ if (ap === 7) return "chorus"; // APC strandL stays atmospheric chorus + 3:2 pin
 return wMode;
 }
 var usePedalDrone = Boolean(o.pedalDrone || (genreCfg && genreCfg.voicingMode === 6));
-var usePingPongDelay = Boolean(useGenreDsp && genreCfg.ampProfile === 7);
+var usePingPongDelay = Boolean((useGenreDsp && genreCfg.ampProfile === 7) || rigMode === "piano_lead" || rigMode === "rhodes_lead");
 var cymbalTrimPct = Math.max(40, Math.min(180, Math.trunc(o.cymbalTrimPct || 100)));
 var pingPongEvents = usePingPongDelay ? [] : null;
 var openHatEndSample = -1;
@@ -19329,7 +19953,47 @@ var vlPad = progOps.buildVoiceLedChordTenths(chSt, tonicHz, prevPadVoices);
 prevPadVoices = vlPad.voiceTenths;
 var padDurMs = ev.durPulses * plan.pulseMs + padTailMs;
 if (playChords) {
-if (useGenreDsp) {
+if (useKeyboardRhythm) {
+var compStyle = pianoComp;
+if (compStyle === "auto") {
+compStyle = (ev.secKind === "intro" || ev.secKind === "breakdown") ? "arp_pedal" : (ev.loud ? "driving_rock" : "pocket_answer");
+}
+var arpRing = [
+vlPad.bassTenths,
+vlPad.voiceTenths[0],
+vlPad.voiceTenths[1] || vlPad.voiceTenths[0],
+vlPad.voiceTenths[2] || vlPad.voiceTenths[0],
+vlPad.voiceTenths[1] || vlPad.voiceTenths[0],
+vlPad.voiceTenths[0]
+];
+var fastBpm = plan.bpm > 260;
+for (var kp = 0; kp < ev.durPulses; kp++) {
+if (fastBpm && (kp & 1) === 1) continue;
+var kSamp = startS + kp * pulseSamples;
+if (kSamp >= totalSamples) break;
+if (compStyle === "arp_pedal") {
+var aNote = arpRing[kp % arpRing.length];
+var aDur = Math.min(920, Math.trunc((plan.pulseMs * 260) / 100));
+mixSegment(getCachedVoice([aNote], aDur, rhythmKeyWave, (kp % 3 === 0) ? -1 : 0, 0, 800), kSamp, ev.loud ? 48 : 40);
+} else if (compStyle === "pocket_answer") {
+var pBit = (pocketMask8Opt >>> (kp & 7)) & 1;
+if (kp === 0) {
+var b1Dur = Math.min(1150, Math.max(plan.pulseMs * 3, 380));
+mixSegment(getCachedVoice([vlPad.bassTenths].concat(vlPad.voiceTenths), b1Dur, rhythmKeyWave, -1, 0, 900), kSamp, 46);
+} else if (pBit === 0 || kp === 3 || kp === 6) {
+var ansDur = Math.max(180, Math.trunc((plan.pulseMs * 165) / 100));
+mixSegment(getCachedVoice(vlPad.voiceTenths, ansDur, rhythmKeyWave, -1, 0, 760), kSamp, 35);
+}
+} else {
+var isAcc = (kp === 0 || kp === 3 || kp === 6);
+if ((kp & 1) === 0 || isAcc) {
+var rkDur = Math.max(195, Math.trunc((plan.pulseMs * (isAcc ? 210 : 135)) / 100));
+var rkVoices = isAcc ? [vlPad.bassTenths].concat(vlPad.voiceTenths) : vlPad.voiceTenths;
+mixSegment(getCachedVoice(rkVoices, rkDur, rhythmKeyWave, -1, 0, isAcc ? 960 : 810), kSamp, isAcc ? 50 : 38);
+}
+}
+}
+} else if (useGenreDsp) {
 var isLoudSec = Boolean(ev.loud);
 if (ev.secKind !== "intro" && ev.secKind !== "breakdown") {
 var chordWave = isLoudSec
@@ -19419,7 +20083,13 @@ var foldedR = mOps.foldOctaveRatio(ev.ratio[0] * chR.rootNum, ev.ratio[1] * chR.
 var riffF = Math.trunc((tonicT * foldedR[0]) / foldedR[1]) * (ev.octaveMul || 1);
 if (!ev.palm && riffF < tonicT) riffF *= 2;
 while (riffF > tonicT * 4) riffF = Math.trunc(riffF / 2);
-var noteWave = resolveSectionAmpWave(Boolean(ev.loud), Boolean(ev.palm));
+var useDistHere = (rigMode === "piano_lead" || rigMode === "rhodes_lead")
+? ((Boolean(ev.loud) || alwaysDistLead) && hasActiveDistCart)
+: (rigMode === "genre_native" && hasActiveDistCart && Boolean(ev.loud) && alwaysDistLead);
+var noteWave = rigMode === "dual_piano" ? "piano_grand"
+: (useDistHere ? "dqf_dist"
+: ((rigMode === "piano_lead" || rigMode === "rhodes_lead") ? "piano_grand" : resolveSectionAmpWave(Boolean(ev.loud), Boolean(ev.palm))));
+if ((noteWave === "piano_grand" || noteWave === "dqf_dist") && !ev.palm && riffF < tonicT * 2) riffF *= 2;
 var riffTailMs = ev.palm ? Math.min(15, Math.max(5, Math.trunc(plan.pulseMs / 3))) : Math.min(85, Math.max(14, Math.trunc((plan.pulseMs * 48) / 100)));
 var noteDurMs = ev.durPulses * plan.pulseMs + riffTailMs;
 var panRiff = ev.role === "wc_octave" ? 1 : (ev.role === "gate2_octave" ? -1 : 0);
@@ -19427,16 +20097,23 @@ if (ev.graceFromRatio && noteDurMs > 110) {
 var gfFold = mOps.foldOctaveRatio(ev.graceFromRatio[0] * chR.rootNum, ev.graceFromRatio[1] * chR.rootDen);
 var graceF = Math.trunc((tonicT * gfFold[0]) / gfFold[1]) * (ev.octaveMul || 1);
 if (!ev.palm && graceF < tonicT) graceF *= 2;
+if ((noteWave === "piano_grand" || noteWave === "dqf_dist") && !ev.palm && graceF < tonicT * 2) graceF *= 2;
 while (graceF > tonicT * 4) graceF = Math.trunc(graceF / 2);
-var slideWave = (ev.secKind === "bridge" && (genreCfg.ampProfile === 1 || genreCfg.ampProfile === 2)) ? "wah" : noteWave;
+var slideWave = noteWave === "dqf_dist" ? "dqf_dist" : ((ev.secKind === "bridge" && (genreCfg.ampProfile === 1 || genreCfg.ampProfile === 2)) ? "wah" : noteWave);
+if (usePingPongDelay && slideWave === "dqf_dist") {
+mixPingPongLead(getCachedVoice([riffF], noteDurMs, slideWave, 1, graceF), startS, 68);
+} else {
 mixSegment(getCachedVoice([riffF], noteDurMs, slideWave, panRiff, graceF), startS, 68);
+}
 } else {
 var rVoices = [riffF];
-if ((ev.role === "gate2_octave" || genreCfg.voicingMode === 5) && (genreCfg.voicingMode === 1 || genreCfg.voicingMode === 2 || genreCfg.voicingMode === 5)) {
+if (noteWave === "piano_grand" && (rigMode === "piano_lead" || rigMode === "dual_piano")) {
+rVoices = [Math.trunc(riffF / 2), riffF];
+} else if ((ev.role === "gate2_octave" || genreCfg.voicingMode === 5) && (genreCfg.voicingMode === 1 || genreCfg.voicingMode === 2 || genreCfg.voicingMode === 5)) {
 rVoices = [Math.trunc(riffF / 2), riffF]; // Classic 90s / Siamese Dream 1:2 octave-dyad hook!
 }
-if (usePingPongDelay) {
-mixPingPongLead(getCachedVoice(rVoices, noteDurMs, noteWave, -1), startS, ev.palm ? 56 : 64);
+if (usePingPongDelay && (noteWave === "dqf_dist" || (useGenreDsp && genreCfg.ampProfile === 7))) {
+mixPingPongLead(getCachedVoice(rVoices, noteDurMs, noteWave, noteWave === "dqf_dist" ? 1 : -1), startS, ev.palm ? 56 : 66);
 } else {
 mixSegment(getCachedVoice(rVoices, noteDurMs, noteWave, panRiff), startS, ev.palm ? 58 : 68);
 }
@@ -19465,12 +20142,17 @@ leadF = leadF * 2;
 }
 while (leadF > tonicT * 3) leadF = Math.trunc(leadF / 2);
 var panDir = ev.op === 0 ? -1 : 1;
-var lSeg = getCachedVoice([leadF], ev.durPulses * plan.pulseMs + 95, wMode, panDir);
+var orbLeadWave = rigMode === "dual_piano" ? "piano_grand"
+: ((rigMode === "piano_lead" || rigMode === "rhodes_lead")
+? (((ev.mvt === 1 || ev.mvt === 2 || alwaysDistLead) && hasActiveDistCart) ? "dqf_dist" : "piano_grand")
+: wMode);
+var lSeg = getCachedVoice([leadF], ev.durPulses * plan.pulseMs + 110, orbLeadWave, panDir);
 mixSegment(lSeg, startS, ev.op === 0 ? 54 : 66);
 }
 }
 }
 if (usePingPongDelay && pingPongEvents && pingPongEvents.length > 0) {
+pingPongEvents.sort(function (a, b) { return a.startSample - b.startSample; });
 var dlySamples = Math.max(1200, (pulseSamples * 3) >> 1);
 var ringL = new Int32Array(dlySamples);
 var ringR = new Int32Array(dlySamples);
@@ -19478,7 +20160,7 @@ var activeEvs = [];
 var nextEvIdx = 0;
 var rPtr = 0;
 for (var ds = 0; ds < totalSamples; ds++) {
-while (nextEvIdx < pingPongEvents.length && pingPongEvents[nextEvIdx].startSample === ds) {
+while (nextEvIdx < pingPongEvents.length && pingPongEvents[nextEvIdx].startSample <= ds) {
 activeEvs.push(pingPongEvents[nextEvIdx++]);
 }
 var dryInL = 0, dryInR = 0;
@@ -19809,8 +20491,10 @@ var ppq = Math.max(48, Math.trunc(spec.ppq || 240));
 var usPerBeat = Math.trunc((60000000 + Math.trunc(bpm / 2)) / bpm);
 var rawNotes = Array.isArray(spec.notes) ? spec.notes : [];
 var evs = [];
+var gmProg = spec.program !== undefined ? Math.max(0, Math.min(127, Math.trunc(spec.program))) : -1;
 for (var ci = 0; ci < JI_CHANNELS.length; ci++) {
 var ch0 = JI_CHANNELS[ci];
+if (gmProg >= 0) evs.push({ tick: 0, prio: 0, bytes: [192 | ch0, gmProg] });
 evs.push({ tick: 0, prio: 0, bytes: [176 | ch0, 101, 0, 176 | ch0, 100, 0, 176 | ch0, 6, 2, 176 | ch0, 38, 0] });
 }
 var laneFreeAt = new Int32Array(JI_CHANNELS.length);
@@ -20011,7 +20695,9 @@ if (slot8 === 2 || slot8 === 6) notes.push({ startTick: dTick, durTicks: 60, isD
 notes.push({ startTick: dTick, durTicks: 45, isDrum: true, drumNote: 42, vel: 72 });
 }
 }
-return { bpm: plan.bpm, ppq: ppq, notes: notes };
+var rigM = o.rigMode || "genre_native";
+var gmProgram = rigM === "rhodes_lead" ? 4 : ((rigM === "piano_lead" || rigM === "dual_piano") ? 0 : 30);
+return { bpm: plan.bpm, ppq: ppq, program: gmProgram, notes: notes };
 }
 return {
 encode: encodeMidiJi,
@@ -20236,7 +20922,7 @@ return dec[0].genreCode29 === g0 && dec[1].genreCode29 === g1;
 };
 }
 }, install_music_lattice);
-return dspFilterBrick && musicLatticeBrick && genreCartridgeBrick && chordProgressionBrick && orbitalSongBrick && midiJiBrick && riffAlbumBrick && DQF;
+return dspFilterBrick && distortionCartridgeBrick && musicLatticeBrick && genreCartridgeBrick && chordProgressionBrick && orbitalSongBrick && midiJiBrick && riffAlbumBrick && DQF;
 }
 if (root.DQF && typeof root.DQF.use === "function") {
 root.DQF.use(install_music_lattice);
@@ -24525,7 +25211,7 @@ executeBrickSelfChecks(false);
 }
 });
 })(typeof globalThis !== "undefined" ? globalThis : window);
-/* @dqf-brick ../dqf-research/apps/music_lab/data.js (7396 B) */
+/* @dqf-brick ../dqf-research/apps/music_lab/data.js (8147 B) */
 /* ============================================================================
 * apps/music_lab/data.js — 180-deg Chiral16-Sealed Music Lab 2.2 Reference Data
 * Invariants: BigInt == 0, ContinuousMath == 0, FloatLiteral == 0.
@@ -24534,13 +25220,13 @@ executeBrickSelfChecks(false);
 "use strict";
 var D = root.DQF;
 if (!D || typeof D.registerData !== "function") return;
-var MUSIC_LAB_BUNDLE = {"v":1,"tag16":8370,"rawB":6738,"d":["Click any","B20 bronze","Reversible","coordinate","into","ring-mod sidebands","with","Chord Progression","invertible Weyl","across","ratios","opposite-sign","L_rad Groove","Quasicrystal","Rosetta","Song","are computed","integer","Genre","scale","while"],"t":{"docs":{"music_overview":{"title":"DQF Music Lab 2.7 — B20 Bronze Cymbals, ~2 Weyl ~F Dice, 17-Key Studio & 5-Min/800-BPM Synth","l1":"All pitch ~A, cents, 29-bit genre ~J sieves, 3+1 riff bars, 14-bit pitch-bend MIDI, and 48 kHz stereo int24 waveforms ~G strictly in Z[sqrt(2)] ~H arithmetic.","l2":"Features 3.2-10.3 kHz ~1 cymbals ~6 ~5 & Keystone 7:4 ride bell, locked Tier-2 progressions, reversible 0-byte Weyl full-song dice ~9 17 tunings, and 144 KB circular delay for 5-minute / 800-BPM renders.","l3":"Press 1..6 to switch workbenches, R on Tab 6 to roll a random song (Prev ~F unwinds exact Weyl history), A..K to jam ~J degrees, Alt+E for 24-bit .wav, or Alt+J for 15-ch .mid."},"music_lattice":{"title":"Harmonic Lattice, Audible Galois Dual & L01 Unity Bar","l1":"Same-sign pairs (a*b > 0) fold to Otonal overtone ~A |a|:|b|, ~K ~B pairs (a*b < 0) fold to Utonal subharmonic duals |b|:|a|.","l2":"Clicking Conj (a,-b) Dual flips (3,2) Fifth (702 c) ~4 (3,-2) Fourth (498 c) and (5,4) Major 3rd ~4 (5,-4) Minor 6th.","l3":"Cents ~G to tenths of a cent via 14-step binary shift-and-square ~H log2 ~6 zero Math.log calls."},"music_keystones":{"title":"8-Keystone Rotary Vernier Drum & Coin-Sorter Strip","l1":"Each concentric Vernier ring corresponds to one of the 8 lower split primes q in {7, 17, 23, 31, 41, 47, 71, 73} (0x10..0x17).","l2":"Pinning multiple rings builds pure 5-limit, 7-limit Barbershop, and 11-limit spectral stacks over the active ~H tonic.","l3":"~0 concentric ring on the canvas or any k multiplier button below to audition the collapsed p:q dyad."},"music_cadence":{"title":"L02 Contraction Cadence, ~C & 0xR5 Wire Healer","l1":"Every (a, b) ~3 unwinds down the 3D null cone to #@(0,0) ~6 radical length L_rad = CRC_v2 + 2*D_snap.","l2":"With ~C enabled, P0 wire-swaps take 1 pulse, P1..P4 parity snaps take 2 pulses, and P7 holds 3 pulses over the Rhombic Drum.","l3":"Flipping any bit in the 48-bit 0xR5 frame (Radix-5 + Direct15 + Signed-Gap) plays an audible detuned glitch; pressing H heals all 48/48 single-bit faults in O(1)."},"music_clave":{"title":"AMMANN_239 ~D & Rhombic 8' // (0,0) // &, Drum","l1":"Six iterations of the 1 -> 1,0,1 and 0 -> 1 substitution rule yield the 239-step Ammann-Beenker sequence (169 hits, 70 rests).","l2":"Rail 1 drives Axial Crest 8' ~K Rail 2 runs an orthogonal coprime counter-stride &, ~6 Tick-3 (135 deg) breaker fills (!).","l3":"Simultaneous 8' and &, hits ring a 3:2 + 7:4 Moire duplex pinch bell."},"music_rosetta":{"title":"7,801-Stem ~E Motif Transducer, S20 Waveguide & ZLQ-12 Score","l1":"Maps English technical specs or narrative passages through the 7,801-stem @dqf/kinematic-lexicon (~6 3-token homograph disambiguation) ~4 playable 15-opcode motifs.","l2":"The S20 Plucked Waveguide disperses a 256-slot string ring via L01 [5858, 2426, 1005, 711] taps ~4 the Pell-(19601, 13860) S20 body resonator (zero Galois conjugate blow-up).","l3":"Every motif compiles to a zero-letter ZLQ-12 score packet that can also be decoded back ~4 playable notes."},"music_songs":{"title":"3-Tier Recursive Studio: 3+1 ~I Riff < Locked ~7 < 7/11-Section ~F (15s..5m, 40..800 BPM)","l1":"Tier 1 (~I Riff & Ditty Dice) sieves Z[sqrt(2)] seeds through 18-bit ~J masks ~4 3+1 riff bars, ~K the ~2 ~F Randomizer [R] rolls ~I, 17-Key Tuning, Riff, and Meso-Orbit Chords via ~8 stepFwd/stepRev.","l2":"Tier 2 (~7) locks any chosen preset or custom (A_c, B_c) ~3 ~9 genre and song-card switches until explicitly returned to Auto.","l3":"Tier 3 (Full ~F) unfolds conserved 7-section (<2m) or 11-section Studio Album (>=2m..5m) arrangements off-thread up to 800 BPM ~6 speed-aware ~1 cymbal orchestration."},"music_genre":{"title":"29-Bit ~I Cartridge (dqf.genre_cartridge), 8-Step Pocket Tapper & ~2 Riff Dice","l1":"Packs [18b ~JMask18 | 3b voicingMode | 3b ampProfile | 3b drumGroove | 2b flairLevel] ~4 one bijective 29-bit signed Int32 descriptor (including Pumpkins sus2/#11 wall, APC 12/8 duplex & Staind pedal drones).","eq":"code29 = ~JMask18 | (voicing << 18) | (amp << 21) | (drum << 24) | (flair << 27)","l3":"Use Prev/Next Idea (~8 stepRev/stepFwd ~6 0-byte history), tap steps 1..8 to sculpt the syncopated pocket, or press A..K to jam active ~J ~A live."},"music_drumkit":{"title":"Pre-Cached 9-Piece B20 Bronze & Acoustic Drum Beatmaker (3.2-10.3 kHz Modes, L01 Choke & L-C-R Toms)","l1":"Synthesizes ~1 hi-hats, sloshy open-hats, Keystone 7:4 (984/1722 Hz) ride bell, and stereo crash from 6 high-band coprime modes + 3-pair ~5 & 2nd-order high-shelf air shimmer ~6 0 clipped samples.","l2":"Closed-hat hits subtract ringing open-hat tails via L01 pedal choke (0% guitar/bass ducking), ~K Tick-3 Bar-4 fills cascade Left -> Center -> Right ~9 headphones.","l3":"~0 cell in the 4-lane matrix to cycle articulations, test Temporal ~D 5:2 / 7:3 / 3:2 breathing ~A up to 800 BPM, or lock your beat to Tab 6 songs."},"music_radar":{"title":"L02 Harmonic Partner & Basal (4,4) Collision Radar","l1":"Scans the active (a, b) register against canonical Just intervals to find shared odd-core rho-octave partners and ~B norm conjugates.","eq":"oddCore(2*b, a) == oddCore(a, b)  |  N(a, -b) == a^2 - 2*b^2","l3":"~0 partner chip to load its Z[sqrt(2)] ~3 ~4 the harmonic lattice and hear its exact Otonal or Utonal lock."},"music_d7wire":{"title":"0xD7 Compact Dual-Nibble Musical Wire & Chiral16 Healer","l1":"Packs ~E motifs ~4 19-32 byte 0xD7 frames ([4b op | 4b subRole] + ULEB128 tracks), stripping all raw ASCII words.","eq":"Syndrome16 == Chiral16(aTrack, bTrack) ^ CRC16_CCITT(payload)","l3":"~0 bit cell to corrupt the wire, then press Heal 0xD7 for 0-RTT single-bit repair or Play 0xD7 to synthesize directly from the wire."},"music_midi":{"title":"Zero-Float 14-Bit Pitch-Bend Microtonal MIDI Codec (dqf.midi_ji)","l1":"Exports any played dyad, L02 cadence, ~E motif, or 4-track Orbital ~F as a Standard MIDI File (.mid) ~6 exact Just Intonation pitch bends.","eq":"bend14 = 8192 + round((centsTenths - 1000*midiNote) * 8192 / 2000)","l3":"Rotates polyphonic notes ~9 15 independent MIDI channels (RPN 00 00 = +-2 semitones) so triads and 7-limit chords never collide on a shared bend bus."}}},"packB":6477,"savedBps":387};
+var MUSIC_LAB_BUNDLE = {"v":1,"tag16":46859,"rawB":7491,"d":["Grand Piano","Cartridge","Click any","into","B20 bronze","Distortion","coordinate","Chord Progression","with","Suitcase Rhodes","invertible Weyl","2x-oversampled","Chiral16","ratios","rhythm comping","tonic","opposite-sign","L_rad Groove","Quasicrystal","Rosetta","are computed","integer","Genre","Octave Fuzz","Rhythm Comp","scale","while"],"t":{"docs":{"music_overview":{"title":"DQF Music Lab 2.8 — ~0 ~O, DQF ~5 Lead ~1 & 5-Min Studio","l1":"All pitch ~D, cents, 29-bit genre ~P sieves, 13-bit distortion topologies, 3+1 riff bars, 14-bit pitch-bend MIDI, and 48 kHz stereo int24 waveforms ~K strictly in Z[sqrt(2)] ~L arithmetic.","l2":"Features interlocking 3-string ~0 / ~9 ~E, a ~B L01-decimated Lead ~5 ~1 (Chebyshev T2+T3, Silver Tube, Pell ~N, Siamese Wall & DX1 1-bit self-healing seal), ~4 cymbals, and 5-minute / 800-BPM renders.","l3":"Press 1..6 to switch workbenches, R on Tab 6 to roll a random song (Prev Song unwinds exact Weyl history), A..K to jam ~P degrees, Alt+E for 24-bit .wav, or Alt+J for 15-ch .mid."},"music_lattice":{"title":"Harmonic Lattice, Audible Galois Dual & L01 Unity Bar","l1":"Same-sign pairs (a*b > 0) fold to Otonal overtone ~D |a|:|b|, ~Q ~G pairs (a*b < 0) fold to Utonal subharmonic duals |b|:|a|.","l2":"Clicking Conj (a,-b) Dual flips (3,2) Fifth (702 c) ~3 (3,-2) Fourth (498 c) and (5,4) Major 3rd ~3 (5,-4) Minor 6th.","l3":"Cents ~K to tenths of a cent via 14-step binary shift-and-square ~L log2 ~8 zero Math.log calls."},"music_keystones":{"title":"8-Keystone Rotary Vernier Drum & Coin-Sorter Strip","l1":"Each concentric Vernier ring corresponds to one of the 8 lower split primes q in {7, 17, 23, 31, 41, 47, 71, 73} (0x10..0x17).","l2":"Pinning multiple rings builds pure 5-limit, 7-limit Barbershop, and 11-limit spectral stacks over the active ~L ~F.","l3":"~2 concentric ring on the canvas or any k multiplier button below to audition the collapsed p:q dyad."},"music_cadence":{"title":"L02 Contraction Cadence, ~H & 0xR5 Wire Healer","l1":"Every (a, b) ~6 unwinds down the 3D null cone to #@(0,0) ~8 radical length L_rad = CRC_v2 + 2*D_snap.","l2":"With ~H enabled, P0 wire-swaps take 1 pulse, P1..P4 parity snaps take 2 pulses, and P7 holds 3 pulses over the Rhombic Drum.","l3":"Flipping any bit in the 48-bit 0xR5 frame (Radix-5 + Direct15 + Signed-Gap) plays an audible detuned glitch; pressing H heals all 48/48 single-bit faults in O(1)."},"music_clave":{"title":"AMMANN_239 ~I & Rhombic 8' // (0,0) // &, Drum","l1":"Six iterations of the 1 -> 1,0,1 and 0 -> 1 substitution rule yield the 239-step Ammann-Beenker sequence (169 hits, 70 rests).","l2":"Rail 1 drives Axial Crest 8' ~Q Rail 2 runs an orthogonal coprime counter-stride &, ~8 Tick-3 (135 deg) breaker fills (!).","l3":"Simultaneous 8' and &, hits ring a 3:2 + 7:4 Moire duplex pinch bell."},"music_rosetta":{"title":"7,801-Stem ~J Motif Transducer, S20 Waveguide & ZLQ-12 Score","l1":"Maps English technical specs or narrative passages through the 7,801-stem @dqf/kinematic-lexicon (~8 3-token homograph disambiguation) ~3 playable 15-opcode motifs.","l2":"The S20 Plucked Waveguide disperses a 256-slot string ring via L01 [5858, 2426, 1005, 711] taps ~3 the Pell-(19601, 13860) S20 body resonator (zero Galois conjugate blow-up).","l3":"Every motif compiles to a zero-letter ZLQ-12 score packet that can also be decoded back ~3 playable notes."},"music_songs":{"title":"3-Tier Recursive Studio: 3+1 ~M Riff < Locked ~7 < 7/11-Section Song (15s..5m, 40..800 BPM)","l1":"Tier 1 (~M Riff & Ditty Dice) sieves Z[sqrt(2)] seeds through 18-bit ~P masks ~3 3+1 riff bars, ~Q the Reversible Song Randomizer [R] rolls ~M, 17-Key Tuning, Riff, and Meso-Orbit Chords via ~A stepFwd/stepRev.","l2":"Tier 2 (~7) locks any chosen preset or custom (A_c, B_c) ~6 across genre and song-card switches until explicitly returned to Auto.","l3":"Tier 3 (Full Song) unfolds conserved 7-section (<2m) or 11-section Studio Album (>=2m..5m) arrangements off-thread up to 800 BPM ~8 speed-aware ~4 cymbal orchestration."},"music_genre":{"title":"29-Bit ~M ~1 (dqf.genre_cartridge), 8-Step Pocket Tapper & Reversible Riff Dice","l1":"Packs [18b ~PMask18 | 3b voicingMode | 3b ampProfile | 3b drumGroove | 2b flairLevel] ~3 one bijective 29-bit signed Int32 descriptor (including Pumpkins sus2/#11 wall, APC 12/8 duplex & Staind pedal drones).","eq":"code29 = ~PMask18 | (voicing << 18) | (amp << 21) | (drum << 24) | (flair << 27)","l3":"Use Prev/Next Idea (~A stepRev/stepFwd ~8 0-byte history), tap steps 1..8 to sculpt the syncopated pocket, or press A..K to jam active ~P ~D live."},"music_drumkit":{"title":"Pre-Cached 9-Piece B20 Bronze & Acoustic Drum Beatmaker (3.2-10.3 kHz Modes, L01 Choke & L-C-R Toms)","l1":"Synthesizes ~4 hi-hats, sloshy open-hats, Keystone 7:4 (984/1722 Hz) ride bell, and stereo crash from 6 high-band coprime modes + 3-pair ring-mod sidebands & 2nd-order high-shelf air shimmer ~8 0 clipped samples.","l2":"Closed-hat hits subtract ringing open-hat tails via L01 pedal choke (0% guitar/bass ducking), ~Q Tick-3 Bar-4 fills cascade Left -> Center -> Right across headphones.","l3":"~2 cell in the 4-lane matrix to cycle articulations, test Temporal ~I 5:2 / 7:3 / 3:2 breathing ~D up to 800 BPM, or lock your beat to Tab 6 songs."},"music_radar":{"title":"L02 Harmonic Partner & Basal (4,4) Collision Radar","l1":"Scans the active (a, b) register against canonical Just intervals to find shared odd-core rho-octave partners and ~G norm conjugates.","eq":"oddCore(2*b, a) == oddCore(a, b)  |  N(a, -b) == a^2 - 2*b^2","l3":"~2 partner chip to load its Z[sqrt(2)] ~6 ~3 the harmonic lattice and hear its exact Otonal or Utonal lock."},"music_d7wire":{"title":"0xD7 Compact Dual-Nibble Musical Wire & ~C Healer","l1":"Packs ~J motifs ~3 19-32 byte 0xD7 frames ([4b op | 4b subRole] + ULEB128 tracks), stripping all raw ASCII words.","eq":"Syndrome16 == ~C(aTrack, bTrack) ^ CRC16_CCITT(payload)","l3":"~2 bit cell to corrupt the wire, then press Heal 0xD7 for 0-RTT single-bit repair or Play 0xD7 to synthesize directly from the wire."},"music_midi":{"title":"Zero-Float 14-Bit Pitch-Bend Microtonal MIDI Codec (dqf.midi_ji)","l1":"Exports any played dyad, L02 cadence, ~J motif, or 4-track Orbital Song as a Standard MIDI File (.mid) ~8 exact Just Intonation pitch bends.","eq":"bend14 = 8192 + round((centsTenths - 1000*midiNote) * 8192 / 2000)","l3":"Rotates polyphonic notes across 15 independent MIDI channels (RPN 00 00 = +-2 semitones) so triads and 7-limit chords never collide on a shared bend bus."},"music_distortion":{"title":"~0 ~O & 13-Bit DQF ~5 Lead ~1 (dqf.distortion_cartridge)","l1":"Splits Tab 6 ~3 3-string ~0 or ~9 left-hand ~E in [~F, 2*~F) underneath a ~B (96 kHz -> L01 [5858, 2426, 1005, 711] decimated) singing lead in [2*~F, 4*~F).","eq":"code13 = 4096 | topo | (drive << 3) | (mid << 6) | (cab << 8) | (comp << 10)  [DX1 ~C 32/32 1-Bit Self-Healing]","l3":"Choose Chebyshev T2+T3 (pure 2:1 + 3:2 harmonics), (-1,1) Silver Class-A Tube, Pell Full-Wave ~N, Siamese 2-Stage Wall, or Tight Modern Lead — or paste any DX1 patch code to heal & audition."}}},"packB":7161,"savedBps":441};
 D.registerData({
 id: "music_lab.static_bundle",
 bundle: MUSIC_LAB_BUNDLE
 });
 })(typeof globalThis !== "undefined" ? globalThis : window);
-/* @dqf-brick ../dqf-research/apps/music_lab/controller.js (135251 B) */
+/* @dqf-brick ../dqf-research/apps/music_lab/controller.js (142626 B) */
 (function bootDqfMusicLabCartridge(root) {
 "use strict";
 var D = root.DQF;
@@ -24584,6 +25270,12 @@ songDiceStep: 0,
 keyWheelU32: 1513922103,
 cymbalTrimPct: 125,
 customBpm: 320,
+rigMode: "piano_lead",
+rigLocked: false,
+pianoComp: "auto",
+distPreset: "chebyshev_sing",
+distCode: 7082,
+alwaysDistLead: false,
 visMode: "highway",
 chainIds: ["grunge_seattle_anthem"],
 activePlan: null
@@ -24591,11 +25283,11 @@ activePlan: null
 }
 D.registerApp({
 id: "app.music_lab",
-title: "DQF Music Lab 2.7 — B20 Bronze Cymbals, Reversible Weyl Song Dice, 17-Key Studio & 5-Min/800-BPM Synth",
+title: "DQF Music Lab 2.8 — Grand Piano Rhythm Comp, DQF Distortion Lead Cartridge & 5-Min Studio",
 doc: {
-summary: "6-tab zero-float 48 kHz stereo int24 harmonic studio: B20 bronze cymbals (3.2-10.3 kHz + 7:4 ride bell), locked Tier-2 progressions, reversible Weyl song dice across 17 tunings, 5-min 11-section album arcs up to 800 BPM & Microtonal .mid.",
-in: "Z[sqrt(2)] interval/riff/progression seeds, 29-bit genre cartridges, Keystone pins, AMMANN_239 quasicrystal strides, or Rosetta passages",
-out: "48 kHz signed 24-bit stereo RIFF/WAVE audio (up to 5m / 800 BPM), 15-ch + GM Drum Microtonal .mid files, 0xR5/0xD7 wires & zero-letter ZLQ-12 score packets"
+summary: "6-tab zero-float 48 kHz stereo int24 harmonic studio: 3-string Grand Piano & Suitcase Rhodes rhythm comping, 13-bit 2x-oversampled L01-decimated Lead Distortion Cartridge (DX1 self-healing seal), B20 bronze cymbals, reversible Weyl song dice across 17 tunings, 5-min 11-section album arcs up to 800 BPM & Microtonal .mid.",
+in: "Z[sqrt(2)] interval/riff/progression seeds, 29-bit genre cartridges, 13-bit distortion cartridges, Keystone pins, AMMANN_239 quasicrystal strides, or Rosetta passages",
+out: "48 kHz signed 24-bit stereo RIFF/WAVE audio (up to 5m / 800 BPM), 15-ch + GM Drum Microtonal .mid files, DX1/0xR5/0xD7 wires & zero-letter ZLQ-12 score packets"
 },
 datum: createMusicDatum,
 verify: function () {
@@ -24603,6 +25295,7 @@ var v = D.verifyAll();
 return Boolean(
 v && v.allOk &&
 D.bricks["dqf.dsp_filter"] &&
+D.bricks["dqf.distortion_cartridge"] &&
 D.bricks["dqf.music_lattice"] &&
 D.bricks["dqf.genre_cartridge"] &&
 D.bricks["dqf.chord_progression"] &&
@@ -24617,6 +25310,7 @@ var prngPort  = D.bindPort("app.music_lab", "dqf.prng_weyl");
 var l02Port   = D.bindPort("app.music_lab", "dqf.l02_tape");
 var s20Port   = D.bindPort("app.music_lab", "dqf.s20_damper");
 var dspPort   = D.bindPort("app.music_lab", "dqf.dsp_filter");
+var distPort  = D.bindPort("app.music_lab", "dqf.distortion_cartridge");
 var musPort   = D.bindPort("app.music_lab", "dqf.music_lattice");
 var genrePort = D.bindPort("app.music_lab", "dqf.genre_cartridge");
 var progPort  = D.bindPort("app.music_lab", "dqf.chord_progression");
@@ -24634,6 +25328,7 @@ var prngOps = prngPort.ops;
 var L02     = l02Port.ops;
 var s20Ops  = s20Port.ops;
 var DSP     = dspPort.ops;
+var DIST    = distPort.ops;
 var M       = musPort.ops;
 var G       = genrePort.ops;
 var PG      = progPort.ops;
@@ -24834,9 +25529,40 @@ updateGlobalTelemetry(voiceTitle, ratioStr, freqTenths, centsTenths);
 if (alsoTab5Scope) drawInt24WaveOnCanvas("cvTab5Scope", lastPcmInt24L, voiceTitle);
 PCM.playInt24(pcmObj.pcmL, pcmObj.pcmR, M.SAMPLE_RATE, optOnStartFn);
 }
+function getActiveDistCode13() {
+var pId = ($("selDistPreset") && $("selDistPreset").value) || st.distPreset || "chebyshev_sing";
+var pMeta = DIST.getPresetById(pId);
+var drv = parseInt(($("selDistDrive") && $("selDistDrive").value) || String(pMeta.driveIdx), 10);
+var mid = parseInt(($("selDistMid") && $("selDistMid").value) || String(pMeta.midFocus), 10);
+var cab = parseInt(($("selDistCab") && $("selDistCab").value) || String(pMeta.cabBody), 10);
+var cmp = parseInt(($("selDistComp") && $("selDistComp").value) || String(pMeta.sustainComp), 10);
+var code = DIST.encodeDist13({
+topology: pMeta.topology,
+driveIdx: isNaN(drv) ? pMeta.driveIdx : drv,
+midFocus: isNaN(mid) ? pMeta.midFocus : mid,
+cabBody: isNaN(cab) ? pMeta.cabBody : cab,
+sustainComp: isNaN(cmp) ? pMeta.sustainComp : cmp
+});
+st.distPreset = pId;
+st.distCode = code;
+var dxHex = DIST.packPatchHex(code);
+setText("distCodeBadge", dxHex);
+if ($("inpDistPatchHex")) $("inpDistPatchHex").value = dxHex;
+return code;
+}
+function applyDistPresetToDials(presetId) {
+var pm = DIST.getPresetById(presetId);
+if ($("selDistPreset")) $("selDistPreset").value = pm.id;
+if ($("selDistDrive")) $("selDistDrive").value = String(pm.driveIdx);
+if ($("selDistMid")) $("selDistMid").value = String(pm.midFocus);
+if ($("selDistCab")) $("selDistCab").value = String(pm.cabBody);
+if ($("selDistComp")) $("selDistComp").value = String(pm.sustainComp);
+return getActiveDistCode13();
+}
 function playFrequenciesNow(freqTenthsArr, durationMs, voiceTitle, ratioStr, centsTenths, optWave, optPan, alsoTab5) {
 var wMode = optWave || getWaveMode();
-var pcm = M.renderVoicesInt24(freqTenthsArr, durationMs, wMode, getGainBps(), optPan || 0);
+var artic = wMode === "dqf_dist" ? { distCode: getActiveDistCode13() } : null;
+var pcm = M.renderVoicesInt24(freqTenthsArr, durationMs, wMode, getGainBps(), optPan || 0, artic);
 var leadFreq = freqTenthsArr[freqTenthsArr.length - 1] || 0;
 playInt24Buffer(pcm, voiceTitle, ratioStr, leadFreq, centsTenths, Boolean(alsoTab5));
 }
@@ -25873,6 +26599,12 @@ if (code29 <= 0) return 0;
 return G.decodeCartridge29(code29).voicingMode;
 }
 function getActiveJamWaveMode() {
+var rig = ($("selStudioRig") && $("selStudioRig").value) || st.rigMode || "piano_lead";
+if (rig === "dual_piano") return "piano_grand";
+if (rig === "piano_lead" || rig === "rhodes_lead") {
+var dc = getActiveDistCode13();
+return (dc & 7) > 0 ? "dqf_dist" : (rig === "rhodes_lead" ? "ep_rhodes" : "piano_grand");
+}
 var code29 = getActiveGenreCode29();
 if (code29 <= 0) return getWaveMode();
 var dec = G.decodeCartridge29(code29);
@@ -26112,7 +26844,9 @@ pocketMask8: 181,
 flairLevel: 2,
 progSeed: [-27, -17],
 bridgeMode: "l01_unity",
-pedalDrone: false
+pedalDrone: false,
+rigMode: "piano_lead",
+distPreset: "chebyshev_sing"
 };
 }
 var h1 = prngOps.mixU32(u);
@@ -26128,6 +26862,8 @@ var progSeed = VERIFIED_PROG_POOL[(h2 >>> 6) % VERIFIED_PROG_POOL.length] || [-2
 var bridges = ["l01_unity", "galois_flip", "pell_climb", "rho_invert"];
 var bridgeMode = bridges[(h1 >>> 15) & 3];
 var pedalDrone = gObj.voicingMode === 6 || (((h2 >>> 19) & 3) === 0);
+var rigPool = ["piano_lead", "rhodes_lead", "genre_native", "piano_lead", "dual_piano", "genre_native"];
+var distPool = ["chebyshev_sing", "silver_tube", "pell_oct_fuzz", "siamese_lead", "tight_modern"];
 return {
 isBootDatum: false,
 genreId: gid,
@@ -26138,7 +26874,9 @@ pocketMask8: rIdea.pocket8,
 flairLevel: flair,
 progSeed: [progSeed[0], progSeed[1]],
 bridgeMode: bridgeMode,
-pedalDrone: pedalDrone
+pedalDrone: pedalDrone,
+rigMode: rigPool[(h1 >>> 21) % rigPool.length],
+distPreset: distPool[(h2 >>> 22) % distPool.length]
 };
 }
 function rollReversibleRandomSong(forward) {
@@ -26187,6 +26925,12 @@ if ($("inpProgB")) $("inpProgB").value = String(rolled.progSeed[1]);
 updateProgLockBadge();
 if ($("selSongBridge")) $("selSongBridge").value = rolled.bridgeMode;
 if ($("chkSongPedalDrone")) $("chkSongPedalDrone").checked = Boolean(rolled.pedalDrone);
+if (!keepGenre || rolled.isBootDatum) {
+st.rigMode = rolled.rigMode || "piano_lead";
+if (rolled.isBootDatum) st.rigLocked = false;
+if ($("selStudioRig")) $("selStudioRig").value = st.rigMode;
+applyDistPresetToDials(rolled.distPreset || "chebyshev_sing");
+}
 setText("songRandBadge", "Roll #" + st.songDiceStep + " • " + getTonicHz() + " Hz");
 selectLatticePair(st.latPair[0], st.latPair[1], false);
 renderSongChainUI();
@@ -26238,9 +26982,18 @@ var ch = item.ch;
 var rootT = Math.trunc((tonicT * ch.rootNum) / ch.rootDen);
 while (rootT >= tonicT * 2) rootT = Math.trunc(rootT / 2);
 var bassWave = dec.ampProfile === 5 ? "saw" : "bass_svt";
+var rigA = ($("selStudioRig") && $("selStudioRig").value) || st.rigMode || "piano_lead";
+var dCodeA = getActiveDistCode13();
+var alwaysD = Boolean($("chkAlwaysDistLead") && $("chkAlwaysDistLead").checked);
 var bassSeg = M.renderVoicesInt24([Math.trunc(rootT / 2), rootT], item.rb.barLen * pulseMs + 90, bassWave, 8000, 0);
-mixInto(bassSeg, Math.min(totalSamples - 1, curP * pulseSamples + 17), loud ? 48 : 38);
-if (loud) {
+mixInto(bassSeg, Math.min(totalSamples - 1, curP * pulseSamples + 17), loud ? 46 : 36);
+if (rigA === "piano_lead" || rigA === "rhodes_lead" || rigA === "dual_piano") {
+var kWave = rigA === "rhodes_lead" ? "ep_rhodes" : "piano_grand";
+var kVoices = [rootT, Math.trunc((rootT * (ch.minor ? 6 : 5)) / (ch.minor ? 5 : 4)), Math.trunc((rootT * 3) / 2)];
+for (var kpA = 0; kpA < item.rb.barLen; kpA += 2) {
+mixInto(M.renderVoicesInt24(kVoices, pulseMs * 2 + 160, kWave, 8200, -1, { velQ10: loud ? 940 : 780 }), (curP + kpA) * pulseSamples, loud ? 44 : 36);
+}
+} else if (loud) {
 var powVoices = [rootT, Math.trunc((rootT * 3) / 2), rootT * 2];
 var powMode = dec.ampProfile <= 2 ? "fuzz" : (AMP_PROFILE_WAVES[dec.ampProfile] || "fuzz");
 mixInto(M.renderVoicesInt24(powVoices, item.rb.barLen * pulseMs + 80, powMode, 8000, -1), Math.min(totalSamples - 1, curP * pulseSamples + 29), 38);
@@ -26248,11 +27001,16 @@ mixInto(M.renderVoicesInt24(powVoices, item.rb.barLen * pulseMs + 80, powMode, 8
 for (var ni = 0; ni < item.rb.notes.length; ni++) {
 var rn = item.rb.notes[ni];
 var fN = Math.trunc((rootT * rn.ratio[0] * (rn.octaveMul || 1)) / rn.ratio[1]);
+if (rigA !== "genre_native" && fN < tonicT * 2) fN *= 2;
 while (fN > tonicT * 4) fN = Math.trunc(fN / 2);
-var nMode = rn.palm ? "palm" : (dec.ampProfile === 1 ? (loud ? "fuzz" : "chorus") : (AMP_PROFILE_WAVES[dec.ampProfile] || "fuzz"));
-var nDur = rn.durPulses * pulseMs + (rn.palm ? 15 : 55);
-var pan = (ni & 1) === 0 ? -1 : 1;
-mixInto(M.renderVoicesInt24([fN], nDur, nMode, 8400, pan), (curP + rn.relPulse) * pulseSamples, loud ? 64 : 56);
+var nMode = rigA === "dual_piano" ? "piano_grand"
+: ((rigA === "piano_lead" || rigA === "rhodes_lead")
+? (((loud || alwaysD) && (dCodeA & 7) > 0) ? "dqf_dist" : "piano_grand")
+: (rn.palm ? "palm" : (dec.ampProfile === 1 ? (loud ? "fuzz" : "chorus") : (AMP_PROFILE_WAVES[dec.ampProfile] || "fuzz"))));
+var nDur = rn.durPulses * pulseMs + (rn.palm ? 15 : 70);
+var pan = (rigA !== "genre_native") ? 1 : ((ni & 1) === 0 ? -1 : 1);
+var lVoices = (nMode === "piano_grand") ? [Math.trunc(fN / 2), fN] : [fN];
+mixInto(M.renderVoicesInt24(lVoices, nDur, nMode, 8400, pan, { distCode: dCodeA }), (curP + rn.relPulse) * pulseSamples, loud ? 64 : 56);
 }
 for (var p = 0; p < item.rb.barLen; p++) {
 var sDrum = (curP + p) * pulseSamples;
@@ -26379,11 +27137,13 @@ function auditionFullChordProgression() {
 stopAllPlayback();
 renderProgressionChordPills();
 if (!activeCompiledProg) return;
+var rigP = ($("selStudioRig") && $("selStudioRig").value) || st.rigMode || "piano_lead";
+var progWave = rigP === "rhodes_lead" ? "ep_rhodes" : ((rigP === "piano_lead" || rigP === "dual_piano") ? "piano_grand" : getWaveMode());
 var rendered = PG.renderChordProgressionInt24(activeCompiledProg, {
 tonicHz: getTonicHz(),
 bpm: 120,
 gainBps: getGainBps(),
-waveMode: getWaveMode()
+waveMode: progWave
 });
 playInt24Buffer(rendered, "Chord Progression (" + activeCompiledProg.seed[0] + "," + activeCompiledProg.seed[1] + "): " + activeCompiledProg.summary, activeCompiledProg.chords.length + " Chords", getTonicHz() * 10, 7020, false);
 showToast("Auditioning voice-led progression: " + activeCompiledProg.summary);
@@ -26845,6 +27605,11 @@ lead: $("chkSongLead") ? $("chkSongLead").checked : true,
 chords: $("chkSongChords") ? $("chkSongChords").checked : true,
 bass: $("chkSongBass") ? $("chkSongBass").checked : true,
 drum: $("chkSongDrum") ? $("chkSongDrum").checked : true,
+rigMode: ($("selStudioRig") && $("selStudioRig").value) || st.rigMode || "piano_lead",
+pianoComp: ($("selPianoComp") && $("selPianoComp").value) || st.pianoComp || "auto",
+distCode: getActiveDistCode13(),
+alwaysDistLead: Boolean($("chkAlwaysDistLead") && $("chkAlwaysDistLead").checked),
+pocketMask8: (st.pocketMask8 || 181) & 255,
 pedalDrone: $("chkSongPedalDrone") ? $("chkSongPedalDrone").checked : false,
 cymbalTrimPct: trimPct,
 customBeatGrid: ($("chkLockKitToSong") && $("chkLockKitToSong").checked)
@@ -26884,7 +27649,8 @@ spec = MIDI.fromSongPlan(st.activePlan, tonicHz, {
 lead: $("chkSongLead") ? $("chkSongLead").checked : true,
 chords: $("chkSongChords") ? $("chkSongChords").checked : true,
 bass: $("chkSongBass") ? $("chkSongBass").checked : true,
-drum: $("chkSongDrum") ? $("chkSongDrum").checked : true
+drum: $("chkSongDrum") ? $("chkSongDrum").checked : true,
+rigMode: ($("selStudioRig") && $("selStudioRig").value) || st.rigMode || "piano_lead"
 });
 } else if (tab === "rosetta" && st.activeMotifTokens && st.activeMotifTokens.length) {
 var mNotes = [];
@@ -26993,7 +27759,7 @@ setText("hdrAuditBadge", domOk ? "CORE+UI STRICT: 0 Floats ✓" : "Audit Fault")
 if ($("hdrStatusDot")) $("hdrStatusDot").classList.toggle("fault", !(bricksRes.allOk && domOk));
 var lexCount = (lexPort && lexPort.ops) ? lexPort.ops.stats().stemCount : 110;
 var report = [
-"[DQF MUSIC LAB 2.5 — " + bricksRes.count + "-BRICK SISO & CORE+UI STRICT AUDIT (" + bricksRes.elapsedMs + " ms)]"
+"[DQF MUSIC LAB 2.8 — " + bricksRes.count + "-BRICK SISO & CORE+UI STRICT AUDIT (" + bricksRes.elapsedMs + " ms)]"
 ];
 for (var i = 0; i < bricksRes.results.length; i++) {
 var r = bricksRes.results[i];
@@ -27041,6 +27807,9 @@ return "Active cadPair = (" + st.cadPair[0] + ", " + st.cadPair[1] + ")";
 }
 if (topicKey === "music_genre") {
 return "Genre29 = 0x" + (getActiveGenreCode29() >>> 0).toString(16).toUpperCase() + " • Riff = (" + st.riffSeed[0] + ", " + st.riffSeed[1] + ")";
+}
+if (topicKey === "music_distortion") {
+return "Rig = " + (($("selStudioRig") && $("selStudioRig").value) || st.rigMode) + " • Patch = " + DIST.packPatchHex(getActiveDistCode13());
 }
 return "Tonic = " + getTonicHz() + " Hz • 48 kHz Stereo int24";
 });
@@ -27116,6 +27885,10 @@ if ($("selSongBridge")) $("selSongBridge").value = "l01_unity";
 if ($("selSongBpmMode")) $("selSongBpmMode").value = "0";
 if ($("inpSongCustomBpm")) { $("inpSongCustomBpm").value = "320"; $("inpSongCustomBpm").classList.add("hidden"); }
 if ($("selCymbalTrim")) $("selCymbalTrim").value = "125";
+if ($("selStudioRig")) $("selStudioRig").value = "piano_lead";
+if ($("selPianoComp")) $("selPianoComp").value = "auto";
+applyDistPresetToDials("chebyshev_sing");
+if ($("chkAlwaysDistLead")) $("chkAlwaysDistLead").checked = false;
 if ($("chkKeepGenre")) $("chkKeepGenre").checked = false;
 if ($("chkAutoKeyShift")) $("chkAutoKeyShift").checked = true;
 setText("songRandBadge", "Roll #0 • 147 Hz");
@@ -27128,7 +27901,7 @@ $("inpRosPassage").value = M.ROS_PASSAGES.valve;
 transduceRosettaMotif(false);
 renderSongChainUI();
 refreshSongPreviewPlan();
-showToast("Reset Music Lab 2.7 to #@(0,0) datum ✓");
+showToast("Reset Music Lab 2.8 to #@(0,0) datum ✓");
 });
 }
 $("selTonic").addEventListener("change", function () {
@@ -27533,6 +28306,63 @@ $("selFlairLevel").addEventListener("change", refreshSongPreviewPlan);
 if ($("btnAuditionRiff")) {
 $("btnAuditionRiff").addEventListener("click", audition4BarGenreRiff);
 }
+if ($("btnAuditionDistLead")) {
+$("btnAuditionDistLead").addEventListener("click", audition4BarGenreRiff);
+}
+if ($("selStudioRig")) {
+$("selStudioRig").addEventListener("change", function () {
+st.rigMode = $("selStudioRig").value || "piano_lead";
+st.rigLocked = true;
+});
+}
+if ($("selPianoComp")) {
+$("selPianoComp").addEventListener("change", function () {
+st.pianoComp = $("selPianoComp").value || "auto";
+});
+}
+if ($("selDistPreset")) {
+$("selDistPreset").addEventListener("change", function () {
+applyDistPresetToDials($("selDistPreset").value);
+});
+}
+var distDialIds = ["selDistDrive", "selDistMid", "selDistCab", "selDistComp"];
+for (var ddi = 0; ddi < distDialIds.length; ddi++) {
+if ($(distDialIds[ddi])) $(distDialIds[ddi]).addEventListener("change", getActiveDistCode13);
+}
+if ($("chkAlwaysDistLead")) {
+$("chkAlwaysDistLead").addEventListener("change", function () {
+st.alwaysDistLead = Boolean($("chkAlwaysDistLead").checked);
+});
+}
+if ($("btnCopyDistPatch")) {
+$("btnCopyDistPatch").addEventListener("click", function () {
+copyTextViaHost(DIST.packPatchHex(getActiveDistCode13()), "DX1 Distortion Patch Code");
+});
+}
+if ($("btnLoadDistPatch")) {
+$("btnLoadDistPatch").addEventListener("click", function () {
+try {
+var healed = DIST.unpackAndHealPatchHex($("inpDistPatchHex").value);
+var sp = healed.spec;
+for (var pi = 0; pi < DIST.DISTORTION_PRESETS_6.length; pi++) {
+if (DIST.DISTORTION_PRESETS_6[pi].topology === sp.topology) {
+if ($("selDistPreset")) $("selDistPreset").value = DIST.DISTORTION_PRESETS_6[pi].id;
+break;
+}
+}
+if ($("selDistDrive")) $("selDistDrive").value = String(sp.driveIdx);
+if ($("selDistMid")) $("selDistMid").value = String(sp.midFocus);
+if ($("selDistCab")) $("selDistCab").value = String(sp.cabBody);
+if ($("selDistComp")) $("selDistComp").value = String(sp.sustainComp);
+getActiveDistCode13();
+showToast(healed.healedBit >= 0 ? ("0-RTT Healed 1-bit DX1 fault at Bit " + healed.healedBit + " (" + healed.hex + ") ✓") : ("Loaded DX1 Patch " + healed.hex + " ✓"));
+audition4BarGenreRiff();
+} catch (err) {
+showToast("DX1 Patch error: " + (err && err.message ? err.message : String(err)));
+}
+});
+}
+getActiveDistCode13();
 if ($("btnRiffPrev")) {
 $("btnRiffPrev").addEventListener("click", function () { stepRiffDice(false); });
 }
@@ -27630,6 +28460,14 @@ st.genreId = "classic_l02";
 if ($("selGenrePreset")) $("selGenrePreset").value = "classic_l02";
 if (autoKeyCard) stepAutoKeyShift("classic_l02");
 else if ($("selTonic")) $("selTonic").value = "264";
+}
+if (sMeta && sMeta.rigMode) {
+st.rigMode = sMeta.rigMode;
+if ($("selStudioRig")) $("selStudioRig").value = sMeta.rigMode;
+if (sMeta.distPreset) applyDistPresetToDials(sMeta.distPreset);
+} else if (!st.rigLocked) {
+st.rigMode = "genre_native";
+if ($("selStudioRig")) $("selStudioRig").value = "genre_native";
 }
 if (!st.progLocked && $("selProgPreset")) {
 $("selProgPreset").value = "auto";
@@ -28607,7 +29445,7 @@ executeSelfChecks(false);
 
     var SHORT_TITLES = {
       "app.rosetta_solver": "Rosetta Transducer (5 Tabs)",
-      "app.music_lab": "Music Lab 2.2 (6 Tabs • int24)",
+      "app.music_lab": "Music Lab 2.8 (6 Tabs • int24)",
       "app.ui_playground": "UI Playground & Skin Tuner"
     };
 
