@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="DQF Rosetta" />
   <meta name="theme-color" content="#050912" />
-  <title>DQF Modular SISO Rosetta Transducer 12.56.2 &amp; Quadrature Problem Solver</title>
+  <title>DQF Modular SISO Rosetta Transducer 12.56.3 &amp; Quadrature Problem Solver</title>
   <meta name="description" content="4-Channel Modular DQF SISO Cartridge (@dqf/siso-bus..@dqf/problem-solver + @dqf/ui-studio v2). Zero-float, zero-BigInt Kinematic Noun-Verb Transducer &amp; Dual-Thread Problem Solver." />
   <style>
 /* @dqf-skin src/skins/workbench.css (30997 B) */
@@ -590,7 +590,7 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
         <button type="button" id="btnRunSelfCheck" class="cmd-brand" data-pin="02" data-key="B" data-cmd="Verify All SISO Bricks &amp; Seams" data-doc="siso_pipe" aria-label="Verify all registered SISO bricks &amp; composite DQF.pipe seams (Key: B)">
           <span id="hdrStatusDot" class="status-dot"></span>
           <span><span class="hide-xs">_dqf </span>Rosetta</span>
-          <span style="color:var(--amber);font-size:10px;">12.56.2</span>
+          <span style="color:var(--amber);font-size:10px;">12.56.3</span>
           <span id="hdrChiralBadge" class="hide-xs" style="color:var(--violet);font-size:10px;">#0000</span>
         </button>
 
@@ -1258,7 +1258,7 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
 
   <!-- 0-deg SISO Kernel Bricks -->
   <script>
-/* @dqf-brick src/siso_bus.js (27138 B) */
+/* @dqf-brick src/siso_bus.js (27362 B) */
 /* ============================================================================
  * @dqf/siso-bus (src/siso_bus.js) — Base (_) Router & Interface (|) Port Gate v2
  * Fractal Conjugate SISO Cartridge Registry, Frozen Port Dependency Injection,
@@ -1294,10 +1294,17 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
 
     function normalizeDoc(rawDoc) {
       var d = (rawDoc && typeof rawDoc === "object") ? rawDoc : Object.create(null);
+      var gArr = [];
+      if (Array.isArray(d.guards)) {
+        for (var i = 0; i < d.guards.length; i++) {
+          if (d.guards[i]) gArr.push(String(d.guards[i]));
+        }
+      }
       return freezeShallow({
         summary: typeof d.summary === "string" ? d.summary : "",
         in: typeof d.in === "string" ? d.in : "",
-        out: typeof d.out === "string" ? d.out : ""
+        out: typeof d.out === "string" ? d.out : "",
+        guards: freezeShallow(gArr)
       });
     }
 
@@ -3624,7 +3631,7 @@ module.exports = { install_host_bridge: install_host_bridge };
     module.exports = { install_ui_lens: install_ui_lens };
   }
 })(typeof globalThis !== "undefined" ? globalThis : (typeof self !== "undefined" ? self : window));
-/* @dqf-brick src/z2_alu.js (10671 B) */
+/* @dqf-brick src/z2_alu.js (10979 B) */
 (function initDqfZ2AluModule(root) {
 "use strict";
 function install_z2_alu(DQF) {
@@ -3906,7 +3913,12 @@ optional: ["zint.uleb128"],
 doc: {
 summary: "Exact Z[sqrt(2)] quadratic-integer ALU, P0 wire-swap codec, cmpZ2 & L01 4-tap unity splitter.",
 in: "[2*k, b] even-a integer pair in Z[sqrt(2)]",
-out: "[b, k] P0 /(0,1) reduced pair (decode -> *(0,1) [2*b, a])"
+out: "[b, k] P0 /(0,1) reduced pair (decode -> *(0,1) [2*b, a])",
+guards: [
+"Keep |a|, |b| <= CEIL_SQ53 (94,906,265) in 53-bit paths or auto-promote via optional zint.uleb128.",
+"Sanitize -0 via cleanZero and use floorDiv253 (never 32-bit >> 1 on >31-bit coordinates).",
+"Preserve L01 4-tap unity conservation: [5858, 2426, 1005, 711] sums to 10,000 bps with 0 residue."
+]
 },
 datum: function () { return [0, 0]; },
 create: function (ports) {
@@ -19726,7 +19738,7 @@ id: "rosetta.static_bundle",
 bundle: {"v":1,"tag16":17869,"rawB":9582,"d":["Kinematic","writing records","Chiral16","skin_partition","chiral_healer","l02_bijection","Validate incoming","before","across","payloads","wire_rails","non-critical telemetry","without","operational","0xD8-K","dual_thread_solver","ceiling","mutual signatures","while","chamber pressure","siso_pipe","with","0xD8-B","4142 bps","coupling","packs","toward","exposing keys","Fermat-65537","asynchronous","edge gateway","proper names","zlq12_packet","and routing","contraction","coordinates","exact","identifiers","press"],"t":{"presetsTx":{"gateway":"~6 API ~9 at the ~U ~7 ~1 to storage; if throughput exceeds the limit, shed ~B and queue retries.","spintronic":"Injecting horizontal current ~8 the heavy-metal track sorts opposite spins into antiparallel threads ~I the localized electric-field gate rotates magnetization and locks state.","handshake":"Two ~T nodes exchange cryptographic nonces ~8 an untrusted channel, verify ~H, and lock onto a shared session clock.","valve":"When ~J climbs ~Q the normal-incidence ~G, open the oblique pilot bypass valve to bleed excess heat back to baseline equilibrium.","policy":"Neither module shall expose raw ~b ~C prior schema clearance, provided that automated audits inspect stripped ~D logs.","monologue":"Jules's intense, quasi-biblical declaration ~7 executing a target, blending pulp justice ~L philosophical menace: \"The path of the righteous man is beset on all sides by the inequities of the selfish...\""},"presetsAlg":{"s08":["17","4"],"l12_a":["15","8"],"l12_b":["38","-25"],"l12_neg":["-14","12"],"s09":["65535","32767"],"s10":["4161","520"]},"presetsLint":{"drain":"[ (2,-1)\\ + (-4,3)? == 0 => \\ $ (0,0) : (-7,5)% != 0 . ]","bipolar":"[ 8' // (0,0) // & , > != 0 & & , | < (-1,1) => # @ (0,0) . ]","carrier":"[ \\ (207,18) -> (313,-7) -> (316,4) : @ (6,49211) + (0,0) -> # @ (0,0) . ]"},"presetsSolver":{"db_lock":"Synchronous database writes hit severe lock contention against storage ~G limits ~I audit logging blocks incoming retry queues.","valve_heat":"Chamber ~cure climbs rapidly ~Q the thermal limit ~I rigid single-pipe exhaust ~O blocks heat bleed.","lead_time":"Monolithic transformer lead time is blocking substation capacity expansion ~I summer peak loads climb ~Q grid limits.","jam_burrs":"A hard stone jammed the rotary carrier and forcing forward drive torque against the jam risks stripping precision burrs.","vendor_clamp":"Sole-source supplier demands an exclusive multi-year lock-in hike ~I urgent sprint delivery lacks a qualified backup channel.","split_vote":"Two engineering leads deadlock over an all-or-nothing clean-slate rewrite versus shipping urgent reliability patches."},"presetsAgent":{"before_without":"~6 API ~9 at the ~U ~7 ~1 ~C ~R.","after_not":"Audit stripped ~D logs after ~1; do not expose raw customer ~b.","blind_pii":"Delegate Project-Kronos $450K Q4 throughput audit ~8 Node-77 ~7 locking primary vault keys.","multi_seg":"~6 ~9 ~7 ~1 ~C ~R; verify ~H ~8 ~T channels ~7 locking session clocks; shed ~B when ~J exceeds ~G limits; inspect ~D audit trails after rotating edge credentials; route fallback traffic ~8 secondary bypass rails ~C dropping queued transactions; seal final checkpoint ledgers ~7 committing anchor state."},"docTopics":{"siso_pipe":{"title":"Conjugate SISO Cartridge Bus & 15 ~0 Primitives","l1":"Maps any English specification or passage into the 10 Structural Nouns (_ # @ / ^ ~~ > ! | $) and 5 ~0 Verbs (= + % ? -), packing reversible Z[sqrt(2)] registers and self-healing ~2 wires.","eq":"pipe.decode(pipe.encode(x)) === x  •  BigInt == 0  •  ContinuousMath == 0","l3":"Assembled from 17 standalone bricks in src/: siso_bus, z2_alu (94,906,265 ~G guard), prng_weyl, zint_wasm, nafrho, l02_tape, lattice_cover, vec_expr, pll_stencil, lz62_bundle, kinematic_lexicon, bare_prose, domain_skin, wire_ecc, csv_cartridge, problem_solver, and ui_studio.","rel":["~5","~3","~F"]},"skin_partition":{"title":"4-Tap Partition of Unity & ~0 Peel","l1":"Peels domain surface nouns (2,-1)\\, structural connectors (-4,3)?, and descriptive modifiers (10,-7)? onto the 10 ~0 Nouns and 5 ~0 Verbs (-7,5)%.","eq":"(1, 0) == (2, -1)\\ + (-4, 3)? + (10, -7)? + (-7, 5)%  ==  [5858, 2426, 1005, 711] bps","l3":"Adjectives, adverbs, and noun-adjuncts fold onto their head noun so ~V and surface jargon scrub cleanly into pure 10-Noun / 5-Verb kinematic sentences.","rel":["~K","~W"]},"wire_rails":{"title":"~M Bare Prose, ~E ~0, 0xD8 Bilingual, 0xD7 & 0xD6","l1":"~M ~P zero-spoiler Bare (-7,5)% ~0 Prose; ~E ~P 10-Noun / 5-Verb tokens; 0xD8 ~P ~a UTF-8; 0xD7 ~P 4-bit (a,b) opcodes; 0xD6 ~P 3-bit L02 gates.","eq":"Tag16 == ~2(a, b) ^ CRC16_CCITT(frame[3..end])  •  flags & 160 in {128:~M, 160:~E, 32:0xD8}","l3":"Both ~M and ~E scrub 100% of ~V, dates, numbers, and domain jargon ~7 DQF-LZ62 com~cion and ~2 sealing.","rel":["bare_prose_doc","~4","~5"]},"bare_prose_doc":{"title":"Bare (-7,5)% ~0 Prose & Exclusion Fence (@dqf/bare-prose)","l1":"Synthesizes fluent 1-to-3 sentence physical collision prose (Tier 0/1/2) ~8 Circuits P0..P7, Vessels A..D, and Terminals T0..T3 ~L zero proper nouns, dates, or raw ~Z.","eq":"encode({tier, circuit, vessel, terminal, verbCodes}) <=> (a, b) in Z[sqrt(2)]  •  Fence == 0 leaks","l3":"Scrubs DQF-3 banned words (wanted->~c, feared->brace, wedge->slip, manifold->chamber, relief/hiss->vent, click->latch, wait->settle) and raw degree literals.","rel":["~3","~A","~W"]},"chiral_healer":{"title":"~2 + ~S 1-Bit Self-Healer","l1":"Detects and repairs 100% of single-bit wire corruptions ~8 headers, opcodes, 48b Radix-5/direct15 frames, ~0 ~E ~9, and UTF-8 ~9.","eq":"bTrack == rotorA * 257 + rotorB (mod 65537)  &  HD(CRC16_0x1021) == 4","l3":"Click any bit cell or ~c [,] / [.] to inject a live 1-bit fault, then ~c [H] to pinpoint and repair the ~a corrupted byte and bit.","rel":["~A","nafrho_shells"]},"l02_bijection":{"title":"4-Quadrant L02 Bijection & Inverse Preimage Tree","l1":"Contracts any signed (a, b) pair in Z[sqrt(2)] to #@(0,0) via P0..P4 and enumerates ~a inverse preimage trees (all 2,762 canonical (4,4) states).","eq":"a%2==0 => P0:(b, a>>1)  |  a%2!=0 => P_{1+(1-s)+d0}: Φ_s(a,b) <=> Ψ_d(c,d,s,d0)","l3":"DQF.l02.expandPreimages(crc, dsnap) and solveNearestGate(a, b) perform backward BFS from #@(0,0) ~L S38 Zone-II' canonical verification.","rel":["~3","scope_q64"]},"zlq12_packet":{"title":"Zero-Letter ZLQ-12 Symbolic Packet","l1":"1-character non-alphabetic state bus ([A-Za-z] strictly illegal inside [ ... ]) capped at <= 3 ':' phase hops per line.","eq":"a_i = b0 + 2*b1,  b_i = b0 - b1  <=>  b1 = (a_i - b_i)/3,  b0 = b_i + b1","l3":"Carrier lines [ \\ (a_i,b_i) ... ] embed either ~0 Noun-Verb text (modeDigit & 2) or bilingual UTF-8 text as pure Z[sqrt(2)] integer ~Z ~L zero alphabetic letters.","rel":["~3","~A"]},"nafrho_shells":{"title":"Tier-1 NafRho Sparse Shells","l1":"Represents (a, b) in base ρ = (0, 1) ~L non-adjacent signed digits c_d in {-1, 0, +1} (c_d * c_{d+2} == 0).","eq":"2*ρ^d == ρ^{d+2}  •  ~2 = [14b_hash | lspin | p0]","l3":"Evaluates Fermat-257 (& 15) and ~S (& 31) residues in O(shells) ~C multi-thousand-bit division.","rel":["~4","~5"]},"scope_q64":{"title":"Zero-Trig HELIX_SIN_Q64 3D Null-Cone Scope","l1":"Projects the L02 ~Y walk ~Q #@(0,0) using a 65-entry integer quarter-wave LUT.","eq":"cos256(k) = sin256(k + 64)  •  scale = 1024  •  Null Cone: a^2 = 2*b^2","l3":"Drag ~L the mouse or use Arrow keys to orbit the 3D ~Y helix; ~c Alt+D to keep this spec open beside the 3D viewport.","rel":["~5","~K"]},"dual_thread_solver":{"title":"Dual-Thread Inversion & ~N Quadrature Problem Solver (@dqf/problem-solver)","l1":"Inverts 0-deg head-on bottlenecks onto the 4:3 passive return substrate (_ / $), subtracting rigid ~O (DropGate) below ~N ~X a 90-deg (+) split + 1716 bps (3,-2)% pilot.","eq":"Pins {drive, barrier, ~O, ground, clash180} <=> (a, b) <=> 0xR5 48b  •  Ceiling = ~N","l3":"Replaces canned regex templates ~L 7,801-stem @dqf/kinematic-lexicon extraction, ~a Z[sqrt(2)] preload ratios, L12 T0..T3 terminal gate selection, and live 7-skin @dqf/domain-skin prescriptions.","rel":["~K","agent_bus_doc","~4"]},"agent_bus_doc":{"title":"0xDB Duplex Inter-Agent SISO Bus & Zero-Snapshot S20 Rollback (@dqf/agent-link)","l1":"Seals multi-agent handoffs in 0xDB causal ~2 chains (prevTag16 -> tag16) ~L Tick-3 (135 deg) 3-hop loop clamping, 0-byte S20 stepRev undo, >64-opcode multi-segment framing, and lossless IF/UNLESS/BEFORE/AFTER/WITHOUT sub-roles.","eq":"HD(0xDB, 0xD6..0xD8) >= 2  •  Hop 0..3 -> #@(0,0)  •  stepTurnRev(stepTurnFwd(st, amp)) === st","l3":"Preserves frozen 0xD6..0xD8 ~2 vectors ~I extending 0xDB op 9 (|) and op 15 (-) sub-roles, healing 100% of 1-bit wire flips, ~X minimal k <= 3 agent coalitions via @dqf/lattice-cover.","rel":["~4","~A","~F"]}}},"packB":8860,"savedBps":753}
 });
 })(typeof globalThis !== "undefined" ? globalThis : window);
-/* @dqf-brick ../dqf-research/apps/rosetta_solver/controller.js (75342 B) */
+/* @dqf-brick ../dqf-research/apps/rosetta_solver/controller.js (75577 B) */
 (function bootRosettaSolverCartridge(root) {
 "use strict";
 var D = root.DQF;
@@ -19809,11 +19821,15 @@ showToast("Copied " + label);
 }
 D.registerApp({
 id: "app.rosetta_solver",
-title: "DQF Modular SISO Rosetta Transducer 12.56.2 & Quadrature Problem Solver",
+title: "DQF Modular SISO Rosetta Transducer 12.56.3 & Quadrature Problem Solver",
 doc: {
 summary: "5-tab 4-channel Rosetta kinematic transducer, 10-profile prose re-skinner, Dual-Thread Problem Solver & 0xDB Agent Studio.",
 in: "English text, Z[sqrt(2)] coordinates, 0xD6..0xDB / 0xR5 hex wires, or ZLQ-12 packets",
-out: "7-skin kinematic traces, self-healed wires, L12 T0..T3 prescriptions & reversible 0xDB causal turns"
+out: "7-skin kinematic traces, self-healed wires, L12 T0..T3 prescriptions & reversible 0xDB causal turns",
+guards: [
+"Preserve stateless hex wire compatibility across 0x00..0x56 (0xD6..0xDB, 0xR5) and Chiral16 1-bit self-healing.",
+"Keep pure ZLQ-12 [ ... ] packets free of [A-Za-z] letters while preserving verbatim backslash operators."
+]
 },
 datum: createRosettaDatum,
 verify: function (app) {

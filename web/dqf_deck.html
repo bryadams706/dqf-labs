@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="DQF Deck" />
   <meta name="theme-color" content="#050912" />
-  <title>DQF Unified SISO Cartridge Deck 1.4.3 — Shared Base (_) Kernel &amp; Master Lexicon Shell</title>
+  <title>DQF Unified SISO Cartridge Deck 1.4.4 — Shared Base (_) Kernel &amp; Master Lexicon Shell</title>
   <meta name="description" content="Single-File Offline DQF Multi-Cartridge Deck: Loads workbench.css, WasmALU, and the 7,801-stem Master Lexicon Atlas once and hot-swaps registered DQF.registerApp cartridges in < 5 ms." />
   <style>
 /* @dqf-skin src/skins/workbench.css (30997 B) */
@@ -608,7 +608,7 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
   <div class="deck-strip mono" role="navigation" aria-label="DQF Cartridge Deck Switcher">
     <div class="wrap deck-inner">
       <div class="deck-pills">
-        <span style="color:var(--cyan);font-weight:700;">_dqf Deck 1.4.3</span>
+        <span style="color:var(--cyan);font-weight:700;">_dqf Deck 1.4.4</span>
         <div id="deckAppButtons" class="deck-pills"></div>
       </div>
       <div id="deckTelemetryBadge" style="color:var(--muted);font-size:10px;">Shared Base (_) • Alt+C Switch</div>
@@ -629,7 +629,7 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
         <button type="button" id="btnRunSelfCheck" class="cmd-brand" data-pin="02" data-key="B" data-cmd="Verify All SISO Bricks &amp; Seams" data-doc="siso_pipe" aria-label="Verify all registered SISO bricks &amp; composite DQF.pipe seams (Key: B)">
           <span id="hdrStatusDot" class="status-dot"></span>
           <span><span class="hide-xs">_dqf </span>Rosetta</span>
-          <span style="color:var(--amber);font-size:10px;">12.56.2</span>
+          <span style="color:var(--amber);font-size:10px;">12.56.3</span>
           <span id="hdrChiralBadge" class="hide-xs" style="color:var(--violet);font-size:10px;">#0000</span>
         </button>
 
@@ -1304,10 +1304,10 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
         <button type="button" id="btnOpenAudit" class="cmd-brand" data-pin="02" data-key="B" data-cmd="Verify All SISO Bricks &amp; Zero-Float Audio Audit" data-doc="music_overview">
           <span id="hdrStatusDot" class="status-dot"></span>
           <span><span class="hide-xs">_dqf </span>Music</span>
-          <span style="color:var(--amber);font-size:10px;">3.7.3</span>
+          <span style="color:var(--amber);font-size:10px;">3.7.4</span>
         </button>
 
-        <nav class="cmd-tabs" aria-label="DQF Music Lab 3.7.3 Workbenches">
+        <nav class="cmd-tabs" aria-label="DQF Music Lab 3.7.4 Workbenches">
           <button type="button" class="tab-btn active" data-tab="lattice" data-pin="03" data-key="1" data-cmd="Tab 1: Harmonic Lattice &amp; Prime-7">1. Lattice</button>
           <button type="button" class="tab-btn" data-tab="keystone" data-pin="04" data-key="2" data-cmd="Tab 2: 8-Keystone Overtone Drum">2. Keystones</button>
           <button type="button" class="tab-btn" data-tab="cadence" data-pin="05" data-key="3" data-cmd="Tab 3: L02 Cadence &amp; 0xR5 Wire Healer">3. L02 &amp; 0xR5</button>
@@ -2714,7 +2714,7 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
         <button type="button" id="btnRunSelfCheck" class="cmd-brand" data-pin="02" data-key="B" data-cmd="Verify All SISO Bricks &amp; UI Audit" data-doc="ui_lab_overview" aria-label="Verify registered SISO bricks &amp; UI geometry audit (Key: B)">
           <span id="hdrStatusDot" class="status-dot"></span>
           <span><span class="hide-xs">_dqf </span>UI Lab</span>
-          <span style="color:var(--amber);font-size:10px;">2.1.3</span>
+          <span style="color:var(--amber);font-size:10px;">2.1.4</span>
           <span id="hdrWireBadge" class="hide-xs" style="color:var(--violet);font-size:10px;">0xR5</span>
         </button>
 
@@ -3277,7 +3277,7 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
   <!-- Single Shared 0-deg SISO Base (_) & Core Bricks -->
   <script>
   window.DQF = { deckMode: true };
-/* @dqf-brick src/siso_bus.js (27138 B) */
+/* @dqf-brick src/siso_bus.js (27362 B) */
 /* ============================================================================
  * @dqf/siso-bus (src/siso_bus.js) — Base (_) Router & Interface (|) Port Gate v2
  * Fractal Conjugate SISO Cartridge Registry, Frozen Port Dependency Injection,
@@ -3313,10 +3313,17 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
 
     function normalizeDoc(rawDoc) {
       var d = (rawDoc && typeof rawDoc === "object") ? rawDoc : Object.create(null);
+      var gArr = [];
+      if (Array.isArray(d.guards)) {
+        for (var i = 0; i < d.guards.length; i++) {
+          if (d.guards[i]) gArr.push(String(d.guards[i]));
+        }
+      }
       return freezeShallow({
         summary: typeof d.summary === "string" ? d.summary : "",
         in: typeof d.in === "string" ? d.in : "",
-        out: typeof d.out === "string" ? d.out : ""
+        out: typeof d.out === "string" ? d.out : "",
+        guards: freezeShallow(gArr)
       });
     }
 
@@ -5643,7 +5650,7 @@ module.exports = { install_host_bridge: install_host_bridge };
     module.exports = { install_ui_lens: install_ui_lens };
   }
 })(typeof globalThis !== "undefined" ? globalThis : (typeof self !== "undefined" ? self : window));
-/* @dqf-brick src/z2_alu.js (10671 B) */
+/* @dqf-brick src/z2_alu.js (10979 B) */
 (function initDqfZ2AluModule(root) {
 "use strict";
 function install_z2_alu(DQF) {
@@ -5925,7 +5932,12 @@ optional: ["zint.uleb128"],
 doc: {
 summary: "Exact Z[sqrt(2)] quadratic-integer ALU, P0 wire-swap codec, cmpZ2 & L01 4-tap unity splitter.",
 in: "[2*k, b] even-a integer pair in Z[sqrt(2)]",
-out: "[b, k] P0 /(0,1) reduced pair (decode -> *(0,1) [2*b, a])"
+out: "[b, k] P0 /(0,1) reduced pair (decode -> *(0,1) [2*b, a])",
+guards: [
+"Keep |a|, |b| <= CEIL_SQ53 (94,906,265) in 53-bit paths or auto-promote via optional zint.uleb128.",
+"Sanitize -0 via cleanZero and use floorDiv253 (never 32-bit >> 1 on >31-bit coordinates).",
+"Preserve L01 4-tap unity conservation: [5858, 2426, 1005, 711] sums to 10,000 bps with 0 residue."
+]
 },
 datum: function () { return [0, 0]; },
 create: function (ports) {
@@ -18042,7 +18054,7 @@ if (typeof module !== "undefined" && module.exports) {
 module.exports = { install_agent_link: install_agent_link };
 }
 })(typeof globalThis !== "undefined" ? globalThis : (typeof self !== "undefined" ? self : window));
-/* @dqf-brick src/music_lattice.js (257283 B) */
+/* @dqf-brick src/music_lattice.js (265972 B) */
 (function initDqfMusicLatticeModule(root) {
 "use strict";
 function install_music_lattice(DQF) {
@@ -18289,7 +18301,17 @@ bestTone = ctFold;
 }
 if (bestTone) {
 var isStrongBeat = (relPulse === 0 || relPulse === 4 || relPulse === 6 || durP >= 2);
-if (bestDist <= 650 || (isStrongBeat && bestDist <= 2500)) {
+var isRawTritone = (
+(homeFold[0] === 17 && homeFold[1] === 12) ||
+(homeFold[0] === 24 && homeFold[1] === 17) ||
+(homeFold[0] === 7 && homeFold[1] === 5)
+);
+if (
+bestDist <= 1550 ||
+(isStrongBeat && bestDist <= 2500) ||
+(durP >= 2 && bestDist <= 2800) ||
+(isRawTritone && durP >= 2 && bestDist > 300)
+) {
 return bestTone;
 }
 }
@@ -18315,7 +18337,11 @@ legacyAlias: "dspFilter",
 doc: {
 summary: "Zero-float integer 2-pole State-Variable Filter (clamped fQ10 in [8..420]), Q18 DC blocker, Q14 exponential envelope stepper & soft-knee int24 master bus limiter.",
 in: "{ sig, fQ10, qQ10, envMul14, state } or stereo Int32Array mix buffers [mixL, mixR, gainBps]",
-out: "{ state, receipt, low, band, high, ac, env14 } reversible DSP frame or soft-knee limited int24 master peak"
+out: "{ state, receipt, low, band, high, ac, env14 } reversible DSP frame or soft-knee limited int24 master peak",
+guards: [
+"Clamp Chamberlin SVF fQ10 in [8..420] and qQ10 in [256..900] for unconditional 48 kHz stability.",
+"Keep stepDcBlockQ18 #@(0,0)-grounded (0 -> [0, 0]) and stage Q10 shifts pairwise (CLASS-01)."
+]
 },
 datum: function () { return { bp: 0, lp: 0, dcAcc: 0, env14: 16384 }; },
 create: function () {
@@ -18464,7 +18490,11 @@ legacyAlias: "distortionCartridge",
 doc: {
 summary: "Bijective 13-bit zero-float 2x-oversampled L01-decimated distortion cartridge (Silver Tube, Chebyshev T2+T3, Pell Octave Fuzz, Siamese Wall & Modern Lead) with 32-bit DX1 Chiral16 1-bit self-healing patch code.",
 in: "{ topology: 0..5, driveIdx: 0..7, midFocus: 0..3, cabBody: 0..3, sustainComp: 0..3 }",
-out: "13-bit integer cartridge code (4096..8191) & 48 kHz Q10 stereo nonlinear waveshaper"
+out: "13-bit integer cartridge code (4096..8191) & 48 kHz Q10 stereo nonlinear waveshaper",
+guards: [
+"Bijective 3,072-state domain (topology 0..5 x drive 0..7 x mid 0..3 x cab 0..3 x sustain 0..3).",
+"Zero-closure Worker-safe factory; output bounded strictly within [-1800, 1800] Q10."
+]
 },
 datum: function () { return [0, 0]; },
 create: function (ports) {
@@ -18773,9 +18803,13 @@ id: "dqf.fx_rack",
 requires: ["dqf.dsp_filter"],
 legacyAlias: "fxRack",
 doc: {
-summary: "Bijective 12-bit (2048-state) zero-float Studio FX Rack: 90-deg Quadrature Dimension Chorus, Tape-Damped & Pocket-Ducked Z[sqrt(2)] Stereo Delay, 256-Sample O(1) Lookahead Brickwall Envelope Limiter & 32-bit FX1 Chiral16 patch healer.",
+summary: "Bijective 12-bit (2048-state) zero-float Studio FX Rack: 90-deg Quadrature Dimension Chorus, Band-Passed & Chord-Quenched Z[sqrt(2)] Stereo Delay, 256-Sample 32x16 Block-Slope Brickwall Limiter & 32-bit FX1 Chiral16 patch healer.",
 in: "{ chorusMode: 0..3, delaySubdiv: 0..7, delayMix: 0..3, limiterMode: 0..3, routing: 0..3 }",
-out: "14-bit descriptor (8192..10239), self-healing FX1 hex seal & 48 kHz int24 stereo DSP processors"
+out: "14-bit descriptor (8192..10239), self-healing FX1 hex seal & 48 kHz int24 stereo DSP processors",
+guards: [
+"Preserve 512-slot (32x16) block-slope lookahead (LOOK = 256, HOLD = 680) so sub-bass crests never flat-top (CLASS-04).",
+"Use Math.trunc(... / 1024) rather than 32-bit >> 10 on full-scale int24 (up to 8,388,607) delay/room accumulators (CLASS-01)."
+]
 },
 datum: function () { return [0, 0]; },
 create: function (ports) {
@@ -18907,7 +18941,7 @@ lfoPh24 = (lfoPh24 + lfoInc) & 16777215;
 }
 return true;
 }
-function processDelayStereoInt24(bufL, bufR, subdivIdxIn, mixIdxIn, pulseSamplesIn) {
+function processDelayStereoInt24(bufL, bufR, subdivIdxIn, mixIdxIn, pulseSamplesIn, optChordChangeSamples) {
 var subdiv = Math.max(0, Math.min(7, Math.trunc(subdivIdxIn || 0)));
 var n = bufL ? bufL.length : 0;
 if (subdiv === 0 || n === 0) return false;
@@ -18919,36 +18953,53 @@ var dlyR = Math.max(983, Math.min(96023, dlyL + 23));
 var ringL = new Int32Array(dlyL);
 var ringR = new Int32Array(dlyR);
 var ptrL = 0, ptrR = 0;
-var fbBps = mixIdx === 0 ? 3300 : (mixIdx === 1 ? 4600 : (mixIdx === 2 ? 5858 : 7000));
-var wetBps = mixIdx === 0 ? 2426 : (mixIdx === 1 ? 3600 : (mixIdx === 2 ? 5000 : 6200));
-var cutQ10 = mixIdx === 0 ? 380 : (mixIdx === 1 ? 330 : (mixIdx === 2 ? 290 : 250));
-var useDuck = (mixIdx >= 1);
-var lpL = 0, lpR = 0, dcAccL = 0, dcAccR = 0, envIn = 0;
+var fbBps = mixIdx === 0 ? 2100 : (mixIdx === 1 ? 3100 : (mixIdx === 2 ? 4200 : 5300));
+var wetBps = mixIdx === 0 ? 1500 : (mixIdx === 1 ? 2250 : (mixIdx === 2 ? 3200 : 4300));
+var cutQ10 = mixIdx === 0 ? 310 : (mixIdx === 1 ? 265 : (mixIdx === 2 ? 235 : 205));
+var chList = (optChordChangeSamples && optChordChangeSamples.length > 0) ? optChordChangeSamples : null;
+var chLen = chList ? chList.length : 0;
+var chPtr = 0;
+var lpL = 0, lpR = 0, hpLpL = 0, hpLpR = 0, dcAccL = 0, dcAccR = 0, envIn = 0;
 for (var i = 0; i < n; i++) {
 var dryL = bufL[i] || 0;
 var dryR = bufR[i] || 0;
 var magIn = Math.max(Math.abs(dryL), Math.abs(dryR));
-if (magIn > envIn) envIn += (magIn - envIn) >> 4;
-else envIn -= envIn >> 10;
+if (magIn > envIn) envIn += Math.trunc((magIn - envIn) / 16);
+else envIn -= Math.trunc(envIn / 8192);
 var rawEchoR = ringL[ptrL];
 var rawEchoL = ringR[ptrR];
 lpR += Math.trunc(((rawEchoR - lpR) * cutQ10) / 1024);
 lpL += Math.trunc(((rawEchoL - lpL) * cutQ10) / 1024);
-var dcOutR = dspOps.stepDcBlockQ18(lpR, dcAccR);
-var dcOutL = dspOps.stepDcBlockQ18(lpL, dcAccL);
+hpLpR += Math.trunc(((lpR - hpLpR) * 42) / 1024);
+hpLpL += Math.trunc(((lpL - hpLpL) * 42) / 1024);
+var bandEchoR = lpR - hpLpR;
+var bandEchoL = lpL - hpLpL;
+var dcOutR = dspOps.stepDcBlockQ18(bandEchoR, dcAccR);
+var dcOutL = dspOps.stepDcBlockQ18(bandEchoL, dcAccL);
 dcAccR = dcOutR[1];
 dcAccL = dcOutL[1];
 var cleanEchoR = dcOutR[0];
 var cleanEchoL = dcOutL[0];
-var monoSeed = Math.trunc((dryL * 640 + dryR * 384) / 1024);
-ringL[ptrL] = Math.max(-16000000, Math.min(16000000, monoSeed + Math.trunc((cleanEchoL * fbBps) / 10000)));
-ringR[ptrR] = Math.max(-16000000, Math.min(16000000, Math.trunc((dryR * 300) / 1024) + Math.trunc((cleanEchoR * fbBps * 88) / 1000000)));
+var effWetBps = wetBps;
+var inFeedScale10 = 1024;
+if (envIn > 140000) {
+effWetBps = Math.max(Math.trunc((wetBps * 24) / 100), Math.trunc((wetBps * 420000) / (280000 + envIn)));
+inFeedScale10 = Math.max(540, Math.trunc((1024 * 650000) / (500000 + envIn)));
+}
+var effFbBps = fbBps;
+if (chList) {
+while (chPtr + 1 < chLen && i > chList[chPtr] + 1400) chPtr++;
+var chSamp = chList[chPtr];
+if (i >= chSamp - 256 && i <= chSamp + 1400) {
+effFbBps = Math.trunc((fbBps * 38) / 100);
+}
+}
+var monoSeed = Math.trunc((Math.trunc((dryL * 640 + dryR * 384) / 1024) * inFeedScale10) / 1024);
+var rSeed = Math.trunc((Math.trunc((dryR * 300) / 1024) * inFeedScale10) / 1024);
+ringL[ptrL] = Math.max(-16000000, Math.min(16000000, monoSeed + Math.trunc((cleanEchoL * effFbBps) / 10000)));
+ringR[ptrR] = Math.max(-16000000, Math.min(16000000, rSeed + Math.trunc((cleanEchoR * effFbBps * 88) / 1000000)));
 ptrL++; if (ptrL === dlyL) ptrL = 0;
 ptrR++; if (ptrR === dlyR) ptrR = 0;
-var effWetBps = wetBps;
-if (useDuck && envIn > 350000) {
-effWetBps = Math.max(Math.trunc((wetBps * 38) / 100), Math.trunc((wetBps * 1400000) / (1050000 + envIn)));
-}
 bufL[i] = dryL + Math.trunc((cleanEchoL * effWetBps) / 10000);
 bufR[i] = dryR + Math.trunc((cleanEchoR * effWetBps) / 10000);
 }
@@ -19240,6 +19291,21 @@ pinnedRun = 0;
 }
 }
 if (maxPinnedRun > 2) return false;
+var q1L = new Int32Array(7200), q1R = new Int32Array(7200);
+var q2L = new Int32Array(7200), q2R = new Int32Array(7200);
+for (var qi = 100; qi < 600; qi++) {
+var qSig = sin16384((qi * 220) & 16383) * 2400;
+q1L[qi] = qSig; q1R[qi] = qSig;
+q2L[qi] = qSig; q2R[qi] = qSig;
+}
+processDelayStereoInt24(q1L, q1R, 3, 2, 1400);
+processDelayStereoInt24(q2L, q2R, 3, 2, 1400, [1600]);
+var tailUnq = 0, tailQuench = 0;
+for (var qt = 2800; qt < 7200; qt++) {
+tailUnq += Math.abs(q1L[qt]) + Math.abs(q1R[qt]);
+tailQuench += Math.abs(q2L[qt]) + Math.abs(q2R[qt]);
+}
+if (tailQuench >= tailUnq || tailQuench === 0) return false;
 return true;
 }
 };
@@ -19250,9 +19316,14 @@ id: "dqf.cymbal_cartridge",
 requires: ["dqf.prng_weyl", "dqf.dsp_filter"],
 legacyAlias: "cymbalCartridge",
 doc: {
-summary: "Zero-float 12-mode Chladni B20 bronze physical-modal crash & chaotic energy-cascade cymbal cartridge with 1-bit self-healing CY1 patch hex.",
+summary: "Zero-float 4-branch Hadamard waveguide plate (FDN-4) + Chladni B20 bronze crash cymbal cartridge with time-darkening air absorption & 1-bit self-healing CY1 patch hex.",
 in: "12-bit cymbal code (12288..16383) or { alloyDiameter, bloomSwell, decayIdx, shimmerCut, turbulence, bellEdge }",
-out: "48 kHz signed 24-bit stereo B20 crash PCM { pcmL, pcmR, peak } & 32-bit Chiral16 CY1 patch code"
+out: "48 kHz signed 24-bit stereo B20 crash PCM { pcmL, pcmR, peak } & 32-bit Chiral16 CY1 patch code",
+guards: [
+"Use Q20 (1,048,576) accumulators for long >250 ms cymbal envelopes so 2350 ms tails never floor-truncate (CLASS-02).",
+"Keep dry low/mid bow+cup mix <= 760 bps (wash-dominant 10,000-bps unity sum) so pure sines never ring like a pitched gong.",
+"Preserve pcmL[0] === 0, bloom swell (20..50 ms > 0..5 ms), crest >= 4x mean500, tail zero-crossings >= 220, and lateHF < earlyHF."
+]
 },
 datum: function () { return [0, 0]; },
 create: function (ports) {
@@ -19277,9 +19348,10 @@ var CYMBAL_PRESETS_6 = [
 { id: "fast_splash_10",   title: "10in Quick B20 Splash",        alloyDiameter: 5, bloomSwell: 0, decayIdx: 0, shimmerCut: 2, turbulence: 1, bellEdge: 0 },
 { id: "siamese_swell_19", title: "19in Siamese Orchestra Swell", alloyDiameter: 6, bloomSwell: 3, decayIdx: 3, shimmerCut: 1, turbulence: 2, bellEdge: 0 }
 ];
-var BOW_HZ_4 = [397, 541, 709, 887];
-var MID_HZ_4 = [1193, 1637, 2213, 2879];
+var BOW_HZ_4 = [193, 283, 419, 571];
+var MID_HZ_4 = [1327, 1879, 2543, 3313];
 var HI_HZ_4  = [3671, 4933, 6577, 8713];
+var FDN_BASE_PRIMES_4 = [157, 241, 367, 509];
 var BLOOM_RISE_TAU_4 = [384, 1056, 2112, 3744];
 var DECAY_PCT_4 = [70, 100, 130, 160];
 function clampInt(v, lo, hi) {
@@ -19394,34 +19466,58 @@ inc24[m] = Math.trunc((effHz * 16777216) / SAMPLE_RATE);
 ph24[m] = ((prngOps.weyl2378(4161, m) * 6) & 16383) << 10;
 }
 var envStick14 = 16384;
-var stickMul14 = 16292;
+var stickMul14 = 16260;
 var envFlexRise20 = 1048576;
-var flexRiseTau = 320;
-var envBow20 = 1048576;
-var bowTau = Math.max(4200, Math.trunc((nSamples * 24) / 100));
+var flexRiseTau = 280;
+var isChina = (cfg.alloyDiameter === 4);
+var isStack = (cfg.alloyDiameter === 7);
+var envBowDry20 = 1048576;
+var bowDryTau = Math.max(1800, Math.trunc((nSamples * 7) / 100));
+var envBowMod20 = 1048576;
+var bowModTau = Math.max(4200, Math.trunc((nSamples * 24) / 100));
+var envCup20 = 1048576;
+var cupTau = Math.max(2200, Math.trunc((nSamples * (cfg.bellEdge === 1 ? 14 : 9)) / 100));
 var envSlow20 = 1048576;
 var slowTau = Math.max(6800, Math.trunc((nSamples * 34) / 100));
 var envRise20 = 1048576;
 var riseTau = BLOOM_RISE_TAU_4[cfg.bloomSwell] || 1056;
-var isChina = (cfg.alloyDiameter === 4);
-var isStack = (cfg.alloyDiameter === 7);
 if (isStack) {
-bowTau = Math.max(2400, Math.trunc(bowTau / 2));
+bowDryTau = Math.max(1100, Math.trunc(bowDryTau / 2));
+bowModTau = Math.max(2400, Math.trunc(bowModTau / 2));
+cupTau = Math.max(1300, Math.trunc(cupTau / 2));
 slowTau = Math.max(3200, Math.trunc(slowTau / 2));
 }
-var midGain10 = (cfg.bellEdge === 1 || isChina) ? 1280 : 860;
-var turbDepth = 18 + cfg.turbulence * 15 + (isChina ? 16 : 0);
-var airSvfFreq = 200 + cfg.shimmerCut * 64;
-var airSvfQ = 380 - cfg.shimmerCut * 28;
-var hiShelfMix10 = 620 + cfg.shimmerCut * 150;
+var midGain10 = (cfg.bellEdge === 1 || isChina) ? 1160 : 820;
+var turbDepth = 20 + cfg.turbulence * 16 + (isChina ? 18 : 0);
+var airSvfFreq = 310 + cfg.shimmerCut * 26;
+var airSvfQ = 380 - cfg.shimmerCut * 24;
+var hiShelfMix10 = 540 + cfg.shimmerCut * 110;
+var outCutQ10 = 560 + cfg.shimmerCut * 52;
+var midBusW = cfg.bellEdge === 1 ? 580 : 320;
+var edgeBusW = 10000 - 850 - 180 - midBusW;
+var fdn0 = new Int32Array(1024), fdn1 = new Int32Array(1024);
+var fdn2 = new Int32Array(1024), fdn3 = new Int32Array(1024);
+var tap0 = clampInt(Math.trunc((FDN_BASE_PRIMES_4[0] * 1024) / pitchScale), 88, 940);
+var tap1 = clampInt(Math.trunc((FDN_BASE_PRIMES_4[1] * 1024) / pitchScale), 97, 947);
+var tap2 = clampInt(Math.trunc((FDN_BASE_PRIMES_4[2] * 1024) / pitchScale), 109, 953);
+var tap3 = clampInt(Math.trunc((FDN_BASE_PRIMES_4[3] * 1024) / pitchScale), 127, 967);
+var fPtr = 0;
+var dPrev0 = 0, dPrev1 = 0, dPrev2 = 0, dPrev3 = 0;
+var apPrev0 = 0, apPrev1 = 0, apPrev2 = 0, apPrev3 = 0;
+var lp0 = 0, lp1 = 0, lp2 = 0, lp3 = 0;
+var fb14 = isStack ? 14700 : clampInt(15220 + cfg.decayIdx * 210 + (cfg.alloyDiameter === 6 ? 140 : 0), 14600, 15980);
+var prevPlate = 0;
 var apL1 = new Int32Array(149), apL2 = new Int32Array(389);
 var apR1 = new Int32Array(257), apR2 = new Int32Array(521);
 var pL1 = 0, pL2 = 0, pR1 = 0, pR2 = 0;
+var bpExciteSvf = { hp: 0, bp: 0, lp: 0 };
+var hiExciteSvf = { hp: 0, bp: 0, lp: 0 };
 var svfL = { hp: 0, bp: 0, lp: 0 };
 var svfR = { hp: 0, bp: 0, lp: 0 };
+var outLp1L = 0, outLp2L = 0, outLp1R = 0, outLp2R = 0;
 var dcAccL = 0, dcAccR = 0;
 var rng = (1513922103 ^ (code * 2654435761)) >>> 0;
-var prevWhite = 0, prevHp = 0;
+var prevWhite = 0;
 var targetCeil = Math.trunc((INT24_MAX * gBps) / 10000);
 var peak = 0;
 for (var i = 0; i < nSamples; i++) {
@@ -19430,7 +19526,9 @@ var envSlow14 = envSlow20 >> 6;
 var envRise14 = envRise20 >> 6;
 var bloom10 = Math.max(0, (envSlow14 - envRise14) >> 4);
 var flexOnset10 = Math.max(0, (1048576 - envFlexRise20) >> 10);
-var envBow10 = ((envBow20 >> 10) * flexOnset10) >> 10;
+var envBowDry10 = ((envBowDry20 >> 10) * flexOnset10) >> 10;
+var envBowMod10 = ((envBowMod20 >> 10) * flexOnset10) >> 10;
+var cupEnv10 = ((envCup20 >> 10) * flexOnset10) >> 10;
 var stickEnv10 = envStick14 >> 4;
 var endFade10 = Math.min(1024, Math.trunc(((nSamples - i) * 1024) / 384));
 rng = prngPort.stepFwd(rng);
@@ -19438,20 +19536,25 @@ var mixed = prngOps.mixU32(rng);
 var whiteQ10 = (mixed & 2047) - 1024;
 var hpQ10 = clampInt(whiteQ10 - prevWhite, -1024, 1024);
 prevWhite = whiteQ10;
-var airQ10 = clampInt(hpQ10 - prevHp, -1024, 1024);
-prevHp = hpQ10;
-ph24[0] = (ph24[0] + inc24[0]) & 16777215;
-ph24[1] = (ph24[1] + inc24[1]) & 16777215;
-ph24[2] = (ph24[2] + inc24[2]) & 16777215;
-ph24[3] = (ph24[3] + inc24[3]) & 16777215;
+dspOps.stepSvfQ10(whiteQ10, bpExciteSvf, 290, 350);
+dspOps.stepSvfQ10(hpQ10, hiExciteSvf, 395, 340);
+var bpNoise = bpExciteSvf.bp;
+var bronzeNoiseL = ((bpNoise * 560 + hiExciteSvf.bp * 464) >> 10);
+var bronzeNoiseR = ((hiExciteSvf.bp * 560 - bpNoise * 420 + hpQ10 * 180) >> 10);
+var bowJitter24 = ((bpNoise * 24) + (prevPlate * 18)) * (2 + cfg.turbulence);
+ph24[0] = (ph24[0] + inc24[0] + bowJitter24) & 16777215;
+ph24[1] = (ph24[1] + inc24[1] - bowJitter24) & 16777215;
+ph24[2] = (ph24[2] + inc24[2] + (bowJitter24 >> 1)) & 16777215;
+ph24[3] = (ph24[3] + inc24[3] - (bowJitter24 >> 1)) & 16777215;
 var bowRaw = (
 sin16384((ph24[0] >>> 10) & 16383) * 310 +
 sin16384((ph24[1] >>> 10) & 16383) * 275 +
 sin16384((ph24[2] >>> 10) & 16383) * 235 +
 sin16384((ph24[3] >>> 10) & 16383) * 204
 ) >> 10;
-var bowQ10 = (bowRaw * envBow10) >> 10;
-var midFm24 = bowQ10 * (turbDepth * 12);
+var bowDryQ10 = (bowRaw * envBowDry10) >> 10;
+var bowModQ10 = (bowRaw * envBowMod10) >> 10;
+var midFm24 = bowRaw * (turbDepth * 14) + bpNoise * ((28 + cfg.turbulence * 14) * 14);
 ph24[4] = (ph24[4] + inc24[4] + midFm24) & 16777215;
 ph24[5] = (ph24[5] + inc24[5] - midFm24) & 16777215;
 ph24[6] = (ph24[6] + inc24[6] + (midFm24 >> 1)) & 16777215;
@@ -19462,18 +19565,16 @@ sin16384((ph24[5] >>> 10) & 16383) * 270 +
 sin16384((ph24[6] >>> 10) & 16383) * 240 +
 sin16384((ph24[7] >>> 10) & 16383) * 214
 ) >> 10;
-var midEnv10 = (envBow10 * 440 + bloom10 * 584) >> 10;
-var midQ10 = (((midRaw * midEnv10) >> 10) * midGain10) >> 10;
-var plateSum = bowQ10 + midQ10;
+var midQ10 = (((midRaw * cupEnv10) >> 10) * midGain10) >> 10;
+var plateMod = bowModQ10 + ((midRaw * ((cupEnv10 + bloom10) >> 1)) >> 10);
 if (isChina) {
-var xc = clampInt(plateSum, -1536, 1536);
+var xc = clampInt(plateMod, -1536, 1536);
 var x2 = (xc * xc) >> 10;
 var t2 = (x2 << 1) - 512;
 var t3 = (((x2 << 2) - 3072) * xc) >> 11;
-plateSum = ((plateSum * 620) >> 10) + ((t2 * 220 + t3 * 340) >> 10);
-midQ10 = plateSum - bowQ10;
+plateMod = ((plateMod * 620) >> 10) + ((t2 * 220 + t3 * 340) >> 10);
 }
-var hiFm24 = plateSum * (turbDepth * 28);
+var hiFm24 = plateMod * (turbDepth * 30) + bpNoise * (turbDepth * 22);
 ph24[8]  = (ph24[8]  + inc24[8]  + hiFm24) & 16777215;
 ph24[9]  = (ph24[9]  + inc24[9]  - hiFm24) & 16777215;
 ph24[10] = (ph24[10] + inc24[10] + (hiFm24 >> 1)) & 16777215;
@@ -19485,15 +19586,45 @@ var s11 = sin16384((ph24[11] >>> 10) & 16383);
 var hiModalL = (s8 * 320 + s9 * 240 + s10 * 260 + s11 * 204) >> 10;
 var hiModalR = (s8 * 230 + s9 * 330 + s10 * 204 + s11 * 260) >> 10;
 var ringBurst = (((s8 * s9) >> 10) + ((s10 * s11) >> 10));
-var plateAbs = Math.abs(plateSum);
-var crestGate10 = 220 + ((plateAbs * (620 + cfg.turbulence * 180)) >> 10) + (((plateAbs * plateAbs) >> 10) * (1 + cfg.turbulence));
+var plateAbs = Math.abs(plateMod);
+var crestGate10 = 210 + ((plateAbs * (640 + cfg.turbulence * 190)) >> 10) + (((plateAbs * plateAbs) >> 10) * (1 + cfg.turbulence));
 var washMod10 = (640 + ((plateAbs * 620) >> 10));
-var airBurstL = (((airQ10 * washMod10) >> 10) * 520 + hiModalL * 680 + ringBurst * 420) >> 10;
-var airBurstR = ((((hpQ10 - airQ10) * washMod10) >> 10) * 480 + hiModalR * 680 - ringBurst * 420) >> 10;
+var airBurstL = (((bronzeNoiseL * washMod10) >> 10) * 620 + hiModalL * 540 + ringBurst * 420) >> 10;
+var airBurstR = (((bronzeNoiseR * washMod10) >> 10) * 580 + hiModalR * 540 - ringBurst * 420) >> 10;
 var edgeInL = (((airBurstL * bloom10) >> 10) * crestGate10) >> 9;
 var edgeInR = (((airBurstR * bloom10) >> 10) * crestGate10) >> 9;
+var d0 = fdn0[(fPtr - tap0) & 1023];
+var d1 = fdn1[(fPtr - tap1) & 1023];
+var d2 = fdn2[(fPtr - tap2) & 1023];
+var d3 = fdn3[(fPtr - tap3) & 1023];
+var disp0 = (((apPrev0 - d0) * 420) >> 10) + dPrev0; dPrev0 = d0; apPrev0 = clampInt(disp0, -16384, 16384);
+var disp1 = (((apPrev1 - d1) * 420) >> 10) + dPrev1; dPrev1 = d1; apPrev1 = clampInt(disp1, -16384, 16384);
+var disp2 = (((apPrev2 - d2) * 420) >> 10) + dPrev2; dPrev2 = d2; apPrev2 = clampInt(disp2, -16384, 16384);
+var disp3 = (((apPrev3 - d3) * 420) >> 10) + dPrev3; dPrev3 = d3; apPrev3 = clampInt(disp3, -16384, 16384);
+var slowQ10 = envSlow14 >> 4;
+var loopCutQ10 = (280 + cfg.shimmerCut * 44) + (((210 + cfg.shimmerCut * 28) * slowQ10) >> 10);
+lp0 += ((apPrev0 - lp0) * loopCutQ10) >> 10;
+lp1 += ((apPrev1 - lp1) * loopCutQ10) >> 10;
+lp2 += ((apPrev2 - lp2) * loopCutQ10) >> 10;
+lp3 += ((apPrev3 - lp3) * loopCutQ10) >> 10;
+var s01 = lp0 + lp1, d01 = lp0 - lp1;
+var s23 = lp2 + lp3, d23 = lp2 - lp3;
+var h0 = (s01 + s23) >> 1;
+var h1 = (d01 + d23) >> 1;
+var h2 = (s01 - s23) >> 1;
+var h3 = (d01 - d23) >> 1;
+var exL = edgeInL >> 1;
+var exR = edgeInR >> 1;
+fdn0[fPtr] = clampInt(((h0 * fb14) >> 14) + exL, -16384, 16384);
+fdn1[fPtr] = clampInt(((h1 * fb14) >> 14) - exR, -16384, 16384);
+fdn2[fPtr] = clampInt(((h2 * fb14) >> 14) + exR, -16384, 16384);
+fdn3[fPtr] = clampInt(((h3 * fb14) >> 14) - exL, -16384, 16384);
+fPtr = (fPtr + 1) & 1023;
+prevPlate = (lp0 + lp1) >> 2;
+var fdnOutL = ((lp0 + lp2 - (lp1 >> 1)) >> 1) + ((edgeInL * 580) >> 10);
+var fdnOutR = ((lp1 + lp3 - (lp0 >> 1)) >> 1) + ((edgeInR * 580) >> 10);
 var dL1 = apL1[pL1];
-var vL1 = clampInt(edgeInL + ((dL1 * 614) >> 10), -16384, 16384);
+var vL1 = clampInt(fdnOutL + ((dL1 * 614) >> 10), -16384, 16384);
 apL1[pL1] = vL1;
 var uL1 = dL1 - ((vL1 * 614) >> 10);
 pL1++; if (pL1 === 149) pL1 = 0;
@@ -19503,7 +19634,7 @@ apL2[pL2] = vL2;
 var diffL = dL2 - ((vL2 * 614) >> 10);
 pL2++; if (pL2 === 389) pL2 = 0;
 var dR1 = apR1[pR1];
-var vR1 = clampInt(edgeInR + ((dR1 * 614) >> 10), -16384, 16384);
+var vR1 = clampInt(fdnOutR + ((dR1 * 614) >> 10), -16384, 16384);
 apR1[pR1] = vR1;
 var uR1 = dR1 - ((vR1 * 614) >> 10);
 pR1++; if (pR1 === 257) pR1 = 0;
@@ -19514,12 +19645,19 @@ var diffR = dR2 - ((vR2 * 614) >> 10);
 pR2++; if (pR2 === 521) pR2 = 0;
 dspOps.stepSvfQ10(diffL, svfL, airSvfFreq, airSvfQ);
 dspOps.stepSvfQ10(diffR, svfR, airSvfFreq, airSvfQ);
-var edgeDiffL = ((svfL.bp * 460 + svfL.hp * hiShelfMix10) >> 10);
-var edgeDiffR = ((svfR.bp * 460 + svfR.hp * hiShelfMix10) >> 10);
-var stickQ10 = ((hpQ10 * 540 + midRaw * 320) >> 10);
+var formL = diffL + ((svfL.bp * 420 + svfL.hp * hiShelfMix10) >> 10);
+var formR = diffR + ((svfR.bp * 420 + svfR.hp * hiShelfMix10) >> 10);
+var dynOutCut = clampInt(outCutQ10 - (((1024 - slowQ10) * 180) >> 10), 320, 820);
+outLp1L += ((formL - outLp1L) * dynOutCut) >> 10;
+outLp2L += ((outLp1L - outLp2L) * dynOutCut) >> 10;
+outLp1R += ((formR - outLp1R) * dynOutCut) >> 10;
+outLp2R += ((outLp1R - outLp2R) * dynOutCut) >> 10;
+var edgeDiffL = outLp2L;
+var edgeDiffR = outLp2R;
+var stickQ10 = ((bpNoise * 620 + hpQ10 * 320) >> 10);
 stickQ10 = (stickQ10 * stickEnv10) >> 11;
-var sumLQ10 = Math.trunc((edgeDiffL * 5858 + bowQ10 * 2426 + midQ10 * 1005 + stickQ10 * 711) / 10000);
-var sumRQ10 = Math.trunc((edgeDiffR * 5858 - (bowQ10 * 1940) + midQ10 * 1005 + stickQ10 * 711) / 10000);
+var sumLQ10 = Math.trunc((edgeDiffL * edgeBusW + stickQ10 * 850 + midQ10 * midBusW + bowDryQ10 * 180) / 10000);
+var sumRQ10 = Math.trunc((edgeDiffR * edgeBusW + stickQ10 * 850 + midQ10 * midBusW - bowDryQ10 * 180) / 10000);
 var dcL = dspOps.stepDcBlockQ18(sumLQ10, dcAccL);
 var dcR = dspOps.stepDcBlockQ18(sumRQ10, dcAccR);
 dcAccL = dcL[1];
@@ -19528,14 +19666,14 @@ var acL = (((dcL[0] * atk10) >> 10) * endFade10) >> 10;
 var acR = (((dcR[0] * atk10) >> 10) * endFade10) >> 10;
 var absL = Math.abs(acL);
 if (absL > 1800) {
-var exL = absL - 1800;
-var cL = 1800 + Math.trunc((exL * 1400) / (1400 + exL));
+var exLimL = absL - 1800;
+var cL = 1800 + Math.trunc((exLimL * 1400) / (1400 + exLimL));
 acL = acL < 0 ? -cL : cL;
 }
 var absR = Math.abs(acR);
 if (absR > 1800) {
-var exR = absR - 1800;
-var cR = 1800 + Math.trunc((exR * 1400) / (1400 + exR));
+var exLimR = absR - 1800;
+var cR = 1800 + Math.trunc((exLimR * 1400) / (1400 + exLimR));
 acR = acR < 0 ? -cR : cR;
 }
 var outL = clampInt(Math.trunc((acL * targetCeil) / 2850), -targetCeil, targetCeil);
@@ -19547,7 +19685,9 @@ if (mag > peak) peak = mag;
 envStick14 = (envStick14 * stickMul14) >> 14;
 if (envFlexRise20 > 0) envFlexRise20 -= Math.max(1, Math.trunc(envFlexRise20 / flexRiseTau));
 if (envRise20 > 0) envRise20 -= Math.max(1, Math.trunc(envRise20 / riseTau));
-if (envBow20 > 0) envBow20 -= Math.max(1, Math.trunc(envBow20 / bowTau));
+if (envBowDry20 > 0) envBowDry20 -= Math.max(1, Math.trunc(envBowDry20 / bowDryTau));
+if (envBowMod20 > 0) envBowMod20 -= Math.max(1, Math.trunc(envBowMod20 / bowModTau));
+if (envCup20 > 0) envCup20 -= Math.max(1, Math.trunc(envCup20 / cupTau));
 if (envSlow20 > 0) envSlow20 -= Math.max(1, Math.trunc(envSlow20 / slowTau));
 }
 var minFloorPeak = Math.min(targetCeil, 2400000);
@@ -19640,6 +19780,27 @@ diffSum += Math.abs(res.pcmL[k] - res.pcmR[k]);
 var mean500 = Math.max(1, Math.trunc(sum500 / win500));
 if (res.peak < 4 * mean500) return false;
 if (diffSum <= 0) return false;
+var zcTail = 0;
+for (var z = 14401; z < Math.min(24000, res.pcmL.length); z++) {
+if ((res.pcmL[z] >= 0 && res.pcmL[z - 1] < 0) || (res.pcmL[z] < 0 && res.pcmL[z - 1] >= 0)) {
+zcTail++;
+}
+}
+if (zcTail < 220) return false;
+var earlyDiff = 0, earlyAbs = 0;
+for (var eh = 961; eh < 3360; eh++) {
+earlyDiff += Math.abs(res.pcmL[eh] - res.pcmL[eh - 1]);
+earlyAbs += Math.abs(res.pcmL[eh]);
+}
+var lateDiff = 0, lateAbs = 0;
+var lateEnd = Math.min(28800, res.pcmL.length);
+for (var lh = 19201; lh < lateEnd; lh++) {
+lateDiff += Math.abs(res.pcmL[lh] - res.pcmL[lh - 1]);
+lateAbs += Math.abs(res.pcmL[lh]);
+}
+var earlyHfPermil = Math.trunc((earlyDiff * 1000) / Math.max(1, earlyAbs));
+var lateHfPermil = Math.trunc((lateDiff * 1000) / Math.max(1, lateAbs));
+if (earlyHfPermil >= 1450 || lateHfPermil >= earlyHfPermil) return false;
 }
 return true;
 }
@@ -19654,7 +19815,11 @@ legacyAlias: "music",
 doc: {
 summary: "Micro-Orbit zero-float harmonic lattice, 14-step integer cents, S20 plucked waveguide & AMMANN_239 rhombic drum.",
 in: "[a, b] pitch coordinate or 7,801-stem Rosetta passage",
-out: "Otonal/Utonal ratio + centsTenths, 48 kHz int24 stereo PCM, and zero-letter ZLQ-12 motif packet"
+out: "Otonal/Utonal ratio + centsTenths, 48 kHz int24 stereo PCM, and zero-letter ZLQ-12 motif packet",
+guards: [
+"Single canonical resolveMelodicRatioWithGravity shared across .wav, .mid, Riff Audition & Riff Highway.",
+"Phase-modulate METAL_INC_6 hi-hat/ride clusters and stage all Q10 multiplications pairwise (CLASS-01)."
+]
 },
 datum: function () { return [0, 0]; },
 create: function (ports) {
@@ -20387,7 +20552,8 @@ var nSamples = Math.trunc((SAMPLE_RATE * durMs) / 1000);
 var pcmL = new Int32Array(nSamples);
 var pcmR = new Int32Array(nSamples);
 var rng = 1513922103;
-var ph24 = 0, ph2_24 = 0, prevNoise = 0, prevHp = 0, bpState = 0, lpState = 0, beaterLp = 0, cymLpL = 0, cymLpR = 0, peak = 0;
+var ph24 = 0, ph2_24 = 0, prevNoise = 0, prevHp = 0, bpState = 0, lpState = 0, beaterLp = 0;
+var cymLp1L = 0, cymLp2L = 0, cymLp1R = 0, cymLp2R = 0, cymLowL = 0, cymLowR = 0, ridePingEnv = 16384, peak = 0;
 var mPh = new Int32Array(6);
 var envSnap = 16384, envShell = 16384, envTail = 16384;
 var snapMul = kind === "kick" ? 16180 : 16325;
@@ -20447,36 +20613,37 @@ var mix = (((shellHit * 660 + wires * (kind === "ghost" ? 300 : 520) + stickCrac
 if (kind === "ghost") mix = (mix * 460) >> 10;
 sigL10 = Math.trunc((mix * 1380) / (1024 + (Math.abs(mix) >> 1)));
 sigR10 = sigL10;
-} else if (kind === "hat_c" || kind === "hat_o" || kind === "crash" || kind === "ride") {
+} else if (kind === "hat_c" || kind === "hat_o" || kind === "ride") {
 var cAtk10 = i < 16 ? Math.trunc((i * 1024) / 16) : 1024;
-var m0 = (sin16384(mPh[0] = (mPh[0] + METAL_INC_6[0]) & 16383) * 320) >> 10;
-var m1 = (sin16384(mPh[1] = (mPh[1] + METAL_INC_6[1]) & 16383) * 320) >> 10;
-var m2 = (sin16384(mPh[2] = (mPh[2] + METAL_INC_6[2]) & 16383) * 320) >> 10;
-var m3 = (sin16384(mPh[3] = (mPh[3] + METAL_INC_6[3]) & 16383) * 320) >> 10;
-var m4 = (sin16384(mPh[4] = (mPh[4] + METAL_INC_6[4]) & 16383) * 320) >> 10;
-var m5 = (sin16384(mPh[5] = (mPh[5] + METAL_INC_6[5]) & 16383) * 320) >> 10;
+var turb14 = (bpState * 3) >> 1;
+mPh[0] = (mPh[0] + METAL_INC_6[0]) & 16383;
+var m0 = (sin16384((mPh[0] + turb14) & 16383) * 320) >> 10;
+mPh[1] = (mPh[1] + METAL_INC_6[1]) & 16383;
+var m1 = (sin16384((mPh[1] + (m0 << 2)) & 16383) * 320) >> 10;
+mPh[2] = (mPh[2] + METAL_INC_6[2]) & 16383;
+var m2 = (sin16384((mPh[2] - (m1 << 2) + turb14) & 16383) * 320) >> 10;
+mPh[3] = (mPh[3] + METAL_INC_6[3]) & 16383;
+var m3 = (sin16384((mPh[3] + (m2 * 5)) & 16383) * 320) >> 10;
+mPh[4] = (mPh[4] + METAL_INC_6[4]) & 16383;
+var m4 = (sin16384((mPh[4] - (m3 * 5)) & 16383) * 320) >> 10;
+mPh[5] = (mPh[5] + METAL_INC_6[5]) & 16383;
+var m5 = (sin16384((mPh[5] + (m4 * 6) - turb14) & 16383) * 320) >> 10;
 var ringProd = ((m0 * m1) + (m2 * m3) + (m4 * m5)) >> 8;
 var ringSide = Math.trunc((ringProd * 480) / (320 + Math.abs(ringProd)));
-var metalHi = Math.max(-1024, Math.min(1024, ((m0 + m1 + m2 + m3 + m4 + m5) >> 1) + ((ringSide * 620) >> 10) - (lpState >> 2)));
-var bronzeWash = (airQ10 * 340 + hpQ10 * 320 + metalHi * 520) >> 10;
+var metalHi = Math.max(-1024, Math.min(1024, ((m0 + m1 + m2 + m3 + m4 + m5) >> 1) + ((ringSide * 620) >> 10)));
+var bronzeWash = (bpState * 280 + hpQ10 * 340 + airQ10 * 140 + metalHi * 540) >> 10;
 var rawCymL = 0, rawCymR = 0;
 if (kind === "ride") {
-ph24 = (ph24 + Math.trunc((984 * 16777216) / SAMPLE_RATE)) & 16777215;
-ph2_24 = (ph2_24 + Math.trunc((1722 * 16777216) / SAMPLE_RATE)) & 16777215;
-var ping = (((sin16384((ph24 >>> 10) & 16383) * 520 + sin16384((ph2_24 >>> 10) & 16383) * 504) >> 10) * eShell10) >> 10;
+var pingMod24 = m0 << 8;
+ph24 = (ph24 + Math.trunc((984 * 16777216) / SAMPLE_RATE) + pingMod24) & 16777215;
+ph2_24 = (ph2_24 + Math.trunc((1722 * 16777216) / SAMPLE_RATE) - pingMod24) & 16777215;
+var eRidePing10 = ridePingEnv >> 4;
+ridePingEnv = (ridePingEnv * 16338) >> 14;
+var ping = (((sin16384((ph24 >>> 10) & 16383) * 520 + sin16384((ph2_24 >>> 10) & 16383) * 504) >> 10) * eRidePing10) >> 10;
 var wash = (bronzeWash * eTail10) >> 10;
 var tipClick = (hpQ10 * eSnap10) >> 10;
-rawCymL = (ping * 480 + wash * 620 + tipClick * 220) >> 10;
-rawCymR = (ping * 380 + wash * 700 + tipClick * 200) >> 10;
-} else if (kind === "crash") {
-ph24 = (ph24 + (317 << 10)) & 16777215;
-ph2_24 = (ph2_24 + (521 << 10)) & 16777215;
-var stModL = 768 + ((sin16384((ph24 >>> 10) & 16383) * 256) >> 10);
-var stModR = 768 + ((sin16384((ph2_24 >>> 10) & 16383) * 256) >> 10);
-var edgeBurst = (hpQ10 * eShell10) >> 10;
-var chickC = (bpState * eSnap10) >> 10;
-rawCymL = ((((bronzeWash * 720 + ((metalHi * stModL) >> 10) * 320) >> 10) * eTail10) >> 10) + ((edgeBurst * 300 + chickC * 190) >> 10);
-rawCymR = ((((bronzeWash * 680 + ((metalHi * stModR) >> 10) * 360) >> 10) * eTail10) >> 10) + ((edgeBurst * 320 + chickC * 180) >> 10);
+rawCymL = (ping * 250 + wash * 680 + tipClick * 240) >> 10;
+rawCymR = (ping * 210 + wash * 740 + tipClick * 220) >> 10;
 } else if (kind === "hat_o") {
 ph2_24 = (ph2_24 + (97 << 10)) & 16777215;
 var plateMod = 860 + ((sin16384((ph2_24 >>> 10) & 16383) * 164) >> 10);
@@ -20490,12 +20657,16 @@ var chickH = (bpState * eSnap10) >> 10;
 rawCymL = ((((bronzeWash * eTail10) >> 10) * 840) >> 10) + ((stickAir * 360 + chickH * 190) >> 10);
 rawCymR = ((((bronzeWash * eTail10) >> 10) * 880) >> 10) + ((stickAir * 380 + chickH * 190) >> 10);
 }
-cymLpL = cymLpL + ((620 * (rawCymL - cymLpL)) >> 10);
-cymLpR = cymLpR + ((620 * (rawCymR - cymLpR)) >> 10);
-var smCymL = (cymLpL * cAtk10) >> 10;
-var smCymR = (cymLpR * cAtk10) >> 10;
-sigL10 = Math.trunc((smCymL * 1120) / (1024 + (Math.abs(smCymL) >> 1)));
-sigR10 = Math.trunc((smCymR * 1120) / (1024 + (Math.abs(smCymR) >> 1)));
+cymLp1L += ((rawCymL - cymLp1L) * 660) >> 10;
+cymLp2L += ((cymLp1L - cymLp2L) * 660) >> 10;
+cymLp1R += ((rawCymR - cymLp1R) * 660) >> 10;
+cymLp2R += ((cymLp1R - cymLp2R) * 660) >> 10;
+cymLowL += ((cymLp2L - cymLowL) * 42) >> 10;
+cymLowR += ((cymLp2R - cymLowR) * 42) >> 10;
+var smCymL = ((cymLp2L - cymLowL) * cAtk10) >> 10;
+var smCymR = ((cymLp2R - cymLowR) * cAtk10) >> 10;
+sigL10 = Math.trunc((smCymL * 1160) / (1024 + (Math.abs(smCymL) >> 1)));
+sigR10 = Math.trunc((smCymR * 1160) / (1024 + (Math.abs(smCymR) >> 1)));
 } else {
 var tBase = kind === "tom_hi" ? 156 : (kind === "tom_mid" ? 117 : 88);
 var tHz = tBase + ((64 * eSnap10) >> 10) + ((18 * eShell10) >> 10);
@@ -21903,7 +22074,11 @@ legacyAlias: "orbitalSong",
 doc: {
 summary: "Macro-Orbit whole-bar-quantized 8-archetype song form & 4-movement orbital JI song compiler.",
 in: "{ songIds, songForm, progSeed, genreCode29, riffSeed, pocketMask8, durationSec, bridgeMode, useLrad }",
-out: "whole-bar-quantized 8-form motif/riff plan with 4-bit stem layering, zero-letter ZLQ-12 score & 4-track 48 kHz stereo int24 mix"
+out: "whole-bar-quantized 8-form motif/riff plan with 4-bit stem layering, zero-letter ZLQ-12 score & 4-track 48 kHz stereo int24 mix",
+guards: [
+"Conserve exact L01 section pulse budget: sum(mvtBoundaries) === plan.targetPulses and totalPulses === targetPulses + 4.",
+"Keep ZLQ-12 score packet 100% free of [A-Za-z] letters and serialize cleanly into buildMinimalWorkerSource(['dqf.orbital_song'])."
+]
 },
 datum: function () { return [0, 0]; },
 create: function (ports) {
@@ -23177,10 +23352,22 @@ mixLeadSegment(lSeg, startS, scaleLeadGain(ev.op === 0 ? 33 : (isLoudOrb ? 41 : 
 }
 }
 }
+var chordChangeSamples = [];
+if (Array.isArray(plan.phrases)) {
+for (var cpi = 1; cpi < plan.phrases.length; cpi++) {
+var curPh = plan.phrases[cpi];
+var prvPh = plan.phrases[cpi - 1];
+var curCs = (curPh && curPh.chordStage) || null;
+var prvCs = (prvPh && prvPh.chordStage) || null;
+if (curCs && prvCs && (curCs.rootNum !== prvCs.rootNum || curCs.rootDen !== prvCs.rootDen || Boolean(curCs.minor) !== Boolean(prvCs.minor))) {
+chordChangeSamples.push(curPh.startPulse * pulseSamples);
+}
+}
+}
 if (useSplitKeysBus && stemL && stemR) {
 if (fxCfg.chorusMode > 0) fxOps.processChorusStereoInt24(stemL, stemR, fxCfg.chorusMode);
 if (fxCfg.delaySubdiv > 0 && fxCfg.routing === 2) {
-fxOps.processDelayStereoInt24(stemL, stemR, fxCfg.delaySubdiv, Math.max(0, fxCfg.delayMix - 1), pulseSamples);
+fxOps.processDelayStereoInt24(stemL, stemR, fxCfg.delaySubdiv, Math.max(0, fxCfg.delayMix - 1), pulseSamples, chordChangeSamples);
 }
 for (var ki = 0; ki < totalSamples; ki++) {
 mixL[ki] += stemL[ki];
@@ -23202,7 +23389,7 @@ renderLeadTrackEvent(evL, startSL, liEv);
 }
 if (useSplitLeadBus && stemL && stemR) {
 if (fxCfg.chorusMode > 0) fxOps.processChorusStereoInt24(stemL, stemR, fxCfg.chorusMode);
-if (fxCfg.delaySubdiv > 0) fxOps.processDelayStereoInt24(stemL, stemR, fxCfg.delaySubdiv, fxCfg.delayMix, pulseSamples);
+if (fxCfg.delaySubdiv > 0) fxOps.processDelayStereoInt24(stemL, stemR, fxCfg.delaySubdiv, fxCfg.delayMix, pulseSamples, chordChangeSamples);
 for (var li = 0; li < totalSamples; li++) {
 mixL[li] += stemL[li];
 mixR[li] += stemR[li];
@@ -23455,7 +23642,7 @@ mixDrumWithChoke("hat_c", pSample, Math.trunc((36 * drumScale) / 100));
 }
 if (fxCfg.routing === 3) {
 if (fxCfg.chorusMode > 0) fxOps.processChorusStereoInt24(mixL, mixR, fxCfg.chorusMode);
-if (fxCfg.delaySubdiv > 0) fxOps.processDelayStereoInt24(mixL, mixR, fxCfg.delaySubdiv, Math.max(0, fxCfg.delayMix - 1), pulseSamples);
+if (fxCfg.delaySubdiv > 0) fxOps.processDelayStereoInt24(mixL, mixR, fxCfg.delaySubdiv, Math.max(0, fxCfg.delayMix - 1), pulseSamples, chordChangeSamples);
 }
 var roomWet = o.roomWetBps !== undefined ? Math.trunc(o.roomWetBps) : (fxCfg.limiterMode > 0 ? (fxCfg.routing === 0 ? 950 : 1450) : 0);
 if (roomWet > 0) {
@@ -27830,7 +28017,7 @@ id: "rosetta.static_bundle",
 bundle: {"v":1,"tag16":17869,"rawB":9582,"d":["Kinematic","writing records","Chiral16","skin_partition","chiral_healer","l02_bijection","Validate incoming","before","across","payloads","wire_rails","non-critical telemetry","without","operational","0xD8-K","dual_thread_solver","ceiling","mutual signatures","while","chamber pressure","siso_pipe","with","0xD8-B","4142 bps","coupling","packs","toward","exposing keys","Fermat-65537","asynchronous","edge gateway","proper names","zlq12_packet","and routing","contraction","coordinates","exact","identifiers","press"],"t":{"presetsTx":{"gateway":"~6 API ~9 at the ~U ~7 ~1 to storage; if throughput exceeds the limit, shed ~B and queue retries.","spintronic":"Injecting horizontal current ~8 the heavy-metal track sorts opposite spins into antiparallel threads ~I the localized electric-field gate rotates magnetization and locks state.","handshake":"Two ~T nodes exchange cryptographic nonces ~8 an untrusted channel, verify ~H, and lock onto a shared session clock.","valve":"When ~J climbs ~Q the normal-incidence ~G, open the oblique pilot bypass valve to bleed excess heat back to baseline equilibrium.","policy":"Neither module shall expose raw ~b ~C prior schema clearance, provided that automated audits inspect stripped ~D logs.","monologue":"Jules's intense, quasi-biblical declaration ~7 executing a target, blending pulp justice ~L philosophical menace: \"The path of the righteous man is beset on all sides by the inequities of the selfish...\""},"presetsAlg":{"s08":["17","4"],"l12_a":["15","8"],"l12_b":["38","-25"],"l12_neg":["-14","12"],"s09":["65535","32767"],"s10":["4161","520"]},"presetsLint":{"drain":"[ (2,-1)\\ + (-4,3)? == 0 => \\ $ (0,0) : (-7,5)% != 0 . ]","bipolar":"[ 8' // (0,0) // & , > != 0 & & , | < (-1,1) => # @ (0,0) . ]","carrier":"[ \\ (207,18) -> (313,-7) -> (316,4) : @ (6,49211) + (0,0) -> # @ (0,0) . ]"},"presetsSolver":{"db_lock":"Synchronous database writes hit severe lock contention against storage ~G limits ~I audit logging blocks incoming retry queues.","valve_heat":"Chamber ~cure climbs rapidly ~Q the thermal limit ~I rigid single-pipe exhaust ~O blocks heat bleed.","lead_time":"Monolithic transformer lead time is blocking substation capacity expansion ~I summer peak loads climb ~Q grid limits.","jam_burrs":"A hard stone jammed the rotary carrier and forcing forward drive torque against the jam risks stripping precision burrs.","vendor_clamp":"Sole-source supplier demands an exclusive multi-year lock-in hike ~I urgent sprint delivery lacks a qualified backup channel.","split_vote":"Two engineering leads deadlock over an all-or-nothing clean-slate rewrite versus shipping urgent reliability patches."},"presetsAgent":{"before_without":"~6 API ~9 at the ~U ~7 ~1 ~C ~R.","after_not":"Audit stripped ~D logs after ~1; do not expose raw customer ~b.","blind_pii":"Delegate Project-Kronos $450K Q4 throughput audit ~8 Node-77 ~7 locking primary vault keys.","multi_seg":"~6 ~9 ~7 ~1 ~C ~R; verify ~H ~8 ~T channels ~7 locking session clocks; shed ~B when ~J exceeds ~G limits; inspect ~D audit trails after rotating edge credentials; route fallback traffic ~8 secondary bypass rails ~C dropping queued transactions; seal final checkpoint ledgers ~7 committing anchor state."},"docTopics":{"siso_pipe":{"title":"Conjugate SISO Cartridge Bus & 15 ~0 Primitives","l1":"Maps any English specification or passage into the 10 Structural Nouns (_ # @ / ^ ~~ > ! | $) and 5 ~0 Verbs (= + % ? -), packing reversible Z[sqrt(2)] registers and self-healing ~2 wires.","eq":"pipe.decode(pipe.encode(x)) === x  •  BigInt == 0  •  ContinuousMath == 0","l3":"Assembled from 17 standalone bricks in src/: siso_bus, z2_alu (94,906,265 ~G guard), prng_weyl, zint_wasm, nafrho, l02_tape, lattice_cover, vec_expr, pll_stencil, lz62_bundle, kinematic_lexicon, bare_prose, domain_skin, wire_ecc, csv_cartridge, problem_solver, and ui_studio.","rel":["~5","~3","~F"]},"skin_partition":{"title":"4-Tap Partition of Unity & ~0 Peel","l1":"Peels domain surface nouns (2,-1)\\, structural connectors (-4,3)?, and descriptive modifiers (10,-7)? onto the 10 ~0 Nouns and 5 ~0 Verbs (-7,5)%.","eq":"(1, 0) == (2, -1)\\ + (-4, 3)? + (10, -7)? + (-7, 5)%  ==  [5858, 2426, 1005, 711] bps","l3":"Adjectives, adverbs, and noun-adjuncts fold onto their head noun so ~V and surface jargon scrub cleanly into pure 10-Noun / 5-Verb kinematic sentences.","rel":["~K","~W"]},"wire_rails":{"title":"~M Bare Prose, ~E ~0, 0xD8 Bilingual, 0xD7 & 0xD6","l1":"~M ~P zero-spoiler Bare (-7,5)% ~0 Prose; ~E ~P 10-Noun / 5-Verb tokens; 0xD8 ~P ~a UTF-8; 0xD7 ~P 4-bit (a,b) opcodes; 0xD6 ~P 3-bit L02 gates.","eq":"Tag16 == ~2(a, b) ^ CRC16_CCITT(frame[3..end])  •  flags & 160 in {128:~M, 160:~E, 32:0xD8}","l3":"Both ~M and ~E scrub 100% of ~V, dates, numbers, and domain jargon ~7 DQF-LZ62 com~cion and ~2 sealing.","rel":["bare_prose_doc","~4","~5"]},"bare_prose_doc":{"title":"Bare (-7,5)% ~0 Prose & Exclusion Fence (@dqf/bare-prose)","l1":"Synthesizes fluent 1-to-3 sentence physical collision prose (Tier 0/1/2) ~8 Circuits P0..P7, Vessels A..D, and Terminals T0..T3 ~L zero proper nouns, dates, or raw ~Z.","eq":"encode({tier, circuit, vessel, terminal, verbCodes}) <=> (a, b) in Z[sqrt(2)]  •  Fence == 0 leaks","l3":"Scrubs DQF-3 banned words (wanted->~c, feared->brace, wedge->slip, manifold->chamber, relief/hiss->vent, click->latch, wait->settle) and raw degree literals.","rel":["~3","~A","~W"]},"chiral_healer":{"title":"~2 + ~S 1-Bit Self-Healer","l1":"Detects and repairs 100% of single-bit wire corruptions ~8 headers, opcodes, 48b Radix-5/direct15 frames, ~0 ~E ~9, and UTF-8 ~9.","eq":"bTrack == rotorA * 257 + rotorB (mod 65537)  &  HD(CRC16_0x1021) == 4","l3":"Click any bit cell or ~c [,] / [.] to inject a live 1-bit fault, then ~c [H] to pinpoint and repair the ~a corrupted byte and bit.","rel":["~A","nafrho_shells"]},"l02_bijection":{"title":"4-Quadrant L02 Bijection & Inverse Preimage Tree","l1":"Contracts any signed (a, b) pair in Z[sqrt(2)] to #@(0,0) via P0..P4 and enumerates ~a inverse preimage trees (all 2,762 canonical (4,4) states).","eq":"a%2==0 => P0:(b, a>>1)  |  a%2!=0 => P_{1+(1-s)+d0}: Φ_s(a,b) <=> Ψ_d(c,d,s,d0)","l3":"DQF.l02.expandPreimages(crc, dsnap) and solveNearestGate(a, b) perform backward BFS from #@(0,0) ~L S38 Zone-II' canonical verification.","rel":["~3","scope_q64"]},"zlq12_packet":{"title":"Zero-Letter ZLQ-12 Symbolic Packet","l1":"1-character non-alphabetic state bus ([A-Za-z] strictly illegal inside [ ... ]) capped at <= 3 ':' phase hops per line.","eq":"a_i = b0 + 2*b1,  b_i = b0 - b1  <=>  b1 = (a_i - b_i)/3,  b0 = b_i + b1","l3":"Carrier lines [ \\ (a_i,b_i) ... ] embed either ~0 Noun-Verb text (modeDigit & 2) or bilingual UTF-8 text as pure Z[sqrt(2)] integer ~Z ~L zero alphabetic letters.","rel":["~3","~A"]},"nafrho_shells":{"title":"Tier-1 NafRho Sparse Shells","l1":"Represents (a, b) in base ρ = (0, 1) ~L non-adjacent signed digits c_d in {-1, 0, +1} (c_d * c_{d+2} == 0).","eq":"2*ρ^d == ρ^{d+2}  •  ~2 = [14b_hash | lspin | p0]","l3":"Evaluates Fermat-257 (& 15) and ~S (& 31) residues in O(shells) ~C multi-thousand-bit division.","rel":["~4","~5"]},"scope_q64":{"title":"Zero-Trig HELIX_SIN_Q64 3D Null-Cone Scope","l1":"Projects the L02 ~Y walk ~Q #@(0,0) using a 65-entry integer quarter-wave LUT.","eq":"cos256(k) = sin256(k + 64)  •  scale = 1024  •  Null Cone: a^2 = 2*b^2","l3":"Drag ~L the mouse or use Arrow keys to orbit the 3D ~Y helix; ~c Alt+D to keep this spec open beside the 3D viewport.","rel":["~5","~K"]},"dual_thread_solver":{"title":"Dual-Thread Inversion & ~N Quadrature Problem Solver (@dqf/problem-solver)","l1":"Inverts 0-deg head-on bottlenecks onto the 4:3 passive return substrate (_ / $), subtracting rigid ~O (DropGate) below ~N ~X a 90-deg (+) split + 1716 bps (3,-2)% pilot.","eq":"Pins {drive, barrier, ~O, ground, clash180} <=> (a, b) <=> 0xR5 48b  •  Ceiling = ~N","l3":"Replaces canned regex templates ~L 7,801-stem @dqf/kinematic-lexicon extraction, ~a Z[sqrt(2)] preload ratios, L12 T0..T3 terminal gate selection, and live 7-skin @dqf/domain-skin prescriptions.","rel":["~K","agent_bus_doc","~4"]},"agent_bus_doc":{"title":"0xDB Duplex Inter-Agent SISO Bus & Zero-Snapshot S20 Rollback (@dqf/agent-link)","l1":"Seals multi-agent handoffs in 0xDB causal ~2 chains (prevTag16 -> tag16) ~L Tick-3 (135 deg) 3-hop loop clamping, 0-byte S20 stepRev undo, >64-opcode multi-segment framing, and lossless IF/UNLESS/BEFORE/AFTER/WITHOUT sub-roles.","eq":"HD(0xDB, 0xD6..0xD8) >= 2  •  Hop 0..3 -> #@(0,0)  •  stepTurnRev(stepTurnFwd(st, amp)) === st","l3":"Preserves frozen 0xD6..0xD8 ~2 vectors ~I extending 0xDB op 9 (|) and op 15 (-) sub-roles, healing 100% of 1-bit wire flips, ~X minimal k <= 3 agent coalitions via @dqf/lattice-cover.","rel":["~4","~A","~F"]}}},"packB":8860,"savedBps":753}
 });
 })(typeof globalThis !== "undefined" ? globalThis : window);
-/* @dqf-brick ../dqf-research/apps/rosetta_solver/controller.js (75342 B) */
+/* @dqf-brick ../dqf-research/apps/rosetta_solver/controller.js (75577 B) */
 (function bootRosettaSolverCartridge(root) {
 "use strict";
 var D = root.DQF;
@@ -27913,11 +28100,15 @@ showToast("Copied " + label);
 }
 D.registerApp({
 id: "app.rosetta_solver",
-title: "DQF Modular SISO Rosetta Transducer 12.56.2 & Quadrature Problem Solver",
+title: "DQF Modular SISO Rosetta Transducer 12.56.3 & Quadrature Problem Solver",
 doc: {
 summary: "5-tab 4-channel Rosetta kinematic transducer, 10-profile prose re-skinner, Dual-Thread Problem Solver & 0xDB Agent Studio.",
 in: "English text, Z[sqrt(2)] coordinates, 0xD6..0xDB / 0xR5 hex wires, or ZLQ-12 packets",
-out: "7-skin kinematic traces, self-healed wires, L12 T0..T3 prescriptions & reversible 0xDB causal turns"
+out: "7-skin kinematic traces, self-healed wires, L12 T0..T3 prescriptions & reversible 0xDB causal turns",
+guards: [
+"Preserve stateless hex wire compatibility across 0x00..0x56 (0xD6..0xDB, 0xR5) and Chiral16 1-bit self-healing.",
+"Keep pure ZLQ-12 [ ... ] packets free of [A-Za-z] letters while preserving verbatim backslash operators."
+]
 },
 datum: createRosettaDatum,
 verify: function (app) {
@@ -29500,7 +29691,7 @@ id: "music_lab.static_bundle",
 bundle: MUSIC_LAB_BUNDLE
 });
 })(typeof globalThis !== "undefined" ? globalThis : window);
-/* @dqf-brick ../dqf-research/apps/music_lab/controller.js (171957 B) */
+/* @dqf-brick ../dqf-research/apps/music_lab/controller.js (172405 B) */
 (function bootDqfMusicLabCartridge(root) {
 "use strict";
 var D = root.DQF;
@@ -29579,11 +29770,15 @@ activePlan: null
 }
 D.registerApp({
 id: "app.music_lab",
-title: "DQF Music Lab 3.7.3 — B20 Physical-Modal Crash Cartridge (CY1), 8-Form Song Engine, Alt+F Wiring & Zero-Clip int24 Studio",
+title: "DQF Music Lab 3.7.4 — FDN-4 B20 Cymbal De-Gong, Chord-Quenched Delay, Alt+F Wiring & Zero-Clip int24 Studio",
 doc: {
-summary: "6-tab zero-float 48 kHz stereo int24 harmonic studio: 12-mode Chladni B20 bronze crash cymbal cartridge (CY1), 8 whole-bar song forms with 4-bit stem layering & 12-bar blues, 32x16 block-slope limiter, zero-clip 8x10 SVT bass & 4-Stem Console.",
+summary: "6-tab zero-float 48 kHz stereo int24 harmonic studio: 4-branch Hadamard plate B20 crash cymbal cartridge (CY1), band-passed & chord-quenched Z[sqrt(2)] delay, 8 whole-bar song forms & 4-Stem Console.",
 in: "Z[sqrt(2)] interval/riff/progression seeds, 29-bit genre cartridges, 13-bit distortion cartridges, 12-bit FX descriptors, Alnico pickup modes, Keystone pins, AMMANN_239 strides, or Rosetta passages",
-out: "48 kHz signed 24-bit stereo RIFF/WAVE audio (up to 5m / 800 BPM), 15-ch + GM Drum Microtonal .mid files, DX1/FX1/0xR5/0xD7 wires & zero-letter ZLQ-12 score packets"
+out: "48 kHz signed 24-bit stereo RIFF/WAVE audio (up to 5m / 800 BPM), 15-ch + GM Drum Microtonal .mid files, DX1/FX1/0xR5/0xD7 wires & zero-letter ZLQ-12 score packets",
+guards: [
+"Increment visible X.Y.Z patch version in view.html, template.html, and registerApp.title on every rebuild (Rule 7).",
+"Never place title='...' on [data-doc] elements and ensure every <button> carries type='button' + click handler (CLASS-05)."
+]
 },
 datum: createMusicDatum,
 verify: function () {
@@ -31553,11 +31748,18 @@ var hatCSeg  = stemA.drum ? M.synthDrumVoiceInt24("hat_c", 7400) : null;
 var crashSeg = stemA.drum ? M.synthDrumVoiceInt24("crash", 8400, getActiveCymbalCode12()) : null;
 var bassQueueA = [];
 var kickStartsA = [];
+var chordChangesA = [];
 var curP = 0;
 for (var bi = 0; bi < bars.length; bi++) {
 var item = bars[bi];
 var loud = (bi >= 2);
 var ch = item.ch;
+if (bi > 0) {
+var prevChA = bars[bi - 1].ch;
+if (ch.rootNum !== prevChA.rootNum || ch.rootDen !== prevChA.rootDen || Boolean(ch.minor) !== Boolean(prevChA.minor)) {
+chordChangesA.push(curP * pulseSamples);
+}
+}
 var rootT = Math.trunc((tonicT * ch.rootNum) / ch.rootDen);
 while (rootT >= tonicT * 2) rootT = Math.trunc(rootT / 2);
 if (stemA.bass) {
@@ -31637,7 +31839,7 @@ if (fxDecA.chorusMode > 0 && fxDecA.routing !== 3) {
 FX.processChorusStereoInt24(leadLA, leadRA, fxDecA.chorusMode);
 }
 if (fxDecA.delaySubdiv > 0) {
-FX.processDelayStereoInt24(leadLA, leadRA, fxDecA.delaySubdiv, fxDecA.delayMix, pulseSamples);
+FX.processDelayStereoInt24(leadLA, leadRA, fxDecA.delaySubdiv, fxDecA.delayMix, pulseSamples, chordChangesA);
 }
 for (var sumI = 0; sumI < totalSamples; sumI++) {
 mixL[sumI] += keysLA[sumI] + leadLA[sumI];
@@ -33640,7 +33842,7 @@ id: "ui_playground.static_bundle",
 bundle: UI_LAB_BUNDLE
 });
 })(typeof globalThis !== "undefined" ? globalThis : window);
-/* @dqf-brick ../dqf-research/apps/ui_playground/controller.js (54030 B) */
+/* @dqf-brick ../dqf-research/apps/ui_playground/controller.js (54213 B) */
 (function bootDqfUiPlayground(root) {
 "use strict";
 var D = root.DQF;
@@ -33769,11 +33971,15 @@ paper: cloneMap(b.paperPalette || {})
 }
 D.registerApp({
 id: "app.ui_playground",
-title: "DQF UI Playground 2.1.3, SISO Socket Bench, Alt+F Wiring & Zero-Float CSS Tuner",
+title: "DQF UI Playground 2.1.4, SISO Socket Bench, Alt+F Wiring & Zero-Float CSS Tuner",
 doc: {
 summary: "4-tab workbench.css integer geometry tuner, SISO widget bench, 390/768/1380 px stage auditor & isolated SISO cartridge / DSP signal probe.",
 in: "integer px CSS sliders, Paper/Obsidian presets, or isolated SISO brick payloads & DSP test stimuli",
-out: "zero-float :root CSS token block, luminance receipts, isolated brick IntTree/1-bit ECC proofs & 24-bit WAV scope telemetry"
+out: "zero-float :root CSS token block, luminance receipts, isolated brick IntTree/1-bit ECC proofs & 24-bit WAV scope telemetry",
+guards: [
+"Keep command bar single-row <= 48 px on desktop and <= 160 px on 390x844 mobile (CLASS-06).",
+"Zero decimal literals or rgba() floats inside :root CSS token overrides."
+]
 },
 datum: createPlaygroundDatum,
 verify: function (app) {
