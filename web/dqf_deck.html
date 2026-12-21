@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="DQF Deck" />
   <meta name="theme-color" content="#050912" />
-  <title>DQF Unified SISO Cartridge Deck 1.4.17 — Shared Base (_) Kernel &amp; Master Lexicon Shell</title>
+  <title>DQF Unified SISO Cartridge Deck 1.4.18 — Shared Base (_) Kernel &amp; Master Lexicon Shell</title>
   <meta name="description" content="Single-File Offline DQF Multi-Cartridge Deck: Loads workbench.css, WasmALU, and the 7,801-stem Master Lexicon Atlas once and hot-swaps registered DQF.registerApp cartridges in < 5 ms." />
   <style>
 /* @dqf-skin src/skins/workbench.css (30997 B) */
@@ -608,7 +608,7 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
   <div class="deck-strip mono" role="navigation" aria-label="DQF Cartridge Deck Switcher">
     <div class="wrap deck-inner">
       <div class="deck-pills">
-        <span style="color:var(--cyan);font-weight:700;">_dqf Deck 1.4.17</span>
+        <span style="color:var(--cyan);font-weight:700;">_dqf Deck 1.4.18</span>
         <div id="deckAppButtons" class="deck-pills"></div>
       </div>
       <div id="deckTelemetryBadge" style="color:var(--muted);font-size:10px;">Shared Base (_) • Alt+C Switch</div>
@@ -39121,11 +39121,23 @@ if (oldStyle && oldStyle.parentNode) oldStyle.parentNode.removeChild(oldStyle);
     var storagePort = D.bricks["host.storage"] ? D.bindPort("dqf.deck", "host.storage") : null;
     var DECK_KEY = "dqf_active_deck_cartridge_v1";
 
-    var SHORT_TITLES = {
-      "app.rosetta_solver": "Rosetta Transducer (5 Tabs)",
-      "app.music_lab": "Music Lab 2.8 (6 Tabs • int24)",
-      "app.ui_playground": "UI Playground & Skin Tuner"
+    var SHORT_SUFFIX = {
+      "app.rosetta_solver": " (5 Tabs)",
+      "app.music_lab": " (6 Tabs • int24)",
+      "app.ui_playground": " & Socket"
     };
+    var SHORT_BASE = {
+      "app.rosetta_solver": "Rosetta",
+      "app.music_lab": "Music Lab",
+      "app.ui_playground": "UI Playground"
+    };
+
+    function formatDeckAppPill(aid, app) {
+      if (!SHORT_BASE[aid]) return app ? app.title : aid;
+      var mVer = (app && app.title) ? String(app.title).match(/\b(\d+\.\d+\.\d+)\b/) : null;
+      var vStr = mVer ? (" " + mVer[1]) : "";
+      return SHORT_BASE[aid] + vStr + (SHORT_SUFFIX[aid] || "");
+    }
 
     function renderDeckButtons(activeId, swapMs) {
       if (btnsBox && !btnsBox.querySelector("button[data-deck-app]")) {
@@ -39133,7 +39145,7 @@ if (oldStyle && oldStyle.parentNode) oldStyle.parentNode.removeChild(oldStyle);
         for (var i = 0; i < D.appOrder.length; i++) {
           var aid = D.appOrder[i];
           var app = D.apps[aid];
-          var lbl = SHORT_TITLES[aid] || (app ? app.title : aid);
+          var lbl = formatDeckAppPill(aid, app);
           html.push(
             '<button type="button" class="deck-app-btn" data-deck-app="' + aid + '">' + lbl + "</button>"
           );
