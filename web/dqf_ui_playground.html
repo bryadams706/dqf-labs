@@ -1684,7 +1684,7 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
     module.exports = { install_siso_bus: install_siso_bus, createDQF: createDQF };
   }
 })(typeof globalThis !== "undefined" ? globalThis : (typeof self !== "undefined" ? self : window));
-/* @dqf-brick src/host_bridge.js (16618 B) */
+/* @dqf-brick src/host_bridge.js (16663 B) */
 (function initDqfHostBridgeModule(root) {
 "use strict";
 function install_host_bridge(DQF) {
@@ -1809,8 +1809,8 @@ if (raw === null || raw === undefined) {
 return { key: key, value: null, tag16: 0, found: false };
 }
 var env = JSON.parse(raw);
-if (!env || typeof env !== "object" || env.v !== 1) {
-throw new Error("host.storage: unrecognized envelope on key '" + key + "'.");
+if (!env || typeof env !== "object" || env.v !== 1 || env.tag16 === undefined) {
+return { key: key, value: env, tag16: computeHostChiral16(JSON.stringify(env)), legacy: true };
 }
 var bundlePort = ports.optional("wire.lz62_bundle");
 var recovered = (env.lz62 && bundlePort && typeof bundlePort.decode === "function")
@@ -11443,7 +11443,7 @@ id: "ui_playground.static_bundle",
 bundle: UI_LAB_BUNDLE
 });
 })(typeof globalThis !== "undefined" ? globalThis : window);
-/* @dqf-brick ../dqf-research/apps/ui_playground/controller.js (31615 B) */
+/* @dqf-brick ../dqf-research/apps/ui_playground/controller.js (30788 B) */
 (function bootDqfUiPlayground(root) {
 "use strict";
 var D = root.DQF;
@@ -11452,6 +11452,9 @@ var Wire = D.wire;
 var UI = D.ui;
 var Skin = D.skin;
 var Prng = D.prng;
+var storagePort = D.bricks && D.bricks["host.storage"] ? D.bindPort("app.ui_playground", "host.storage") : null;
+var clipPort = D.bricks && D.bricks["host.clipboard"] ? D.bindPort("app.ui_playground", "host.clipboard") : null;
+var pcmPort = D.bricks && D.bricks["host.pcm_int24"] ? D.bindPort("app.ui_playground", "host.pcm_int24") : null;
 var STORAGE_KEY = "dqf_ui_playground_tokens_v1";
 var GEOM_SLIDERS = [
 { rng: "rngTokFontBody", lbl: "valTokFontBody", key: "--font-body" },
@@ -11503,8 +11506,9 @@ setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 2200)
 }
 function copyText(txt, label) {
 if (!txt) return;
-if (navigator.clipboard && navigator.clipboard.writeText) {
-navigator.clipboard.writeText(txt).then(function () { showToast("Copied " + label); });
+if (clipPort && clipPort.ops) {
+clipPort.ops.copy(txt);
+showToast("Copied " + label);
 }
 }
 function parseHexRgb6(hexStr) {
@@ -11532,49 +11536,17 @@ var hi = Math.max(lA, lB) + 3251; // +0.05 * 65025 == 3251
 var lo = Math.min(lA, lB) + 3251;
 return Math.trunc((hi * 10) / Math.max(1, lo));
 }
-var audioCtx = null;
 function playTactileWavClick(freqHz, durMs) {
-var AC = root.AudioContext || root.webkitAudioContext;
-if (!AC || !UI || typeof UI.sin256 !== "function") return;
-if (!audioCtx) {
-try { audioCtx = new AC(); } catch (_) { return; }
-}
-if (audioCtx.state === "suspended") audioCtx.resume();
+if (!pcmPort || !pcmPort.ops || !UI || typeof UI.sin256 !== "function") return;
 var sr = 48000;
 var nFrames = Math.max(120, Math.trunc((sr * durMs) / 1000));
-var dataBytes = nFrames * 3;
-var buf = new ArrayBuffer(44 + dataBytes);
-var dv = new DataView(buf);
-var u8 = new Uint8Array(buf);
-var hdr = "RIFF____WAVEfmt ";
-for (var c = 0; c < 16; c++) u8[c] = hdr.charCodeAt(c);
-dv.setUint32(4, 36 + dataBytes, true);
-dv.setUint32(16, 16, true);
-dv.setUint16(20, 1, true);
-dv.setUint16(22, 1, true);
-dv.setUint32(24, sr, true);
-dv.setUint32(28, sr * 3, true);
-dv.setUint16(32, 3, true);
-dv.setUint16(34, 24, true);
-u8[36] = 100; u8[37] = 97; u8[38] = 116; u8[39] = 97;
-dv.setUint32(40, dataBytes, true);
-var wp = 44;
+var clickPcm = new Int32Array(nFrames);
 for (var i = 0; i < nFrames; i++) {
 var step256 = Math.trunc((i * freqHz * 256) / sr) & 255;
 var envQ10 = Math.trunc(((nFrames - i) * 1024) / nFrames);
-var s24 = Math.trunc((UI.sin256(step256) * envQ10 * 2400) / 1024);
-if (s24 < 0) s24 += 16777216;
-u8[wp] = s24 & 255;
-u8[wp + 1] = (s24 >>> 8) & 255;
-u8[wp + 2] = (s24 >>> 16) & 255;
-wp += 3;
+clickPcm[i] = Math.trunc((UI.sin256(step256) * envQ10 * 2400) / 1024);
 }
-audioCtx.decodeAudioData(buf, function (decoded) {
-var src = audioCtx.createBufferSource();
-src.buffer = decoded;
-src.connect(audioCtx.destination);
-src.start();
-});
+pcmPort.ops.playInt24(clickPcm, clickPcm, sr);
 }
 function createPlaygroundDatum() {
 var b = D.getData("ui_playground.static_bundle") || {};
@@ -11622,36 +11594,29 @@ var orbitVp = null;
 var eccStrip = null;
 var preloadGauge = null;
 function loadSavedTokens() {
-try {
-if (typeof window !== "undefined" && window.localStorage) {
-var raw = window.localStorage.getItem(STORAGE_KEY);
-if (!raw) return;
-var obj = JSON.parse(raw);
-if (obj && obj.geom) {
+if (!storagePort || !storagePort.ops) return;
+var obj = storagePort.ops.get(STORAGE_KEY, null);
+if (!obj || typeof obj !== "object") return;
+if (obj.geom) {
 var gk = Object.keys(obj.geom);
 for (var i = 0; i < gk.length; i++) state.geom[gk[i]] = Math.trunc(Number(obj.geom[gk[i]]) || state.geom[gk[i]]);
 }
-if (obj && obj.obsidian) {
+if (obj.obsidian) {
 var ok = Object.keys(obj.obsidian);
 for (var j = 0; j < ok.length; j++) if (/^#[0-9a-fA-F]{6}$/.test(obj.obsidian[ok[j]])) state.obsidian[ok[j]] = obj.obsidian[ok[j]];
 }
-if (obj && obj.paper) {
+if (obj.paper) {
 var pk = Object.keys(obj.paper);
 for (var k = 0; k < pk.length; k++) if (/^#[0-9a-fA-F]{6}$/.test(obj.paper[pk[k]])) state.paper[pk[k]] = obj.paper[pk[k]];
 }
 }
-} catch (_) {}
-}
 function saveTokens() {
-try {
-if (typeof window !== "undefined" && window.localStorage) {
-window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
+if (!storagePort || !storagePort.ops) return;
+storagePort.ops.set(STORAGE_KEY, {
 geom: state.geom,
 obsidian: state.obsidian,
 paper: state.paper
-}));
-}
-} catch (_) {}
+});
 }
 function buildCssExportBlock() {
 var g = state.geom;
@@ -12126,11 +12091,9 @@ applyLiveCssTokens();
 }
 });
 function resetAllTokensToDatum() {
-try {
-if (typeof window !== "undefined" && window.localStorage) {
-window.localStorage.removeItem(STORAGE_KEY);
+if (storagePort && storagePort.ops) {
+storagePort.ops.remove(STORAGE_KEY);
 }
-} catch (_) {}
 app.resetDatum();
 state = app.state;
 state.theme = themeCtrl.getTheme();
