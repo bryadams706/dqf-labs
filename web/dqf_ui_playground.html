@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="DQF UI Lab" />
   <meta name="theme-color" content="#050912" />
-  <title>DQF UI Playground 2.1.40 &amp; SISO Socket Bench — @dqf/ui-studio v2, PG1 Page Cartridge &amp; workbench.css Tuner</title>
+  <title>DQF UI Playground 2.1.41 &amp; SISO Socket Bench — @dqf/ui-studio v2, PG1 Page Cartridge &amp; workbench.css Tuner</title>
   <meta name="description" content="4-Channel Modular DQF UI Playground &amp; Live Zero-Float CSS Token Tuner (@dqf/ui-studio v2 + workbench.css)." />
   <style>
 /* @dqf-skin src/skins/workbench.css (32363 B) */
@@ -618,7 +618,7 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
         <button type="button" id="btnRunSelfCheck" class="cmd-brand" data-pin="02" data-key="B" data-cmd="Verify All SISO Bricks &amp; UI Audit" data-doc="ui_lab_overview" aria-label="Verify registered SISO bricks &amp; UI geometry audit (Key: B)">
           <span id="hdrStatusDot" class="status-dot"></span>
           <span><span class="hide-xs">_dqf </span>UI Lab</span>
-          <span style="color:var(--amber);font-size:10px;">2.1.40</span>
+          <span style="color:var(--amber);font-size:10px;">2.1.41</span>
           <span id="hdrWireBadge" class="hide-xs" style="color:var(--violet);font-size:10px;">0xR5</span>
         </button>
 
@@ -8133,7 +8133,7 @@ module.exports = { install_lz62_bundle: install_lz62_bundle };
     module.exports = { install_domain_skin: install_domain_skin };
   }
 })(typeof globalThis !== "undefined" ? globalThis : (typeof self !== "undefined" ? self : window));
-/* @dqf-brick src/wire_ecc.js (95194 B) */
+/* @dqf-brick src/wire_ecc.js (94980 B) */
 (function initDqfWireEccModule(root) {
 "use strict";
 function install_wire_ecc(DQF) {
@@ -8409,6 +8409,9 @@ heal: healRadix5Frame48,
 ops: {
 encode: function (pair) { return radix5Brick.encode(pair); },
 decode: function (hexStr) { return radix5Brick.decode(hexStr); },
+packOps: packRadix5Frame48,
+packDirect15: packDirect15Frame48,
+packSignedGap: packSignedGapFrame48,
 unpack: unpackRadix5Frame48,
 heal: healRadix5Frame48
 },
@@ -9856,15 +9859,6 @@ if (encLong.cappedSeqLen !== 64 || encLong.truncatedOps <= 0) return false;
 if (encLong.nouns.length + encLong.verbs.length > 64) return false;
 return true;
 }
-};
-radix5Brick.ops = {
-encode: function (pair) { return radix5Brick.encode(pair); },
-decode: function (hexStr) { return radix5Brick.decode(hexStr); },
-packOps: radix5Brick.packOps,
-packDirect15: radix5Brick.packDirect15,
-packSignedGap: radix5Brick.packSignedGap,
-unpack: radix5Brick.unpack,
-heal: radix5Brick.heal
 };
 DQF.defineBrick({
 id: "wire.radix5_48",
@@ -32335,7 +32329,7 @@ paper: cloneMap(b.paperPalette || {})
 }
 D.registerApp({
 id: "app.ui_playground",
-title: "DQF UI Playground 2.1.40, SISO Socket Bench, PG1 Hot-Swap Slots, Alt+F Wiring & Zero-Float CSS Tuner",
+title: "DQF UI Playground 2.1.41, SISO Socket Bench, PG1 Hot-Swap Slots, Alt+F Wiring & Zero-Float CSS Tuner",
 doc: {
 summary: "4-tab workbench.css integer geometry tuner, SISO widget bench, 390/768/1380 px stage auditor & isolated SISO cartridge / DSP signal probe.",
 in: "integer px CSS sliders, Paper/Obsidian presets, or isolated SISO brick payloads & DSP test stimuli",
