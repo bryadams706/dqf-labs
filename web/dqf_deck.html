@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="DQF Deck" />
   <meta name="theme-color" content="#050912" />
-  <title>DQF Unified SISO Cartridge Deck 1.4.23 — Shared Base (_) Kernel &amp; Master Lexicon Shell</title>
+  <title>DQF Unified SISO Cartridge Deck 1.4.24 — Shared Base (_) Kernel &amp; Master Lexicon Shell</title>
   <meta name="description" content="Single-File Offline DQF Multi-Cartridge Deck: Loads workbench.css, WasmALU, and the 7,801-stem Master Lexicon Atlas once and hot-swaps registered DQF.registerApp cartridges in < 5 ms." />
   <style>
 /* @dqf-skin src/skins/workbench.css (32363 B) */
@@ -630,7 +630,7 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
   <div class="deck-strip mono" role="navigation" aria-label="DQF Cartridge Deck Switcher">
     <div class="wrap deck-inner">
       <div class="deck-pills">
-        <span style="color:var(--cyan);font-weight:700;">_dqf Deck 1.4.23</span>
+        <span style="color:var(--cyan);font-weight:700;">_dqf Deck 1.4.24</span>
         <div id="deckAppButtons" class="deck-pills"></div>
       </div>
       <div id="deckTelemetryBadge" style="color:var(--muted);font-size:10px;">Shared Base (_) • Alt+C Switch</div>
@@ -1326,16 +1326,16 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
         <button type="button" id="btnOpenAudit" class="cmd-brand" data-pin="02" data-key="B" data-cmd="Verify All SISO Bricks &amp; Zero-Float Audio Audit" data-doc="music_overview">
           <span id="hdrStatusDot" class="status-dot"></span>
           <span><span class="hide-xs">_dqf </span>Music</span>
-          <span style="color:var(--amber);font-size:10px;">3.7.22</span>
+          <span style="color:var(--amber);font-size:10px;">3.7.23</span>
         </button>
 
-        <nav class="cmd-tabs" aria-label="DQF Music Lab 3.7.22 Workbenches">
-          <button type="button" class="tab-btn active" data-tab="lattice" data-pin="03" data-key="1" data-cmd="Tab 1: Harmonic Lattice &amp; Prime-7">1. Lattice</button>
-          <button type="button" class="tab-btn" data-tab="keystone" data-pin="04" data-key="2" data-cmd="Tab 2: 8-Keystone Overtone Drum">2. Keystones</button>
-          <button type="button" class="tab-btn" data-tab="cadence" data-pin="05" data-key="3" data-cmd="Tab 3: L02 Cadence &amp; 0xR5 Wire Healer">3. L02 &amp; 0xR5</button>
-          <button type="button" class="tab-btn" data-tab="clave" data-pin="06" data-key="4" data-cmd="Tab 4: AMMANN_239 &amp; Rhombic Polyrhythm">4. Drum</button>
-          <button type="button" class="tab-btn" data-tab="rosetta" data-pin="07" data-key="5" data-cmd="Tab 5: Rosetta Motif, S20 &amp; ZLQ-12 Score">5. Rosetta</button>
-          <button type="button" class="tab-btn" data-tab="songs" data-pin="08" data-key="6" data-cmd="Tab 6: Orbital Song Library &amp; Chain Composer" style="color:var(--amber);">6. Songs</button>
+        <nav class="cmd-tabs" aria-label="DQF Music Lab 3.7.23 Workbenches">
+          <button type="button" class="tab-btn active" data-tab="songs" data-pin="08" data-key="1" data-cmd="Tab 1: Guitar Band Song Studio &amp; Composer" style="color:var(--amber);">1. Songs</button>
+          <button type="button" class="tab-btn" data-tab="clave" data-pin="06" data-key="2" data-cmd="Tab 2: 9-Piece B20 Drum &amp; Beatmaker">2. Drums</button>
+          <button type="button" class="tab-btn" data-tab="rosetta" data-pin="07" data-key="3" data-cmd="Tab 3: Lyrics &amp; Rosetta Motif Score">3. Lyrics</button>
+          <button type="button" class="tab-btn" data-tab="lattice" data-pin="03" data-key="4" data-cmd="Tab 4: Harmonic Lattice &amp; Prime-7">4. Lattice</button>
+          <button type="button" class="tab-btn" data-tab="cadence" data-pin="05" data-key="5" data-cmd="Tab 5: L02 Groove &amp; 0xR5 Wire Healer">5. L02 &amp; 0xR5</button>
+          <button type="button" class="tab-btn" data-tab="keystone" data-pin="04" data-key="6" data-cmd="Tab 6: 8-Keystone Overtone Drum">6. Keystones</button>
         </nav>
 
         <div class="view-seg" role="group" aria-label="Workspace Density View">
@@ -1415,10 +1415,11 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
             <option value="440">A4 Reference (440 Hz)</option>
           </select>
           <select id="selWave" data-pin="21" data-cmd="Select 48 kHz int24 Synth Engine" title="48 kHz Signed int24 Waveform, Grand Piano, Rhodes EP, DQF Distortion Cartridge, 4x12 Fuzz/Wah &amp; S20 Waveguide" aria-label="Synth Waveform">
-            <option value="s20" selected>S20 Plucked</option>
+            <option value="dqf_dist" selected>DQF Guitar Cartridge (DX1)</option>
+            <option value="s20">S20 Plucked Guitar</option>
             <option value="piano_grand">Grand Piano (3-Str + S20)</option>
             <option value="ep_rhodes">Rhodes Suitcase EP</option>
-            <option value="dqf_dist">DQF Distortion Cartridge</option>
+            <option value="vocal_choir">SATB Vocal Formant Choir</option>
             <option value="fuzz">90s Fuzz + 4x12 Cab</option>
             <option value="wall_fuzz">Siamese Stereo Wall</option>
             <option value="wah">Zero-Float Wah Lead</option>
@@ -1447,8 +1448,8 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
       <div id="glbPreloadGaugeBox" class="telem-preload-col v-studio-up"></div>
     </section>
 
-    <!-- ==================== TAB 1: HARMONIC LATTICE, L01 PARTITION & PRIME-7 CHIRALITY ==================== -->
-    <section id="tab-lattice" style="margin-top:12px;">
+    <!-- ==================== TAB 4: HARMONIC LATTICE, L01 PARTITION & PRIME-7 CHIRALITY ==================== -->
+    <section id="tab-lattice" class="hidden" style="margin-top:12px;">
       <div class="grid-12">
         <div class="col-7 card">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
@@ -2084,829 +2085,304 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
       </div>
     </section>
 
-    <!-- ==================== TAB 6: 3-TIER RECURSIVE CHORD PROGRESSION & ORBITAL SONG STUDIO ==================== -->
-    <section id="tab-songs" class="hidden" style="margin-top:12px;">
+    <!-- ==================== TAB 1 (PRIMARY COCKPIT): USE-CASE-FIRST GUITAR BAND SONG STUDIO (PG1) ==================== -->
+    <section id="tab-songs" style="margin-top:12px;" data-pg1="PG170489A4B">
       <div class="grid-12">
-        <!-- Top-of-Page Active Song Chain Queue, Primary Transport & Reversible Song Randomizer -->
-        <div class="col-12 card">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+        <!-- ==================== ZONE 1 (1-COCKPIT): PRIMARY TRANSPORT, TOP 5 EVERYDAY CONTROLS, LIVE SCOPE & 4-STEM MIXER ==================== -->
+        <div class="col-12 card" data-zone="1-cockpit">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
             <div class="lbl-pair" data-doc="music_songs">
-              <h2 class="f-lbl" style="color:var(--amber);">3-Tier Genre Riff, Chord Progression &amp; Multi-Form Song Studio</h2>
-              <span class="t-sub">Fractal Hierarchy: 3+1 Genre Riff (a_r,b_r) ⊂ Interactive CX1 / L02 Chords ⊂ 8 Whole-Bar Song Forms (up to 5m • 800 BPM)</span>
+              <h2 class="f-lbl" style="color:var(--amber);">Guitar Band Song Studio — Compose, Shape &amp; Export</h2>
+              <span class="t-sub">Use-Case Cockpit (PG1): 2-Min Full Guitar Band Default • Let-Ring Verse Arps • 6-String Strum Rake • Twin-Kick Triplets • 0 Synths</span>
             </div>
-            <span id="songRenderTimeBadge" class="badge mono b-em">v3.7.18 PX1 Producer + QA ✓</span>
+            <div class="mono" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span id="songRenderTimeBadge" class="badge mono b-em">v3.7.23 Guitar Band Ready ✓</span>
+              <button type="button" id="btnOpenFeedback" class="btn-sec btn-latch mono" data-zone="4-feedback" data-cmd="Open Live Feedback, Default-Diff &amp; Cartridge Wiring Drawer (Alt+F)" style="padding:4px 10px;font-size:11px;">★ Feedback &amp; Suggest Defaults [Alt+F]</button>
+            </div>
           </div>
 
-          <div class="row-2" style="align-items:stretch;">
-            <div class="sub" style="border-color:#34d39980;display:flex;flex-direction:column;justify-content:space-between;gap:6px;">
-              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
-                <span class="mono" style="font-size:10px;font-weight:700;color:var(--emerald);">ACTIVE SONG CHAIN QUEUE (STRING MINI-SONGS VIA ℤ[√2] OPERATORS)</span>
-                <div style="display:flex;gap:5px;flex-wrap:wrap;">
-                  <button type="button" id="btnChainAll6" class="badge mono b-amb" data-pin="60" data-cmd="Chain &amp; Play Complete 60s 6-Song Suite">Chain All 6 Suite</button>
-                  <button type="button" id="btnChainReset" class="badge mono b-rose">Reset Queue</button>
-                </div>
+          <!-- Primary Action Transport Bar (Most Used Controls #1) -->
+          <div class="sub mono" style="border-color:#34d39980;margin-bottom:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <div style="display:flex;gap:6px;flex-wrap:wrap;flex:2;min-width:260px;">
+                <button type="button" id="btnSongPlay" class="btn-pri btn-go" data-pin="63" data-cmd="Compose &amp; Play Fresh 4-Track Guitar Band Song" style="flex:2;min-width:175px;">▶ Synthesize &amp; Play Song</button>
+                <button type="button" id="btnSongRandNext" class="btn-pri mono" data-pin="81" data-key="R" data-cmd="Roll Reversible Random Guitar Song (Genre + Key + Riff + Chords)" style="flex:1;min-width:145px;">🎲 Random Guitar Song [R]</button>
+                <button type="button" id="btnSongRandPrev" class="btn-sec mono" data-pin="80" data-cmd="Step Random Song Backward (0-Byte Weyl stepRev)" style="padding:6px 10px;color:var(--cyan);">◀ Prev</button>
+                <button type="button" id="btnSongReplay" class="btn-sec mono" data-pin="67" data-cmd="Replay Exact Current Song Without Rolling New Seeds" style="padding:6px 10px;color:var(--cyan);border-color:#22d3ee75;">↺ Replay</button>
+                <button type="button" id="btnSongStop" class="btn-stop" data-pin="64" data-cmd="Stop Song Playback" style="min-width:74px;">■ Stop</button>
               </div>
-              <div id="songChainBox" style="display:flex;flex-wrap:wrap;gap:6px;min-height:30px;align-items:center;"></div>
-            </div>
-
-            <div class="sub mono" style="border-color:#22d3ee80;display:flex;flex-direction:column;justify-content:space-between;gap:7px;">
-              <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                <button type="button" id="btnSongPlay" class="btn-pri" data-pin="63" data-cmd="Compose &amp; Play Fresh 4-Track Song (New Riff, Chords &amp; Pocket)" style="flex:2;min-width:165px;">▶ Synthesize &amp; Play Song</button>
-                <button type="button" id="btnSongReplay" class="btn-sec mono" data-pin="67" data-cmd="Replay Exact Current Song Without Rolling New Seeds" style="flex:1;min-width:104px;color:var(--cyan);border-color:#22d3ee75;">↺ Replay Same</button>
-                <button type="button" id="btnSongStop" class="btn-stop" data-pin="64" data-cmd="Stop Orbital Song Playback" style="min-width:74px;">■ Stop</button>
-              </div>
-              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
-                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                  <button type="button" id="btnSongRandPrev" class="btn-sec mono" data-pin="80" data-cmd="Step Random Song Backward (0-Byte Weyl stepRev)" style="padding:4px 9px;font-size:11px;color:var(--cyan);">◀ Prev Song</button>
-                  <button type="button" id="btnSongRandNext" class="btn-pri mono" data-pin="81" data-key="R" data-cmd="Roll Reversible Random Song (Genre + Key + Riff + Chords)" style="padding:4px 11px;font-size:11px;">Random Song [R] ▶</button>
-                  <span id="songRandBadge" class="badge b-em">Roll #0 • 147 Hz</span>
-                </div>
-                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:11px;">
-                  <label style="display:flex;align-items:center;gap:4px;color:var(--amber);cursor:pointer;">
-                    <input type="checkbox" id="chkKeepGenre" />
-                    <span>Keep Genre</span>
-                  </label>
-                  <label style="display:flex;align-items:center;gap:4px;color:var(--emerald);cursor:pointer;">
-                    <input type="checkbox" id="chkAutoKeyShift" data-pin="82" checked />
-                    <span>Auto Key Shift</span>
-                  </label>
-                </div>
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:11px;">
+                <span id="songRandBadge" class="badge b-em">Roll #0 • 147 Hz</span>
+                <label style="display:flex;align-items:center;gap:4px;color:var(--amber);cursor:pointer;">
+                  <input type="checkbox" id="chkKeepGenre" />
+                  <span>Lock Style</span>
+                </label>
+                <label style="display:flex;align-items:center;gap:4px;color:var(--emerald);cursor:pointer;">
+                  <input type="checkbox" id="chkAutoKeyShift" data-pin="82" checked />
+                  <span>Auto Key Shift</span>
+                </label>
               </div>
             </div>
           </div>
-        </div>
 
-        <div class="col-6 card">
-          <!-- Tier 1 Micro-Orbit: 29-Bit Genre Cartridge, 18-Bit Scale Sieve, Riff Dice & 8-Step Pocket Tapper -->
-          <div class="sub" style="border-color:#fbbf2480;">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;flex-wrap:wrap;gap:6px;">
-              <span class="mono" data-doc="music_genre" style="font-size:10px;font-weight:700;color:var(--amber);">TIER 1 MICRO-ORBIT — 29-BIT GENRE CARTRIDGE, 3+1 RIFF DICE &amp; 8-STEP POCKET</span>
-              <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
-                <span id="genreCodeBadge" class="badge mono b-cyan">0x10288CA1</span>
-                <button type="button" id="btnAuditionRiff" class="badge mono b-amb" data-pin="74" data-cmd="Audition 4-Bar 3+1 Genre Riff &amp; Drum Groove">▶ Audition 4-Bar Riff</button>
-              </div>
-            </div>
-            <div class="row-3 mono" style="margin-bottom:7px;">
+          <!-- Top 5 Everyday Song Workflow Selectors (Ordered Left-to-Right: Style -> Length -> Form -> Tempo -> Time Sig) -->
+          <div class="sub mono" style="border-color:#22d3ee66;margin-bottom:8px;">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;">
               <div>
-                <label class="lbl" for="selGenrePreset">Genre &amp; Amp Cartridge</label>
+                <label class="lbl" for="selGenrePreset">1. Guitar Style &amp; Genre</label>
                 <select id="selGenrePreset" data-pin="71">
                   <option value="grunge_seattle" selected>90s Grunge: Seattle Quiet/Loud (Drop-D)</option>
                   <option value="pumpkins_dream">Smashing Pumpkins: Siamese Wall (Eb3)</option>
                   <option value="apc_duplex12">A Perfect Circle: 12/8 Duplex Delay (C#3)</option>
-                  <option value="staind_baritone">Staind / Unplugged: Pedal Baritone (A2)</option>
+                  <option value="staind_baritone">Staind / Unplugged: Acoustic-Baritone (A2)</option>
                   <option value="grunge_sludge">90s Grunge: Dark Phrygian Sludge (Drop-D)</option>
                   <option value="grunge_odd7">90s Grunge: 7/8 Aksak Riff (Drop-D)</option>
                   <option value="alt_indie90s">90s Alt-Rock / Indie Octave Hook (E3)</option>
                   <option value="chicago_blues">7-Limit Electric Blues Shuffle (E3)</option>
-                  <option value="modal_funk_jazz">Modal Dorian &amp; Quartal Groove (A3)</option>
-                  <option value="chip_arcade">8-Bit NES / Chiptune Hero (C4)</option>
-                  <option value="synth_outrun">80s Dark Synthwave / Outrun (A3)</option>
-                  <option value="dqf_orbital_ji">DQF Microtonal 18-Lattice Riff (C4)</option>
-                  <option value="classic_l02">Classic 4-Section Orbital L02 (v2.3)</option>
+                  <option value="modal_funk_jazz">Modal Dorian &amp; Funk Guitar Groove (A3)</option>
+                  <option value="dqf_orbital_ji">Opt-In: DQF Microtonal 18-Lattice (C4)</option>
+                  <option value="classic_l02">Opt-In: Classic 4-Section Orbital L02</option>
+                  <option value="synth_outrun">Opt-In Synth: 80s Outrun Synthwave</option>
+                  <option value="chip_arcade">Opt-In Synth: 8-Bit NES / Chiptune</option>
                 </select>
               </div>
               <div>
-                <label class="lbl" for="selScaleOverride">18-Bit Scale Sieve</label>
-                <select id="selScaleOverride" data-pin="72">
-                  <option value="auto" selected>Auto (Genre Native Scale)</option>
-                  <option value="grunge_blues6">90s Grunge / Blues-6 (1,b3,4,b5,5,b7)</option>
-                  <option value="minor_pent5">Minor Pentatonic (1,b3,4,5,b7)</option>
-                  <option value="aic_phrygian">Dark Phrygian Sludge (+b2,b5,b6)</option>
-                  <option value="major_pent5">Major Pentatonic (1,2,3,5,6)</option>
-                  <option value="aeolian7">Natural Minor / Aeolian (7-Note)</option>
-                  <option value="dorian7">Dorian Groove (7-Note)</option>
-                  <option value="delta_blues7">7-Limit Delta Blues (7:6, 7:4)</option>
-                  <option value="ionian_maj7">Just Major / Ionian (7-Note)</option>
-                  <option value="keystone_overtone7">8-Keystone Overtone Drum (7-Limit/11-Limit)</option>
-                  <option value="pell_silver_axis">Pell √2 Dual-Axis Mirror (24:17 &amp; 17:12)</option>
-                  <option value="raw_lattice18">Raw 18-Interval Z[sqrt(2)] Lattice</option>
+                <label class="lbl" for="selSongDur">2. Track Length (Default 2 Min)</label>
+                <select id="selSongDur" data-pin="61">
+                  <option value="15">15 sec (Quick Test)</option>
+                  <option value="30">30 sec (Short Demo)</option>
+                  <option value="45">45 sec (Verse + Chorus)</option>
+                  <option value="60">60 sec (1 Min Radio Cut)</option>
+                  <option value="120" selected>120 sec (2 Min • Full Song)</option>
+                  <option value="180">180 sec (3 Min • Full Arrangement)</option>
+                  <option value="240">240 sec (4 Min • Epic Anthem)</option>
+                  <option value="300">300 sec (5 Min • Extended)</option>
                 </select>
               </div>
               <div>
-                <label class="lbl" for="selFlairLevel">Flair &amp; Bar-4 Fill</label>
-                <select id="selFlairLevel" data-pin="73">
-                  <option value="0">0 • Tight Pocket Only</option>
-                  <option value="1">1 • Grace Slides &amp; Curl</option>
-                  <option value="2" selected>2 • Quiet/Loud + 8va Pops</option>
-                  <option value="3">3 • Full Bar-4 Lead Shred</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="mono" style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:7px;padding:5px 7px;border-radius:8px;background:var(--panel2);border:1px solid var(--border);">
-              <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
-                <button type="button" id="btnRiffPrev" class="badge b-cyan" data-pin="76" data-cmd="Step Riff Dice Backward (Invertible Weyl stepRev)">◀ Prev Idea</button>
-                <button type="button" id="btnRiffNext" class="badge b-em" data-pin="77" data-cmd="Roll Next Deterministic Riff &amp; Pocket Idea (Weyl stepFwd)">Next Idea ▶</button>
-                <span id="riffSeedReadout" style="font-size:11px;color:var(--strong);font-weight:700;">Riff (7, 5) • Idea #0</span>
-              </div>
-              <div style="display:flex;align-items:center;gap:4px;flex:1;min-width:190px;justify-content:flex-end;">
-                <input type="text" id="inpDittyCode" class="mono" value="" aria-label="Compact Ditty Share Code" style="font-size:10px;padding:3px 6px;max-width:170px;color:var(--amber);" />
-                <button type="button" id="btnCopyDittyCode" class="btn-sec mono" style="padding:3px 7px;font-size:10px;">Copy</button>
-                <button type="button" id="btnLoadDittyCode" class="btn-sec mono" style="padding:3px 7px;font-size:10px;color:var(--emerald);">Load</button>
-              </div>
-            </div>
-
-            <div style="margin-bottom:7px;">
-              <div class="mono" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;font-size:10px;color:var(--muted);margin-bottom:5px;">
-                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                  <label for="selGrooveEngine" style="color:var(--cyan);font-weight:700;">GROOVE:</label>
-                  <select id="selGrooveEngine" aria-label="Riff and Band Rhythm Groove Engine" style="width:auto;padding:2px 7px;font-size:10px;color:var(--emerald);">
-                    <option value="l02_hybrid" selected>Tab 3 L02 L_rad Gate Groove (Φ_s ⇄ Ψ_d)</option>
-                    <option value="iso_lrad_counter">Iso-L_rad Dual-Preimage Counter-Groove (∥)</option>
-                    <option value="l02_raw_walk">Pure Tab 3 Φ_s → #@(0,0) Cadence Walk</option>
-                    <option value="stencil_pocket">Manual 8-Step Pocket Tapper (1..8)</option>
-                  </select>
-                </div>
-                <span id="pocketMaskReadout" style="color:var(--emerald);">L02 L_rad • P0=1p / P1..4=2p ★</span>
-              </div>
-              <div id="riffPocketBar" class="pocket-strip mono"></div>
-            </div>
-
-            <div>
-              <div class="mono" style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-bottom:4px;">
-                <span>ACTIVE SCALE DEGREES — CLICK OR PRESS HOME-ROW [A S D F G H J K] TO JAM LIVE</span>
-                <span id="scaleCountReadout" style="color:var(--cyan);">6 Degrees</span>
-              </div>
-              <div id="activeScalePills" class="scale-pill-bar mono"></div>
-            </div>
-          </div>
-
-          <!-- Studio Rig: Grand Piano Rhythm Comping, Alnico Pickups & Cascaded High-Gain Head-On Lead Cartridge (v3.2) -->
-          <div class="sub" style="border-color:#22d3ee80;">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;flex-wrap:wrap;gap:6px;">
-              <span class="mono" data-doc="music_distortion" style="font-size:10px;font-weight:700;color:var(--cyan);">STUDIO RIG — PIANO / RHODES COMP + ALNICO PICKUPS + 13-BIT HIGH-GAIN HEAD-ON LEAD</span>
-              <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
-                <span id="distCodeBadge" class="badge mono b-rose">DX11BAA56A7</span>
-                <button type="button" id="btnAuditionDistLead" class="badge mono b-cyan" data-pin="87" data-cmd="Audition Active Studio Rig (Piano Comp + Alnico Pickup + High-Gain Head-On Lead + FX Rack)">▶ Audition Rig + FX</button>
-              </div>
-            </div>
-            <div class="row-4 mono" style="margin-bottom:7px;">
-              <div>
-                <label class="lbl" for="selStudioRig">Rhythm / Lead Split</label>
-                <select id="selStudioRig" data-pin="88">
-                  <option value="piano_lead" selected>Grand Piano + Dist Lead</option>
-                  <option value="rhodes_lead">Rhodes EP + Dist Lead</option>
-                  <option value="choir_lead">Vocal Choir Pad + Dist Lead</option>
-                  <option value="dual_piano">Dual-Hand Grand Piano</option>
-                  <option value="genre_native">Full Guitar / Synth Stack</option>
-                </select>
-              </div>
-              <div>
-                <label class="lbl" for="selPianoComp">Piano Comping</label>
-                <select id="selPianoComp" data-pin="89">
-                  <option value="auto" selected>Auto (Arp → Pocket → Rock)</option>
-                  <option value="pocket_answer">Off-Pocket Answers</option>
-                  <option value="arp_pedal">Damper 1-3-5-8 Arps</option>
-                  <option value="driving_rock">Rolled Rock Chords</option>
-                </select>
-              </div>
-              <div>
-                <label class="lbl" for="selGuitarPickup">Alnico Guitar Pickup</label>
-                <select id="selGuitarPickup" data-pin="96">
-                  <option value="auto" selected>Auto (Neck / Quack / Bridge)</option>
-                  <option value="1">1 • Strat Neck (L/4 45° Bell)</option>
-                  <option value="2">2 • Pos-4 Neck+Mid ("Quack")</option>
-                  <option value="0">0 • Bridge Humbucker (Fat)</option>
-                </select>
-              </div>
-              <div>
-                <label class="lbl" for="selDistPreset">Distortion Topology</label>
-                <select id="selDistPreset" data-pin="90">
-                  <option value="chebyshev_sing" selected>JCM800 39k Cold-Clipper Lead</option>
-                  <option value="silver_tube">(-1,1) Class-A + EL34 B+ Sag</option>
-                  <option value="pell_oct_fuzz">Pell Full-Wave Octave Fuzz</option>
-                  <option value="siamese_lead">Siamese Op-Amp Big-Muff Wall</option>
-                  <option value="tight_modern">Seattle DS-1 / Rat Grunge Snarl</option>
-                  <option value="bypass_native">Bypass (Genre Native Amp)</option>
-                </select>
-              </div>
-            </div>
-            <div class="row-4 mono" style="margin-bottom:7px;">
-              <div>
-                <label class="lbl" for="selDistDrive">Drive Gear (V1B Cascade)</label>
-                <select id="selDistDrive">
-                  <option value="1">2 • Edge Breakup</option>
-                  <option value="3">4 • Classic Crunch</option>
-                  <option value="4">5 • Hot Plexi Drive</option>
-                  <option value="5" selected>6 • High-Gain Singing</option>
-                  <option value="6">7 • Saturated Shred</option>
-                  <option value="7">8 • Molten 5150 / SLO Wall</option>
-                </select>
-              </div>
-              <div>
-                <label class="lbl" for="selDistMid">Mid-Focus SVF</label>
-                <select id="selDistMid">
-                  <option value="0">0 • Flat Full-Range</option>
-                  <option value="1">1 • Warm 650 Hz</option>
-                  <option value="2" selected>2 • Vocal 820 Hz</option>
-                  <option value="3">3 • Solo Cut 980 Hz</option>
-                </select>
-              </div>
-              <div>
-                <label class="lbl" for="selDistCab">Cab &amp; S20 Body</label>
-                <select id="selDistCab">
-                  <option value="0">0 • Direct Bright</option>
-                  <option value="1">1 • Tight 4x12 Cone</option>
-                  <option value="2">2 • Warm S20 Wood</option>
-                  <option value="3" selected>3 • 4x12 + S20 Pell</option>
-                </select>
-              </div>
-              <div>
-                <label class="lbl" for="selDistComp">B+ Sag &amp; Bloom</label>
-                <select id="selDistComp">
-                  <option value="0">0 • Stiff Rail (0 Sag)</option>
-                  <option value="1">1 • Gentle EL34 Sag</option>
-                  <option value="2" selected>2 • Singing B+ Bloom</option>
-                  <option value="3">3 • Spongy 5Y3 Sag</option>
-                </select>
-              </div>
-            </div>
-            <div class="mono" style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;padding:5px 7px;border-radius:8px;background:var(--panel2);border:1px solid var(--border);font-size:11px;">
-              <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
-                <label for="selLeadArtic" style="color:var(--cyan);font-size:10px;font-weight:700;">ATTACK:</label>
-                <select id="selLeadArtic" data-pin="97" data-cmd="Select Lead Note Attack &amp; Bend/Vibrato Articulation" aria-label="Lead Guitar Articulation" style="width:auto;padding:3px 7px;font-size:11px;">
-                  <option value="head_on" selected>Head-On Pick (0 Bend)</option>
-                  <option value="tail_vib">Head-On + Held Vibrato</option>
-                  <option value="rare_bend">Head-On + Rare Solo Bend</option>
-                  <option value="legato_slide">Expressive Slides + Vibrato</option>
-                </select>
-                <select id="selLeadMix" data-pin="98" data-cmd="Select Lead Guitar Mix Trim (-50% to Solo Boost)" aria-label="Lead Guitar Mix Level" style="width:auto;padding:3px 7px;font-size:11px;color:var(--amber);">
-                  <option value="80">Lead -60% (Deep Tuck)</option>
-                  <option value="100" selected>Lead -48% (Glued Pocket)</option>
-                  <option value="120">Lead -32% (Forward)</option>
-                  <option value="150">Lead 100% (Solo Boost)</option>
-                </select>
-                <select id="selPowerWall" aria-label="Power-Chord Wall and Palm-Muted Chug Mode" style="width:auto;padding:3px 7px;font-size:11px;color:var(--violet);">
-                  <option value="auto" selected>Wall: Auto (Chug → Wall)</option>
-                  <option value="wall_sustain">Wall: Power Sustained (No Comp)</option>
-                  <option value="power_comp">Wall: Power Comped Stabs</option>
-                  <option value="chug_wall">Wall: Muted Chugs + Power</option>
-                  <option value="keys_only">Wall: Off (Keys Only)</option>
-                </select>
-                <label style="display:flex;align-items:center;gap:5px;color:var(--rose);cursor:pointer;">
-                  <input type="checkbox" id="chkAlwaysDistLead" />
-                  <span>High-Gain Verses</span>
-                </label>
-              </div>
-              <div style="display:flex;align-items:center;gap:4px;">
-                <input type="text" id="inpDistPatchHex" class="mono" value="DX11BAA56A7" aria-label="32-Bit Self-Healing DX1 Distortion Patch Code" style="font-size:10px;padding:3px 6px;max-width:136px;color:var(--rose);" />
-                <button type="button" id="btnCopyDistPatch" class="btn-sec mono" style="padding:3px 7px;font-size:10px;">Copy DX1</button>
-                <button type="button" id="btnLoadDistPatch" class="btn-sec mono" style="padding:3px 7px;font-size:10px;color:var(--emerald);">Heal &amp; Load</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Studio FX & Master Limiter Rack: 90-deg Quadrature Chorus, Ducked Z[sqrt(2)] Delay & 256-Sample Lookahead Limiter -->
-          <div class="sub" style="border-color:#34d39980;">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;flex-wrap:wrap;gap:6px;">
-              <span class="mono" data-doc="music_fxrack" style="font-size:10px;font-weight:700;color:var(--emerald);">STUDIO FX &amp; MASTER LIMITER — 90° CHORUS, DUCKED ℤ[√2] DELAY &amp; 256-SAMPLE LIMITER</span>
-              <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
-                <span id="fxGrBadge" class="badge mono b-em">GR -0.0 dB • 256-Smp ✓</span>
-                <span id="fxCodeBadge" class="badge mono b-em">FX123354A20</span>
-              </div>
-            </div>
-            <div class="row-2 mono" style="margin-bottom:7px;">
-              <div>
-                <label class="lbl" for="selFxPreset">Studio FX &amp; Mastering Preset</label>
-                <select id="selFxPreset" data-pin="91">
-                  <option value="studio_pocket" selected>Studio Pocket (Chorus Keys + 3:2 Ducked Lead + Punch)</option>
-                  <option value="silver_solo">17:12 Silver Solo (Tri-Chorus + Silver Echo + Punch)</option>
-                  <option value="lush_cathedral">Lush Suitcase Cathedral (Swirl + 7:4 Echo + Full Bus)</option>
-                  <option value="tight_slap_arena">24:17 Rock Slap &amp; Arena Wall (Slap + Arena Limiter)</option>
-                  <option value="transparent_master">Transparent Master Only (Dry + Lookahead Ceiling)</option>
-                  <option value="bypass_fx">Bypass All FX (Legacy v2.7 Peak Normalization)</option>
-                </select>
-              </div>
-              <div>
-                <label class="lbl" for="selFxRouting">3-Stem Console Routing</label>
-                <select id="selFxRouting" data-pin="92">
-                  <option value="0">0 • Lead Stem Only (Keys &amp; Rhythm Dry)</option>
-                  <option value="1" selected>1 • Chorus Keys + Chorus/Delay Lead (Studio Split)</option>
-                  <option value="2">2 • Full Harmonic Bus (Chorus + Delay on Keys &amp; Lead)</option>
-                  <option value="3">3 • Master Tape Polish (Dimension Chorus + Limiter)</option>
-                </select>
-              </div>
-            </div>
-            <div class="row-4 mono" style="margin-bottom:7px;">
-              <div>
-                <label class="lbl" for="selFxChorus">90° Dimension Chorus</label>
-                <select id="selFxChorus" data-pin="93">
-                  <option value="0">0 • Off (Dry)</option>
-                  <option value="1" selected>1 • Subtle (±35 tenths c)</option>
-                  <option value="2">2 • Studio Tri-Chorus</option>
-                  <option value="3">3 • Lush BBD Swirl</option>
-                </select>
-              </div>
-              <div>
-                <label class="lbl" for="selFxDelaySub">ℤ[√2] Delay Tap</label>
-                <select id="selFxDelaySub" data-pin="94">
-                  <option value="0">0 • Off</option>
-                  <option value="1">1 • 24:17 Tight Slap</option>
-                  <option value="2">2 • 3:4 Triplet</option>
-                  <option value="3">3 • 1:1 Eighth Lock</option>
-                  <option value="4">4 • 17:12 Silver Echo</option>
-                  <option value="5" selected>5 • 3:2 Dotted Ping-Pong</option>
-                  <option value="6">6 • 7:4 Septimal Wide</option>
-                  <option value="7">7 • 2:1 Quarter Throw</option>
-                </select>
-              </div>
-              <div>
-                <label class="lbl" for="selFxDelayMix">Tape Damp &amp; Ducking</label>
-                <select id="selFxDelayMix">
-                  <option value="0">0 • Subtle Air (24%)</option>
-                  <option value="1" selected>1 • Pocket Ducked (36%)</option>
-                  <option value="2">2 • Singing Solo (50%)</option>
-                  <option value="3">3 • Cathedral Wash (62%)</option>
-                </select>
-              </div>
-              <div>
-                <label class="lbl" for="selFxLimiter">256-Sample Limiter</label>
-                <select id="selFxLimiter" data-pin="95">
-                  <option value="0">0 • Bypass (Peak Norm)</option>
-                  <option value="1">1 • Transparent Ceiling</option>
-                  <option value="2" selected>2 • Studio Punch &amp; Glue</option>
-                  <option value="3">3 • Arena Loudness Wall</option>
-                </select>
-              </div>
-            </div>
-            <div class="mono" style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;padding:5px 7px;border-radius:8px;background:var(--panel2);border:1px solid var(--border);font-size:11px;">
-              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                <select id="selBusComp" aria-label="SSL G-Bus Master Glue Compressor" style="width:auto;padding:3px 7px;font-size:10px;color:var(--amber);">
-                  <option value="0">Glue: Off</option>
-                  <option value="1">Glue: 2:1 Gentle</option>
-                  <option value="2" selected>Glue: 4:1 SSL Bus</option>
-                  <option value="3">Glue: 6:1 Heavy Pump</option>
-                </select>
-                <select id="selPhaserMode" aria-label="4/6-Stage Analog Allpass Phaser Swirl" style="width:auto;padding:3px 7px;font-size:10px;color:var(--violet);">
-                  <option value="0" selected>Phaser: Off</option>
-                  <option value="1">Phaser: 4-Stg Small Stone</option>
-                  <option value="2">Phaser: 6-Stg Siamese Bi-Phase</option>
-                  <option value="3">Phaser: Reso-Vibe Rotary</option>
-                </select>
-                <select id="selRoomAir" aria-label="4-Prime Early-Reflection Room Ambience" style="width:auto;padding:3px 7px;font-size:10px;color:var(--cyan);">
-                  <option value="0">Room: Dry (0%)</option>
-                  <option value="950">Room: Tight Booth (10%)</option>
-                  <option value="1450" selected>Room: Seattle Wood (15%)</option>
-                  <option value="2300">Room: Live Hall (23%)</option>
-                </select>
-                <label style="display:flex;align-items:center;gap:5px;color:var(--emerald);cursor:pointer;">
-                  <input type="checkbox" id="chkJamLiveFx" checked />
-                  <span>Live [A..K] FX</span>
-                </label>
-              </div>
-              <div style="display:flex;align-items:center;gap:4px;">
-                <input type="text" id="inpFxPatchHex" class="mono" value="FX123354A20" aria-label="32-Bit Self-Healing FX1 Rack Patch Code" style="font-size:10px;padding:3px 6px;max-width:136px;color:var(--emerald);" />
-                <button type="button" id="btnCopyFxPatch" class="btn-sec mono" style="padding:3px 7px;font-size:10px;">Copy FX1</button>
-                <button type="button" id="btnLoadFxPatch" class="btn-sec mono" style="padding:3px 7px;font-size:10px;color:var(--cyan);">Heal &amp; Load</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Meso-Orbit: Single-Coordinate L02 Chord Progression Explorer -->
-          <div class="sub" style="border-color:#c084fc80;">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;flex-wrap:wrap;gap:6px;">
-              <span class="mono" style="font-size:10px;font-weight:700;color:var(--violet);">TIER 2 MESO-ORBIT — SINGLE (A,B) COORDINATE ⇄ VOICE-LED CHORD PROGRESSION</span>
-              <div style="display:flex;gap:5px;align-items:center;">
-                <span id="progLockBadge" class="badge mono b-cyan">Auto</span>
-                <button type="button" id="btnAuditionProg" class="badge mono b-vio" data-pin="59" data-cmd="Audition Voice-Led Just Intonation Chord Progression">▶ Audition Chords</button>
-              </div>
-            </div>
-            <div class="row-3 mono" style="margin-bottom:7px;">
-              <div style="grid-column:span 2;">
-                <label class="lbl" for="selProgPreset">Chord Progression Preset (or Lock Under Song)</label>
-                <select id="selProgPreset">
-                  <option value="auto" selected>Auto (Song / Genre Native Progression)</option>
-                  <option value="grunge_teen_spirit">(-27, -17) Seattle Chiral Planing: bVI → bIII → IV → I</option>
-                  <option value="pumpkins_cherub">(-56, -50) Siamese Dream Wall: II → bVII → bVI → i</option>
-                  <option value="apc_judith">(-45, -25) Mer de Noms 12/8: bVII → bVI → III → i</option>
-                  <option value="staind_awhile">(-71, -15) Pedal-Drone Ballad: bIII → iv → II → bVII → i</option>
-                  <option value="grunge_heart_box">(15, -6) Heart-Shaped Drag: bVI → i → IV → i</option>
-                  <option value="grunge_sludge_aic">(-47, -22) Dirt Phrygian Half-Step: bII5 → V5 → IV5 → i5</option>
-                  <option value="grunge_black_hole">(5, -12) Tritone Sun Planing: bIII → III → bVI → #IV° → i</option>
-                  <option value="synth_outrun_prog">(-50, -28) Outrun Night Drive: bVII → ii → bVI → i</option>
-                  <option value="aeolian_anthem">(-3, 10) Aeolian Anthem: vi → IV → V7 → i</option>
-                  <option value="pell_classical">(17, 12) Pell Classical: #IV° → IV → V7 → I</option>
-                  <option value="soul_turnaround">(-4, 9) Soul Turnaround: ii → bVII → IV → V7 → i</option>
-                  <option value="modal_plagal">(-10, -3) Modal Plagal Borrow: VI → bIII → iv → I</option>
-                  <option value="mixolydian_drive">(9, -2) Mixolydian Drive: bVII → IV → V7 → i</option>
-                  <option value="andalusian_epic">(-12, 30) Andalusian Sci-Fi: iii → bvi → IV → V7 → i</option>
-                  <option value="septimal_blues">(4, 7) Septimal Blues: II7 → bVII7 → v → I</option>
-                  <option value="counter_grand">(24, 17) Counter-Anchor: V/V → #IV° → IV → V7 → I</option>
-                  <option value="custom_roman">Custom Roman Strip (Click ↻ Below • CX1)</option>
-                  <option value="custom">Custom (A_c, B_c) Seed Below</option>
-                </select>
-              </div>
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;">
-                <div><label class="lbl" for="inpProgA">A_c</label><input type="text" id="inpProgA" value="-27" /></div>
-                <div><label class="lbl" for="inpProgB">B_c</label><input type="text" id="inpProgB" value="-17" /></div>
-              </div>
-            </div>
-            <div id="progChordPills" class="mono" style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-bottom:6px;"></div>
-            <div class="mono" style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;padding:4px 7px;border-radius:8px;background:var(--panel2);border:1px solid var(--border);font-size:10px;">
-              <span style="color:var(--muted);">Click chord to audition • click <strong style="color:var(--violet);">↻</strong> to swap Roman chord (CX1):</span>
-              <div style="display:flex;align-items:center;gap:4px;">
-                <input type="text" id="inpProgPatchHex" class="mono" value="CX1095DF7B6" aria-label="32-Bit Self-Healing CX1 Custom Chord Progression Code" style="font-size:10px;padding:3px 6px;max-width:128px;color:var(--violet);" />
-                <button type="button" id="btnCopyProgPatch" class="btn-sec mono" style="padding:3px 7px;font-size:10px;">Copy CX1</button>
-                <button type="button" id="btnLoadProgPatch" class="btn-sec mono" style="padding:3px 7px;font-size:10px;color:var(--emerald);">Heal &amp; Load</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="sub" style="border-color:#22d3ee66;">
-            <div class="row-3 mono" style="margin-bottom:7px;">
-              <div>
-                <label class="lbl" for="selSongForm">Song Structure Form</label>
+                <label class="lbl" for="selSongForm">3. Song Structure Form</label>
                 <select id="selSongForm" data-pin="66" data-cmd="Select Whole-Bar Song Structure &amp; Arrangement Form" aria-label="Song Structure Form">
                   <option value="auto" selected>Auto (Genre Native Form)</option>
                   <option value="quiet_loud">Quiet/Loud Dynamic (Grunge)</option>
                   <option value="pop_modern">Verse → Pre → Chorus (Modern)</option>
                   <option value="chorus_first">Chorus-First Hook (Anthem)</option>
                   <option value="blues_12bar">12-Bar I-IV-V7 Blues</option>
-                  <option value="build_drop">Build → Drop (Synthwave)</option>
-                  <option value="aaba_32">32-Bar A-A-B-A (Jazz/Funk)</option>
-                  <option value="arcade_loop">Stage Loop A-A'-B-C (Arcade)</option>
-                  <option value="post_arch">Linear Crescendo Arch (Post)</option>
+                  <option value="post_arch">Linear Crescendo Arch (Post-Rock)</option>
+                  <option value="aaba_32">32-Bar A-A-B-A (Groove/Jazz)</option>
+                  <option value="build_drop">Build → Drop (Riser)</option>
+                  <option value="arcade_loop">Stage Loop A-A'-B-C</option>
                 </select>
               </div>
               <div>
-                <label class="lbl" for="selSongDur">Song Length (15s–5m)</label>
-                <select id="selSongDur" data-pin="61">
-                  <option value="15">15 sec (Mini)</option>
-                  <option value="30" selected>30 sec (Standard)</option>
-                  <option value="45">45 sec (Extended)</option>
-                  <option value="60">60 sec (1 Min)</option>
-                  <option value="120">120 sec (2 Min • Extended)</option>
-                  <option value="180">180 sec (3 Min • Extended)</option>
-                  <option value="240">240 sec (4 Min • Extended)</option>
-                  <option value="300">300 sec (5 Min • Extended)</option>
-                </select>
-              </div>
-              <div>
-                <label class="lbl" for="selSongBridge">Section Modulation</label>
-                <select id="selSongBridge" data-pin="62">
-                  <option value="l01_unity" selected>Galois Chorus + Pell Bridge</option>
-                  <option value="galois_flip">Conj (a,-b) Dual Mirror</option>
-                  <option value="pell_climb">×(1,1) Pell + P5 Fold</option>
-                  <option value="rho_invert">×(0,1) Subdominant Pivot</option>
-                </select>
-              </div>
-            </div>
-            <div class="row-3 mono" style="margin-bottom:8px;">
-              <div>
-                <label class="lbl" for="selTimeSig">Time Signature</label>
-                <select id="selTimeSig" aria-label="Song Time Signature Meter">
-                  <option value="auto" selected>Auto (Native Meter)</option>
-                  <option value="4_4">4/4 Common Rock (8p)</option>
-                  <option value="3_4">3/4 Heavy Waltz (6p)</option>
-                  <option value="6_8">6/8 Compound Anthem (6p)</option>
-                  <option value="7_8">7/8 Spoonman Aksak (7p)</option>
-                  <option value="5_4">5/4 Quintuple Groove (10p)</option>
-                  <option value="12_8">12/8 Duplex Compound (12p)</option>
-                </select>
-              </div>
-              <div>
-                <label class="lbl" for="selSongBpmMode">Tempo (40–800 BPM)</label>
+                <label class="lbl" for="selSongBpmMode">4. Tempo (40–800 BPM)</label>
                 <div style="display:flex;gap:4px;">
                   <select id="selSongBpmMode" data-pin="86">
                     <option value="0" selected>Auto (Native BPM)</option>
-                    <option value="96">96 BPM (Sludge)</option>
-                    <option value="118">118 BPM (Seattle)</option>
-                    <option value="144">144 BPM (Aksak)</option>
-                    <option value="184">184 BPM (Punk)</option>
+                    <option value="96">96 BPM (Heavy Groove)</option>
+                    <option value="118">118 BPM (Seattle Rock)</option>
+                    <option value="144">144 BPM (Driving Rock)</option>
+                    <option value="184">184 BPM (Fast Punk)</option>
                     <option value="240">240 BPM (Thrash)</option>
                     <option value="360">360 BPM (Speed/Blast)</option>
-                    <option value="520">520 BPM (Breakcore)</option>
-                    <option value="800">800 BPM (Extreme Arp)</option>
+                    <option value="520">520 BPM (Extreme)</option>
+                    <option value="800">800 BPM (Max Arp)</option>
                     <option value="custom">Custom (40–800)</option>
                   </select>
                   <input type="text" id="inpSongCustomBpm" class="mono hidden" value="320" aria-label="Custom Tempo BPM (40 to 800)" style="width:62px;color:var(--amber);" />
                 </div>
               </div>
               <div>
-                <label class="lbl" for="selCymbalTrim">B20 Cymbal Mix</label>
-                <select id="selCymbalTrim" data-pin="85">
-                  <option value="70">70% Subtle</option>
-                  <option value="100">100% Studio</option>
-                  <option value="125" selected>125% Crisp B20</option>
-                  <option value="145">145% Live Bronze</option>
+                <label class="lbl" for="selTimeSig">5. Time Signature</label>
+                <select id="selTimeSig" aria-label="Song Time Signature Meter">
+                  <option value="auto" selected>Auto (Native Meter)</option>
+                  <option value="4_4">4/4 Common Rock (8p)</option>
+                  <option value="6_8">6/8 Compound Anthem (6p)</option>
+                  <option value="7_8">7/8 Spoonman Aksak (7p)</option>
+                  <option value="3_4">3/4 Heavy Waltz (6p)</option>
+                  <option value="5_4">5/4 Quintuple Groove (10p)</option>
+                  <option value="12_8">12/8 Duplex Compound (12p)</option>
                 </select>
               </div>
             </div>
+          </div>
 
-            <div id="songStemConsole" class="row-4 mono" style="margin-bottom:7px;font-size:11px;">
-              <div style="padding:6px 7px;border-radius:8px;background:var(--panel2);border:1px solid #22d3ee55;">
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;margin-bottom:5px;">
-                  <label style="display:flex;align-items:center;gap:5px;color:var(--cyan);font-weight:700;cursor:pointer;">
-                    <input type="checkbox" id="chkSongLead" checked />
-                    <span>Lead</span>
-                  </label>
-                  <button type="button" class="badge mono b-cyan" data-stemsolo="lead" style="padding:3px 7px;min-width:24px;min-height:22px;cursor:pointer;" title="Solo Lead Stem">S</button>
+          <!-- Immediate Live Feedback Row: Left = Section Progress + 4-Stem Band Mixer | Right = Live Riff Highway Visualizer -->
+          <div class="row-2" style="align-items:stretch;">
+            <div class="sub" style="border-color:#fbbf2466;display:flex;flex-direction:column;justify-content:space-between;gap:7px;">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:4px;">
+                  <h3 id="songActiveTitle" style="margin:0;font-size:14px;color:var(--cyan);">01 • Seattle Quiet/Loud Anthem</h3>
+                  <div style="display:flex;gap:5px;align-items:center;">
+                    <span id="songMvtNowBadge" class="badge mono b-cyan">I. (2,-1)\ Verse</span>
+                    <span id="songClockBadge" class="badge mono b-amb">0s / 120s • Ready</span>
+                  </div>
                 </div>
-                <select id="selStemLead" aria-label="Lead Stem Mix Level" style="padding:3px 5px;font-size:10px;">
-                  <option value="80">-50% Tucked</option>
-                  <option value="100" selected>-38% Balanced</option>
-                  <option value="120">-25% Forward</option>
-                  <option value="150">100% Solo Boost</option>
-                </select>
+                <div class="mvt-track mono" id="songMvtTrack">
+                  <div class="mvt-seg" style="width:58%;background:#0284c7;" title="Section I: (2,-1)\ Verse Exposition (5858 bps)">I. Verse 58%</div>
+                  <div class="mvt-seg" style="width:24%;background:#7c3aed;" title="Section II: (-4,3)? Galois Modulated Chorus (2426 bps)">II. Chorus 24%</div>
+                  <div class="mvt-seg" style="width:10%;background:#d97706;" title="Section III: (10,-7)? Pell Bridge Climax (1005 bps)">III. 10%</div>
+                  <div class="mvt-seg" style="width:8%;background:#059669;" title="Section IV: (-7,5)% Cadential Coda (711 bps)">IV. 8%</div>
+                  <div id="songPlayCursor" class="mvt-cursor"></div>
+                </div>
+                <div id="songSecProgSummary" class="mono" style="font-size:10px;color:var(--violet);margin-top:4px;line-height:140%;"></div>
+                <div id="songLiveEventLine" class="mono" style="font-size:11px;color:var(--emerald);margin-top:3px;">
+                  Click "Synthesize &amp; Play Song" or "Random Guitar Song [R]" to render a 2-minute 4-track guitar band song.
+                </div>
               </div>
-              <div style="padding:6px 7px;border-radius:8px;background:var(--panel2);border:1px solid #c084fc55;">
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;margin-bottom:5px;">
-                  <label style="display:flex;align-items:center;gap:5px;color:var(--violet);font-weight:700;cursor:pointer;">
-                    <input type="checkbox" id="chkSongChords" checked />
-                    <span>Keys/Rhy</span>
-                  </label>
-                  <button type="button" class="badge mono b-vio" data-stemsolo="chords" style="padding:3px 7px;min-width:24px;min-height:22px;cursor:pointer;" title="Solo Keys &amp; Rhythm Stem">S</button>
+
+              <!-- 4-Stem Band Mixer (Lead Guitar | Rhythm Guitar | SVT Bass | Drums) -->
+              <div>
+                <div id="songStemConsole" class="row-4 mono" style="margin-bottom:6px;font-size:11px;">
+                  <div style="padding:5px 6px;border-radius:8px;background:var(--panel2);border:1px solid #22d3ee55;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;margin-bottom:4px;">
+                      <label style="display:flex;align-items:center;gap:4px;color:var(--cyan);font-weight:700;cursor:pointer;">
+                        <input type="checkbox" id="chkSongLead" checked />
+                        <span>Lead Gtr</span>
+                      </label>
+                      <button type="button" class="badge mono b-cyan" data-stemsolo="lead" style="padding:2px 6px;min-width:22px;min-height:20px;cursor:pointer;" title="Solo Lead Guitar Stem">S</button>
+                    </div>
+                    <select id="selStemLead" aria-label="Lead Guitar Stem Mix Level" style="padding:2px 4px;font-size:10px;">
+                      <option value="80">-50% Tucked</option>
+                      <option value="100" selected>-38% Balanced</option>
+                      <option value="120">-25% Forward</option>
+                      <option value="150">100% Solo Boost</option>
+                    </select>
+                  </div>
+                  <div style="padding:5px 6px;border-radius:8px;background:var(--panel2);border:1px solid #c084fc55;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;margin-bottom:4px;">
+                      <label style="display:flex;align-items:center;gap:4px;color:var(--violet);font-weight:700;cursor:pointer;">
+                        <input type="checkbox" id="chkSongChords" checked />
+                        <span>Rhythm Gtr</span>
+                      </label>
+                      <button type="button" class="badge mono b-vio" data-stemsolo="chords" style="padding:2px 6px;min-width:22px;min-height:20px;cursor:pointer;" title="Solo Rhythm Guitar &amp; Arpeggio Stem">S</button>
+                    </div>
+                    <select id="selStemKeys" aria-label="Rhythm Guitar and Backing Stem Mix Level" style="padding:2px 4px;font-size:10px;">
+                      <option value="65">65% Subtle</option>
+                      <option value="85">85% Tucked</option>
+                      <option value="100" selected>100% Balanced</option>
+                      <option value="125">125% Wall Upfront</option>
+                    </select>
+                  </div>
+                  <div style="padding:5px 6px;border-radius:8px;background:var(--panel2);border:1px solid #34d39955;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;margin-bottom:4px;">
+                      <label style="display:flex;align-items:center;gap:4px;color:var(--emerald);font-weight:700;cursor:pointer;">
+                        <input type="checkbox" id="chkSongBass" checked />
+                        <span>SVT Bass</span>
+                      </label>
+                      <button type="button" class="badge mono b-em" data-stemsolo="bass" style="padding:2px 6px;min-width:22px;min-height:20px;cursor:pointer;" title="Solo 4-String SVT Bass Stem">S</button>
+                    </div>
+                    <select id="selStemBass" aria-label="4-String SVT Bass Stem Mix Level" style="padding:2px 4px;font-size:10px;">
+                      <option value="70">70% Light</option>
+                      <option value="100" selected>100% Balanced</option>
+                      <option value="125">125% Fat SVT</option>
+                      <option value="145">145% Sub Wall</option>
+                    </select>
+                  </div>
+                  <div style="padding:5px 6px;border-radius:8px;background:var(--panel2);border:1px solid #fbbf2455;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;margin-bottom:4px;">
+                      <label style="display:flex;align-items:center;gap:4px;color:var(--amber);font-weight:700;cursor:pointer;">
+                        <input type="checkbox" id="chkSongDrum" checked />
+                        <span>Drums</span>
+                      </label>
+                      <button type="button" class="badge mono b-amb" data-stemsolo="drum" style="padding:2px 6px;min-width:22px;min-height:20px;cursor:pointer;" title="Solo Acoustic Drum Kit Stem">S</button>
+                    </div>
+                    <select id="selStemDrum" data-pin="99" data-cmd="Select Drum Stem Mix Level" aria-label="Drum Stem Mix Level" style="padding:2px 4px;font-size:10px;">
+                      <option value="70">70% Room</option>
+                      <option value="100" selected>100% Balanced</option>
+                      <option value="120">120% Punchy</option>
+                      <option value="140">140% Arena Slam</option>
+                    </select>
+                  </div>
                 </div>
-                <select id="selStemKeys" aria-label="Keys and Rhythm Stem Mix Level" style="padding:3px 5px;font-size:10px;">
-                  <option value="65">65% Subtle</option>
-                  <option value="85">85% Tucked</option>
-                  <option value="100" selected>100% Balanced</option>
-                  <option value="125">125% Upfront</option>
-                </select>
-              </div>
-              <div style="padding:6px 7px;border-radius:8px;background:var(--panel2);border:1px solid #34d39955;">
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;margin-bottom:5px;">
-                  <label style="display:flex;align-items:center;gap:5px;color:var(--emerald);font-weight:700;cursor:pointer;">
-                    <input type="checkbox" id="chkSongBass" checked />
-                    <span>SVT Bass</span>
-                  </label>
-                  <button type="button" class="badge mono b-em" data-stemsolo="bass" style="padding:3px 7px;min-width:24px;min-height:22px;cursor:pointer;" title="Solo 4-String SVT Bass Stem">S</button>
+                <div class="mono" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;font-size:10px;">
+                  <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+                    <label style="display:flex;align-items:center;gap:4px;color:var(--cyan);cursor:pointer;" title="Lift lead guitar +15% automatically during Bridge/Solo and Climax sections">
+                      <input type="checkbox" id="chkSoloLift" checked />
+                      <span>Solo +15%</span>
+                    </label>
+                    <label style="display:flex;align-items:center;gap:4px;color:var(--emerald);cursor:pointer;" title="Duck SVT Bass smoothly on every Kick drum hit">
+                      <input type="checkbox" id="chkKickDuck" checked />
+                      <span>Kick→Bass Duck</span>
+                    </label>
+                    <label style="display:flex;align-items:center;gap:4px;color:var(--strong);cursor:pointer;">
+                      <input type="checkbox" id="chkSongLrad" checked />
+                      <span>L_rad Meter</span>
+                    </label>
+                    <label style="display:flex;align-items:center;gap:4px;color:var(--amber);cursor:pointer;" title="Lock top two strings to home key (1,1) Root &amp; (3,2) Fifth open-string drones">
+                      <input type="checkbox" id="chkSongPedalDrone" />
+                      <span>Pedal Drone</span>
+                    </label>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:5px;">
+                    <button type="button" id="btnClearLyricProsody" class="badge mono b-vio hidden" style="padding:2px 7px;min-height:20px;cursor:pointer;">Lyric Prosody ×</button>
+                    <button type="button" id="btnClearStemSolo" class="badge mono b-em" style="padding:2px 7px;min-height:20px;cursor:pointer;">4/4 Stems ✓</button>
+                  </div>
                 </div>
-                <select id="selStemBass" aria-label="4-String SVT Bass Stem Mix Level" style="padding:3px 5px;font-size:10px;">
-                  <option value="70">70% Light</option>
-                  <option value="100" selected>100% Balanced</option>
-                  <option value="125">125% Fat SVT</option>
-                  <option value="145">145% Sub Wall</option>
-                </select>
-              </div>
-              <div style="padding:6px 7px;border-radius:8px;background:var(--panel2);border:1px solid #fbbf2455;">
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;margin-bottom:5px;">
-                  <label style="display:flex;align-items:center;gap:5px;color:var(--amber);font-weight:700;cursor:pointer;">
-                    <input type="checkbox" id="chkSongDrum" checked />
-                    <span>Drum 505</span>
-                  </label>
-                  <button type="button" class="badge mono b-amb" data-stemsolo="drum" style="padding:3px 7px;min-width:24px;min-height:22px;cursor:pointer;" title="Solo Drum 505 Stem">S</button>
-                </div>
-                <select id="selStemDrum" data-pin="99" data-cmd="Select Drum 505 Stem Mix Level" aria-label="Drum 505 Stem Mix Level" style="padding:3px 5px;font-size:10px;">
-                  <option value="70">70% Room</option>
-                  <option value="100" selected>100% Balanced</option>
-                  <option value="120">120% Punchy</option>
-                  <option value="140">140% Arena Slam</option>
-                </select>
               </div>
             </div>
 
-            <div class="mono" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:9px;padding:5px 8px;border-radius:8px;background:var(--panel2);border:1px solid var(--border);font-size:11px;">
-              <div style="display:flex;flex-wrap:wrap;gap:9px;align-items:center;">
-                <label style="display:flex;align-items:center;gap:5px;color:var(--cyan);cursor:pointer;" title="Lift lead guitar +15% automatically during the Bridge/Solo and Climax sections">
-                  <input type="checkbox" id="chkSoloLift" checked />
-                  <span>Solo +15%</span>
-                </label>
-                <label style="display:flex;align-items:center;gap:5px;color:var(--emerald);cursor:pointer;" title="Duck 4-String SVT Bass by 44% (576/1024) with 48 ms recovery on every Kick 505 hit">
-                  <input type="checkbox" id="chkKickDuck" checked />
-                  <span>Kick→Bass Duck</span>
-                </label>
-                <label style="display:flex;align-items:center;gap:5px;color:var(--strong);cursor:pointer;">
-                  <input type="checkbox" id="chkSongLrad" checked />
-                  <span>L_rad Meter</span>
-                </label>
-                <label style="display:flex;align-items:center;gap:5px;color:var(--amber);cursor:pointer;" title="Lock top two strings to home key (1,1) Root &amp; (3,2) Fifth open-string drones (Staind / Pumpkins / AIC Unplugged)">
-                  <input type="checkbox" id="chkSongPedalDrone" />
-                  <span>Pedal Drone</span>
-                </label>
+            <!-- Live Riff Highway / Phase / Waveform Visualizer Right Next to Transport! -->
+            <div class="sub" style="padding:8px;display:flex;flex-direction:column;justify-content:space-between;">
+              <div class="mono" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;font-size:10px;color:var(--muted);margin-bottom:5px;">
+                <div class="vis-seg" id="songVisSwitch" role="group" aria-label="Song Scope Visualizer Mode">
+                  <button type="button" class="vis-pill active" id="btnVisHighway" data-vis="highway" data-pin="78" data-cmd="Visualizer 1: Riff &amp; Flair Highway">1. Riff Highway</button>
+                  <button type="button" class="vis-pill" id="btnVisPhase" data-vis="phase" data-pin="79" data-cmd="Visualizer 2: 45-Deg Stereo Phase &amp; Preload Ribbon">2. 45° Ribbon</button>
+                  <button type="button" class="vis-pill" id="btnVisWave" data-vis="wave" data-cmd="Visualizer 3: Stereo Waveform &amp; 8-Bar Dyadic S20">3. Wave + S20</button>
+                </div>
+                <span id="songStatsLine" style="color:var(--cyan);">144 Pulses • 48 kHz int24</span>
               </div>
-              <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
-                <button type="button" id="btnClearLyricProsody" class="badge mono b-vio hidden" style="padding:3px 8px;min-height:22px;cursor:pointer;" title="Click to clear Rosetta Noun/Verb Lyric Prosody and return to 4-bar riff contour">Lyric Prosody ×</button>
-                <button type="button" id="btnClearStemSolo" class="badge mono b-em" style="padding:3px 8px;min-height:22px;cursor:pointer;" title="Click to clear active stem solo and restore all 4 stems">4/4 Stems ✓</button>
-              </div>
+              <canvas id="cvSongScope" class="scope-cv" width="520" height="154"></canvas>
             </div>
           </div>
         </div>
 
-        <div class="col-6 card">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
-            <h2 id="songActiveTitle" style="color:var(--cyan);">01 • Pell Aksak Anthem</h2>
-            <span id="songClockBadge" class="badge mono b-amb">0s / 30s • Ready</span>
-          </div>
-
-          <div class="sub" style="border-color:#fbbf2466;">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;flex-wrap:wrap;gap:4px;">
-              <span class="mono" style="font-size:10px;font-weight:700;color:var(--amber);">TIER 3 MACRO-ORBIT — 4-SECTION SONG ARCHITECTURE ([5858, 2426, 1005, 711] bps)</span>
-              <span id="songMvtNowBadge" class="badge mono b-cyan">I. (2,-1)\ Verse</span>
-            </div>
-            <div class="mvt-track mono" id="songMvtTrack">
-              <div class="mvt-seg" style="width:58%;background:#0284c7;" title="Section I: (2,-1)\ Verse Exposition (5858 bps)">I. Verse 58%</div>
-              <div class="mvt-seg" style="width:24%;background:#7c3aed;" title="Section II: (-4,3)? Galois Modulated Chorus (2426 bps)">II. Chorus 24%</div>
-              <div class="mvt-seg" style="width:10%;background:#d97706;" title="Section III: (10,-7)? Pell Bridge Climax (1005 bps)">III. 10%</div>
-              <div class="mvt-seg" style="width:8%;background:#059669;" title="Section IV: (-7,5)% Cadential Coda (711 bps)">IV. 8%</div>
-              <div id="songPlayCursor" class="mvt-cursor"></div>
-            </div>
-            <div id="songSecProgSummary" class="mono" style="font-size:10px;color:var(--violet);margin-top:5px;line-height:145%;"></div>
-            <div id="songLiveEventLine" class="mono" style="font-size:11px;color:var(--emerald);margin-top:5px;">
-              Click "Synthesize &amp; Play Song" (or any card on the left) to render &amp; play a 4-track voice-led stereo int24 song.
-            </div>
-          </div>
-
-          <!-- Dual-Well Potential-Field Gravity & DQF Section Transition Rig (GX1) -->
-          <div class="sub" style="border-color:#34d39980;">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;flex-wrap:wrap;gap:6px;">
-              <span class="mono" data-doc="music_gravity" style="font-size:10px;font-weight:700;color:var(--emerald);">DUAL-WELL GRAVITY &amp; DQF TRANSITION RIG (GX1) — PULL WITHOUT DICTATING</span>
-              <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
-                <span id="gravCodeBadge" class="badge mono b-em">GX10F320000</span>
-                <button type="button" id="btnAuditionGravity" class="badge mono b-amb" data-cmd="Audition 4-Bar Dual-Well Gravity Field &amp; DQF Transition">▶ Audition Gravity</button>
-              </div>
-            </div>
-            <div class="row-2 mono" style="margin-bottom:7px;">
-              <div>
-                <label class="lbl" for="selGravPreset">Gravity &amp; Transition Preset</label>
-                <select id="selGravPreset" aria-label="Dual-Well Gravity and DQF Transition Preset">
-                  <option value="seattle_quiet_loud" selected>Seattle Quiet/Loud (Drone ⇄ Hook + Stop-Time)</option>
-                  <option value="siamese_dream_swell">Siamese Swell (Add9 ∥ Pell Arch + Ψ_d Rev Cymbal)</option>
-                  <option value="ammann_hemiola_shear">Polyrhythm Shear (Drone ∥ Phrygian + AMMANN 3:2)</option>
-                  <option value="cascade_push_hook">Series Push ➔ Hook (Syncopated ➔ Hook + L01 Slide)</option>
-                  <option value="sludge_phrygian_well">Dark Sludge Cascade (Phrygian ➔ Drone + 3:2 Stabs)</option>
-                  <option value="unplugged_ballad_air">Unplugged Air (Sparse Verse ⇄ Add9 + Ψ_d Swell)</option>
-                  <option value="outrun_riser_arch">Horizon Riser (Push ∥ Pell Arch + L01 Accel Roll)</option>
-                  <option value="neutral_raw_l02">Bypass / Neutral Raw L02 (#@(0,0) Zero Extra Pull)</option>
-                </select>
-              </div>
-              <div>
-                <label class="lbl" for="selGravTrans">8-Mode DQF Fill &amp; Section Transition</label>
-                <select id="selGravTrans" aria-label="8-Mode DQF Fill and Section Transition Engine">
-                  <option value="auto" selected>Auto • 8-Fill Dynamic Song Arc Escalation</option>
-                  <option value="0">0 • Stop-Time Vacuum (4142 bps) + L-C-R Toms</option>
-                  <option value="1">1 • Ψ_d Reverse B20 Swell + Chiral Wedge</option>
-                  <option value="2">2 • AMMANN_239 3:2 Metric Shear Unison Stabs</option>
-                  <option value="3">3 • L01 Geometric Accelerando + Neck Slide</option>
-                  <option value="4">4 • 8th Snare + Floor-Tom + Climbing String-Chug</option>
-                  <option value="5">5 • Karplus Bridge Pick-Scrape + Stereo Flam Choke</option>
-                  <option value="6">6 • Linear Grohl/Bonham Triplet Crossover (H-H-F)</option>
-                  <option value="7">7 • Cabinet-Feedback Harmonic Bloom (H2/H3 Swell)</option>
-                </select>
-              </div>
-            </div>
-            <div class="row-4 mono" style="margin-bottom:7px;">
-              <div>
-                <label class="lbl" for="selGravWellA">Well A (Upstream / Verse)</label>
-                <select id="selGravWellA" aria-label="Gravity Well A">
-                  <option value="0">0 • Neutral L02</option>
-                  <option value="1">1 • Anthem Hook</option>
-                  <option value="2" selected>2 • Pedal Drone</option>
-                  <option value="3">3 • Dream Add9/Sus</option>
-                  <option value="4">4 • Phrygian Dark</option>
-                  <option value="5">5 • Climbing Arch</option>
-                  <option value="6">6 • Syncopated Push</option>
-                  <option value="7">7 • Sparse Breath</option>
-                </select>
-              </div>
-              <div>
-                <label class="lbl" for="selGravPullA">Pull A</label>
-                <select id="selGravPullA" aria-label="Gravity Well A Pull Strength">
-                  <option value="0">25% Subtle</option>
-                  <option value="1">50% Balanced</option>
-                  <option value="2" selected>75% Strong</option>
-                  <option value="3">100% Deep Well</option>
-                </select>
-              </div>
-              <div>
-                <label class="lbl" for="selGravWellB">Well B (Downstream / Chorus)</label>
-                <select id="selGravWellB" aria-label="Gravity Well B">
-                  <option value="0">0 • Neutral L02</option>
-                  <option value="1" selected>1 • Anthem Hook</option>
-                  <option value="2">2 • Pedal Drone</option>
-                  <option value="3">3 • Dream Add9/Sus</option>
-                  <option value="4">4 • Phrygian Dark</option>
-                  <option value="5">5 • Climbing Arch</option>
-                  <option value="6">6 • Syncopated Push</option>
-                  <option value="7">7 • Sparse Breath</option>
-                </select>
-              </div>
-              <div>
-                <label class="lbl" for="selGravPullB">Pull B</label>
-                <select id="selGravPullB" aria-label="Gravity Well B Pull Strength">
-                  <option value="0">25% Subtle</option>
-                  <option value="1">50% Balanced</option>
-                  <option value="2">75% Strong</option>
-                  <option value="3" selected>100% Deep Well</option>
-                </select>
-              </div>
-            </div>
-            <div class="mono" style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;padding:4px 7px;border-radius:8px;background:var(--panel2);border:1px solid var(--border);font-size:10px;">
-              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                <select id="selGravTopo" aria-label="Dual-Well Gravity Wiring Topology" style="width:auto;padding:3px 7px;font-size:10px;color:var(--cyan);">
-                  <option value="0">Wire: Single (Well A)</option>
-                  <option value="1">Wire: Parallel (A ∥ B)</option>
-                  <option value="2">Wire: Series (A ➔ B)</option>
-                  <option value="3" selected>Wire: Verse A ⇄ Chorus B</option>
-                </select>
-                <select id="selGravBalance" aria-label="Parallel Gravity L01 Balance" style="width:auto;padding:3px 7px;font-size:10px;color:var(--amber);">
-                  <option value="0" selected>Split: 58:42 (L01)</option>
-                  <option value="1">Split: 50:50 Even</option>
-                  <option value="2">Split: 75:25 Well A</option>
-                  <option value="3">Split: 25:75 Well B</option>
-                </select>
-              </div>
-              <div style="display:flex;align-items:center;gap:4px;">
-                <input type="text" id="inpGravPatchHex" class="mono" value="GX10F320000" aria-label="32-Bit Self-Healing GX1 Gravity Rig Patch Code" style="font-size:10px;padding:3px 6px;max-width:128px;color:var(--emerald);" />
-                <button type="button" id="btnCopyGravPatch" class="btn-sec mono" style="padding:3px 7px;font-size:10px;">Copy GX1</button>
-                <button type="button" id="btnLoadGravPatch" class="btn-sec mono" style="padding:3px 7px;font-size:10px;color:var(--cyan);">Heal &amp; Load</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Staged Phi_s <-> Psi_d Multi-Track Song Producer & Pre-Release S20 4142 bps QA Gate (PX1) -->
-          <div class="sub" style="border-color:#c084fc80;">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;flex-wrap:wrap;gap:6px;">
-              <span class="mono" data-doc="music_producer" style="font-size:10px;font-weight:700;color:var(--violet);">STAGED Φ_s ⇄ Ψ_d SONG PRODUCER &amp; PRE-RELEASE QA (PX1) — DRUM/BASS → RHYTHM → LEAD</span>
-              <span id="prodCodeBadge" class="badge mono b-vio">PX144020000</span>
-            </div>
-            <div class="row-2 mono" style="margin-bottom:7px;">
-              <div>
-                <label class="lbl" for="selProdPreset">Staged Producer &amp; Track-Gravity Preset</label>
-                <select id="selProdPreset" aria-label="Staged Song Producer Preset">
-                  <option value="full_band_producer" selected>3-Pass Full Producer + Dynamic Fill Arc + 4142 bps QA</option>
-                  <option value="call_response_air">Deep Lead ⇄ Keys Call &amp; Response + 3600 bps Air</option>
-                  <option value="tight_riff_machine">Drum+Bass+Guitar Unison Riff Lock + Arena Fills</option>
-                  <option value="psi_reverse_cinematic">Ψ_d Walking Bass + Open Wall + Reverse Swells</option>
-                  <option value="funk_push_pocket">Syncopated Funk Bass Push + Off-Beat Upstrokes</option>
-                  <option value="raw_1pass_bypass">1-Pass Raw Draft (Bypass Producer &amp; QA for A/B)</option>
-                </select>
-              </div>
-              <div>
-                <label class="lbl" for="selProdPasses">Producer Iterations</label>
-                <select id="selProdPasses" aria-label="Producer Pass Count and Iteration Depth">
-                  <option value="2" selected>3-Pass: Foundation → Ψ_d Stitch → Release QA</option>
-                  <option value="3">3-Pass: Deep Lead ⇄ Rhythm Call &amp; Response + QA</option>
-                  <option value="1">2-Pass: Staged Foundation + Ψ_d Seam Stitch</option>
-                  <option value="0">1-Pass: Raw Streaming Draft (A/B Bypass)</option>
-                </select>
-              </div>
-            </div>
-            <div class="row-4 mono" style="margin-bottom:7px;">
-              <div>
-                <label class="lbl" for="selProdDrumBass">1. Drum + SVT Gravity</label>
-                <select id="selProdDrumBass" aria-label="Stage 1 Drum and SVT Bass Pocket Gravity">
-                  <option value="0" selected>0 • Locked Kick+SVT</option>
-                  <option value="1">1 • Syncopated Push</option>
-                  <option value="2">2 • Half-Time Stomp</option>
-                  <option value="3">3 • Ψ_d Walking Bass</option>
-                </select>
-              </div>
-              <div>
-                <label class="lbl" for="selProdRhythm">2. Rhythm / Keys</label>
-                <select id="selProdRhythm" aria-label="Stage 2 Rhythm Guitar and Keys Comping Gravity">
-                  <option value="0" selected>0 • Pocket Answer</option>
-                  <option value="1">1 • Unison Riff Lock</option>
-                  <option value="2">2 • Open Sustain Wall</option>
-                  <option value="3">3 • Off-Beat Upstroke</option>
-                </select>
-              </div>
-              <div>
-                <label class="lbl" for="selProdLead">3. Lead &amp; Hook</label>
-                <select id="selProdLead" aria-label="Stage 3 Lead and Hook Conversation Gravity">
-                  <option value="0" selected>0 • GX1 + Call/Resp</option>
-                  <option value="1">1 • Chorus Hook Focus</option>
-                  <option value="2">2 • Tight Riff Unison</option>
-                  <option value="3">3 • Virtuoso Forward</option>
-                </select>
-              </div>
-              <div>
-                <label class="lbl" for="selProdFillArc">4. Ψ_d Fill Arc</label>
-                <select id="selProdFillArc" aria-label="Stage 4 Section Transition and Fill Producer">
-                  <option value="0" selected>0 • Auto Dynamic Arc</option>
-                  <option value="1">1 • Lock GX1 Transition</option>
-                  <option value="2">2 • Ψ_d Swells &amp; Wedges</option>
-                  <option value="3">3 • Arena 3:2 / Accel</option>
-                </select>
-              </div>
-            </div>
-            <div class="mono" style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;padding:4px 7px;border-radius:8px;background:var(--panel2);border:1px solid var(--border);font-size:10px;">
-              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;flex:1;min-width:190px;">
-                <select id="selProdQa" aria-label="Stage 5 Pre-Release QA Strictness" style="width:auto;padding:3px 7px;font-size:10px;color:var(--emerald);">
-                  <option value="0">QA: CLASS-12 Pitch Only</option>
-                  <option value="1" selected>QA: S20 4142 bps Ceiling</option>
-                  <option value="2">QA: 3600 bps Open Air</option>
-                  <option value="3">QA: Radio Master Polish</option>
-                </select>
-                <span id="producerQaLine" style="color:var(--cyan);">3-Pass Phi&lt;-&gt;Psi • QA Ready ✓</span>
-              </div>
-              <div style="display:flex;align-items:center;gap:4px;">
-                <input type="text" id="inpProdPatchHex" class="mono" value="PX144020000" aria-label="32-Bit Self-Healing PX1 Song Producer Patch Code" style="font-size:10px;padding:3px 6px;max-width:128px;color:var(--violet);" />
-                <button type="button" id="btnCopyProdPatch" class="btn-sec mono" style="padding:3px 7px;font-size:10px;">Copy PX1</button>
-                <button type="button" id="btnLoadProdPatch" class="btn-sec mono" style="padding:3px 7px;font-size:10px;color:var(--emerald);">Heal &amp; Load</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Verse Let-Ring Guitar Arpeggiator & 8-Bar A-A'-A-B High-Chug Arranger (AX1) -->
+        <!-- ==================== ZONE 2 (2-SHAPERS): FREQUENT GUITAR TONE, GROOVE, CHORD & PRESET SHAPERS ==================== -->
+        <div class="col-6 card" data-zone="2-shapers">
+          <!-- Guitar Band Tone, Let-Ring Verse Arpeggios & 8-Bar Chug Risers -->
           <div class="sub" style="border-color:#22d3ee80;">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;flex-wrap:wrap;gap:6px;">
-              <span class="mono" data-doc="music_arranger" style="font-size:10px;font-weight:700;color:var(--cyan);">VERSE LET-RING ARPEGGIOS &amp; 8-BAR A-A'-A-B CHUG ARRANGER (AX1)</span>
-              <span id="arrCodeBadge" class="badge mono b-cyan">AX152810000</span>
+              <span class="mono" data-doc="music_distortion" style="font-size:10px;font-weight:700;color:var(--cyan);">GUITAR RIG, AMP TOPOLOGY &amp; VERSE ARPEGGIO / CHUG ARRANGER</span>
+              <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
+                <span id="distCodeBadge" class="badge mono b-rose">DX11BAA56A7</span>
+                <span id="arrCodeBadge" class="badge mono b-cyan">AX152810000</span>
+                <button type="button" id="btnAuditionDistLead" class="badge mono b-cyan" data-pin="87" data-cmd="Audition Active Guitar Rig &amp; Studio FX">▶ Audition Guitar Rig</button>
+              </div>
             </div>
             <div class="row-3 mono" style="margin-bottom:7px;">
               <div>
-                <label class="lbl" for="selVerseArp">Verse Guitar Arpeggio</label>
+                <label class="lbl" for="selStudioRig">Band Arrangement Rig</label>
+                <select id="selStudioRig" data-pin="88">
+                  <option value="genre_native" selected>Full Guitar Band (Let-Ring + Power Wall)</option>
+                  <option value="choir_lead">SATB Vocal Choir Pad + Guitar Lead</option>
+                  <option value="piano_lead">Grand Piano + Guitar Lead</option>
+                  <option value="rhodes_lead">Rhodes EP + Guitar Lead</option>
+                  <option value="dual_piano">Dual-Hand Grand Piano</option>
+                </select>
+              </div>
+              <div>
+                <label class="lbl" for="selDistPreset">Amp &amp; Overdrive Character</label>
+                <select id="selDistPreset" data-pin="90">
+                  <option value="chebyshev_sing" selected>JCM800 39k Cold-Clipper Lead</option>
+                  <option value="siamese_lead">Siamese Op-Amp Big-Muff Wall</option>
+                  <option value="tight_modern">Seattle DS-1 / Rat Grunge Snarl</option>
+                  <option value="silver_tube">(-1,1) Class-A + EL34 Tube Sag</option>
+                  <option value="pell_oct_fuzz">Pell Full-Wave Octave Fuzz</option>
+                  <option value="bypass_native">Bypass (Genre Native Amp)</option>
+                </select>
+              </div>
+              <div>
+                <label class="lbl" for="selGuitarPickup">Alnico Guitar Pickup</label>
+                <select id="selGuitarPickup" data-pin="96">
+                  <option value="auto" selected>Auto (Neck Verses / Bridge Chorus)</option>
+                  <option value="1">1 • Strat Neck (L/4 Vocal Bell)</option>
+                  <option value="2">2 • Pos-4 Neck+Mid (Clean Shimmer)</option>
+                  <option value="0">0 • Bridge Humbucker (Fat Bark)</option>
+                </select>
+              </div>
+            </div>
+            <div class="row-3 mono">
+              <div>
+                <label class="lbl" for="selVerseArp" data-doc="music_arranger">Verse Guitar Arpeggio</label>
                 <select id="selVerseArp" aria-label="Polyphonic Let-Ring Verse Guitar Arpeggio Pattern">
                   <option value="0" selected>Auto by Genre (Let-Ring Pick)</option>
                   <option value="1">1 • Grunge Cross-Pick [0-1-2-3-1-3-2-1]</option>
@@ -2915,7 +2391,7 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
                   <option value="4">4 • Palm-Damped Pop-Rock 8th Pick</option>
                   <option value="5">5 • Unplugged Travis Inside-Out</option>
                   <option value="6">6 • Aksak 3+3+2 Baritone Cross-Accent</option>
-                  <option value="7">7 • Block Sustain Pad (1-Chord Hold)</option>
+                  <option value="7">7 • Strumed Block Sustain</option>
                 </select>
               </div>
               <div>
@@ -2937,39 +2413,116 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
                 </select>
               </div>
             </div>
-            <div class="mono" style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;padding:4px 7px;border-radius:8px;background:var(--panel2);border:1px solid var(--border);font-size:10px;">
-              <span style="color:var(--emerald);">Picked strings sustain across chord bar (.wav + .mid parity)</span>
-              <div style="display:flex;align-items:center;gap:4px;">
-                <input type="text" id="inpArrPatchHex" class="mono" value="AX152810000" aria-label="32-Bit Self-Healing AX1 Guitar Arranger Patch Code" style="font-size:10px;padding:3px 6px;max-width:128px;color:var(--cyan);" />
-                <button type="button" id="btnCopyArrPatch" class="btn-sec mono" style="padding:3px 7px;font-size:10px;">Copy AX1</button>
-                <button type="button" id="btnLoadArrPatch" class="btn-sec mono" style="padding:3px 7px;font-size:10px;color:var(--amber);">Heal &amp; Load</button>
-              </div>
-            </div>
           </div>
 
-          <!-- 10-Dim Modular Generators, Double-Kick Triplets, Chorus B20 Shimmer & Interest Scanner (BX1) -->
+          <!-- Riff Idea Dice, Groove Engine, Scale Jam & Voice-Led Chord Progression -->
           <div class="sub" style="border-color:#fbbf2480;">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;flex-wrap:wrap;gap:6px;">
-              <span class="mono" data-doc="music_generators" style="font-size:10px;font-weight:700;color:var(--amber);">10-DIM GENERATORS, DOUBLE-KICK TRIPLETS &amp; INTEREST BRICK (BX1)</span>
+              <span class="mono" data-doc="music_genre" style="font-size:10px;font-weight:700;color:var(--amber);">RIFF IDEA DICE, GROOVE POCKET &amp; CHORD PROGRESSION</span>
+              <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
+                <span id="genreCodeBadge" class="badge mono b-cyan">0x10288CA1</span>
+                <button type="button" id="btnAuditionRiff" class="badge mono b-amb" data-pin="74" data-cmd="Audition 4-Bar 3+1 Guitar Riff &amp; Drum Groove">▶ Audition 4-Bar Riff</button>
+              </div>
+            </div>
+            <div class="mono" style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:7px;padding:5px 7px;border-radius:8px;background:var(--panel2);border:1px solid var(--border);">
+              <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+                <button type="button" id="btnRiffPrev" class="badge b-cyan" data-pin="76" data-cmd="Step Riff Dice Backward (Invertible Weyl stepRev)">◀ Prev Idea</button>
+                <button type="button" id="btnRiffNext" class="badge b-em" data-pin="77" data-cmd="Roll Next Deterministic Riff &amp; Pocket Idea (Weyl stepFwd)">Next Idea ▶</button>
+                <span id="riffSeedReadout" style="font-size:11px;color:var(--strong);font-weight:700;">Riff (7, 5) • Idea #0</span>
+              </div>
+              <div style="display:flex;gap:5px;align-items:center;">
+                <select id="selScaleOverride" data-pin="72" aria-label="18-Bit Scale Sieve" style="width:auto;padding:3px 6px;font-size:10px;">
+                  <option value="auto" selected>Scale: Genre Native</option>
+                  <option value="grunge_blues6">Grunge / Blues-6</option>
+                  <option value="minor_pent5">Minor Pentatonic</option>
+                  <option value="aic_phrygian">Dark Phrygian Sludge</option>
+                  <option value="major_pent5">Major Pentatonic</option>
+                  <option value="aeolian7">Natural Minor (7-Note)</option>
+                  <option value="dorian7">Dorian Groove</option>
+                  <option value="delta_blues7">7-Limit Delta Blues</option>
+                  <option value="ionian_maj7">Just Major</option>
+                  <option value="keystone_overtone7">8-Keystone Overtone</option>
+                  <option value="pell_silver_axis">Pell √2 Dual-Axis</option>
+                  <option value="raw_lattice18">Raw 18-Lattice</option>
+                </select>
+                <select id="selFlairLevel" data-pin="73" aria-label="Flair and Bar-4 Fill" style="width:auto;padding:3px 6px;font-size:10px;">
+                  <option value="0">Flair 0: Tight</option>
+                  <option value="1">Flair 1: Slides</option>
+                  <option value="2" selected>Flair 2: 8va Hooks</option>
+                  <option value="3">Flair 3: Full Lead</option>
+                </select>
+              </div>
+            </div>
+            <div style="margin-bottom:7px;">
+              <div class="mono" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;font-size:10px;color:var(--muted);margin-bottom:5px;">
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <label for="selGrooveEngine" style="color:var(--cyan);font-weight:700;">GROOVE:</label>
+                  <select id="selGrooveEngine" aria-label="Riff and Band Rhythm Groove Engine" style="width:auto;padding:2px 7px;font-size:10px;color:var(--emerald);">
+                    <option value="l02_hybrid" selected>L02 L_rad Gate Groove (Φ_s ⇄ Ψ_d)</option>
+                    <option value="iso_lrad_counter">Iso-L_rad Counter-Groove (∥)</option>
+                    <option value="l02_raw_walk">Pure Φ_s → #@(0,0) Cadence Walk</option>
+                    <option value="stencil_pocket">Manual 8-Step Pocket Tapper (1..8)</option>
+                  </select>
+                </div>
+                <span id="pocketMaskReadout" style="color:var(--emerald);">L02 L_rad • P0=1p / P1..4=2p ★</span>
+              </div>
+              <div id="riffPocketBar" class="pocket-strip mono"></div>
+            </div>
+            <div style="margin-bottom:8px;">
+              <div class="mono" style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-bottom:4px;">
+                <span>ACTIVE SCALE — CLICK OR PRESS [A S D F G H J K] TO JAM GUITAR LIVE</span>
+                <span id="scaleCountReadout" style="color:var(--cyan);">6 Degrees</span>
+              </div>
+              <div id="activeScalePills" class="scale-pill-bar mono"></div>
+            </div>
+            <div style="padding-top:7px;border-top:1px solid var(--border);">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:5px;flex-wrap:wrap;">
+                <label class="lbl" for="selProgPreset" style="margin:0;color:var(--violet);">Chord Progression (Click Chord to Audition • ↻ to Swap)</label>
+                <div style="display:flex;gap:5px;align-items:center;">
+                  <span id="progLockBadge" class="badge mono b-cyan">Auto</span>
+                  <button type="button" id="btnAuditionProg" class="badge mono b-vio" data-pin="59" data-cmd="Audition Voice-Led Guitar Chord Progression">▶ Audition Chords</button>
+                </div>
+              </div>
+              <select id="selProgPreset" class="mono" style="margin-bottom:6px;">
+                <option value="auto" selected>Auto (Song / Genre Native Progression)</option>
+                <option value="grunge_teen_spirit">(-27, -17) Seattle Chiral Planing: bVI → bIII → IV → I</option>
+                <option value="pumpkins_cherub">(-56, -50) Siamese Dream Wall: II → bVII → bVI → i</option>
+                <option value="apc_judith">(-45, -25) Mer de Noms 12/8: bVII → bVI → III → i</option>
+                <option value="staind_awhile">(-71, -15) Pedal-Drone Ballad: bIII → iv → II → bVII → i</option>
+                <option value="grunge_heart_box">(15, -6) Heart-Shaped Drag: bVI → i → IV → i</option>
+                <option value="grunge_sludge_aic">(-47, -22) Dirt Phrygian Half-Step: bII5 → V5 → IV5 → i5</option>
+                <option value="grunge_black_hole">(5, -12) Tritone Sun Planing: bIII → III → bVI → #IV° → i</option>
+                <option value="aeolian_anthem">(-3, 10) Aeolian Anthem: vi → IV → V7 → i</option>
+                <option value="mixolydian_drive">(9, -2) Mixolydian Drive: bVII → IV → V7 → i</option>
+                <option value="modal_plagal">(-10, -3) Modal Plagal Borrow: VI → bIII → iv → I</option>
+                <option value="septimal_blues">(4, 7) Septimal Blues: II7 → bVII7 → v → I</option>
+                <option value="soul_turnaround">(-4, 9) Soul Turnaround: ii → bVII → IV → V7 → i</option>
+                <option value="pell_classical">(17, 12) Pell Classical: #IV° → IV → V7 → I</option>
+                <option value="andalusian_epic">(-12, 30) Andalusian Epic: iii → bvi → IV → V7 → i</option>
+                <option value="counter_grand">(24, 17) Counter-Anchor: V/V → #IV° → IV → V7 → I</option>
+                <option value="synth_outrun_prog">(-50, -28) Night Drive: bVII → ii → bVI → i</option>
+                <option value="custom_roman">Custom Roman Strip (Click ↻ Below • CX1)</option>
+                <option value="custom">Custom (A_c, B_c) Seed (In Drawer Below)</option>
+              </select>
+              <div id="progChordPills" class="mono" style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 card" data-zone="2-shapers">
+          <!-- Drum Pedal / Triplets, Fills, Studio Room & 10-Dim Generator Roll -->
+          <div class="sub" style="border-color:#34d39980;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;flex-wrap:wrap;gap:6px;">
+              <span class="mono" data-doc="music_generators" style="font-size:10px;font-weight:700;color:var(--emerald);">DRUM PEDAL / TRIPLETS, 8-MODE FILLS &amp; STUDIO ROOM</span>
               <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
                 <span id="baseCodeBadge" class="badge mono b-amb">BX16F300000</span>
+                <span id="fxGrBadge" class="badge mono b-em">GR -0.0 dB • 256-Smp ✓</span>
                 <button type="button" id="btnRollGenerators" class="badge mono b-em" data-cmd="Roll 10-Dimension Modular Generators Within Active BX1 Baseline">🎲 Roll 10-Dim Gen</button>
               </div>
             </div>
-            <div class="row-2 mono" style="margin-bottom:7px;">
+            <div class="row-3 mono" style="margin-bottom:7px;">
               <div>
-                <label class="lbl" for="selBasePreset">Per-Part Gravity Baseline Preset</label>
-                <select id="selBasePreset" aria-label="Per-Part Gravity Baseline and Generator Preset">
-                  <option value="seattle_dynamic_band" selected>Seattle Dynamic Band (Auto Twin-Kick + Arena Chorus Shimmer)</option>
-                  <option value="double_kick_triplet_driver">Double-Bass Triplet Driver (3-Let L-R-L Twin-Pedal + High Bronze)</option>
-                  <option value="siamese_cymbal_cathedral">Siamese B20 Cathedral (Chorus Twin-Pedal + Cathedral B20 Wash)</option>
-                  <option value="iron_gallop_thrash">Tribal Tom &amp; Twin-Kick Gladiator (2-Head Bessel Toms + 3-Let Kick + Ghost Snare)</option>
-                  <option value="prog_aksak_explorer">3+3+2 Quasicrystal Explorer (AMMANN Twin-Kick + Adventure Jam)</option>
-                  <option value="tight_pocket_minimal">Locked Single-Pedal Baseline (Strict Anchor + Standard Crash)</option>
-                </select>
-              </div>
-              <div>
-                <label class="lbl" for="selDoubleKick">Double-Bass Drum Pedal &amp; Triplets</label>
+                <label class="lbl" for="selDoubleKick">Double-Bass Drum &amp; Triplets</label>
                 <select id="selDoubleKick" aria-label="Double-Bass Drum Pedal and Triplet Pattern">
                   <option value="0" selected>0 • Auto by Genre (Dynamic Twin-Pedal)</option>
                   <option value="1">1 • Single-Pedal Studio Pocket</option>
@@ -2981,75 +2534,522 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
                   <option value="7">7 • Tribal Tom + Twin-Kick Gladiator</option>
                 </select>
               </div>
-            </div>
-            <div class="row-2 mono" style="margin-bottom:7px;">
+              <div>
+                <label class="lbl" for="selGravTrans">8-Mode Fill &amp; Section Transition</label>
+                <select id="selGravTrans" aria-label="8-Mode DQF Fill and Section Transition Engine">
+                  <option value="auto" selected>Auto • 8-Fill Dynamic Song Arc</option>
+                  <option value="0">0 • Stop-Time Vacuum + L-C-R Toms</option>
+                  <option value="1">1 • Ψ_d Reverse B20 Swell + Wedge</option>
+                  <option value="2">2 • AMMANN_239 3:2 Unison Stabs</option>
+                  <option value="3">3 • L01 Accelerando + Neck Slide</option>
+                  <option value="4">4 • 8th Snare + Tom + Chug Climb</option>
+                  <option value="5">5 • Karplus Pick-Scrape + Flam Choke</option>
+                  <option value="6">6 • Linear Grohl/Bonham Triplets</option>
+                  <option value="7">7 • Cabinet-Feedback Harmonic Bloom</option>
+                </select>
+              </div>
               <div>
                 <label class="lbl" for="selChorusCymbal">Chorus B20 Cymbal Energy</label>
                 <select id="selChorusCymbal" aria-label="Chorus B20 Cymbal Layering and Shimmer Energy">
                   <option value="0">0 • Standard Beat-1 Crash</option>
-                  <option value="1">1 • Rich Bronze (Dual Crash + Open-Hat/Ride Sizzle)</option>
-                  <option value="2" selected>2 • Arena Shimmer (Dual Crash + Mid Splash/China + Sizzle)</option>
-                  <option value="3">3 • Cathedral B20 Wash (Dual Crash + Push Accents)</option>
+                  <option value="1">1 • Rich Bronze (Dual Crash + Sizzle)</option>
+                  <option value="2" selected>2 • Arena Shimmer (Dual Crash + Splash)</option>
+                  <option value="3">3 • Cathedral B20 Wash (+ Push Crashes)</option>
+                </select>
+              </div>
+            </div>
+            <div class="row-3 mono">
+              <div>
+                <label class="lbl" for="selFxPreset" data-doc="music_fxrack">Studio FX &amp; Mastering</label>
+                <select id="selFxPreset" data-pin="91">
+                  <option value="studio_pocket" selected>Studio Pocket (3:2 Ducked Echo + Punch)</option>
+                  <option value="tight_slap_arena">24:17 Rock Slap &amp; Arena Wall</option>
+                  <option value="silver_solo">17:12 Silver Solo + Tri-Chorus</option>
+                  <option value="lush_cathedral">Lush Cathedral Swirl + 7:4 Echo</option>
+                  <option value="transparent_master">Transparent Dry + Lookahead</option>
+                  <option value="bypass_fx">Bypass All FX (Raw Peak Norm)</option>
                 </select>
               </div>
               <div>
-                <label class="lbl" for="selInterestFloor">Interest Brick Scanner Floor</label>
-                <select id="selInterestFloor" aria-label="Continuous Interest Scanner Engagement Floor">
-                  <option value="2" selected>Active 2426 bps Floor + 4142 bps S20 Balance</option>
-                  <option value="3">High-Engagement 3000 bps Variation Floor</option>
-                  <option value="1">Gentle 2000 bps Subtle Lift</option>
-                  <option value="0">Bypass Interest Scanner (A/B Raw)</option>
+                <label class="lbl" for="selRoomAir">Live Room Ambience</label>
+                <select id="selRoomAir" aria-label="4-Prime Early-Reflection Room Ambience">
+                  <option value="0">Room: Dry (0%)</option>
+                  <option value="950">Room: Tight Booth (10%)</option>
+                  <option value="1450" selected>Room: Seattle Wood (15%)</option>
+                  <option value="2300">Room: Live Hall (23%)</option>
+                </select>
+              </div>
+              <div>
+                <label class="lbl" for="selCymbalTrim">B20 Cymbal Mix Trim</label>
+                <select id="selCymbalTrim" data-pin="85">
+                  <option value="70">70% Subtle</option>
+                  <option value="100">100% Studio</option>
+                  <option value="125" selected>125% Crisp B20</option>
+                  <option value="145">145% Live Bronze</option>
                 </select>
               </div>
             </div>
-            <div class="mono" style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;padding:4px 7px;border-radius:8px;background:var(--panel2);border:1px solid var(--border);font-size:10px;">
-              <span id="interestReportLine" style="color:var(--emerald);">Interest Scanner Ready ✓</span>
-              <div style="display:flex;align-items:center;gap:4px;">
-                <input type="text" id="inpBasePatchHex" class="mono" value="BX16F300000" aria-label="32-Bit Self-Healing BX1 Gravity Baseline Patch Code" style="font-size:10px;padding:3px 6px;max-width:128px;color:var(--amber);" />
-                <button type="button" id="btnCopyBasePatch" class="btn-sec mono" style="padding:3px 7px;font-size:10px;">Copy BX1</button>
-                <button type="button" id="btnLoadBasePatch" class="btn-sec mono" style="padding:3px 7px;font-size:10px;color:var(--cyan);">Heal &amp; Load</button>
+          </div>
+
+          <!-- Quick Song Presets Library & Active Song Chain Queue -->
+          <div class="sub" style="border-color:#c084fc80;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
+              <span class="mono" style="font-size:10px;font-weight:700;color:var(--violet);">QUICK SONG PRESETS &amp; ACTIVE MULTI-SONG CHAIN</span>
+              <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                <button type="button" id="btnChainAll6" class="badge mono b-amb" data-pin="60" data-cmd="Chain &amp; Play Complete 6-Song Suite">Chain Suite</button>
+                <button type="button" id="btnChainReset" class="badge mono b-rose">Reset Queue</button>
               </div>
             </div>
+            <div id="songChainBox" class="mono" style="display:flex;flex-wrap:wrap;gap:6px;min-height:28px;align-items:center;margin-bottom:8px;padding:4px 6px;border-radius:8px;background:var(--panel2);border:1px solid var(--border);"></div>
+            <div id="songCardsGrid" class="song-grid mono" style="max-height:280px;overflow-y:auto;"></div>
           </div>
+        </div>
 
-          <div class="sub" style="padding:8px;">
-            <div class="mono" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;font-size:10px;color:var(--muted);margin-bottom:5px;">
-              <div class="vis-seg" id="songVisSwitch" role="group" aria-label="Song Scope Visualizer Mode">
-                <button type="button" class="vis-pill active" id="btnVisHighway" data-vis="highway" data-pin="78" data-cmd="Visualizer 1: Riff &amp; Flair Highway">1. Riff Highway</button>
-                <button type="button" class="vis-pill" id="btnVisPhase" data-vis="phase" data-pin="79" data-cmd="Visualizer 2: 45-Deg Stereo Phase &amp; Preload Ribbon">2. 45° Ribbon</button>
-                <button type="button" class="vis-pill" id="btnVisWave" data-vis="wave" data-cmd="Visualizer 3: Stereo Waveform &amp; 8-Bar Dyadic S20">3. Wave + S20</button>
+        <!-- ==================== ZONE 3 (3-DRAWERS): COLLAPSIBLE DEEP-STUDIO CARTRIDGE RACKS & PATCH WIRES ==================== -->
+        <div class="col-12 card" data-zone="3-drawers">
+          <!-- Drawer 1: Deep Amp Preamp, FX Mastering & Chord/Ditty Patch Wires (DX1 / FX1 / CX1) -->
+          <details class="sub dqf-cart-drawer" style="border-color:#22d3ee66;">
+            <summary class="mono" style="cursor:pointer;font-size:11px;font-weight:700;color:var(--cyan);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+              <span>▸ Advanced Guitar Preamp, FX Mastering &amp; Chord/Ditty Wires (DX1 • FX1 • CX1 Fine Dials)</span>
+              <span id="fxCodeBadge" class="badge mono b-em">FX123354A20</span>
+            </summary>
+            <div style="margin-top:8px;display:flex;flex-direction:column;gap:8px;">
+              <div class="row-4 mono">
+                <div>
+                  <label class="lbl" for="selDistDrive">Drive Gear (V1B Cascade)</label>
+                  <select id="selDistDrive">
+                    <option value="1">2 • Edge Breakup</option>
+                    <option value="3">4 • Classic Crunch</option>
+                    <option value="4">5 • Hot Plexi Drive</option>
+                    <option value="5" selected>6 • High-Gain Singing</option>
+                    <option value="6">7 • Saturated Shred</option>
+                    <option value="7">8 • Molten 5150 / SLO Wall</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="lbl" for="selDistMid">Mid-Focus SVF</label>
+                  <select id="selDistMid">
+                    <option value="0">0 • Flat Full-Range</option>
+                    <option value="1">1 • Warm 650 Hz</option>
+                    <option value="2" selected>2 • Vocal 820 Hz</option>
+                    <option value="3">3 • Solo Cut 980 Hz</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="lbl" for="selDistCab">Cab &amp; S20 Body</label>
+                  <select id="selDistCab">
+                    <option value="0">0 • Direct Bright</option>
+                    <option value="1">1 • Tight 4x12 Cone</option>
+                    <option value="2">2 • Warm S20 Wood</option>
+                    <option value="3" selected>3 • 4x12 + S20 Pell</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="lbl" for="selDistComp">B+ Sag &amp; Bloom</label>
+                  <select id="selDistComp">
+                    <option value="0">0 • Stiff Rail (0 Sag)</option>
+                    <option value="1">1 • Gentle EL34 Sag</option>
+                    <option value="2" selected>2 • Singing B+ Bloom</option>
+                    <option value="3">3 • Spongy 5Y3 Sag</option>
+                  </select>
+                </div>
               </div>
-              <span id="songStatsLine" style="color:var(--cyan);">144 Pulses • 48 kHz int24</span>
+              <div class="row-4 mono">
+                <div>
+                  <label class="lbl" for="selLeadArtic">Lead Attack &amp; Vibrato</label>
+                  <select id="selLeadArtic" data-pin="97" data-cmd="Select Lead Note Attack &amp; Bend/Vibrato Articulation" aria-label="Lead Guitar Articulation">
+                    <option value="head_on" selected>Head-On Pick (0 Scoop)</option>
+                    <option value="tail_vib">Head-On + Held Vibrato</option>
+                    <option value="rare_bend">Head-On + Rare Solo Bend</option>
+                    <option value="legato_slide">Expressive Slides + Vibrato</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="lbl" for="selLeadMix">Lead Preamp Trim</label>
+                  <select id="selLeadMix" data-pin="98" data-cmd="Select Lead Guitar Mix Trim (-50% to Solo Boost)" aria-label="Lead Guitar Mix Level">
+                    <option value="80">Lead -60% (Deep Tuck)</option>
+                    <option value="100" selected>Lead -48% (Glued Pocket)</option>
+                    <option value="120">Lead -32% (Forward)</option>
+                    <option value="150">Lead 100% (Solo Boost)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="lbl" for="selPowerWall">Rhythm Wall Style</label>
+                  <select id="selPowerWall" aria-label="Power-Chord Wall and Palm-Muted Chug Mode">
+                    <option value="auto" selected>Wall: Auto (Let-Ring → Wall)</option>
+                    <option value="wall_sustain">Wall: Power Sustained</option>
+                    <option value="power_comp">Wall: Comped + Fret Chucks</option>
+                    <option value="chug_wall">Wall: Muted Chugs + Power</option>
+                    <option value="keys_only">Wall: Off (Backing Only)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="lbl" for="selPianoComp">Backing Comp Mode</label>
+                  <select id="selPianoComp" data-pin="89">
+                    <option value="auto" selected>Auto (Arp → Pocket → Rock)</option>
+                    <option value="pocket_answer">Off-Pocket Answers</option>
+                    <option value="arp_pedal">Damper 1-3-5-8 Arps</option>
+                    <option value="driving_rock">Rolled Rock Chords</option>
+                  </select>
+                </div>
+              </div>
+              <div class="row-4 mono">
+                <div>
+                  <label class="lbl" for="selFxRouting">3-Stem FX Routing</label>
+                  <select id="selFxRouting" data-pin="92">
+                    <option value="0">0 • Lead Stem Only (Rhythm Dry)</option>
+                    <option value="1" selected>1 • Studio Split (Chorus + Delay)</option>
+                    <option value="2">2 • Full Harmonic Bus</option>
+                    <option value="3">3 • Master Tape Polish</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="lbl" for="selFxChorus">90° Dimension Chorus</label>
+                  <select id="selFxChorus" data-pin="93">
+                    <option value="0">0 • Off (Dry)</option>
+                    <option value="1" selected>1 • Subtle (±35 tenths c)</option>
+                    <option value="2">2 • Studio Tri-Chorus</option>
+                    <option value="3">3 • Lush BBD Swirl</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="lbl" for="selFxDelaySub">ℤ[√2] Delay Tap</label>
+                  <select id="selFxDelaySub" data-pin="94">
+                    <option value="0">0 • Off</option>
+                    <option value="1">1 • 24:17 Tight Slap</option>
+                    <option value="2">2 • 3:4 Triplet</option>
+                    <option value="3">3 • 1:1 Eighth Lock</option>
+                    <option value="4">4 • 17:12 Silver Echo</option>
+                    <option value="5" selected>5 • 3:2 Dotted Ping-Pong</option>
+                    <option value="6">6 • 7:4 Septimal Wide</option>
+                    <option value="7">7 • 2:1 Quarter Throw</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="lbl" for="selFxDelayMix">Delay Mix &amp; Limiter</label>
+                  <div style="display:flex;gap:4px;">
+                    <select id="selFxDelayMix" aria-label="Tape Damp and Ducking">
+                      <option value="0">24% Air</option>
+                      <option value="1" selected>36% Duck</option>
+                      <option value="2">50% Solo</option>
+                      <option value="3">62% Wash</option>
+                    </select>
+                    <select id="selFxLimiter" data-pin="95" aria-label="256-Sample Lookahead Limiter">
+                      <option value="0">Lim: Off</option>
+                      <option value="1">Lim: Clean</option>
+                      <option value="2" selected>Lim: Punch</option>
+                      <option value="3">Lim: Arena</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+              <div class="row-4 mono">
+                <div>
+                  <label class="lbl" for="selBusComp">SSL Bus Glue &amp; Phaser</label>
+                  <div style="display:flex;gap:4px;">
+                    <select id="selBusComp" aria-label="SSL G-Bus Master Glue Compressor">
+                      <option value="0">Glue: Off</option>
+                      <option value="1">2:1 Gentle</option>
+                      <option value="2" selected>4:1 SSL</option>
+                      <option value="3">6:1 Pump</option>
+                    </select>
+                    <select id="selPhaserMode" aria-label="4/6-Stage Analog Allpass Phaser Swirl">
+                      <option value="0" selected>Phaser: Off</option>
+                      <option value="1">4-Stg Stone</option>
+                      <option value="2">6-Stg Siamese</option>
+                      <option value="3">Reso-Vibe</option>
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label class="lbl" for="selSongBridge">Section Modulation</label>
+                  <select id="selSongBridge" data-pin="62">
+                    <option value="l01_unity" selected>Galois Chorus + Pell Bridge</option>
+                    <option value="galois_flip">Conj (a,-b) Dual Mirror</option>
+                    <option value="pell_climb">×(1,1) Pell + P5 Fold</option>
+                    <option value="rho_invert">×(0,1) Subdominant Pivot</option>
+                  </select>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;">
+                  <div><label class="lbl" for="inpProgA">Chord Seed A_c</label><input type="text" id="inpProgA" value="-27" /></div>
+                  <div><label class="lbl" for="inpProgB">Chord Seed B_c</label><input type="text" id="inpProgB" value="-17" /></div>
+                </div>
+                <div style="display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap;padding-bottom:4px;">
+                  <label style="display:flex;align-items:center;gap:4px;color:var(--rose);cursor:pointer;font-size:11px;">
+                    <input type="checkbox" id="chkAlwaysDistLead" />
+                    <span>High-Gain Verses</span>
+                  </label>
+                  <label style="display:flex;align-items:center;gap:4px;color:var(--emerald);cursor:pointer;font-size:11px;">
+                    <input type="checkbox" id="chkJamLiveFx" checked />
+                    <span>Live [A..K] FX</span>
+                  </label>
+                </div>
+              </div>
+              <div class="mono" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:5px 7px;border-radius:8px;background:var(--panel2);border:1px solid var(--border);font-size:10px;">
+                <div style="display:flex;align-items:center;gap:4px;">
+                  <span>DX1:</span>
+                  <input type="text" id="inpDistPatchHex" class="mono" value="DX11BAA56A7" aria-label="32-Bit Self-Healing DX1 Distortion Patch Code" style="font-size:10px;padding:3px 6px;max-width:118px;color:var(--rose);" />
+                  <button type="button" id="btnCopyDistPatch" class="btn-sec mono" style="padding:3px 6px;font-size:10px;">Copy DX1</button>
+                  <button type="button" id="btnLoadDistPatch" class="btn-sec mono" style="padding:3px 6px;font-size:10px;color:var(--emerald);">Heal</button>
+                </div>
+                <div style="display:flex;align-items:center;gap:4px;">
+                  <span>FX1:</span>
+                  <input type="text" id="inpFxPatchHex" class="mono" value="FX123354A20" aria-label="32-Bit Self-Healing FX1 Rack Patch Code" style="font-size:10px;padding:3px 6px;max-width:118px;color:var(--emerald);" />
+                  <button type="button" id="btnCopyFxPatch" class="btn-sec mono" style="padding:3px 6px;font-size:10px;">Copy FX1</button>
+                  <button type="button" id="btnLoadFxPatch" class="btn-sec mono" style="padding:3px 6px;font-size:10px;color:var(--cyan);">Heal</button>
+                </div>
+                <div style="display:flex;align-items:center;gap:4px;">
+                  <span>CX1:</span>
+                  <input type="text" id="inpProgPatchHex" class="mono" value="CX1095DF7B6" aria-label="32-Bit Self-Healing CX1 Custom Chord Progression Code" style="font-size:10px;padding:3px 6px;max-width:118px;color:var(--violet);" />
+                  <button type="button" id="btnCopyProgPatch" class="btn-sec mono" style="padding:3px 6px;font-size:10px;">Copy CX1</button>
+                  <button type="button" id="btnLoadProgPatch" class="btn-sec mono" style="padding:3px 6px;font-size:10px;color:var(--emerald);">Heal</button>
+                </div>
+                <div style="display:flex;align-items:center;gap:4px;">
+                  <span>Ditty:</span>
+                  <input type="text" id="inpDittyCode" class="mono" value="" aria-label="Compact Ditty Share Code" style="font-size:10px;padding:3px 6px;max-width:130px;color:var(--amber);" />
+                  <button type="button" id="btnCopyDittyCode" class="btn-sec mono" style="padding:3px 6px;font-size:10px;">Copy</button>
+                  <button type="button" id="btnLoadDittyCode" class="btn-sec mono" style="padding:3px 6px;font-size:10px;color:var(--emerald);">Load</button>
+                </div>
+              </div>
             </div>
-            <canvas id="cvSongScope" class="scope-cv" width="520" height="136"></canvas>
-          </div>
+          </details>
 
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
-            <h3 style="color:var(--emerald);">Recursive Section → Chord → Transposed Motif Ledger (Click Row to Audition)</h3>
-            <span id="songPhraseCntBadge" class="badge mono b-em">0 Phrases</span>
-          </div>
-          <div style="border:1px solid var(--border);border-radius:10px;overflow:hidden;max-height:195px;overflow-y:auto;">
-            <table class="mono">
-              <thead>
-                <tr><th>#</th><th>Section</th><th>Chord</th><th>Motif</th><th>Dir</th><th>Pulses</th><th>L02 Walk</th></tr>
-              </thead>
-              <tbody id="songPhraseTableBody"></tbody>
-            </table>
-          </div>
+          <!-- Drawer 2: Compositional Gravity, 3-Pass Producer & Interest Scanner Fine Dials (GX1 / PX1 / AX1 / BX1) -->
+          <details class="sub dqf-cart-drawer" style="border-color:#c084fc66;">
+            <summary class="mono" style="cursor:pointer;font-size:11px;font-weight:700;color:var(--violet);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+              <span>▸ Compositional Gravity, 3-Pass Producer &amp; Interest Scanner Fine Dials (GX1 • PX1 • AX1 • BX1)</span>
+              <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
+                <span id="gravCodeBadge" class="badge mono b-em">GX10F320000</span>
+                <span id="prodCodeBadge" class="badge mono b-vio">PX144020000</span>
+              </div>
+            </summary>
+            <div style="margin-top:8px;display:flex;flex-direction:column;gap:8px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+                <span class="mono" data-doc="music_gravity" style="font-size:10px;font-weight:700;color:var(--emerald);">DUAL-WELL GRAVITY (GX1) &amp; STAGED Φ_s ⇄ Ψ_d PRODUCER (PX1)</span>
+                <button type="button" id="btnAuditionGravity" class="badge mono b-amb" data-cmd="Audition 4-Bar Dual-Well Gravity Field &amp; DQF Transition">▶ Audition Gravity</button>
+              </div>
+              <div class="row-4 mono">
+                <div>
+                  <label class="lbl" for="selGravPreset">Gravity Field Preset</label>
+                  <select id="selGravPreset" aria-label="Dual-Well Gravity and DQF Transition Preset">
+                    <option value="seattle_quiet_loud" selected>Seattle Quiet/Loud (Drone ⇄ Hook)</option>
+                    <option value="siamese_dream_swell">Siamese Swell (Add9 ∥ Pell Arch)</option>
+                    <option value="ammann_hemiola_shear">Polyrhythm Shear (AMMANN 3:2)</option>
+                    <option value="cascade_push_hook">Series Push ➔ Hook</option>
+                    <option value="sludge_phrygian_well">Dark Sludge Cascade</option>
+                    <option value="unplugged_ballad_air">Unplugged Air (Sparse ⇄ Add9)</option>
+                    <option value="outrun_riser_arch">Horizon Riser (Push ∥ Pell Arch)</option>
+                    <option value="neutral_raw_l02">Bypass / Neutral Raw L02</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="lbl" for="selProdPreset" data-doc="music_producer">3-Pass Producer Preset</label>
+                  <select id="selProdPreset" aria-label="Staged Song Producer Preset">
+                    <option value="full_band_producer" selected>3-Pass Full Producer + 4142 bps QA</option>
+                    <option value="call_response_air">Deep Call &amp; Response + 3600 bps Air</option>
+                    <option value="tight_riff_machine">Unison Riff Lock + Arena Fills</option>
+                    <option value="psi_reverse_cinematic">Ψ_d Walking Bass + Reverse Swells</option>
+                    <option value="funk_push_pocket">Syncopated Bass Push + Upstrokes</option>
+                    <option value="raw_1pass_bypass">1-Pass Raw Draft (A/B Bypass)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="lbl" for="selBasePreset">BX1 Baseline Preset</label>
+                  <select id="selBasePreset" aria-label="Per-Part Gravity Baseline and Generator Preset">
+                    <option value="seattle_dynamic_band" selected>Seattle Dynamic Band</option>
+                    <option value="double_kick_triplet_driver">Double-Bass Triplet Driver</option>
+                    <option value="siamese_cymbal_cathedral">Siamese B20 Cathedral</option>
+                    <option value="iron_gallop_thrash">Tribal Tom &amp; Twin-Kick Gladiator</option>
+                    <option value="prog_aksak_explorer">3+3+2 Quasicrystal Explorer</option>
+                    <option value="tight_pocket_minimal">Locked Single-Pedal Baseline</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="lbl" for="selInterestFloor">Interest Brick Floor</label>
+                  <select id="selInterestFloor" aria-label="Continuous Interest Scanner Engagement Floor">
+                    <option value="2" selected>Active 2426 bps + 4142 S20</option>
+                    <option value="3">High 3000 bps Variation</option>
+                    <option value="1">Gentle 2000 bps Lift</option>
+                    <option value="0">Bypass Interest Scanner</option>
+                  </select>
+                </div>
+              </div>
+              <div class="row-4 mono">
+                <div>
+                  <label class="lbl" for="selGravWellA">Well A (Verse) &amp; Pull</label>
+                  <div style="display:flex;gap:4px;">
+                    <select id="selGravWellA" aria-label="Gravity Well A">
+                      <option value="0">Neutral</option>
+                      <option value="1">Hook</option>
+                      <option value="2" selected>Drone</option>
+                      <option value="3">Add9</option>
+                      <option value="4">Phrygian</option>
+                      <option value="5">Arch</option>
+                      <option value="6">Push</option>
+                      <option value="7">Breath</option>
+                    </select>
+                    <select id="selGravPullA" aria-label="Gravity Well A Pull Strength">
+                      <option value="0">25%</option>
+                      <option value="1">50%</option>
+                      <option value="2" selected>75%</option>
+                      <option value="3">100%</option>
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label class="lbl" for="selGravWellB">Well B (Chorus) &amp; Pull</label>
+                  <div style="display:flex;gap:4px;">
+                    <select id="selGravWellB" aria-label="Gravity Well B">
+                      <option value="0">Neutral</option>
+                      <option value="1" selected>Hook</option>
+                      <option value="2">Drone</option>
+                      <option value="3">Add9</option>
+                      <option value="4">Phrygian</option>
+                      <option value="5">Arch</option>
+                      <option value="6">Push</option>
+                      <option value="7">Breath</option>
+                    </select>
+                    <select id="selGravPullB" aria-label="Gravity Well B Pull Strength">
+                      <option value="0">25%</option>
+                      <option value="1">50%</option>
+                      <option value="2">75%</option>
+                      <option value="3" selected>100%</option>
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label class="lbl" for="selGravTopo">Gravity Wire &amp; Split</label>
+                  <div style="display:flex;gap:4px;">
+                    <select id="selGravTopo" aria-label="Dual-Well Gravity Wiring Topology">
+                      <option value="0">Single A</option>
+                      <option value="1">A ∥ B</option>
+                      <option value="2">A ➔ B</option>
+                      <option value="3" selected>A ⇄ B</option>
+                    </select>
+                    <select id="selGravBalance" aria-label="Parallel Gravity L01 Balance">
+                      <option value="0" selected>58:42</option>
+                      <option value="1">50:50</option>
+                      <option value="2">75:25</option>
+                      <option value="3">25:75</option>
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label class="lbl" for="selProdPasses">Producer Passes &amp; QA</label>
+                  <div style="display:flex;gap:4px;">
+                    <select id="selProdPasses" aria-label="Producer Pass Count and Iteration Depth">
+                      <option value="2" selected>3-Pass</option>
+                      <option value="3">3P+Call</option>
+                      <option value="1">2-Pass</option>
+                      <option value="0">1-Pass</option>
+                    </select>
+                    <select id="selProdQa" aria-label="Stage 5 Pre-Release QA Strictness">
+                      <option value="0">Pitch</option>
+                      <option value="1" selected>4142</option>
+                      <option value="2">3600</option>
+                      <option value="3">Radio</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+              <div class="row-4 mono">
+                <div>
+                  <label class="lbl" for="selProdDrumBass">1. Drum+SVT Gravity</label>
+                  <select id="selProdDrumBass" aria-label="Stage 1 Drum and SVT Bass Pocket Gravity">
+                    <option value="0" selected>0 • Locked Kick+SVT</option>
+                    <option value="1">1 • Syncopated Push</option>
+                    <option value="2">2 • Half-Time Stomp</option>
+                    <option value="3">3 • Ψ_d Walking Bass</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="lbl" for="selProdRhythm">2. Rhythm Comp</label>
+                  <select id="selProdRhythm" aria-label="Stage 2 Rhythm Guitar and Keys Comping Gravity">
+                    <option value="0" selected>0 • Pocket Answer</option>
+                    <option value="1">1 • Unison Riff Lock</option>
+                    <option value="2">2 • Open Sustain Wall</option>
+                    <option value="3">3 • Off-Beat Upstroke</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="lbl" for="selProdLead">3. Lead &amp; Hook</label>
+                  <select id="selProdLead" aria-label="Stage 3 Lead and Hook Conversation Gravity">
+                    <option value="0" selected>0 • GX1 + Call/Resp</option>
+                    <option value="1">1 • Chorus Hook Focus</option>
+                    <option value="2">2 • Tight Riff Unison</option>
+                    <option value="3">3 • Virtuoso Forward</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="lbl" for="selProdFillArc">4. Ψ_d Fill Arc</label>
+                  <select id="selProdFillArc" aria-label="Stage 4 Section Transition and Fill Producer">
+                    <option value="0" selected>0 • Auto Dynamic Arc</option>
+                    <option value="1">1 • Lock GX1 Transition</option>
+                    <option value="2">2 • Ψ_d Swells &amp; Wedges</option>
+                    <option value="3">3 • Arena 3:2 / Accel</option>
+                  </select>
+                </div>
+              </div>
+              <div class="mono" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:5px 7px;border-radius:8px;background:var(--panel2);border:1px solid var(--border);font-size:10px;">
+                <span id="producerQaLine" style="color:var(--cyan);">3-Pass Phi&lt;-&gt;Psi • QA Ready ✓</span>
+                <span id="interestReportLine" style="color:var(--emerald);">Interest Scanner Ready ✓</span>
+              </div>
+              <div class="mono" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:5px 7px;border-radius:8px;background:var(--panel2);border:1px solid var(--border);font-size:10px;">
+                <div style="display:flex;align-items:center;gap:4px;">
+                  <span>GX1:</span>
+                  <input type="text" id="inpGravPatchHex" class="mono" value="GX10F320000" aria-label="32-Bit Self-Healing GX1 Gravity Rig Patch Code" style="font-size:10px;padding:3px 6px;max-width:118px;color:var(--emerald);" />
+                  <button type="button" id="btnCopyGravPatch" class="btn-sec mono" style="padding:3px 6px;font-size:10px;">Copy GX1</button>
+                  <button type="button" id="btnLoadGravPatch" class="btn-sec mono" style="padding:3px 6px;font-size:10px;color:var(--cyan);">Heal</button>
+                </div>
+                <div style="display:flex;align-items:center;gap:4px;">
+                  <span>PX1:</span>
+                  <input type="text" id="inpProdPatchHex" class="mono" value="PX144020000" aria-label="32-Bit Self-Healing PX1 Song Producer Patch Code" style="font-size:10px;padding:3px 6px;max-width:118px;color:var(--violet);" />
+                  <button type="button" id="btnCopyProdPatch" class="btn-sec mono" style="padding:3px 6px;font-size:10px;">Copy PX1</button>
+                  <button type="button" id="btnLoadProdPatch" class="btn-sec mono" style="padding:3px 6px;font-size:10px;color:var(--emerald);">Heal</button>
+                </div>
+                <div style="display:flex;align-items:center;gap:4px;">
+                  <span>AX1:</span>
+                  <input type="text" id="inpArrPatchHex" class="mono" value="AX152810000" aria-label="32-Bit Self-Healing AX1 Guitar Arranger Patch Code" style="font-size:10px;padding:3px 6px;max-width:118px;color:var(--cyan);" />
+                  <button type="button" id="btnCopyArrPatch" class="btn-sec mono" style="padding:3px 6px;font-size:10px;">Copy AX1</button>
+                  <button type="button" id="btnLoadArrPatch" class="btn-sec mono" style="padding:3px 6px;font-size:10px;color:var(--amber);">Heal</button>
+                </div>
+                <div style="display:flex;align-items:center;gap:4px;">
+                  <span>BX1:</span>
+                  <input type="text" id="inpBasePatchHex" class="mono" value="BX16F300000" aria-label="32-Bit Self-Healing BX1 Gravity Baseline Patch Code" style="font-size:10px;padding:3px 6px;max-width:118px;color:var(--amber);" />
+                  <button type="button" id="btnCopyBasePatch" class="btn-sec mono" style="padding:3px 6px;font-size:10px;">Copy BX1</button>
+                  <button type="button" id="btnLoadBasePatch" class="btn-sec mono" style="padding:3px 6px;font-size:10px;color:var(--cyan);">Heal</button>
+                </div>
+              </div>
+            </div>
+          </details>
 
-          <!-- 6 Mini-Song Preset Cards (Click ▶ Play Song or + Queue Into Top Active Song Chain) -->
-          <div id="songCardsGrid" class="song-grid mono"></div>
-
-          <div class="sub" style="border-color:#c084fc66;">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;flex-wrap:wrap;gap:6px;">
-              <span class="mono" style="font-size:10px;font-weight:700;color:var(--violet);">ZERO-LETTER ZLQ-12 SONG SCORE TAPE (0 [A-Za-z] • ≤ 3 ':'/LINE)</span>
+          <!-- Drawer 3: Section-by-Section Chord/Motif Ledger & Zero-Letter ZLQ-12 Score Tape -->
+          <details class="sub dqf-cart-drawer" style="border-color:#34d39966;">
+            <summary class="mono" style="cursor:pointer;font-size:11px;font-weight:700;color:var(--emerald);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+              <span>▸ Section-by-Section Chord/Motif Ledger &amp; Zero-Letter ZLQ-12 Score Tape</span>
               <div style="display:flex;gap:5px;align-items:center;">
+                <span id="songPhraseCntBadge" class="badge mono b-em">0 Phrases</span>
                 <span id="songZ12Badge" class="badge mono b-em">0 Letters ✓</span>
-                <button type="button" id="btnCopySongZ12" class="btn-sec mono" style="padding:3px 8px;font-size:10px;">Copy Song Tape</button>
+              </div>
+            </summary>
+            <div style="margin-top:8px;display:flex;flex-direction:column;gap:8px;">
+              <div style="border:1px solid var(--border);border-radius:10px;overflow:hidden;max-height:195px;overflow-y:auto;">
+                <table class="mono">
+                  <thead>
+                    <tr><th>#</th><th>Section</th><th>Chord</th><th>Motif</th><th>Dir</th><th>Pulses</th><th>L02 Walk</th></tr>
+                  </thead>
+                  <tbody id="songPhraseTableBody"></tbody>
+                </table>
+              </div>
+              <div class="sub" style="border-color:#c084fc66;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;flex-wrap:wrap;gap:6px;">
+                  <span class="mono" style="font-size:10px;font-weight:700;color:var(--violet);">ZERO-LETTER ZLQ-12 SONG SCORE TAPE (0 [A-Za-z] • ≤ 3 ':'/LINE)</span>
+                  <button type="button" id="btnCopySongZ12" class="btn-sec mono" style="padding:3px 8px;font-size:10px;">Copy Song Tape</button>
+                </div>
+                <pre id="songZ12Pre" class="mono" style="margin:0;padding:7px 9px;background:var(--deep);border:1px solid var(--border);border-radius:8px;font-size:10px;color:var(--amber);max-height:84px;overflow-y:auto;white-space:pre-wrap;"></pre>
               </div>
             </div>
-            <pre id="songZ12Pre" class="mono" style="margin:0;padding:7px 9px;background:var(--deep);border:1px solid var(--border);border-radius:8px;font-size:10px;color:var(--amber);max-height:84px;overflow-y:auto;white-space:pre-wrap;"></pre>
-          </div>
+          </details>
         </div>
       </div>
     </section>
@@ -3099,7 +3099,7 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
         <button type="button" id="btnRunSelfCheck" class="cmd-brand" data-pin="02" data-key="B" data-cmd="Verify All SISO Bricks &amp; UI Audit" data-doc="ui_lab_overview" aria-label="Verify registered SISO bricks &amp; UI geometry audit (Key: B)">
           <span id="hdrStatusDot" class="status-dot"></span>
           <span><span class="hide-xs">_dqf </span>UI Lab</span>
-          <span style="color:var(--amber);font-size:10px;">2.1.22</span>
+          <span style="color:var(--amber);font-size:10px;">2.1.23</span>
           <span id="hdrWireBadge" class="hide-xs" style="color:var(--violet);font-size:10px;">0xR5</span>
         </button>
 
@@ -33421,6 +33421,339 @@ module.exports = { install_music_lattice: install_music_lattice };
     module.exports = { install_ui_studio: install_ui_studio };
   }
 })(typeof globalThis !== "undefined" ? globalThis : (typeof self !== "undefined" ? self : window));
+/* @dqf-brick src/ui_page_layout.js (13837 B) */
+(function initDqfPageCartridgeModule(root) {
+"use strict";
+function install_ui_page_layout(DQF) {
+var CEIL_SQ53 = 94906265;
+function crc16Pg1(word16) {
+var crc = 65535;
+var w = word16 & 65535;
+for (var b = 0; b < 16; b++) {
+var bit = ((w >>> b) ^ crc) & 1;
+crc >>>= 1;
+if (bit) crc ^= 40961;
+}
+return (crc ^ 50531) & 65535;
+}
+function toHex8Upper(u32) {
+var h = (u32 >>> 0).toString(16).toUpperCase();
+while (h.length < 8) h = "0" + h;
+return h;
+}
+function escHtml(s) {
+return String(s === undefined || s === null ? "" : s)
+.replace(/&/g, "&amp;")
+.replace(/</g, "&lt;")
+.replace(/>/g, "&gt;")
+.replace(/\x22/g, "&quot;");
+}
+DQF.defineBrick({
+id: "dqf.page_cartridge",
+legacyAlias: "pageCartridge",
+requires: ["z2.p0_quadrature"],
+doc: {
+summary: "Bijective 12-bit PG1 Use-Case-First Page Cartridge Layout & Relevance-Ordering Brick (28672..32767): partitions controls into Zone 1 Above-the-Fold Cockpit, Zone 2 Daily Shapers, and Zone 3 Progressive-Disclosure Cartridge Drawers with 32/32 1-bit PG1 healing.",
+in: "12-bit PG1 spec {archetype, cockpitCapIdx, shaperColsIdx, drawerPolicy, feedbackPlacement, mobileStackFirst} or control relevance manifest",
+out: "Relevance-ordered 3-zone control partitions, zero-float HTML page cartridge skeletons, DOM zone hierarchy audits & 32-bit PG1 patch hex",
+specRef: "PROC-02",
+guards: [
+"BigInt == 0, ContinuousMath == 0, FloatLiteral == 0, Closures == 0, Extended_Pictographic == 0 (CLASS-09)",
+"Maintain 4096-state bijection across [28672..32767] and 32/32 MSB-first 1-bit PG1 healing",
+"Keep Zone 1 focused on primary use-case transport, top everyday dials, and live visual feedback; house raw Chiral16 patch hex inputs in Zone 3 drawers"
+]
+},
+create: function () {
+var ARCHETYPE_NAMES_8 = [
+"0 - Studio Player & Composer (Play + Style/Length + Live Scope)",
+"1 - Solver & Transducer Workbench (Input + Solve + Output Proof)",
+"2 - Interactive Board & Coach (Board + Difficulty/New + S20 Review)",
+"3 - Daily Meal / Habit Planner (Today Plan + Quick Swap + Checklist)",
+"4 - Signal & Socket Inspector (Target Brick + Probe + Telemetry)",
+"5 - Single-Discipline App Note (Abstract + Interactive Figure + Proof)",
+"6 - Multi-Cartridge Deck Hub (App Switcher + Active Stage + Wiring)",
+"7 - Guided Step-by-Step Flow (Step Goal + Primary Action + Receipt)"
+];
+var COCKPIT_CAPS_4 = [4, 5, 6, 8];
+var SHAPER_COLS_4 = [1, 2, 3, 4];
+var PAGE_PRESETS_4 = [
+{
+id: "music_studio_cockpit",
+label: "Music Studio Cockpit (5 Primary Dials + 2-Col Shapers + Collapsed Deep Racks)",
+spec: { archetype: 0, cockpitCapIdx: 1, shaperColsIdx: 1, drawerPolicy: 0, feedbackPlacement: 0, mobileStackFirst: 1 }
+},
+{
+id: "family_daily_planner",
+label: "Family Mobile Planner (4 Primary Actions + 1-Col Cards + Sticky Feedback)",
+spec: { archetype: 3, cockpitCapIdx: 0, shaperColsIdx: 0, drawerPolicy: 0, feedbackPlacement: 2, mobileStackFirst: 1 }
+},
+{
+id: "board_coach_arena",
+label: "Game & Coach Arena (4 Primary Controls + 2-Col Review + Collapsed Engine Stats)",
+spec: { archetype: 2, cockpitCapIdx: 0, shaperColsIdx: 1, drawerPolicy: 0, feedbackPlacement: 1, mobileStackFirst: 1 }
+},
+{
+id: "engineering_bench_open",
+label: "Engineering Socket Bench (8 Primary Controls + 2-Col Shapers + Open Drawers)",
+spec: { archetype: 4, cockpitCapIdx: 3, shaperColsIdx: 1, drawerPolicy: 3, feedbackPlacement: 0, mobileStackFirst: 0 }
+}
+];
+function encodePg12(specIn) {
+var s = specIn || {};
+var arch = Math.max(0, Math.min(7, Math.trunc(s.archetype === undefined ? 0 : s.archetype)));
+var cap  = Math.max(0, Math.min(3, Math.trunc(s.cockpitCapIdx === undefined ? 1 : s.cockpitCapIdx)));
+var cols = Math.max(0, Math.min(3, Math.trunc(s.shaperColsIdx === undefined ? 1 : s.shaperColsIdx)));
+var drw  = Math.max(0, Math.min(3, Math.trunc(s.drawerPolicy === undefined ? 0 : s.drawerPolicy)));
+var fbk  = Math.max(0, Math.min(3, Math.trunc(s.feedbackPlacement === undefined ? 0 : s.feedbackPlacement)));
+var mob  = Math.max(0, Math.min(1, Math.trunc(s.mobileStackFirst === undefined ? 1 : s.mobileStackFirst)));
+var bits12 = arch | (cap << 3) | (cols << 5) | (drw << 7) | (fbk << 9) | (mob << 11);
+return 28672 | (bits12 & 4095);
+}
+function decodePg12(codeIn) {
+var w = Math.trunc(Number(codeIn) || 0);
+if (w < 28672 || w >= 32768) {
+throw new RangeError("dqf.page_cartridge.decode: expected 12-bit PG1 word in [28672..32767], got " + String(codeIn));
+}
+var b = w & 4095;
+var arch = b & 7;
+var cap  = (b >>> 3) & 3;
+var cols = (b >>> 5) & 3;
+var drw  = (b >>> 7) & 3;
+var fbk  = (b >>> 9) & 3;
+var mob  = (b >>> 11) & 1;
+return {
+code: w,
+archetype: arch,
+archetypeName: ARCHETYPE_NAMES_8[arch],
+cockpitCapIdx: cap,
+maxCockpitDials: COCKPIT_CAPS_4[cap],
+shaperColsIdx: cols,
+shaperColumns: SHAPER_COLS_4[cols],
+drawerPolicy: drw,
+feedbackPlacement: fbk,
+mobileStackFirst: mob
+};
+}
+function packPatchHex(codeOrSpec) {
+var w = typeof codeOrSpec === "number" ? Math.trunc(codeOrSpec) : encodePg12(codeOrSpec);
+decodePg12(w);
+var tag = crc16Pg1(w);
+var u32 = (((w & 65535) << 16) | (tag & 65535)) >>> 0;
+return "PG1" + toHex8Upper(u32);
+}
+function unpackAndHealPatchHex(rawHex) {
+var clean = String(rawHex || "").trim().toUpperCase().replace(/^0X/, "");
+if (clean.indexOf("PG1") === 0) clean = clean.slice(3);
+if (!/^[0-9A-F]{8}$/.test(clean)) {
+throw new Error("PG1 patch expected PG1 + 8 hex digits");
+}
+var u32 = parseInt(clean, 16) >>> 0;
+var w0 = (u32 >>> 16) & 65535;
+var t0 = u32 & 65535;
+if (w0 >= 28672 && w0 < 32768 && crc16Pg1(w0) === t0) {
+return { healed: false, healedBit: -1, code: w0, decoded: decodePg12(w0), hex: "PG1" + toHex8Upper(u32) };
+}
+for (var bit = 0; bit < 32; bit++) {
+var mask = (1 << (31 - bit)) >>> 0;
+var cand = (u32 ^ mask) >>> 0;
+var cw = (cand >>> 16) & 65535;
+var ct = cand & 65535;
+if (cw >= 28672 && cw < 32768 && crc16Pg1(cw) === ct) {
+return { healed: true, healedBit: bit, code: cw, decoded: decodePg12(cw), hex: "PG1" + toHex8Upper(cand) };
+}
+}
+throw new Error("Unrecoverable multi-bit corruption in PG1 patch hex");
+}
+function rankControlsByUseCase(controlsIn, pgCodeOrSpec) {
+var cfg = typeof pgCodeOrSpec === "number"
+? decodePg12(pgCodeOrSpec)
+: decodePg12(encodePg12(pgCodeOrSpec || {}));
+var list = Array.isArray(controlsIn) ? controlsIn : [];
+var indexed = [];
+for (var i = 0; i < list.length; i++) {
+var c = list[i] || {};
+var isHexWire = Boolean(c.isPatchWire || /PatchHex$/i.test(String(c.id || "")));
+var tier = isHexWire ? 3 : Math.max(1, Math.min(3, Math.trunc(c.tier === undefined ? 2 : c.tier)));
+var usage = Math.max(0, Math.min(10000, Math.trunc(c.usageBps === undefined ? 5000 : c.usageBps)));
+var step = Math.max(0, Math.trunc(c.workflowOrder === undefined ? i : c.workflowOrder));
+indexed.push({
+id: String(c.id || ("ctrl_" + i)),
+label: String(c.label || c.id || ("Control " + i)),
+role: String(c.role || "dial"),
+tier: tier,
+usageBps: usage,
+workflowOrder: step,
+isPatchWire: isHexWire,
+origIdx: i
+});
+}
+indexed.sort(function (a, b) {
+if (a.tier !== b.tier) return a.tier - b.tier;
+if (a.usageBps !== b.usageBps) return b.usageBps - a.usageBps;
+if (a.workflowOrder !== b.workflowOrder) return a.workflowOrder - b.workflowOrder;
+return a.origIdx - b.origIdx;
+});
+var z1Actions = [];
+var z1Dials = [];
+var z2Shapers = [];
+var z3Drawers = [];
+for (var k = 0; k < indexed.length; k++) {
+var item = indexed[k];
+if (item.tier === 1 && item.role === "action") {
+z1Actions.push(item);
+} else if (item.tier === 1 && z1Dials.length < cfg.maxCockpitDials) {
+z1Dials.push(item);
+} else if (item.tier <= 2 && !item.isPatchWire) {
+z2Shapers.push(item);
+} else {
+z3Drawers.push(item);
+}
+}
+z1Dials.sort(function (a, b) {
+if (a.workflowOrder !== b.workflowOrder) return a.workflowOrder - b.workflowOrder;
+return b.usageBps - a.usageBps;
+});
+return {
+pgCode12: cfg.code,
+pgHex: packPatchHex(cfg.code),
+zone1Actions: z1Actions,
+zone1Dials: z1Dials,
+zone2Shapers: z2Shapers,
+zone3Drawers: z3Drawers
+};
+}
+function auditPageZones(rootEl) {
+if (!rootEl || typeof rootEl.querySelectorAll !== "function") {
+return { ok: true, headless: true, zoneCount: 0, issues: [] };
+}
+var zones = rootEl.querySelectorAll("[data-zone]");
+var issues = [];
+var lastRank = 0;
+for (var i = 0; i < zones.length; i++) {
+var zAttr = String(zones[i].getAttribute("data-zone") || "");
+var rank = zAttr.indexOf("1-") === 0 ? 1 : (zAttr.indexOf("2-") === 0 ? 2 : (zAttr.indexOf("3-") === 0 ? 3 : 4));
+if (rank < lastRank && rank <= 3 && lastRank <= 3) {
+issues.push("Zone order inversion: " + zAttr + " appeared after higher zone " + lastRank);
+}
+if (rank === 1) {
+var hexInputs = zones[i].querySelectorAll("input[id$='PatchHex']");
+if (hexInputs && hexInputs.length > 0) {
+issues.push("Zone 1 Cockpit contains " + hexInputs.length + " raw PatchHex input(s); move deep hex wires to Zone 3 drawers");
+}
+}
+if (rank <= 3) lastRank = rank;
+}
+return { ok: issues.length === 0, headless: false, zoneCount: zones.length, issues: issues };
+}
+function compilePageTemplateHtml(specIn) {
+var s = specIn || {};
+var title = escHtml(s.title || "DQF Use-Case Studio");
+var primaryLabel = escHtml(s.primaryActionLabel || "Run Primary Action");
+var ranked = rankControlsByUseCase(s.controls || [], s.pgSpec || PAGE_PRESETS_4[0].spec);
+var cfg = decodePg12(ranked.pgCode12);
+var openAttr = cfg.drawerPolicy === 3 ? " open" : "";
+var z1Html = [];
+for (var i = 0; i < ranked.zone1Dials.length; i++) {
+var d = ranked.zone1Dials[i];
+z1Html.push("        <div><label class=\x22lbl\x22 for=\x22" + escHtml(d.id) + "\x22>" + escHtml(d.label) + "</label><select id=\x22" + escHtml(d.id) + "\x22></select></div>");
+}
+var z2Html = [];
+for (var j = 0; j < ranked.zone2Shapers.length; j++) {
+var sh = ranked.zone2Shapers[j];
+z2Html.push("      <div><label class=\x22lbl\x22 for=\x22" + escHtml(sh.id) + "\x22>" + escHtml(sh.label) + "</label><select id=\x22" + escHtml(sh.id) + "\x22></select></div>");
+}
+var z3Html = [];
+for (var m = 0; m < ranked.zone3Drawers.length; m++) {
+var dr = ranked.zone3Drawers[m];
+z3Html.push("      <div><label class=\x22lbl\x22 for=\x22" + escHtml(dr.id) + "\x22>" + escHtml(dr.label) + "</label><input type=\x22text\x22 id=\x22" + escHtml(dr.id) + "\x22 /></div>");
+}
+return [
+"<!-- PG1 Page Cartridge Blueprint (" + ranked.pgHex + ") -->",
+"<section class=\x22grid-12\x22 data-pg1=\x22" + ranked.pgHex + "\x22>",
+"  <!-- ZONE 1: ABOVE-THE-FOLD PRIMARY USE-CASE COCKPIT -->",
+"  <div class=\x22col-12 card\x22 data-zone=\x221-cockpit\x22>",
+"    <div style=\x22display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;\x22>",
+"      <h2>" + title + "</h2>",
+"      <div style=\x22display:flex;gap:6px;flex-wrap:wrap;\x22>",
+"        <button type=\x22button\x22 id=\x22btnPrimaryGo\x22 class=\x22btn-go mono\x22>" + primaryLabel + "</button>",
+"        <button type=\x22button\x22 id=\x22btnPrimaryStop\x22 class=\x22btn-stop mono\x22>Stop</button>",
+"        <button type=\x22button\x22 id=\x22btnOpenFeedback\x22 class=\x22btn-latch mono\x22 data-zone=\x224-feedback\x22>Feedback [Alt+F]</button>",
+"      </div>",
+"    </div>",
+"    <div class=\x22row-4 mono\x22>",
+z1Html.join("\n"),
+"    </div>",
+"  </div>",
+"  <!-- ZONE 2: FREQUENT SHAPERS & PRESETS -->",
+"  <div class=\x22col-12 card\x22 data-zone=\x222-shapers\x22>",
+"    <div class=\x22row-" + Math.min(4, Math.max(2, cfg.shaperColumns)) + " mono\x22>",
+z2Html.join("\n"),
+"    </div>",
+"  </div>",
+"  <!-- ZONE 3: PROGRESSIVE-DISCLOSURE DEEP CARTRIDGE DRAWERS -->",
+"  <div class=\x22col-12 card\x22 data-zone=\x223-drawers\x22>",
+"    <details class=\x22sub dqf-cart-drawer\x22" + openAttr + ">",
+"      <summary class=\x22mono\x22>Advanced Cartridge Parameters &amp; Chiral16 Patch Wires</summary>",
+"      <div class=\x22row-3 mono\x22 style=\x22margin-top:8px;\x22>",
+z3Html.join("\n"),
+"      </div>",
+"    </details>",
+"  </div>",
+"</section>"
+].join("\n");
+}
+return {
+kind: "codec",
+encode: encodePg12,
+decode: decodePg12,
+ops: {
+ARCHETYPE_NAMES_8: ARCHETYPE_NAMES_8,
+PAGE_PRESETS_4: PAGE_PRESETS_4,
+encodePg12: encodePg12,
+decodePg12: decodePg12,
+packPatchHex: packPatchHex,
+unpackAndHealPatchHex: unpackAndHealPatchHex,
+rankControlsByUseCase: rankControlsByUseCase,
+auditPageZones: auditPageZones,
+compilePageTemplateHtml: compilePageTemplateHtml
+},
+verify: function () {
+if (CEIL_SQ53 !== 94906265) return false;
+for (var c = 28672; c < 32768; c++) {
+if (encodePg12(decodePg12(c)) !== c) return false;
+}
+var sample = encodePg12(PAGE_PRESETS_4[0].spec);
+var hx = packPatchHex(sample);
+var rawU = parseInt(hx.slice(3), 16) >>> 0;
+for (var b = 0; b < 32; b++) {
+var bad = "PG1" + toHex8Upper((rawU ^ ((1 << (31 - b)) >>> 0)) >>> 0);
+var h = unpackAndHealPatchHex(bad);
+if (!h.healed || h.healedBit !== b || h.hex !== hx) return false;
+}
+var ranked = rankControlsByUseCase([
+{ id: "inpDistPatchHex", label: "DX1 Hex", tier: 1, usageBps: 9900 },
+{ id: "selSongDur", label: "Song Length", tier: 1, usageBps: 9200, workflowOrder: 2 },
+{ id: "selGenrePreset", label: "Style & Genre", tier: 1, usageBps: 9600, workflowOrder: 1 },
+{ id: "selFxChorus", label: "Chorus Depth", tier: 2, usageBps: 4200, workflowOrder: 8 }
+], sample);
+if (ranked.zone1Dials.length !== 2 || ranked.zone1Dials[0].id !== "selGenrePreset" || ranked.zone3Drawers.length !== 1) {
+return false;
+}
+var tpl = compilePageTemplateHtml({ title: "Test Studio", controls: [{ id: "selGenre", label: "Genre", tier: 1 }] });
+return tpl.indexOf("data-zone=\x221-cockpit\x22") >= 0 && tpl.indexOf("data-zone=\x223-drawers\x22") >= 0;
+}
+};
+}
+}, install_ui_page_layout);
+}
+install_ui_page_layout._dqfInstallId = "install_ui_page_layout";
+if (root && root.DQF && typeof root.DQF.defineBrick === "function") {
+install_ui_page_layout(root.DQF);
+}
+if (typeof module !== "undefined" && module.exports) {
+module.exports = { install_ui_page_layout: install_ui_page_layout };
+}
+})(typeof globalThis !== "undefined" ? globalThis : (typeof self !== "undefined" ? self : this));
   window.DQF.deckMode = true;
   </script>
 
@@ -35101,7 +35434,7 @@ executeBrickSelfChecks(false);
 }
 });
 })(typeof globalThis !== "undefined" ? globalThis : window);
-/* @dqf-brick ../dqf-research/apps/music_lab/data.js (13376 B) */
+/* @dqf-brick ../dqf-research/apps/music_lab/data.js (13375 B) */
 /* ============================================================================
 * apps/music_lab/data.js — 180-deg Chiral16-Sealed Music Lab 2.2 Reference Data
 * Invariants: BigInt == 0, ContinuousMath == 0, FloatLiteral == 0.
@@ -35110,13 +35443,13 @@ executeBrickSelfChecks(false);
 "use strict";
 var D = root.DQF;
 if (!D || typeof D.registerData !== "function") return;
-var MUSIC_LAB_BUNDLE = {"v":1,"tag16":59155,"rawB":12724,"d":["1-Bit Self-Healing","with","Chiral16","into","Click any","Karplus","integer","Progression","while","1-Bit Heal","Chorus","active","coordinate","upstroke fret-mute","fresh composition","shimmer","39k Cold-Clipper","Cartridge","Glue Compressor","pure monophonic","Harmonic","L_rad","Whole-Bar Song","across","code12","ratios","dual-mic SM57","opposite-sign","Beat Hi-Hats","Drum","Quasicrystal","Rosetta","section","steel-string","through","Genre","Pre-Release","Replay Same","exact","pitch","scaleMask18"],"t":{"docs":{"music_overview":{"title":"DQF Music Lab 3.7.22 — SATB Vocal Formant Choir, 6-String Strum Rake, Fret-Hand Chucks, Pinch ~Ks & Rimshot/Bessel ~Ts","l1":"All ~d ~P, cents, ~5 triangular ~X plucks, magnetic pickup comb apertures, 39k cold-clipper tube triodes, EL34 B+ rail sag, power-chord walls, and 48 kHz stereo int24 waveforms run strictly in Z[sqrt(2)] ~6 arithmetic.","l2":"Features ~J ~5 ~X waveguides (14 ms tension chirp, 258 Hz body wood thunk, passive 2.15..2.85 kHz LC coil resonance, ~Q/R-121 4x12 spread, down/~D articulation) ~3 C^1 8:5 tube distortion.","l3":"Press 1..6 to switch workbenches, click Synthesize & Play Song for a ~E (or ~b to re-hear it), R on Tab 6 to roll a random genre+song, Alt+E for 24-bit .wav, or Alt+J for 15-ch .mid."},"music_lattice":{"title":"~K Lattice, Audible Galois Dual & L01 Unity Bar","l1":"Same-sign pairs (a*b > 0) fold to Otonal overtone ~P |a|:|b|, ~8 ~R pairs (a*b < 0) fold to Utonal subharmonic duals |b|:|a|.","l2":"Clicking Conj (a,-b) Dual flips (3,2) Fifth (702 c) ~3 (3,-2) Fourth (498 c) and (5,4) Major 3rd ~3 (5,-4) Minor 6th.","l3":"Cents are computed to tenths of a cent via 14-step binary shift-and-square ~6 log2 ~1 zero Math.log calls."},"music_keystones":{"title":"8-Keystone Rotary Vernier ~T & Coin-Sorter Strip","l1":"Each concentric Vernier ring corresponds to one of the 8 lower split primes q in {7, 17, 23, 31, 41, 47, 71, 73} (0x10..0x17).","l2":"Pinning multiple rings builds pure 5-limit, 7-limit Barbershop, and 11-limit spectral stacks over the ~B ~6 tonic.","l3":"~4 concentric ring on the canvas or any k multiplier button below to audition the collapsed p:q dyad."},"music_cadence":{"title":"L02 Contraction Cadence, ~L Groove & 0xR5 Wire Healer","l1":"Every (a, b) ~C unwinds down the 3D null cone to #@(0,0) ~1 radical length ~L = CRC_v2 + 2*D_snap.","l2":"With ~L Groove enabled, P0 wire-swaps take 1 pulse, P1..P4 parity snaps take 2 pulses, and P7 holds 3 pulses over the Rhombic ~T.","l3":"Flipping any bit in the 48-bit 0xR5 frame (Radix-5 + Direct15 + Signed-Gap) plays an audible detuned glitch; pressing H heals all 48/48 single-bit faults in O(1)."},"music_clave":{"title":"AMMANN_239 ~U & Rhombic 8' // (0,0) // &, ~T","l1":"Six iterations of the 1 -> 1,0,1 and 0 -> 1 substitution rule yield the 239-step Ammann-Beenker sequence (169 hits, 70 rests).","l2":"Rail 1 drives Axial Crest 8' ~8 Rail 2 runs an orthogonal coprime counter-stride &, ~1 Tick-3 (135 deg) breaker fills (!).","l3":"Simultaneous 8' and &, hits ring a 3:2 + 7:4 Moire duplex pinch bell."},"music_rosetta":{"title":"7,801-Stem ~V Motif Transducer, S20 Waveguide & ZLQ-12 Score","l1":"Maps English technical specs or narrative passages ~Y the 7,801-stem @dqf/kinematic-lexicon (~1 3-token homograph disambiguation) ~3 playable 15-opcode motifs.","l2":"The S20 Plucked Waveguide disperses a 256-slot string ring via L01 [5858, 2426, 1005, 711] taps ~3 the Pell-(19601, 13860) S20 body resonator (zero Galois conjugate blow-up).","l3":"Every motif compiles to a zero-letter ZLQ-12 score packet that can also be decoded back ~3 playable notes."},"music_songs":{"title":"3-Tier Recursive Studio: 3+1 ~Z Riff < Locked Chord ~7 < 8 ~M Forms (15s..5m, 40..800 BPM)","l1":"Tier 1 (~Z Riff & Ditty Dice) sieves Z[sqrt(2)] seeds ~Y 18-bit scale masks ~3 3+1 riff bars, ~8 Synthesize & Play Song rolls a ~E inside your ~B ~Z & Rig (and ~b replays the ~c ~B seeds).","l2":"Tier 2 (Chord ~7) locks any chosen preset or custom (A_c, B_c) ~C ~N genre and song-card switches until explicitly returned to Auto.","l3":"Tier 3 (~M Form) quantizes every ~W to ~6 bars (8p in 4/4, 12p in 12/8, 7p in 7/8) ~N 8 archetypes (Quiet/Loud, Modern Pop, ~A-First, 12-Bar I-IV-V7 Blues, Build->Drop, 32-Bar AABA, Arcade Loop & Post-Rock Arch) ~1 per-~W 4-bit stem layering."},"music_genre":{"title":"29-Bit ~Z ~H (dqf.genre_cartridge), L02 ~L / Iso-~L Groove Engine & Reversible Riff Dice","l1":"Packs [18b ~e | 3b voicingMode | 3b ampProfile | 3b drumGroove | 2b flairLevel] ~3 one bijective 29-bit signed Int32 descriptor, pairing ~1 Tab 3 L02 ~L gate grooves (P0 = 1p wire-swap chug, P1..P4 = 2p parity-snap power stab, P7 = #@(0,0) lock) and Iso-~L twin counter-grooves.","eq":"code29 = ~e | (voicing << 18) | (amp << 21) | (drum << 24) | (flair << 27)","l3":"Use Prev/Next Idea (invertible Weyl stepRev/stepFwd ~1 0-byte history), tap steps 1..8 to sculpt the syncopated pocket, or press A..K to jam ~B scale ~P live."},"music_drumkit":{"title":"Pre-Cached 9-Piece ~T 505 & Acoustic >3850 Hz 14in New ~S (dqf.music_lattice)","l1":"Kick 505 saturates only the 2.5 ms beater snap before relaxing to a pure 24-bit-phase sine sub-tail, Snare 505 modulates wire rattle by drumhead excursion, and 14in New ~S run Bessel-null cross-PM ~Y a 2-pole >3850 Hz high-pass (0 boxy 2.6 kHz honk).","l2":"Synthesizes B20 bronze cymbals + ~c 7:4 (984/1722 Hz) ride bell ~1 mixU32 noise avalanche & L01 open-hat pedal choke (0% guitar/bass ducking), ~8 Tick-3 Bar-4 fills cascade Left -> Center -> Right.","l3":"~4 cell in the 4-lane matrix to cycle articulations, test Temporal ~U 5:2 / 7:3 / 3:2 breathing ~P up to 800 BPM, or lock your beat to Tab 6 songs."},"music_radar":{"title":"L02 ~K Partner & Basal (4,4) Collision Radar","l1":"Scans the ~B (a, b) register against canonical Just intervals to find shared odd-core rho-octave partners and ~R norm conjugates.","eq":"oddCore(2*b, a) == oddCore(a, b)  |  N(a, -b) == a^2 - 2*b^2","l3":"~4 partner chip to load its Z[sqrt(2)] ~C ~3 the harmonic lattice and hear its ~c Otonal or Utonal lock."},"music_d7wire":{"title":"0xD7 Compact Dual-Nibble Musical Wire & ~2 Healer","l1":"Packs ~V motifs ~3 19-32 byte 0xD7 frames ([4b op | 4b subRole] + ULEB128 tracks), stripping all raw ASCII words.","eq":"Syndrome16 == ~2(aTrack, bTrack) ^ CRC16_CCITT(payload)","l3":"~4 bit cell to corrupt the wire, then press Heal 0xD7 for 0-RTT single-bit repair or Play 0xD7 to synthesize directly from the wire."},"music_midi":{"title":"Zero-Float 14-Bit Pitch-Bend Microtonal MIDI Codec (dqf.midi_ji)","l1":"Exports any played dyad, L02 cadence, ~V motif, or 4-track Orbital Song as a Standard MIDI File (.mid) ~1 ~c Just Intonation ~d bends.","eq":"bend14 = 8192 + round((centsTenths - 1000*midiNote) * 8192 / 2000)","l3":"Rotates polyphonic notes ~N 15 independent MIDI channels (RPN 00 00 = +-2 semitones) so triads and 7-limit chords never collide on a shared bend bus."},"music_distortion":{"title":"~5 Steel-String Pluck, LC Pickup Resonance, JCM800 ~G & EL34 B+ Sag (dqf.distortion_cartridge)","l1":"Feeds one ~J ~5 triangular steel string (~1 14 ms pluck-tension ~d chirp, 258 Hz wood thunk, passive LC pickup coil peak & down/~D choke) ~3 the ~G + EL34 B+ Sag head and ~Q/R-121 cab.","eq":"code13 = 4096 | topo | (drive << 3) | (mid << 6) | (cab << 8) | (comp << 10)  [DX1 ~2 32/32 ~0]","l3":"Adjust Lead Mix (-50% Tucked, -38% Balanced default, -25% Forward, or Solo Boost) and Lead Attack (#97/#98) over Grand Piano / Rhodes comping, ~T 505, and 4-string SVT bass."},"music_fxrack":{"title":"SSL G-Bus ~I (>135 Hz HPF), 6-Stage Bi-Phase Phaser & Sparse Throw Delay (dqf.fx_rack)","l1":"Combines a >135 Hz sidechain-high-passed SSL VCA Bus ~I (18 ms attack / 112 ms release gluing Lead, Power Chords & Snare ~1out sub-bass pumping), 4/6-stage Bi-Phase phaser, clean-only sparse throw delay, and 256-sample lookahead ceiling.","eq":"code14 = 8192 | chorus | (delaySub << 2) | (delayMix << 5) | (limiter << 7) | (routing << 9)  [FX1 ~2 32/32 ~0]","l3":"Dynamic pocket ducking tucks repeats down ~8 the lead picks and blooms in Bar-2 breathing rests, ~8 the 256-sample (5333 us) O(1) convex-hull lookahead brickwall limiter catches drum spikes ~1 0 overshoot."},"music_cymbal":{"title":"12-Mode Chladni B20 Bronze Crash & Chaotic Energy-Cascade ~H (dqf.cymbal_cartridge)","l1":"Models 12 coprime inharmonic Chladni plate modes (4 flexural bow, 4 cup/bell mid, 4 high ~F) coupled via nonlinear bow-to-edge FM turbulence and 2-stage prime Schroeder allpass diffusers (149/389 & 257/521 samples).","eq":"~O = 12288 | alloy | (bloom << 3) | (decay << 5) | (~F << 7) | (turb << 9) | (bell << 11)  [CY1 ~2 32/32 ~0]","l3":"Swelling bloom10 = (envSlow14 - envRise14) >> 4 cascades stick energy ~3 edge ~F over 8..78 ms ~1 crest >= 4x meanAbs, ~8 ~A 2 and Bridge entries automatically alternate a wider bell-bark partner crash."},"music_gravity":{"title":"16-Bit Dual-Well Potential-Field Gravity & DQF Transition ~H (dqf.gravity_cartridge • GX1)","l1":"Bends L02 melodic and rhythmic orbits gently via ~6 potential wells (Anthem Hook, Pedal Drone, Dream Add9, Phrygian Tension, Pell Arch, Syncopated Push, Sparse Breathing) ~1out dictating fixed notes, so every seed still composes a unique song.","eq":"code16 = wellA | (pullA << 3) | (wellB << 5) | (pullB << 8) | (topo << 10) | (bal << 12) | (trans << 14)  [GX1 32/32 ~9]","l3":"Wire Well A and Well B in Parallel (L01 58:42 superposition), Series (Well A pocket/trajectory -> Well B ~d landing), or Verse <-> ~A Split, paired ~1 4 DQF Transitions: Stop-Time Vacuum, Psi_d Time-Reversed B20 Cymbal Swell + Chiral Wedge, AMMANN_239 3:2 Metric Shear Stabs, or L01 Geometric Accelerando + Neck Slide."},"music_producer":{"title":"12-Bit Staged Multi-Track Song Producer & ~a QA Gate (dqf.song_producer • PX1)","l1":"Builds songs in 3 symbolic studio passes (< 2 ms): Pass 1 tracks Stage 1 ~T+SVT Bass PocketGrid -> Stage 2 Rhythm/Keys Comping -> Stage 3 Call-and-Response Lead; Pass 2 runs L02 decodeFull (Psi_d) backward from ~W downbeats to stitch dynamic fills and walkups.","eq":"~O = 16384 | passes | (drumBass << 2) | (rhythm << 4) | (lead << 6) | (fillArc << 8) | (qa << 10)  [PX1 32/32 ~9]","l3":"Pass 3 (~a QA) enforces the S20 4142 bps rhythmic density ceiling (thinning muddy 1-pulse chatter ~3 2-pulse sustains), lifts masked ~A hooks, smooths accidental cliff jumps, and seals CLASS-12 zero-detune consonance before audio synthesis."},"music_arranger":{"title":"12-Bit Polyphonic Let-Ring Verse Arpeggiator, 8-Bar Guitar Arc & 8-Mode Fill Engine (dqf.guitar_arranger • AX1)","l1":"Replaces static verse block chords ~1 polyphonic let-ring picked guitar strings (Grunge Cross-Pick, CLASS-12-filtered Open 1:1/3:2 Pedal-Drone Shimmer, Pell Rising Roll, Palm 8th, Unplugged Travis, and 3+3+2 Aksak) where each plucked string rings ~N the remainder of the chord bar in both .wav and .mid.","eq":"~O = 20480 | arp | (arc8 << 3) | (fill8 << 5) | (chug << 8) | (flare << 10)  [AX1 32/32 ~0]","l3":"Applies an 8-bar guitarist phrase grammar (Bars 1,3,5,7 Basic Pocket; Bars 2,6 Sus2/Sus4 & Double-Stop Flare; Bar 4 Dyad Walkup; Bar 8 Progressive Low-to-High String-Chug Riser) plus 8 zero-float DQF ~W transitions including ~5 Bridge Pick-Scrape Choke, Linear H-H-F Triplets, and Q20 Cabinet-Feedback ~K Bloom."},"music_generators":{"title":"10-Dim Modular Generators, Twin-Pedal Double-Kick Triplets, ~A B20 Shimmer & Interest Scanner (BX1)","l1":"Combines dqf.gravity_baseline (BX1 24576..28671 per-part allowed/encouraged rules), dqf.part_generators (Rhythm, Tone+DX1/FX1, Percussive, Arrangement, Fill, Accent, TimeSig, Key, ~7, Tempo), and dqf.interest_scanner.","eq":"~O = 24576 | doubleKick | (chorusCym << 3) | (freedom << 5) | (floor << 7) | (genMask << 9)  [BX1 32/32 ~9]","l3":"Layers dual +23 ms Haas ~A B20 crashes ~1 sloshy open-hat / 7:4 ride ~F and mid-chorus splash/china accents, drives twin-pedal 3-let double-kick triplet bursts (Kick 505 + Kick_R), and lifts static bars whenever engagement dips below the 2426 bps floor."}}},"packB":12131,"savedBps":466};
+var MUSIC_LAB_BUNDLE = {"v":1,"tag16":43758,"rawB":12723,"d":["1-Bit Self-Healing","with","Chiral16","into","Click any","Karplus","integer","Progression","while","1-Bit Heal","Chorus","active","coordinate","upstroke fret-mute","fresh composition","shimmer","39k Cold-Clipper","Cartridge","Glue Compressor","pure monophonic","Harmonic","L_rad","Song","across","code12","ratios","dual-mic SM57","opposite-sign","Beat Hi-Hats","Drum","Quasicrystal","Rosetta","section","steel-string","through","Genre","Pre-Release","Replay Same","exact","pitch","scaleMask18"],"t":{"docs":{"music_overview":{"title":"DQF Music Lab 3.7.23 — Use-Case Guitar ~M Cockpit (PG1), 2-Min Full Guitar Band Default, SATB Choir & Rimshot/Bessel Studio","l1":"All ~d ~P, cents, ~5 triangular ~X plucks, magnetic pickup comb apertures, 39k cold-clipper tube triodes, EL34 B+ rail sag, power-chord walls, and 48 kHz stereo int24 waveforms run strictly in Z[sqrt(2)] ~6 arithmetic.","l2":"Features ~J ~5 ~X waveguides (14 ms tension chirp, 258 Hz body wood thunk, passive 2.15..2.85 kHz LC coil resonance, ~Q/R-121 4x12 spread, down/~D articulation) ~3 C^1 8:5 tube distortion.","l3":"Press 1..6 to switch workbenches, click Synthesize & Play ~M for a ~E (or ~b to re-hear it), R on Tab 6 to roll a random genre+song, Alt+E for 24-bit .wav, or Alt+J for 15-ch .mid."},"music_lattice":{"title":"~K Lattice, Audible Galois Dual & L01 Unity Bar","l1":"Same-sign pairs (a*b > 0) fold to Otonal overtone ~P |a|:|b|, ~8 ~R pairs (a*b < 0) fold to Utonal subharmonic duals |b|:|a|.","l2":"Clicking Conj (a,-b) Dual flips (3,2) Fifth (702 c) ~3 (3,-2) Fourth (498 c) and (5,4) Major 3rd ~3 (5,-4) Minor 6th.","l3":"Cents are computed to tenths of a cent via 14-step binary shift-and-square ~6 log2 ~1 zero Math.log calls."},"music_keystones":{"title":"8-Keystone Rotary Vernier ~T & Coin-Sorter Strip","l1":"Each concentric Vernier ring corresponds to one of the 8 lower split primes q in {7, 17, 23, 31, 41, 47, 71, 73} (0x10..0x17).","l2":"Pinning multiple rings builds pure 5-limit, 7-limit Barbershop, and 11-limit spectral stacks over the ~B ~6 tonic.","l3":"~4 concentric ring on the canvas or any k multiplier button below to audition the collapsed p:q dyad."},"music_cadence":{"title":"L02 Contraction Cadence, ~L Groove & 0xR5 Wire Healer","l1":"Every (a, b) ~C unwinds down the 3D null cone to #@(0,0) ~1 radical length ~L = CRC_v2 + 2*D_snap.","l2":"With ~L Groove enabled, P0 wire-swaps take 1 pulse, P1..P4 parity snaps take 2 pulses, and P7 holds 3 pulses over the Rhombic ~T.","l3":"Flipping any bit in the 48-bit 0xR5 frame (Radix-5 + Direct15 + Signed-Gap) plays an audible detuned glitch; pressing H heals all 48/48 single-bit faults in O(1)."},"music_clave":{"title":"AMMANN_239 ~U & Rhombic 8' // (0,0) // &, ~T","l1":"Six iterations of the 1 -> 1,0,1 and 0 -> 1 substitution rule yield the 239-step Ammann-Beenker sequence (169 hits, 70 rests).","l2":"Rail 1 drives Axial Crest 8' ~8 Rail 2 runs an orthogonal coprime counter-stride &, ~1 Tick-3 (135 deg) breaker fills (!).","l3":"Simultaneous 8' and &, hits ring a 3:2 + 7:4 Moire duplex pinch bell."},"music_rosetta":{"title":"7,801-Stem ~V Motif Transducer, S20 Waveguide & ZLQ-12 Score","l1":"Maps English technical specs or narrative passages ~Y the 7,801-stem @dqf/kinematic-lexicon (~1 3-token homograph disambiguation) ~3 playable 15-opcode motifs.","l2":"The S20 Plucked Waveguide disperses a 256-slot string ring via L01 [5858, 2426, 1005, 711] taps ~3 the Pell-(19601, 13860) S20 body resonator (zero Galois conjugate blow-up).","l3":"Every motif compiles to a zero-letter ZLQ-12 score packet that can also be decoded back ~3 playable notes."},"music_songs":{"title":"3-Tier Recursive Studio: 3+1 ~Z Riff < Locked Chord ~7 < 8 Whole-Bar ~M Forms (15s..5m, 40..800 BPM)","l1":"Tier 1 (~Z Riff & Ditty Dice) sieves Z[sqrt(2)] seeds ~Y 18-bit scale masks ~3 3+1 riff bars, ~8 Synthesize & Play ~M rolls a ~E inside your ~B ~Z & Rig (and ~b replays the ~c ~B seeds).","l2":"Tier 2 (Chord ~7) locks any chosen preset or custom (A_c, B_c) ~C ~N genre and song-card switches until explicitly returned to Auto.","l3":"Tier 3 (Whole-Bar ~M Form) quantizes every ~W to ~6 bars (8p in 4/4, 12p in 12/8, 7p in 7/8) ~N 8 archetypes (Quiet/Loud, Modern Pop, ~A-First, 12-Bar I-IV-V7 Blues, Build->Drop, 32-Bar AABA, Arcade Loop & Post-Rock Arch) ~1 per-~W 4-bit stem layering."},"music_genre":{"title":"29-Bit ~Z ~H (dqf.genre_cartridge), L02 ~L / Iso-~L Groove Engine & Reversible Riff Dice","l1":"Packs [18b ~e | 3b voicingMode | 3b ampProfile | 3b drumGroove | 2b flairLevel] ~3 one bijective 29-bit signed Int32 descriptor, pairing ~1 Tab 3 L02 ~L gate grooves (P0 = 1p wire-swap chug, P1..P4 = 2p parity-snap power stab, P7 = #@(0,0) lock) and Iso-~L twin counter-grooves.","eq":"code29 = ~e | (voicing << 18) | (amp << 21) | (drum << 24) | (flair << 27)","l3":"Use Prev/Next Idea (invertible Weyl stepRev/stepFwd ~1 0-byte history), tap steps 1..8 to sculpt the syncopated pocket, or press A..K to jam ~B scale ~P live."},"music_drumkit":{"title":"Pre-Cached 9-Piece ~T 505 & Acoustic >3850 Hz 14in New ~S (dqf.music_lattice)","l1":"Kick 505 saturates only the 2.5 ms beater snap before relaxing to a pure 24-bit-phase sine sub-tail, Snare 505 modulates wire rattle by drumhead excursion, and 14in New ~S run Bessel-null cross-PM ~Y a 2-pole >3850 Hz high-pass (0 boxy 2.6 kHz honk).","l2":"Synthesizes B20 bronze cymbals + ~c 7:4 (984/1722 Hz) ride bell ~1 mixU32 noise avalanche & L01 open-hat pedal choke (0% guitar/bass ducking), ~8 Tick-3 Bar-4 fills cascade Left -> Center -> Right.","l3":"~4 cell in the 4-lane matrix to cycle articulations, test Temporal ~U 5:2 / 7:3 / 3:2 breathing ~P up to 800 BPM, or lock your beat to Tab 6 songs."},"music_radar":{"title":"L02 ~K Partner & Basal (4,4) Collision Radar","l1":"Scans the ~B (a, b) register against canonical Just intervals to find shared odd-core rho-octave partners and ~R norm conjugates.","eq":"oddCore(2*b, a) == oddCore(a, b)  |  N(a, -b) == a^2 - 2*b^2","l3":"~4 partner chip to load its Z[sqrt(2)] ~C ~3 the harmonic lattice and hear its ~c Otonal or Utonal lock."},"music_d7wire":{"title":"0xD7 Compact Dual-Nibble Musical Wire & ~2 Healer","l1":"Packs ~V motifs ~3 19-32 byte 0xD7 frames ([4b op | 4b subRole] + ULEB128 tracks), stripping all raw ASCII words.","eq":"Syndrome16 == ~2(aTrack, bTrack) ^ CRC16_CCITT(payload)","l3":"~4 bit cell to corrupt the wire, then press Heal 0xD7 for 0-RTT single-bit repair or Play 0xD7 to synthesize directly from the wire."},"music_midi":{"title":"Zero-Float 14-Bit Pitch-Bend Microtonal MIDI Codec (dqf.midi_ji)","l1":"Exports any played dyad, L02 cadence, ~V motif, or 4-track Orbital ~M as a Standard MIDI File (.mid) ~1 ~c Just Intonation ~d bends.","eq":"bend14 = 8192 + round((centsTenths - 1000*midiNote) * 8192 / 2000)","l3":"Rotates polyphonic notes ~N 15 independent MIDI channels (RPN 00 00 = +-2 semitones) so triads and 7-limit chords never collide on a shared bend bus."},"music_distortion":{"title":"~5 Steel-String Pluck, LC Pickup Resonance, JCM800 ~G & EL34 B+ Sag (dqf.distortion_cartridge)","l1":"Feeds one ~J ~5 triangular steel string (~1 14 ms pluck-tension ~d chirp, 258 Hz wood thunk, passive LC pickup coil peak & down/~D choke) ~3 the ~G + EL34 B+ Sag head and ~Q/R-121 cab.","eq":"code13 = 4096 | topo | (drive << 3) | (mid << 6) | (cab << 8) | (comp << 10)  [DX1 ~2 32/32 ~0]","l3":"Adjust Lead Mix (-50% Tucked, -38% Balanced default, -25% Forward, or Solo Boost) and Lead Attack (#97/#98) over Grand Piano / Rhodes comping, ~T 505, and 4-string SVT bass."},"music_fxrack":{"title":"SSL G-Bus ~I (>135 Hz HPF), 6-Stage Bi-Phase Phaser & Sparse Throw Delay (dqf.fx_rack)","l1":"Combines a >135 Hz sidechain-high-passed SSL VCA Bus ~I (18 ms attack / 112 ms release gluing Lead, Power Chords & Snare ~1out sub-bass pumping), 4/6-stage Bi-Phase phaser, clean-only sparse throw delay, and 256-sample lookahead ceiling.","eq":"code14 = 8192 | chorus | (delaySub << 2) | (delayMix << 5) | (limiter << 7) | (routing << 9)  [FX1 ~2 32/32 ~0]","l3":"Dynamic pocket ducking tucks repeats down ~8 the lead picks and blooms in Bar-2 breathing rests, ~8 the 256-sample (5333 us) O(1) convex-hull lookahead brickwall limiter catches drum spikes ~1 0 overshoot."},"music_cymbal":{"title":"12-Mode Chladni B20 Bronze Crash & Chaotic Energy-Cascade ~H (dqf.cymbal_cartridge)","l1":"Models 12 coprime inharmonic Chladni plate modes (4 flexural bow, 4 cup/bell mid, 4 high ~F) coupled via nonlinear bow-to-edge FM turbulence and 2-stage prime Schroeder allpass diffusers (149/389 & 257/521 samples).","eq":"~O = 12288 | alloy | (bloom << 3) | (decay << 5) | (~F << 7) | (turb << 9) | (bell << 11)  [CY1 ~2 32/32 ~0]","l3":"Swelling bloom10 = (envSlow14 - envRise14) >> 4 cascades stick energy ~3 edge ~F over 8..78 ms ~1 crest >= 4x meanAbs, ~8 ~A 2 and Bridge entries automatically alternate a wider bell-bark partner crash."},"music_gravity":{"title":"16-Bit Dual-Well Potential-Field Gravity & DQF Transition ~H (dqf.gravity_cartridge • GX1)","l1":"Bends L02 melodic and rhythmic orbits gently via ~6 potential wells (Anthem Hook, Pedal Drone, Dream Add9, Phrygian Tension, Pell Arch, Syncopated Push, Sparse Breathing) ~1out dictating fixed notes, so every seed still composes a unique song.","eq":"code16 = wellA | (pullA << 3) | (wellB << 5) | (pullB << 8) | (topo << 10) | (bal << 12) | (trans << 14)  [GX1 32/32 ~9]","l3":"Wire Well A and Well B in Parallel (L01 58:42 superposition), Series (Well A pocket/trajectory -> Well B ~d landing), or Verse <-> ~A Split, paired ~1 4 DQF Transitions: Stop-Time Vacuum, Psi_d Time-Reversed B20 Cymbal Swell + Chiral Wedge, AMMANN_239 3:2 Metric Shear Stabs, or L01 Geometric Accelerando + Neck Slide."},"music_producer":{"title":"12-Bit Staged Multi-Track ~M Producer & ~a QA Gate (dqf.song_producer • PX1)","l1":"Builds songs in 3 symbolic studio passes (< 2 ms): Pass 1 tracks Stage 1 ~T+SVT Bass PocketGrid -> Stage 2 Rhythm/Keys Comping -> Stage 3 Call-and-Response Lead; Pass 2 runs L02 decodeFull (Psi_d) backward from ~W downbeats to stitch dynamic fills and walkups.","eq":"~O = 16384 | passes | (drumBass << 2) | (rhythm << 4) | (lead << 6) | (fillArc << 8) | (qa << 10)  [PX1 32/32 ~9]","l3":"Pass 3 (~a QA) enforces the S20 4142 bps rhythmic density ceiling (thinning muddy 1-pulse chatter ~3 2-pulse sustains), lifts masked ~A hooks, smooths accidental cliff jumps, and seals CLASS-12 zero-detune consonance before audio synthesis."},"music_arranger":{"title":"12-Bit Polyphonic Let-Ring Verse Arpeggiator, 8-Bar Guitar Arc & 8-Mode Fill Engine (dqf.guitar_arranger • AX1)","l1":"Replaces static verse block chords ~1 polyphonic let-ring picked guitar strings (Grunge Cross-Pick, CLASS-12-filtered Open 1:1/3:2 Pedal-Drone Shimmer, Pell Rising Roll, Palm 8th, Unplugged Travis, and 3+3+2 Aksak) where each plucked string rings ~N the remainder of the chord bar in both .wav and .mid.","eq":"~O = 20480 | arp | (arc8 << 3) | (fill8 << 5) | (chug << 8) | (flare << 10)  [AX1 32/32 ~0]","l3":"Applies an 8-bar guitarist phrase grammar (Bars 1,3,5,7 Basic Pocket; Bars 2,6 Sus2/Sus4 & Double-Stop Flare; Bar 4 Dyad Walkup; Bar 8 Progressive Low-to-High String-Chug Riser) plus 8 zero-float DQF ~W transitions including ~5 Bridge Pick-Scrape Choke, Linear H-H-F Triplets, and Q20 Cabinet-Feedback ~K Bloom."},"music_generators":{"title":"10-Dim Modular Generators, Twin-Pedal Double-Kick Triplets, ~A B20 Shimmer & Interest Scanner (BX1)","l1":"Combines dqf.gravity_baseline (BX1 24576..28671 per-part allowed/encouraged rules), dqf.part_generators (Rhythm, Tone+DX1/FX1, Percussive, Arrangement, Fill, Accent, TimeSig, Key, ~7, Tempo), and dqf.interest_scanner.","eq":"~O = 24576 | doubleKick | (chorusCym << 3) | (freedom << 5) | (floor << 7) | (genMask << 9)  [BX1 32/32 ~9]","l3":"Layers dual +23 ms Haas ~A B20 crashes ~1 sloshy open-hat / 7:4 ride ~F and mid-chorus splash/china accents, drives twin-pedal 3-let double-kick triplet bursts (Kick 505 + Kick_R), and lifts static bars whenever engagement dips below the 2426 bps floor."}}},"packB":12138,"savedBps":460};
 D.registerData({
 id: "music_lab.static_bundle",
 bundle: MUSIC_LAB_BUNDLE
 });
 })(typeof globalThis !== "undefined" ? globalThis : window);
-/* @dqf-brick ../dqf-research/apps/music_lab/controller.js (208677 B) */
+/* @dqf-brick ../dqf-research/apps/music_lab/controller.js (209938 B) */
 (function bootDqfMusicLabCartridge(root) {
 "use strict";
 var D = root.DQF;
@@ -35135,7 +35468,7 @@ setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 2300)
 function createMusicDatum() {
 return {
 datumPair: [0, 0],
-tab: "lattice",
+tab: "songs",
 latPair: [3, 2],
 ksPinned: [true, true, false, false, true, false, false, false],
 vernierAngle: 0,
@@ -35181,7 +35514,7 @@ baseCode12: 28592,
 genSeedU32: 2654435769,
 fillModeSetting: "auto",
 customBpm: 320,
-rigMode: "piano_lead",
+rigMode: "genre_native",
 rigLocked: false,
 pianoComp: "auto",
 powerWallMode: "auto",
@@ -35213,7 +35546,7 @@ activePlan: null
 }
 D.registerApp({
 id: "app.music_lab",
-title: "DQF Music Lab 3.7.22 — SATB Vocal Formant Choir, 6-String Strum Rake, Fret-Hand Chucks, Pinch Harmonics & Rimshot/Bessel Drums",
+title: "DQF Music Lab 3.7.23 — Use-Case Guitar Song Cockpit (PG1), 2-Min Full Guitar Band Default, SATB Choir & Rimshot/Bessel Studio",
 doc: {
 summary: "6-tab zero-float 48 kHz stereo int24 harmonic studio: 10-dimension modular generators, twin-pedal double-kick triplets, chorus B20 shimmer & interest brick (BX1), let-ring verse arps & 8-mode fill engine (AX1).",
 in: "Z[sqrt(2)] interval/riff/progression seeds, 29-bit genre cartridges, 13-bit distortion cartridges, 12-bit FX descriptors, Alnico pickup modes, Keystone pins, AMMANN_239 strides, or Rosetta passages",
@@ -35243,7 +35576,9 @@ D.bricks["dqf.chord_progression"] &&
 D.bricks["dqf.song_producer"] &&
 D.bricks["dqf.orbital_song"] &&
 D.bricks["dqf.midi_ji"] &&
-D.bricks["host.pcm_int24"]
+D.bricks["dqf.page_cartridge"] &&
+D.bricks["host.pcm_int24"] &&
+(typeof document === "undefined" || D.bricks["dqf.page_cartridge"].ops.auditPageZones(document.getElementById("tab-songs")).ok)
 );
 },
 init: function (app) {
@@ -37184,14 +37519,21 @@ progSeed: [-27, -17],
 bridgeMode: "l01_unity",
 songForm: "auto",
 pedalDrone: false,
-rigMode: "piano_lead",
+rigMode: "genre_native",
 distPreset: "chebyshev_sing",
 fxPreset: "studio_pocket"
 };
 }
 var h1 = prngOps.mixU32(u);
 var h2 = prngOps.mixU32((u ^ 2654435769) >>> 0);
-var genres = G.GENRE_LIBRARY_9;
+var guitarGenres = [];
+for (var gi = 0; gi < G.GENRE_LIBRARY_9.length; gi++) {
+var candG = G.GENRE_LIBRARY_9[gi];
+if (candG.id !== "chip_arcade" && candG.id !== "synth_outrun" && candG.id !== "dqf_orbital_ji") {
+guitarGenres.push(candG);
+}
+}
+var genres = guitarGenres.length > 0 ? guitarGenres : G.GENRE_LIBRARY_9;
 var gObj = genres[h1 % genres.length];
 var gid = gObj.id;
 var keyPool = getKeyPoolForGenre(gid);
@@ -37202,10 +37544,14 @@ var progSeed = VERIFIED_PROG_POOL[(h2 >>> 6) % VERIFIED_PROG_POOL.length] || [-2
 var bridges = ["l01_unity", "galois_flip", "pell_climb", "rho_invert"];
 var bridgeMode = bridges[(h1 >>> 15) & 3];
 var pedalDrone = gObj.voicingMode === 6 || (((h2 >>> 19) & 3) === 0);
-var rigPool = ["piano_lead", "rhodes_lead", "genre_native", "piano_lead", "dual_piano", "genre_native"];
+var rigPool = ["genre_native", "genre_native", "genre_native", "genre_native", "choir_lead"];
 var distPool = ["chebyshev_sing", "silver_tube", "pell_oct_fuzz", "siamese_lead", "tight_modern"];
 var fxPool = ["studio_pocket", "silver_solo", "lush_cathedral", "tight_slap_arena", "studio_pocket"];
-var formList = S.SONG_FORMS_8 || [];
+var rawForms = S.SONG_FORMS_8 || [];
+var formList = [];
+for (var fi = 0; fi < rawForms.length; fi++) {
+if (rawForms[fi].id !== "arcade_loop" && rawForms[fi].id !== "build_drop") formList.push(rawForms[fi]);
+}
 var pickedForm = (((h2 >>> 27) & 1) === 0 || !formList.length)
 ? "auto"
 : formList[(h1 >>> 27) % formList.length].id;
@@ -37729,7 +38075,7 @@ if (accA === accB) accA += 2;
 if (pA === 0 && pB === 0) { pA = -27; pB = -17; }
 var badgeTxt = ($("rosTerminalBadge") && $("rosTerminalBadge").textContent) || "T1";
 var targetGenre = "grunge_seattle";
-if (badgeTxt.indexOf("T2") >= 0) targetGenre = "synth_outrun";
+if (badgeTxt.indexOf("T2") >= 0) targetGenre = "pumpkins_dream";
 else if (badgeTxt.indexOf("T0") >= 0) targetGenre = "alt_indie90s";
 else if (badgeTxt.indexOf("T1") >= 0 && toks.length > 7) targetGenre = "grunge_odd7";
 st.genreId = targetGenre;
@@ -38336,12 +38682,8 @@ var workerReady = false;
 var workerInFlight = false;
 var latestQueuedJob = null;
 var pendingWorkerJobs = Object.create(null);
-try {
-if (typeof Worker !== "undefined" && typeof Blob !== "undefined" && typeof URL !== "undefined" && typeof D.buildMinimalWorkerSource === "function") {
-var wSrc = D.buildMinimalWorkerSource(["dqf.orbital_song"], musicWorkerMain);
-synthWorkerUrl = URL.createObjectURL(new Blob([wSrc], { type: "application/javascript" }));
-synthWorker = new Worker(synthWorkerUrl);
-synthWorker.onmessage = function (ev) {
+function attachSynthWorkerHandlers(w) {
+w.onmessage = function (ev) {
 var d = ev.data || {};
 if (d.pong) {
 workerReady = true;
@@ -38361,12 +38703,19 @@ synthWorker.postMessage(nxtJob.msg);
 }
 if (cb) cb(d);
 };
-synthWorker.onerror = function () {
+w.onerror = function () {
 workerReady = false;
 workerInFlight = false;
 latestQueuedJob = null;
 setText("hdrWorkerBadge", "Synth: Direct int24 ✓");
 };
+}
+try {
+if (typeof Worker !== "undefined" && typeof Blob !== "undefined" && typeof URL !== "undefined" && typeof D.buildMinimalWorkerSource === "function") {
+var wSrc = D.buildMinimalWorkerSource(["dqf.orbital_song"], musicWorkerMain);
+synthWorkerUrl = URL.createObjectURL(new Blob([wSrc], { type: "application/javascript" }));
+synthWorker = new Worker(synthWorkerUrl);
+attachSynthWorkerHandlers(synthWorker);
 synthWorker.postMessage({ id: 1, cmd: "ping" });
 } else {
 setText("hdrWorkerBadge", "Synth: Direct int24 ✓");
@@ -38489,6 +38838,14 @@ elapsedMs: msg.elapsedMs
 startRenderedSongPlayback(plan, out, true);
 };
 var postPayload = { id: jobId, cmd: "render_song", plan: plan, opts: renderOpts };
+if (workerInFlight && synthWorkerUrl) {
+try { synthWorker.terminate(); } catch (_) {}
+pendingWorkerJobs = Object.create(null);
+latestQueuedJob = null;
+workerInFlight = false;
+synthWorker = new Worker(synthWorkerUrl);
+attachSynthWorkerHandlers(synthWorker);
+}
 if (workerInFlight) {
 latestQueuedJob = { id: jobId, msg: postPayload, cb: jobCb };
 } else {
@@ -38781,6 +39138,7 @@ stopAllPlayback();
 app.resetDatum();
 st = app.state;
 if ($("selTonic")) $("selTonic").value = "147";
+if ($("selWave")) $("selWave").value = "dqf_dist";
 if ($("selGenrePreset")) $("selGenrePreset").value = "grunge_seattle";
 if ($("selScaleOverride")) $("selScaleOverride").value = "auto";
 if ($("selFlairLevel")) $("selFlairLevel").value = "2";
@@ -38792,12 +39150,12 @@ if ($("inpProgB")) $("inpProgB").value = "-17";
 st.customProgCode16 = -1;
 if ($("selSongForm")) $("selSongForm").value = "auto";
 if ($("selTimeSig")) $("selTimeSig").value = "auto";
-if ($("selSongDur")) $("selSongDur").value = "30";
+if ($("selSongDur")) $("selSongDur").value = "120";
 if ($("selSongBridge")) $("selSongBridge").value = "l01_unity";
 if ($("selSongBpmMode")) $("selSongBpmMode").value = "0";
 if ($("inpSongCustomBpm")) { $("inpSongCustomBpm").value = "320"; $("inpSongCustomBpm").classList.add("hidden"); }
 if ($("selCymbalTrim")) $("selCymbalTrim").value = "125";
-if ($("selStudioRig")) $("selStudioRig").value = "piano_lead";
+if ($("selStudioRig")) $("selStudioRig").value = "genre_native";
 if ($("selPianoComp")) $("selPianoComp").value = "auto";
 if ($("selPowerWall")) $("selPowerWall").value = "auto";
 if ($("selGuitarPickup")) $("selGuitarPickup").value = "auto";
@@ -38848,7 +39206,7 @@ $("inpRosPassage").value = M.ROS_PASSAGES.valve;
 transduceRosettaMotif(false);
 renderSongChainUI();
 refreshSongPreviewPlan();
-showToast("Reset Music Lab 3.7.22 to #@(0,0) datum ✓");
+showToast("Reset Music Lab 3.7.23 to 2-Min Full Guitar Band datum ✓");
 });
 }
 $("selTonic").addEventListener("change", function () {
@@ -40006,18 +40364,26 @@ playCadenceWalk(ph.dir.indexOf("↑") >= 0);
 showToast("Auditioning Phrase #" + ph.idx + " Orbit (" + ph.seed[0] + "," + ph.seed[1] + ") " + ph.dir);
 });
 $("btnCopySongZ12").addEventListener("click", function () { copyTextViaHost($("songZ12Pre").textContent, "ZLQ-12 Song Score Tape"); });
+var shortcutCtrl = null;
 if (UI && typeof UI.initShortcuts === "function") {
-UI.initShortcuts({
+shortcutCtrl = UI.initShortcuts({
 paletteBtnEl: $("btnCmdPalette"),
 shortcutsTableBodyEl: $("helpShortcutsBody"),
 pinCtrl: pinCtrl,
 viewCtrl: viewCtrl,
 commands: [
 { id: "v23_export_midi", pin: "65", key: "Alt+J", group: "Export", label: "Export Microtonal Just Intonation .mid", run: exportActiveScoreMidi },
-{ id: "v27_rand_song", pin: "81", key: "R", group: "Songs", label: "Roll Reversible Random Song (Genre + Key + Riff + Chords)", run: function () { switchTab("songs"); rollReversibleRandomSong(true); } },
+{ id: "v27_rand_song", pin: "81", key: "R", group: "Songs", label: "Roll Reversible Random Guitar Song (Genre + Key + Riff + Chords)", run: function () { switchTab("songs"); rollReversibleRandomSong(true); } },
 { id: "v27_prev_song", pin: "80", key: "", group: "Songs", label: "Undo to Previous Random Song (0-Byte Weyl stepRev)", run: function () { switchTab("songs"); rollReversibleRandomSong(false); } },
 { id: "v27_canon3", pin: "83", key: "", group: "Cadence", label: "Play 3-Voice Iso-L_rad (4,4) Converging Canon", run: function () { switchTab("cadence"); playIsoLradCanon3(); } }
 ]
+});
+}
+if ($("btnOpenFeedback")) {
+$("btnOpenFeedback").addEventListener("click", function () {
+if (shortcutCtrl && shortcutCtrl.debugInspector) {
+shortcutCtrl.debugInspector.open("tweaks");
+}
 });
 }
 root.addEventListener("keydown", function (e) {
@@ -40070,6 +40436,7 @@ updateGlobalTelemetry("Ready — Click Any Control", "3:2", 3960, 7020);
 drawInt24WaveOnCanvas("cvTab5Scope", lastPcmInt24L, "S20 int24 Ready");
 renderSongChainUI();
 refreshSongPreviewPlan();
+switchTab("songs");
 drawSongScopeVisualizer(lastPcmInt24L, lastPcmInt24R, 0, 0);
 if (docCtrl) docCtrl.refreshGrips(document);
 executeFullAudit(false);
@@ -40104,7 +40471,7 @@ id: "ui_playground.static_bundle",
 bundle: UI_LAB_BUNDLE
 });
 })(typeof globalThis !== "undefined" ? globalThis : window);
-/* @dqf-brick ../dqf-research/apps/ui_playground/controller.js (56625 B) */
+/* @dqf-brick ../dqf-research/apps/ui_playground/controller.js (56794 B) */
 (function bootDqfUiPlayground(root) {
 "use strict";
 var D = root.DQF;
@@ -40233,7 +40600,7 @@ paper: cloneMap(b.paperPalette || {})
 }
 D.registerApp({
 id: "app.ui_playground",
-title: "DQF UI Playground 2.1.22, SISO Socket Bench, Alt+F Wiring & Zero-Float CSS Tuner",
+title: "DQF UI Playground 2.1.23, SISO Socket Bench, PG1 Page Cartridge, Alt+F Wiring & Zero-Float CSS Tuner",
 doc: {
 summary: "4-tab workbench.css integer geometry tuner, SISO widget bench, 390/768/1380 px stage auditor & isolated SISO cartridge / DSP signal probe.",
 in: "integer px CSS sliders, Paper/Obsidian presets, or isolated SISO brick payloads & DSP test stimuli",
@@ -40801,6 +41168,7 @@ var SOCKET_SAMPLES = {
 "dqf.gravity_baseline": "{\"doubleKickMode\":3,\"chorusCymbalEnergy\":2,\"partFreedomLevel\":2,\"interestFloorMode\":2,\"generatorMask3\":7}",
 "dqf.part_generators": "2654435769",
 "dqf.interest_scanner": "[2426, 4142]",
+"dqf.page_cartridge": "{\"archetype\":0,\"cockpitCapIdx\":1,\"shaperColsIdx\":1,\"drawerPolicy\":0,\"feedbackPlacement\":0,\"mobileStackFirst\":1}",
 "dqf.gravity_cartridge": "{\"wellA\":3,\"pullA\":3,\"wellB\":5,\"pullB\":2,\"topology\":1,\"balance\":0,\"transitionMode\":1}",
 "dqf.music_lattice": "[3, 2]",
 "dqf.genre_cartridge": "{\"scaleMask18\":36001,\"voicingMode\":1,\"ampProfile\":6,\"drumGroove\":0,\"flairLevel\":2}",
