@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="DQF Rosetta" />
   <meta name="theme-color" content="#050912" />
-  <title>DQF Modular SISO Rosetta Transducer 12.56.14 &amp; Quadrature Problem Solver</title>
+  <title>DQF Modular SISO Rosetta Transducer 12.56.15 &amp; Quadrature Problem Solver</title>
   <meta name="description" content="4-Channel Modular DQF SISO Cartridge (@dqf/siso-bus..@dqf/problem-solver + @dqf/ui-studio v2). Zero-float, zero-BigInt Kinematic Noun-Verb Transducer &amp; Dual-Thread Problem Solver." />
   <style>
 /* @dqf-skin src/skins/workbench.css (32363 B) */
@@ -612,7 +612,7 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
         <button type="button" id="btnRunSelfCheck" class="cmd-brand" data-pin="02" data-key="B" data-cmd="Verify All SISO Bricks &amp; Seams" data-doc="siso_pipe" aria-label="Verify all registered SISO bricks &amp; composite DQF.pipe seams (Key: B)">
           <span id="hdrStatusDot" class="status-dot"></span>
           <span><span class="hide-xs">_dqf </span>Rosetta</span>
-          <span style="color:var(--amber);font-size:10px;">12.56.14</span>
+          <span style="color:var(--amber);font-size:10px;">12.56.15</span>
           <span id="hdrChiralBadge" class="hide-xs" style="color:var(--violet);font-size:10px;">#0000</span>
         </button>
 
@@ -3731,7 +3731,7 @@ module.exports = { install_host_bridge: install_host_bridge };
     module.exports = { install_audio_sfx: install_audio_sfx };
   }
 })(typeof globalThis !== "undefined" ? globalThis : (typeof self !== "undefined" ? self : window));
-/* @dqf-brick src/ui_lens.js (11633 B) */
+/* @dqf-brick src/ui_lens.js (13259 B) */
 /* ============================================================================
  * @dqf/ui-lens (src/ui_lens.js) — Reversible Headless UI State & Patch Stepper
  * Implements the formal Interface (|) UI Lens SISO contract:
@@ -3955,32 +3955,56 @@ module.exports = { install_host_bridge: install_host_bridge };
     function createLensStore(opts) {
       var cfg = opts || {};
       var projector = typeof cfg.project === "function" ? cfg.project : defaultProjectPatch;
+      var onSync = typeof cfg.onSync === "function" ? cfg.onSync : null;
+      var maxDepth = Math.max(8, Math.trunc(cfg.maxHistory || 128));
       var rootEl = cfg.rootEl || null;
       var curState = normalizeLensState(typeof cfg.datum === "function" ? cfg.datum() : createLensDatum());
       var receiptStack = [];
+      var redoIntentStack = [];
 
       return {
         getState: function () { return curState; },
         historyDepth: function () { return receiptStack.length; },
+        redoDepth: function () { return redoIntentStack.length; },
+        canUndo: function () { return receiptStack.length > 0; },
+        canRedo: function () { return redoIntentStack.length > 0; },
         project: function () { return projector(curState); },
         dispatch: function (intent) {
           var res = stepLensFwd({ state: curState, intent: intent, project: projector });
           curState = res.state;
-          receiptStack.push(res.receipt);
+          receiptStack.push({ receipt: res.receipt, intent: intent });
+          if (receiptStack.length > maxDepth) receiptStack.shift();
+          redoIntentStack = [];
           if (rootEl) applyDomPatch(rootEl, res.patch);
+          if (onSync) onSync(curState, "dispatch", res.receipt);
           return res;
         },
         undo: function () {
           if (!receiptStack.length) return curState;
-          var rc = receiptStack.pop();
-          curState = stepLensRev({ state: curState, receipt: rc });
-          if (rootEl) applyDomPatch(rootEl, projector(curState));
+          var entry = receiptStack.pop();
+          redoIntentStack.push(entry.intent);
+          curState = stepLensRev({ state: curState, receipt: entry.receipt });
+          var patch = projector(curState);
+          if (rootEl) applyDomPatch(rootEl, patch);
+          if (onSync) onSync(curState, "undo", entry.receipt);
+          return curState;
+        },
+        redo: function () {
+          if (!redoIntentStack.length) return curState;
+          var intent = redoIntentStack.pop();
+          var res = stepLensFwd({ state: curState, intent: intent, project: projector });
+          curState = res.state;
+          receiptStack.push({ receipt: res.receipt, intent: intent });
+          if (rootEl) applyDomPatch(rootEl, res.patch);
+          if (onSync) onSync(curState, "redo", res.receipt);
           return curState;
         },
         resetDatum: function () {
           receiptStack = [];
+          redoIntentStack = [];
           curState = normalizeLensState(typeof cfg.datum === "function" ? cfg.datum() : createLensDatum());
           if (rootEl) applyDomPatch(rootEl, projector(curState));
+          if (onSync) onSync(curState, "reset", null);
           return curState;
         }
       };
@@ -4015,9 +4039,14 @@ module.exports = { install_host_bridge: install_host_bridge };
             store.dispatch({ type: "SET_FIELD", key: "txInput", value: "open bypass valve" });
             store.dispatch({ type: "TOGGLE_FLAG", key: "chkBlind:active" });
             store.dispatch({ type: "BATCH", fields: { txInput: "bleed heat" }, view: "bench" });
+            var d4 = JSON.stringify(store.getState());
             if (store.getState().tab !== "widgets" || store.getState().view !== "bench" || store.historyDepth() !== 4) {
               return false;
             }
+            while (store.historyDepth() > 0) store.undo();
+            if (JSON.stringify(store.getState()) !== d0 || store.redoDepth() !== 4) return false;
+            while (store.redoDepth() > 0) store.redo();
+            if (JSON.stringify(store.getState()) !== d4) return false;
             while (store.historyDepth() > 0) store.undo();
             return JSON.stringify(store.getState()) === d0;
           }
@@ -16562,7 +16591,7 @@ if (typeof module !== "undefined" && module.exports) {
 module.exports = { install_agent_link: install_agent_link };
 }
 })(typeof globalThis !== "undefined" ? globalThis : (typeof self !== "undefined" ? self : window));
-/* @dqf-brick src/ui_studio.js (183108 B) */
+/* @dqf-brick src/ui_studio.js (195202 B) */
 /* ============================================================================
  * @dqf/ui-studio (src/ui_studio.js) — Brick 5B
  * 90° Read-Only Telemetry & Ergonomics Kit (Zero Kernel Coupling):
@@ -20224,6 +20253,24 @@ module.exports = { install_agent_link: install_agent_link };
         if (!topo || topo.brickCount < 1 || topo.rootCauses.length !== 0 || topo.mermaidFlowchart.indexOf("flowchart TD") !== 0) {
           return false;
         }
+        var wsUndo = initWorkspaceUndo({ enableShortcuts: false, maxHistory: 16 });
+        var lensOpt = uiOptResolver ? uiOptResolver("ui.lens") : null;
+        if (lensOpt) {
+          wsUndo.dispatchField("selGenrePreset", "pumpkins_dream", "grunge_seattle");
+          wsUndo.dispatchFlag("chkKickDuck", false, true);
+          wsUndo.dispatchTab("drums", "songs");
+          if (wsUndo.historyDepth() !== 3 || !wsUndo.canUndo() || wsUndo.canRedo()) return false;
+          var u1 = wsUndo.undo();
+          var u2 = wsUndo.undo();
+          var u3 = wsUndo.undo();
+          if (!u1 || u1.tab !== "songs" || !u2 || u2.flags.chkKickDuck !== true || !u3 || u3.fields.selGenrePreset !== "grunge_seattle") return false;
+          if (wsUndo.canUndo() || wsUndo.redoDepth() !== 3) return false;
+          var r1 = wsUndo.redo();
+          if (!r1 || r1.fields.selGenrePreset !== "pumpkins_dream") return false;
+        } else if (wsUndo.canUndo() || wsUndo.historyDepth() !== 0) {
+          return false;
+        }
+        wsUndo.destroy();
         return true;
       }
     };
@@ -20582,6 +20629,272 @@ module.exports = { install_agent_link: install_agent_link };
       };
     }
 
+    var KEYS_WORKSPACE_UNDO = ["enableShortcuts", "maxHistory", "onRestore", "rootEl"];
+
+    function initWorkspaceUndo(opts) {
+      assertKnownKeys("initWorkspaceUndo", opts, KEYS_WORKSPACE_UNDO);
+      var cfg = opts || {};
+      var rootScope = cfg.rootEl || (typeof document !== "undefined" ? document : null);
+      var enableKeys = cfg.enableShortcuts !== false;
+      var isRestoring = false;
+
+      function isTrackableControl(el) {
+        if (!el || !el.id || !el.tagName) return false;
+        if (el.getAttribute && (el.getAttribute("data-slot-key") || el.getAttribute("data-slot-role"))) return false;
+        if (el.closest && (el.closest(".dqf-fbk-drawer") || el.closest(".cmd-modal"))) return false;
+        var tag = el.tagName.toLowerCase();
+        if (tag === "select") return true;
+        if (tag === "input") {
+          var tp = String(el.type || "text").toLowerCase();
+          return tp === "range" || tp === "checkbox" || tp === "number";
+        }
+        return false;
+      }
+
+      function isCheckboxCtrl(el) {
+        return Boolean(el && el.tagName && el.tagName.toLowerCase() === "input" && String(el.type || "").toLowerCase() === "checkbox");
+      }
+
+      function findCtrlById(id) {
+        if (!id || !rootScope) return null;
+        if (rootScope !== (typeof document !== "undefined" ? document : null) && typeof rootScope.querySelector === "function") {
+          var esc = String(id).replace(/([^A-Za-z0-9_-])/g, "\\$1");
+          return rootScope.querySelector("#" + esc);
+        }
+        return (typeof document !== "undefined" && document.getElementById) ? document.getElementById(id) : null;
+      }
+
+      function readActiveTabId() {
+        if (!rootScope || typeof rootScope.querySelector !== "function") return "main";
+        var btn = rootScope.querySelector(".tab-btn.active[data-tab], [data-tab].active");
+        return (btn && btn.getAttribute("data-tab")) ? String(btn.getAttribute("data-tab")) : "main";
+      }
+
+      function captureInitialDatum() {
+        var fields = Object.create(null);
+        var flags = Object.create(null);
+        if (rootScope && typeof rootScope.querySelectorAll === "function") {
+          var list = rootScope.querySelectorAll("select[id], input[id]");
+          for (var i = 0; i < list.length; i++) {
+            var el = list[i];
+            if (!isTrackableControl(el)) continue;
+            if (isCheckboxCtrl(el)) flags[el.id] = Boolean(el.checked);
+            else fields[el.id] = String(el.value);
+          }
+        }
+        return {
+          origin: [0, 0],
+          rev: 0,
+          tab: readActiveTabId(),
+          view: "studio",
+          fields: fields,
+          flags: flags
+        };
+      }
+
+      var lensPort = uiOptResolver ? uiOptResolver("ui.lens") : null;
+      if (!lensPort || !lensPort.ops || typeof lensPort.ops.createStore !== "function") {
+        return {
+          dispatchField: function () { return null; },
+          dispatchFlag: function () { return null; },
+          dispatchTab: function () { return null; },
+          undo: function () { return null; },
+          redo: function () { return null; },
+          canUndo: function () { return false; },
+          canRedo: function () { return false; },
+          historyDepth: function () { return 0; },
+          redoDepth: function () { return 0; },
+          getState: captureInitialDatum,
+          destroy: function () {}
+        };
+      }
+
+      var store = lensPort.ops.createStore({
+        maxHistory: Math.max(8, Math.trunc(cfg.maxHistory || 96)),
+        datum: captureInitialDatum
+      });
+
+      function fireControlEvents(el) {
+        if (!el || typeof Event !== "function") return;
+        try {
+          el.dispatchEvent(new Event("input", { bubbles: true }));
+          el.dispatchEvent(new Event("change", { bubbles: true }));
+        } catch (_) {}
+      }
+
+      function applyStateTransitionToDom(prevState, nextState, kind) {
+        if (!prevState || !nextState) return nextState;
+        isRestoring = true;
+        try {
+          if (rootScope) {
+            if (nextState.tab && nextState.tab !== prevState.tab && typeof rootScope.querySelector === "function") {
+              var safeTab = String(nextState.tab).replace(/[^A-Za-z0-9_-]/g, "");
+              var tabBtn = safeTab ? rootScope.querySelector('[data-tab="' + safeTab + '"]') : null;
+              if (tabBtn && typeof tabBtn.click === "function") tabBtn.click();
+            }
+            var fKeys = Object.keys(nextState.fields || {});
+            for (var i = 0; i < fKeys.length; i++) {
+              var fk = fKeys[i];
+              if (nextState.fields[fk] !== prevState.fields[fk]) {
+                var elF = findCtrlById(fk);
+                if (elF && "value" in elF && String(elF.value) !== String(nextState.fields[fk])) {
+                  elF.value = String(nextState.fields[fk]);
+                  fireControlEvents(elF);
+                }
+              }
+            }
+            var gKeys = Object.keys(nextState.flags || {});
+            for (var j = 0; j < gKeys.length; j++) {
+              var gk = gKeys[j];
+              if (Boolean(nextState.flags[gk]) !== Boolean(prevState.flags[gk])) {
+                var elG = findCtrlById(gk);
+                if (elG && isCheckboxCtrl(elG) && Boolean(elG.checked) !== Boolean(nextState.flags[gk])) {
+                  elG.checked = Boolean(nextState.flags[gk]);
+                  fireControlEvents(elG);
+                }
+              }
+            }
+          }
+        } finally {
+          isRestoring = false;
+        }
+        if (typeof cfg.onRestore === "function") {
+          cfg.onRestore({
+            kind: kind,
+            state: nextState,
+            undoDepth: store.historyDepth(),
+            redoDepth: store.redoDepth()
+          });
+        }
+        return nextState;
+      }
+
+      function dispatchField(id, nextVal, optPrevVal) {
+        var cur = store.getState();
+        if (optPrevVal !== undefined) cur.fields[String(id)] = String(optPrevVal);
+        if (String(cur.fields[String(id)]) === String(nextVal)) return null;
+        return store.dispatch({ type: "SET_FIELD", key: String(id), value: String(nextVal) });
+      }
+
+      function dispatchFlag(id, nextBool, optPrevBool) {
+        var cur = store.getState();
+        if (optPrevBool !== undefined) cur.flags[String(id)] = Boolean(optPrevBool);
+        if (Boolean(cur.flags[String(id)]) === Boolean(nextBool)) return null;
+        return store.dispatch({ type: "TOGGLE_FLAG", key: String(id), value: Boolean(nextBool) });
+      }
+
+      function dispatchTab(nextTab, optPrevTab) {
+        var cur = store.getState();
+        if (optPrevTab !== undefined) cur.tab = String(optPrevTab);
+        if (String(cur.tab) === String(nextTab)) return null;
+        return store.dispatch({ type: "SET_TAB", tab: String(nextTab) });
+      }
+
+      function undo() {
+        if (!store.canUndo()) return null;
+        var before = store.getState();
+        var after = store.undo();
+        return applyStateTransitionToDom(before, after, "undo");
+      }
+
+      function redo() {
+        if (!store.canRedo()) return null;
+        var before = store.getState();
+        var after = store.redo();
+        return applyStateTransitionToDom(before, after, "redo");
+      }
+
+      var preGestureById = Object.create(null);
+      function snapshotPreGesture(e) {
+        if (isRestoring) return;
+        var t = e && e.target;
+        if (!isTrackableControl(t)) return;
+        preGestureById[t.id] = isCheckboxCtrl(t) ? Boolean(t.checked) : String(t.value);
+      }
+
+      function onRootChange(e) {
+        if (isRestoring) return;
+        var t = e && e.target;
+        if (!isTrackableControl(t)) return;
+        var hasPre = Object.prototype.hasOwnProperty.call(preGestureById, t.id);
+        var prevV = hasPre ? preGestureById[t.id] : undefined;
+        delete preGestureById[t.id];
+        if (isCheckboxCtrl(t)) dispatchFlag(t.id, Boolean(t.checked), prevV);
+        else dispatchField(t.id, String(t.value), prevV);
+      }
+
+      function onRootClick(e) {
+        if (isRestoring) return;
+        var btn = e && e.target && e.target.closest ? e.target.closest("[data-tab]") : null;
+        if (!btn) return;
+        var nextTab = btn.getAttribute("data-tab");
+        if (nextTab) dispatchTab(nextTab);
+      }
+
+      function isNativeTextEntryTarget(el) {
+        if (!el || !el.tagName) return false;
+        if (el.isContentEditable) return true;
+        var tag = el.tagName.toLowerCase();
+        if (tag === "textarea") return true;
+        if (tag === "input") {
+          var tp = String(el.type || "text").toLowerCase();
+          return tp !== "range" && tp !== "checkbox" && tp !== "radio" && tp !== "button";
+        }
+        return false;
+      }
+
+      function onKeyDown(e) {
+        if (!e || e.altKey || !(e.ctrlKey || e.metaKey)) return;
+        if (isNativeTextEntryTarget(e.target)) return;
+        var k = String(e.key || "");
+        if ((k === "z" || k === "Z") && !e.shiftKey) {
+          if (store.canUndo()) {
+            e.preventDefault();
+            undo();
+          }
+        } else if (k === "y" || k === "Y" || ((k === "z" || k === "Z") && e.shiftKey)) {
+          if (store.canRedo()) {
+            e.preventDefault();
+            redo();
+          }
+        }
+      }
+
+      if (rootScope && typeof rootScope.addEventListener === "function") {
+        rootScope.addEventListener("pointerdown", snapshotPreGesture, true);
+        rootScope.addEventListener("focusin", snapshotPreGesture, true);
+        rootScope.addEventListener("change", onRootChange, false);
+        rootScope.addEventListener("click", onRootClick, true);
+      }
+      if (enableKeys && typeof window !== "undefined" && typeof window.addEventListener === "function") {
+        window.addEventListener("keydown", onKeyDown, false);
+      }
+
+      return {
+        dispatchField: dispatchField,
+        dispatchFlag: dispatchFlag,
+        dispatchTab: dispatchTab,
+        undo: undo,
+        redo: redo,
+        canUndo: function () { return store.canUndo(); },
+        canRedo: function () { return store.canRedo(); },
+        historyDepth: function () { return store.historyDepth(); },
+        redoDepth: function () { return store.redoDepth(); },
+        getState: function () { return store.getState(); },
+        destroy: function () {
+          if (rootScope && typeof rootScope.removeEventListener === "function") {
+            rootScope.removeEventListener("pointerdown", snapshotPreGesture, true);
+            rootScope.removeEventListener("focusin", snapshotPreGesture, true);
+            rootScope.removeEventListener("change", onRootChange, false);
+            rootScope.removeEventListener("click", onRootClick, true);
+          }
+          if (enableKeys && typeof window !== "undefined" && typeof window.removeEventListener === "function") {
+            window.removeEventListener("keydown", onKeyDown, false);
+          }
+        }
+      };
+    }
+
     var uiApi = {
       HELIX_SIN_Q64: HELIX_SIN_Q64,
       sin256: sin256,
@@ -20611,6 +20924,7 @@ module.exports = { install_agent_link: install_agent_link };
       initSelfDocSpring: initSelfDocSpring,
       mountFeedbackStrip: mountFeedbackStrip,
       mountCartridgeSlot: mountCartridgeSlot,
+      initWorkspaceUndo: initWorkspaceUndo,
       inspectWiringTopology: inspectWiringTopology,
       initDebugInspector: initDebugInspector,
       beginMountScope: beginMountScope,
@@ -20663,7 +20977,7 @@ id: "rosetta.static_bundle",
 bundle: {"v":1,"tag16":17869,"rawB":9582,"d":["Kinematic","writing records","Chiral16","skin_partition","chiral_healer","l02_bijection","Validate incoming","before","across","payloads","wire_rails","non-critical telemetry","without","operational","0xD8-K","dual_thread_solver","ceiling","mutual signatures","while","chamber pressure","siso_pipe","with","0xD8-B","4142 bps","coupling","packs","toward","exposing keys","Fermat-65537","asynchronous","edge gateway","proper names","zlq12_packet","and routing","contraction","coordinates","exact","identifiers","press"],"t":{"presetsTx":{"gateway":"~6 API ~9 at the ~U ~7 ~1 to storage; if throughput exceeds the limit, shed ~B and queue retries.","spintronic":"Injecting horizontal current ~8 the heavy-metal track sorts opposite spins into antiparallel threads ~I the localized electric-field gate rotates magnetization and locks state.","handshake":"Two ~T nodes exchange cryptographic nonces ~8 an untrusted channel, verify ~H, and lock onto a shared session clock.","valve":"When ~J climbs ~Q the normal-incidence ~G, open the oblique pilot bypass valve to bleed excess heat back to baseline equilibrium.","policy":"Neither module shall expose raw ~b ~C prior schema clearance, provided that automated audits inspect stripped ~D logs.","monologue":"Jules's intense, quasi-biblical declaration ~7 executing a target, blending pulp justice ~L philosophical menace: \"The path of the righteous man is beset on all sides by the inequities of the selfish...\""},"presetsAlg":{"s08":["17","4"],"l12_a":["15","8"],"l12_b":["38","-25"],"l12_neg":["-14","12"],"s09":["65535","32767"],"s10":["4161","520"]},"presetsLint":{"drain":"[ (2,-1)\\ + (-4,3)? == 0 => \\ $ (0,0) : (-7,5)% != 0 . ]","bipolar":"[ 8' // (0,0) // & , > != 0 & & , | < (-1,1) => # @ (0,0) . ]","carrier":"[ \\ (207,18) -> (313,-7) -> (316,4) : @ (6,49211) + (0,0) -> # @ (0,0) . ]"},"presetsSolver":{"db_lock":"Synchronous database writes hit severe lock contention against storage ~G limits ~I audit logging blocks incoming retry queues.","valve_heat":"Chamber ~cure climbs rapidly ~Q the thermal limit ~I rigid single-pipe exhaust ~O blocks heat bleed.","lead_time":"Monolithic transformer lead time is blocking substation capacity expansion ~I summer peak loads climb ~Q grid limits.","jam_burrs":"A hard stone jammed the rotary carrier and forcing forward drive torque against the jam risks stripping precision burrs.","vendor_clamp":"Sole-source supplier demands an exclusive multi-year lock-in hike ~I urgent sprint delivery lacks a qualified backup channel.","split_vote":"Two engineering leads deadlock over an all-or-nothing clean-slate rewrite versus shipping urgent reliability patches."},"presetsAgent":{"before_without":"~6 API ~9 at the ~U ~7 ~1 ~C ~R.","after_not":"Audit stripped ~D logs after ~1; do not expose raw customer ~b.","blind_pii":"Delegate Project-Kronos $450K Q4 throughput audit ~8 Node-77 ~7 locking primary vault keys.","multi_seg":"~6 ~9 ~7 ~1 ~C ~R; verify ~H ~8 ~T channels ~7 locking session clocks; shed ~B when ~J exceeds ~G limits; inspect ~D audit trails after rotating edge credentials; route fallback traffic ~8 secondary bypass rails ~C dropping queued transactions; seal final checkpoint ledgers ~7 committing anchor state."},"docTopics":{"siso_pipe":{"title":"Conjugate SISO Cartridge Bus & 15 ~0 Primitives","l1":"Maps any English specification or passage into the 10 Structural Nouns (_ # @ / ^ ~~ > ! | $) and 5 ~0 Verbs (= + % ? -), packing reversible Z[sqrt(2)] registers and self-healing ~2 wires.","eq":"pipe.decode(pipe.encode(x)) === x  •  BigInt == 0  •  ContinuousMath == 0","l3":"Assembled from 17 standalone bricks in src/: siso_bus, z2_alu (94,906,265 ~G guard), prng_weyl, zint_wasm, nafrho, l02_tape, lattice_cover, vec_expr, pll_stencil, lz62_bundle, kinematic_lexicon, bare_prose, domain_skin, wire_ecc, csv_cartridge, problem_solver, and ui_studio.","rel":["~5","~3","~F"]},"skin_partition":{"title":"4-Tap Partition of Unity & ~0 Peel","l1":"Peels domain surface nouns (2,-1)\\, structural connectors (-4,3)?, and descriptive modifiers (10,-7)? onto the 10 ~0 Nouns and 5 ~0 Verbs (-7,5)%.","eq":"(1, 0) == (2, -1)\\ + (-4, 3)? + (10, -7)? + (-7, 5)%  ==  [5858, 2426, 1005, 711] bps","l3":"Adjectives, adverbs, and noun-adjuncts fold onto their head noun so ~V and surface jargon scrub cleanly into pure 10-Noun / 5-Verb kinematic sentences.","rel":["~K","~W"]},"wire_rails":{"title":"~M Bare Prose, ~E ~0, 0xD8 Bilingual, 0xD7 & 0xD6","l1":"~M ~P zero-spoiler Bare (-7,5)% ~0 Prose; ~E ~P 10-Noun / 5-Verb tokens; 0xD8 ~P ~a UTF-8; 0xD7 ~P 4-bit (a,b) opcodes; 0xD6 ~P 3-bit L02 gates.","eq":"Tag16 == ~2(a, b) ^ CRC16_CCITT(frame[3..end])  •  flags & 160 in {128:~M, 160:~E, 32:0xD8}","l3":"Both ~M and ~E scrub 100% of ~V, dates, numbers, and domain jargon ~7 DQF-LZ62 com~cion and ~2 sealing.","rel":["bare_prose_doc","~4","~5"]},"bare_prose_doc":{"title":"Bare (-7,5)% ~0 Prose & Exclusion Fence (@dqf/bare-prose)","l1":"Synthesizes fluent 1-to-3 sentence physical collision prose (Tier 0/1/2) ~8 Circuits P0..P7, Vessels A..D, and Terminals T0..T3 ~L zero proper nouns, dates, or raw ~Z.","eq":"encode({tier, circuit, vessel, terminal, verbCodes}) <=> (a, b) in Z[sqrt(2)]  •  Fence == 0 leaks","l3":"Scrubs DQF-3 banned words (wanted->~c, feared->brace, wedge->slip, manifold->chamber, relief/hiss->vent, click->latch, wait->settle) and raw degree literals.","rel":["~3","~A","~W"]},"chiral_healer":{"title":"~2 + ~S 1-Bit Self-Healer","l1":"Detects and repairs 100% of single-bit wire corruptions ~8 headers, opcodes, 48b Radix-5/direct15 frames, ~0 ~E ~9, and UTF-8 ~9.","eq":"bTrack == rotorA * 257 + rotorB (mod 65537)  &  HD(CRC16_0x1021) == 4","l3":"Click any bit cell or ~c [,] / [.] to inject a live 1-bit fault, then ~c [H] to pinpoint and repair the ~a corrupted byte and bit.","rel":["~A","nafrho_shells"]},"l02_bijection":{"title":"4-Quadrant L02 Bijection & Inverse Preimage Tree","l1":"Contracts any signed (a, b) pair in Z[sqrt(2)] to #@(0,0) via P0..P4 and enumerates ~a inverse preimage trees (all 2,762 canonical (4,4) states).","eq":"a%2==0 => P0:(b, a>>1)  |  a%2!=0 => P_{1+(1-s)+d0}: Φ_s(a,b) <=> Ψ_d(c,d,s,d0)","l3":"DQF.l02.expandPreimages(crc, dsnap) and solveNearestGate(a, b) perform backward BFS from #@(0,0) ~L S38 Zone-II' canonical verification.","rel":["~3","scope_q64"]},"zlq12_packet":{"title":"Zero-Letter ZLQ-12 Symbolic Packet","l1":"1-character non-alphabetic state bus ([A-Za-z] strictly illegal inside [ ... ]) capped at <= 3 ':' phase hops per line.","eq":"a_i = b0 + 2*b1,  b_i = b0 - b1  <=>  b1 = (a_i - b_i)/3,  b0 = b_i + b1","l3":"Carrier lines [ \\ (a_i,b_i) ... ] embed either ~0 Noun-Verb text (modeDigit & 2) or bilingual UTF-8 text as pure Z[sqrt(2)] integer ~Z ~L zero alphabetic letters.","rel":["~3","~A"]},"nafrho_shells":{"title":"Tier-1 NafRho Sparse Shells","l1":"Represents (a, b) in base ρ = (0, 1) ~L non-adjacent signed digits c_d in {-1, 0, +1} (c_d * c_{d+2} == 0).","eq":"2*ρ^d == ρ^{d+2}  •  ~2 = [14b_hash | lspin | p0]","l3":"Evaluates Fermat-257 (& 15) and ~S (& 31) residues in O(shells) ~C multi-thousand-bit division.","rel":["~4","~5"]},"scope_q64":{"title":"Zero-Trig HELIX_SIN_Q64 3D Null-Cone Scope","l1":"Projects the L02 ~Y walk ~Q #@(0,0) using a 65-entry integer quarter-wave LUT.","eq":"cos256(k) = sin256(k + 64)  •  scale = 1024  •  Null Cone: a^2 = 2*b^2","l3":"Drag ~L the mouse or use Arrow keys to orbit the 3D ~Y helix; ~c Alt+D to keep this spec open beside the 3D viewport.","rel":["~5","~K"]},"dual_thread_solver":{"title":"Dual-Thread Inversion & ~N Quadrature Problem Solver (@dqf/problem-solver)","l1":"Inverts 0-deg head-on bottlenecks onto the 4:3 passive return substrate (_ / $), subtracting rigid ~O (DropGate) below ~N ~X a 90-deg (+) split + 1716 bps (3,-2)% pilot.","eq":"Pins {drive, barrier, ~O, ground, clash180} <=> (a, b) <=> 0xR5 48b  •  Ceiling = ~N","l3":"Replaces canned regex templates ~L 7,801-stem @dqf/kinematic-lexicon extraction, ~a Z[sqrt(2)] preload ratios, L12 T0..T3 terminal gate selection, and live 7-skin @dqf/domain-skin prescriptions.","rel":["~K","agent_bus_doc","~4"]},"agent_bus_doc":{"title":"0xDB Duplex Inter-Agent SISO Bus & Zero-Snapshot S20 Rollback (@dqf/agent-link)","l1":"Seals multi-agent handoffs in 0xDB causal ~2 chains (prevTag16 -> tag16) ~L Tick-3 (135 deg) 3-hop loop clamping, 0-byte S20 stepRev undo, >64-opcode multi-segment framing, and lossless IF/UNLESS/BEFORE/AFTER/WITHOUT sub-roles.","eq":"HD(0xDB, 0xD6..0xD8) >= 2  •  Hop 0..3 -> #@(0,0)  •  stepTurnRev(stepTurnFwd(st, amp)) === st","l3":"Preserves frozen 0xD6..0xD8 ~2 vectors ~I extending 0xDB op 9 (|) and op 15 (-) sub-roles, healing 100% of 1-bit wire flips, ~X minimal k <= 3 agent coalitions via @dqf/lattice-cover.","rel":["~4","~A","~F"]}}},"packB":8860,"savedBps":753}
 });
 })(typeof globalThis !== "undefined" ? globalThis : window);
-/* @dqf-brick ../dqf-research/apps/rosetta_solver/controller.js (76570 B) */
+/* @dqf-brick ../dqf-research/apps/rosetta_solver/controller.js (76876 B) */
 (function bootRosettaSolverCartridge(root) {
 "use strict";
 var D = root.DQF;
@@ -20768,7 +21082,7 @@ showToast("Copied " + label);
 }
 D.registerApp({
 id: "app.rosetta_solver",
-title: "DQF Modular SISO Rosetta Transducer 12.56.14 & Quadrature Problem Solver",
+title: "DQF Modular SISO Rosetta Transducer 12.56.15 & Quadrature Problem Solver",
 doc: {
 summary: "5-tab 4-channel Rosetta kinematic transducer, 10-profile prose re-skinner, Dual-Thread Problem Solver & 0xDB Agent Studio.",
 in: "English text, Z[sqrt(2)] coordinates, 0xD6..0xDB / 0xR5 hex wires, or ZLQ-12 packets",
@@ -22335,7 +22649,17 @@ runZ12Linter();
 runSolverAnalyzeText();
 updateCoalitionRouter();
 runAgentEmitTurn();
+var undoCtrl = typeof UI.initWorkspaceUndo === "function"
+? UI.initWorkspaceUndo({
+onRestore: function (ev) {
+showToast((ev.kind === "undo" ? "Undo" : "Redo") + " via ui.lens stepRev (" + ev.undoDepth + " left)");
+}
+})
+: null;
 executeBrickSelfChecks(false);
+return function teardownRosettaSolver() {
+if (undoCtrl) undoCtrl.destroy();
+};
 }
 });
 })(typeof globalThis !== "undefined" ? globalThis : window);
