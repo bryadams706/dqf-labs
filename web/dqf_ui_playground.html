@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="DQF UI Lab" />
   <meta name="theme-color" content="#050912" />
-  <title>DQF UI Playground 2.1.41 &amp; SISO Socket Bench — @dqf/ui-studio v2, PG1 Page Cartridge &amp; workbench.css Tuner</title>
+  <title>DQF UI Playground 2.1.42 &amp; SISO Socket Bench — @dqf/ui-studio v2, PG1 Page Cartridge &amp; workbench.css Tuner</title>
   <meta name="description" content="4-Channel Modular DQF UI Playground &amp; Live Zero-Float CSS Token Tuner (@dqf/ui-studio v2 + workbench.css)." />
   <style>
 /* @dqf-skin src/skins/workbench.css (32363 B) */
@@ -618,7 +618,7 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
         <button type="button" id="btnRunSelfCheck" class="cmd-brand" data-pin="02" data-key="B" data-cmd="Verify All SISO Bricks &amp; UI Audit" data-doc="ui_lab_overview" aria-label="Verify registered SISO bricks &amp; UI geometry audit (Key: B)">
           <span id="hdrStatusDot" class="status-dot"></span>
           <span><span class="hide-xs">_dqf </span>UI Lab</span>
-          <span style="color:var(--amber);font-size:10px;">2.1.41</span>
+          <span style="color:var(--amber);font-size:10px;">2.1.42</span>
           <span id="hdrWireBadge" class="hide-xs" style="color:var(--violet);font-size:10px;">0xR5</span>
         </button>
 
@@ -6382,7 +6382,7 @@ if (typeof module !== "undefined" && module.exports) {
 module.exports = { install_nafrho: install_nafrho };
 }
 })(typeof globalThis !== "undefined" ? globalThis : (typeof self !== "undefined" ? self : window));
-/* @dqf-brick src/l02_tape.js (21013 B) */
+/* @dqf-brick src/l02_tape.js (21116 B) */
 (function initDqfL02TapeModule(root) {
 "use strict";
 function install_l02_tape(DQF) {
@@ -6602,12 +6602,22 @@ var Z = getZInt();
 var use53 = !Z;
 var cur = use53 ? [0, 0] : [Z.Z0, Z.Z0];
 var s38Violations = 0;
+var unitOps = 0;
 for (var i = list.length - 1; i >= 0; i--) {
-var r = stepRev(list[i], cur);
+var opCode = list[i];
+if (opCode >= 5) unitOps++;
+var r = stepRev(opCode, cur);
 if (!r.s38Ok) s38Violations++;
 cur = r.prev;
 }
-return { a: cur[0], b: cur[1], pair: cur, s38Canonical: s38Violations === 0, s38Violations: s38Violations };
+return {
+a: cur[0],
+b: cur[1],
+pair: cur,
+s38Canonical: (s38Violations === 0 && unitOps === 0),
+s38Violations: s38Violations,
+unitOps: unitOps
+};
 }
 function formatCompact(ops) {
 if (!ops || !ops.length) return "[P7]";
@@ -8133,7 +8143,7 @@ module.exports = { install_lz62_bundle: install_lz62_bundle };
     module.exports = { install_domain_skin: install_domain_skin };
   }
 })(typeof globalThis !== "undefined" ? globalThis : (typeof self !== "undefined" ? self : window));
-/* @dqf-brick src/wire_ecc.js (94980 B) */
+/* @dqf-brick src/wire_ecc.js (97701 B) */
 (function initDqfWireEccModule(root) {
 "use strict";
 function install_wire_ecc(DQF) {
@@ -9268,6 +9278,7 @@ var bareProseText = bpInfo.prose;
 var useDualNibble = (mode !== "syracuse_gate");
 var nibbles = useDualNibble ? Z.Z2 : Z.Z1;
 var rotorA = 1, rotorB = 0;
+var kinVecA = 0, kinVecB = 0;
 for (var si = 0; si < capped.length; si++) {
 var opId = capped[si].op & 15;
 var subId = useDualNibble ? ((capped[si].subRole || 0) & 15) : 0;
@@ -9277,6 +9288,10 @@ nibbles = nibbles.shl(8).add(Z.fromNum((opId << 4) | subId));
 nibbles = nibbles.shl(4).add(Z.fromNum(opId));
 }
 var gv = ROS_PRIMITIVES[opId].gen;
+if (opId > 0) {
+kinVecA += gv[0];
+kinVecB += gv[1];
+}
 var nextRA = (((rotorA * gv[0] + 2 * rotorB * gv[1]) % 65537) + 65537) % 65537;
 var nextRB = (((rotorA * gv[1] + rotorB * gv[0]) % 65537) + 65537) % 65537;
 rotorA = nextRA; rotorB = nextRB;
@@ -9314,9 +9329,20 @@ var hexWire = (mode === "syracuse_gate")
 var wBytesOut = hexToBytes(hexWire);
 var tag16 = ((wBytesOut[1] << 8) | wBytesOut[2]) >>> 0;
 var pllOps = getPllOps();
-var l12Info = (pllOps && typeof pllOps.evaluateL12Band === "function")
-? pllOps.evaluateL12Band(aTrack, bTrack)
-: { band: 0, sym: "\\-$->#0", label: "L12 Nominal" };
+var l12Info;
+if (capped.length === 0) {
+l12Info = { band: 0, sym: "\\-$->#0", label: "#@(0,0) [0 bps] ⇒ \\-$->#0 (Datum Equilibrium)", kinVec: [0, 0] };
+} else if (pllOps && typeof pllOps.evaluateL12Band === "function") {
+var rawL12 = pllOps.evaluateL12Band(kinVecA === 0 ? 1 : kinVecA, kinVecB);
+l12Info = {
+band: rawL12.band,
+sym: rawL12.sym,
+label: rawL12.label + " • ΣZ=(" + kinVecA + ", " + kinVecB + ")",
+kinVec: [kinVecA, kinVecB]
+};
+} else {
+l12Info = { band: 0, sym: "\\-$->#0", label: "L12 Nominal • ΣZ=(" + kinVecA + ", " + kinVecB + ")", kinVec: [kinVecA, kinVecB] };
+}
 var z12Lines = [];
 if (keepSpeech && clean.length > 0) {
 var lead = isQuestion ? "?" : (isImperative ? "!" : "_");
@@ -9385,6 +9411,7 @@ tag16: tag16,
 tagHex: tag16.toString(16).toUpperCase().padStart(4, "0"),
 hexWire: hexWire,
 wireByteLen: wBytesOut.length,
+kinVec: [kinVecA, kinVecB],
 l12Info: l12Info,
 z12Packet: z12Lines.join("\n")
 };
@@ -9727,9 +9754,28 @@ issues.push("Line " + (i + 1) + ": Illegal alphabetic character(s) [" + letters.
 var hops = (ln.replace(/::/g, "").match(/:/g) || []).length;
 if (hops > maxHops) maxHops = hops;
 if (hops > 3) issues.push("Line " + (i + 1) + ": Exceeds 3-hop bus limit (" + hops + " ':' colons; max 3).");
-if (/#\s*@?\s*\(0,0\)|#\s*0|\\\s*\$\s*\(0,0\)|\.[\s\]]*$/.test(ln)) hasSink = true;
+if (/#\s*@?\s*\(0,0\)|#\s*0|\\\s*\$\s*\(0,0\)|[.?][\s\]]*$/.test(ln)) hasSink = true;
+if (/^\[\s*\\\s*\(-?\d+\s*,\s*-?\d+\)/.test(ln)) {
+var metaChk = /@\s*\(\s*(\d+)\s*,\s*(\d+)\s*\)/.exec(ln);
+var cPart = metaChk ? ln.slice(0, metaChk.index) : ln;
+var dIdx = cPart.indexOf("\\ $");
+if (dIdx >= 0) cPart = cPart.slice(0, dIdx);
+var cRx = /\(\s*(-?\d+)\s*,\s*(-?\d+)\s*\)/g, cMatch;
+while ((cMatch = cRx.exec(cPart)) !== null) {
+var cA = parseInt(cMatch[1], 10), cB = parseInt(cMatch[2], 10);
+var cDiff = cA - cB;
+if ((cDiff % 3) !== 0) {
+issues.push("Line " + (i + 1) + ": Invalid ZLQ-12 carrier tuple (" + cA + "," + cB + ") — (a - b) must be divisible by 3.");
+} else {
+var cb1 = Math.trunc(cDiff / 3), cb0 = cB + cb1;
+if (cb0 < 0 || cb0 > 255 || cb1 < 0 || cb1 > 255) {
+issues.push("Line " + (i + 1) + ": Out-of-range UTF-8 byte in ZLQ-12 carrier tuple (" + cA + "," + cB + ").");
 }
-if (lines.length > 0 && !hasSink) issues.push("Packet lacks explicit datum/sink closure (#@(0,0), # 0, \\ $(0,0), or terminal '.').");
+}
+}
+}
+}
+if (lines.length > 0 && !hasSink) issues.push("Packet lacks explicit datum/sink closure (#@(0,0), # 0, \\ $(0,0), or terminal '.' / '?').");
 return { valid: issues.length === 0, lineCount: lines.length, totalLetters: totalLetters, maxHops: maxHops, hasSink: hasSink, issues: issues };
 }
 function decodeZ12Packet(packetText) {
@@ -9774,24 +9820,38 @@ var symMap = {
 "/(4,3)": "wedge(/)", "^(6,4)": "incline(^)", "~(9,8)": "spectrum(~)",
 ">(15,8)": "gradient(>)", "!(8,6)": "breaker(!)", "|(12,8)": "interface(|)",
 "$(-4,3)": "becklin($)", "=": "mesh(=)", "+": "torque(+)",
-"%": "lever(%)", "?": "damper(?)", "-": "diverge(-)"
+"%": "lever(%)", "?": "damper(?)", "-": "diverge(-)",
+"(2,-1)\\": "skin_tap((2,-1)\\)", "(-4,3)?": "buffer_tap((-4,3)?)",
+"(10,-7)?": "polar_tap((10,-7)?)", "(-7,5)%": "seed_tap((-7,5)%)",
+"(3,-2)%": "pilot_lever((3,-2)%)", "(-1,1)": "silver_ceil((-1,1))",
+"(1,1)": "pell_unit((1,1))", "(3,2)": "pell_even((3,2))",
+"\\$(0,0)": "becklin_sink(\\$(0,0))", "#@(0,0)": "datum_ground(#@(0,0))",
+"#0": "nominal_ground(#0)", "8\x27": "agent_lead(8\x27)", "&,": "peer_dyad(&,)"
 };
 var opsOut = [];
 for (var nl = 0; nl < nonCarrier.length; nl++) {
 var line = nonCarrier[nl];
 if (/^\[\s*[_?!]\s*\(\d+\s*,\s*\d+\)\s*\*/.test(line)) continue;
 var inner = line.replace(/^\[|\]$/g, "").replace(/[.?]\s*$/, "").trim();
-var steps = inner.split(/\s*(?:->|:)\s*/);
+var steps = inner.split(/\s*(?:->|:|=>|\/\/|\+|&(?!\s*,))\s*/);
 for (var st = 0; st < steps.length; st++) {
-var tok = steps[st].replace(/\s+/g, "");
-if (symMap[tok]) opsOut.push(symMap[tok]);
+var rawStep = steps[st].replace(/\s+/g, "");
+if (symMap[rawStep]) {
+opsOut.push(symMap[rawStep]);
+} else {
+var lhs = rawStep.split(/(?:==|!=|<=|>=|<|>)/)[0];
+var rhs = rawStep.split(/(?:==|!=|<=|>=|<|>)/)[1] || "";
+if (symMap[lhs]) opsOut.push(symMap[lhs]);
+if (rhs && symMap[rhs]) opsOut.push(symMap[rhs]);
+}
 }
 }
 var intents = [];
 if (/\[\s*\?\s*\(/.test(raw) || /\?\s*\]$/.test(raw)) intents.push("Direct Query (?)");
 if (/\[\s*!\s*\(/.test(raw)) intents.push("Directive (!)");
-if (/!=\s*\(0,0\)/.test(raw)) intents.push("Negated Guard (!=)");
-if (/8\x27\s*==\s*\(0,0\)\s*==\s*&,/.test(raw)) intents.push("Collaborative Dyad (8' == &,)");
+if (/!=\s*(?:\(0,0\)|0)/.test(raw)) intents.push("Negated Guard (!=)");
+if (/8\x27\s*(?:==|\/\/)\s*\(0,0\)\s*(?:==|\/\/)\s*&,/.test(raw)) intents.push("Collaborative Dyad (8\x27 // &,)");
+if (/\(2,-1\)\\/.test(raw) && /\(-4,3\)\?/.test(raw)) intents.push("L01 Unity-Tap Drain");
 if (isKinematicText) intents.push("Kinematic Noun-Verb Carrier");
 if (isBareProse) intents.push("Blind Bare (-7,5)% Prose Carrier");
 return { lint: lint, recoveredText: recoveredText, carrierTag: carrierTag, isLz62: isLz62, isKinematicText: isKinematicText, isBareProse: isBareProse, intents: intents, decodedDsl: opsOut.join(" -> ") };
@@ -9857,6 +9917,14 @@ for (var lp = 0; lp < 10; lp++) longParts.push(sample);
 var encLong = encodeTextToRosetta(longParts.join(" "), "bare_prose");
 if (encLong.cappedSeqLen !== 64 || encLong.truncatedOps <= 0) return false;
 if (encLong.nouns.length + encLong.verbs.length > 64) return false;
+var encEmpty = encodeTextToRosetta("", "kinematic_text");
+if (encEmpty.l12Info.band !== 0) return false;
+var badCarrier = lintZ12Packet("[ \\ (207,18) -> (313,-7) -> (316,4) : @ (6,49211) + (0,0) -> # @ (0,0) . ]");
+if (badCarrier.valid) return false;
+var okCarrier = decodeZ12Packet("[ \\ (295,-5) -> (317,11) -> (154,4) : @ (6,56772) + (0,0) -> # @ (0,0) . ]");
+if (!okCarrier.lint.valid || okCarrier.recoveredText !== "_dqf62") return false;
+var drainZ = decodeZ12Packet("[ (2,-1)\\ + (-4,3)? == 0 => \\ $ (0,0) : (-7,5)% != 0 . ]");
+if (!drainZ.lint.valid || !drainZ.decodedDsl) return false;
 return true;
 }
 };
@@ -32329,7 +32397,7 @@ paper: cloneMap(b.paperPalette || {})
 }
 D.registerApp({
 id: "app.ui_playground",
-title: "DQF UI Playground 2.1.41, SISO Socket Bench, PG1 Hot-Swap Slots, Alt+F Wiring & Zero-Float CSS Tuner",
+title: "DQF UI Playground 2.1.42, SISO Socket Bench, PG1 Hot-Swap Slots, Alt+F Wiring & Zero-Float CSS Tuner",
 doc: {
 summary: "4-tab workbench.css integer geometry tuner, SISO widget bench, 390/768/1380 px stage auditor & isolated SISO cartridge / DSP signal probe.",
 in: "integer px CSS sliders, Paper/Obsidian presets, or isolated SISO brick payloads & DSP test stimuli",
