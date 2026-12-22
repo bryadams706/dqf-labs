@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="DQF Rosetta" />
   <meta name="theme-color" content="#050912" />
-  <title>DQF Modular SISO Rosetta Transducer 12.56.11 &amp; Quadrature Problem Solver</title>
+  <title>DQF Modular SISO Rosetta Transducer 12.56.12 &amp; Quadrature Problem Solver</title>
   <meta name="description" content="4-Channel Modular DQF SISO Cartridge (@dqf/siso-bus..@dqf/problem-solver + @dqf/ui-studio v2). Zero-float, zero-BigInt Kinematic Noun-Verb Transducer &amp; Dual-Thread Problem Solver." />
   <style>
 /* @dqf-skin src/skins/workbench.css (32363 B) */
@@ -612,7 +612,7 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
         <button type="button" id="btnRunSelfCheck" class="cmd-brand" data-pin="02" data-key="B" data-cmd="Verify All SISO Bricks &amp; Seams" data-doc="siso_pipe" aria-label="Verify all registered SISO bricks &amp; composite DQF.pipe seams (Key: B)">
           <span id="hdrStatusDot" class="status-dot"></span>
           <span><span class="hide-xs">_dqf </span>Rosetta</span>
-          <span style="color:var(--amber);font-size:10px;">12.56.11</span>
+          <span style="color:var(--amber);font-size:10px;">12.56.12</span>
           <span id="hdrChiralBadge" class="hide-xs" style="color:var(--violet);font-size:10px;">#0000</span>
         </button>
 
@@ -2167,7 +2167,7 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
     module.exports = { install_siso_bus: install_siso_bus, createDQF: createDQF };
   }
 })(typeof globalThis !== "undefined" ? globalThis : (typeof self !== "undefined" ? self : window));
-/* @dqf-brick src/host_bridge.js (17488 B) */
+/* @dqf-brick src/host_bridge.js (17890 B) */
 (function initDqfHostBridgeModule(root) {
 "use strict";
 function install_host_bridge(DQF) {
@@ -2586,12 +2586,30 @@ var sr = Math.max(8000, Math.trunc(sampleRateIn || DEFAULT_SR));
 var rArr = (rightSamples && rightSamples.length === leftSamples.length) ? rightSamples : leftSamples;
 var canCache = leftSamples.length <= 96000;
 var cacheKey = canCache ? fingerprintPcmInt24(leftSamples, rArr, sr) : "";
+var handle = {
+ok: true,
+stopped: false,
+src: null,
+stop: function () {
+handle.stopped = true;
+if (handle.src) {
+var sNode = handle.src;
+handle.src = null;
+var sIdx = activePcmSources.indexOf(sNode);
+if (sIdx >= 0) activePcmSources.splice(sIdx, 1);
+try { sNode.stop(); } catch (_) {}
+}
+}
+};
 function startDecodedBuffer(audioBuf) {
+if (handle.stopped) return;
 var src = sharedAudioCtx.createBufferSource();
 src.buffer = audioBuf;
 src.connect(sharedAudioCtx.destination);
+handle.src = src;
 activePcmSources.push(src);
 src.onended = function () {
+if (handle.src === src) handle.src = null;
 var idx = activePcmSources.indexOf(src);
 if (idx >= 0) activePcmSources.splice(idx, 1);
 };
@@ -2600,7 +2618,7 @@ if (typeof optOnStartFn === "function") optOnStartFn(Date.now());
 }
 if (canCache && pcmAudioBufCache[cacheKey]) {
 startDecodedBuffer(pcmAudioBufCache[cacheKey]);
-return true;
+return handle;
 }
 var myGen = pcmGeneration;
 var packed = encodeWav24StereoBytes(leftSamples, rArr, sr);
@@ -2613,10 +2631,10 @@ delete pcmAudioBufCache[evicted];
 pcmAudioBufKeys.push(cacheKey);
 pcmAudioBufCache[cacheKey] = decoded;
 }
-if (myGen !== pcmGeneration) return;
+if (myGen !== pcmGeneration || handle.stopped) return;
 startDecodedBuffer(decoded);
 });
-return true;
+return handle;
 }
 var pcmBrick = DQF.defineBrick({
 id: "host.pcm_int24",
@@ -20129,7 +20147,7 @@ showToast("Copied " + label);
 }
 D.registerApp({
 id: "app.rosetta_solver",
-title: "DQF Modular SISO Rosetta Transducer 12.56.11 & Quadrature Problem Solver",
+title: "DQF Modular SISO Rosetta Transducer 12.56.12 & Quadrature Problem Solver",
 doc: {
 summary: "5-tab 4-channel Rosetta kinematic transducer, 10-profile prose re-skinner, Dual-Thread Problem Solver & 0xDB Agent Studio.",
 in: "English text, Z[sqrt(2)] coordinates, 0xD6..0xDB / 0xR5 hex wires, or ZLQ-12 packets",
