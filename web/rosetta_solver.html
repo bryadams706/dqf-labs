@@ -2167,7 +2167,7 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
     module.exports = { install_siso_bus: install_siso_bus, createDQF: createDQF };
   }
 })(typeof globalThis !== "undefined" ? globalThis : (typeof self !== "undefined" ? self : window));
-/* @dqf-brick src/host_bridge.js (17890 B) */
+/* @dqf-brick src/host_bridge.js (18267 B) */
 (function initDqfHostBridgeModule(root) {
 "use strict";
 function install_host_bridge(DQF) {
@@ -2462,12 +2462,23 @@ if (typeof cb === "function") cb(String(rdr.result || ""), fileObj.name || "file
 rdr.readAsText(fileObj);
 return true;
 }
+function readInputBytes(fileObj, cb) {
+if (!fileObj || typeof FileReader === "undefined") return false;
+var rdr = new FileReader();
+rdr.onload = function () {
+var u8 = rdr.result ? new Uint8Array(rdr.result) : new Uint8Array(0);
+if (typeof cb === "function") cb(u8, fileObj.name || "file.mid");
+};
+rdr.readAsArrayBuffer(fileObj);
+return true;
+}
 return {
 encode: encodeFile,
 decode: decodeFile,
 ops: {
 download: triggerDownload,
-readInputFile: readInputFile
+readInputFile: readInputFile,
+readInputBytes: readInputBytes
 },
 verify: function () {
 var env = encodeFile({ filename: "test.csv", mime: "text/csv", content: "A,B\n17,12" });
