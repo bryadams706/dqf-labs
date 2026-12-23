@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="DQF Rosetta" />
   <meta name="theme-color" content="#050912" />
-  <title>DQF Modular SISO Rosetta Transducer 12.56.32 &amp; Quadrature Problem Solver</title>
+  <title>DQF Modular SISO Rosetta Transducer 12.56.33 &amp; Quadrature Problem Solver</title>
   <meta name="description" content="4-Channel Modular DQF SISO Cartridge (@dqf/siso-bus..@dqf/problem-solver + @dqf/ui-studio v2). Zero-float, zero-BigInt Kinematic Noun-Verb Transducer &amp; Dual-Thread Problem Solver." />
   <style>
 /* @dqf-skin src/skins/workbench.css (32363 B) */
@@ -612,7 +612,7 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
         <button type="button" id="btnRunSelfCheck" class="cmd-brand" data-pin="02" data-key="B" data-cmd="Verify All SISO Bricks &amp; Seams" data-doc="siso_pipe" aria-label="Verify all registered SISO bricks &amp; composite DQF.pipe seams (Key: B)">
           <span id="hdrStatusDot" class="status-dot"></span>
           <span><span class="hide-xs">_dqf </span>Rosetta</span>
-          <span style="color:var(--amber);font-size:10px;">12.56.32</span>
+          <span style="color:var(--amber);font-size:10px;">12.56.33</span>
           <span id="hdrChiralBadge" class="hide-xs" style="color:var(--violet);font-size:10px;">#0000</span>
         </button>
 
@@ -670,27 +670,17 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
   <main class="wrap" style="margin-top:12px;">
 
     <!-- ==================== TAB 1: TEXT <-> KINEMATIC NOUNS/VERBS, ZLQ-12 & WIRE TRANSDUCER ==================== -->
-    <section id="tab-transducer">
+    <section id="tab-transducer" data-pg1="PG17831C777">
       <div class="grid-12">
 
-        <div class="col-5 card">
+        <!-- ZONE 1: ABOVE-THE-FOLD PRIMARY USE-CASE COCKPIT (INPUT + PRIMARY SYNTHESIS) -->
+        <div class="col-5 card" data-zone="1-cockpit">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
             <div class="lbl-pair" data-doc="skin_partition">
               <h2 class="f-lbl" style="color:var(--emerald);">Bidirectional Spec &amp; Kinematic Encoder</h2>
               <span class="t-sub">4-Tap Partition [5858, 2426, 1005, 711] bps • 10 Nouns + 5 Verbs • 0xD6..0xD8 / 0xD8-K / 0xD8-B</span>
             </div>
             <span id="txSpeechBadge" class="badge mono b-vio">Declarative</span>
-          </div>
-
-          <div class="sub v-studio-up" style="border-color:#34d39966;">
-            <label class="lbl" for="txRailSelect" style="color:var(--emerald);" data-doc="wire_rails">Wire Framing &amp; Kinematic Payload Rail</label>
-            <select id="txRailSelect" class="mono" data-pin="20" data-cmd="Select Wire Framing Rail (0xD8-K / 0xD8-B / 0xD8 / 0xD7 / 0xD6)" style="font-size:11px;color:var(--cyan);">
-              <option value="kinematic_text" selected>0xD8-K — Kinematic Noun &amp; Verb Text Rail (Rewrites Text into 10 Nouns &amp; 5 Verbs → DQF-LZ62 + ZLQ-12)</option>
-              <option value="bare_prose">0xD8-B — Blind Riddle / Bare (-7,5)% Prose Wire Rail (Zero-Spoiler Kinematic Prose → DQF-LZ62 + ZLQ-12)</option>
-              <option value="lz62_bilingual">0xD8 — Lossless Bilingual Rail (Raw UTF-8 via DQF-LZ62 + 15-Opcode Kinematic Track → 100% Exact UTF-8)</option>
-              <option value="kinematic_uleb">0xD7 — Compact 4-Bit Kinematic Nouns &amp; Verbs Only (Strips All Text Bytes • ULEB128 (a, b))</option>
-              <option value="syracuse_gate">0xD6 — Pure L02 3-Bit Syracuse Gate Stream ([P0..P7] Contraction Walk to #@(0,0))</option>
-            </select>
           </div>
 
           <div>
@@ -715,8 +705,7 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
 
           <div style="display:flex;flex-wrap:wrap;gap:6px;">
             <button type="button" id="btnTxEncode" class="btn-pri" data-pin="22" data-cmd="Encode Source Text → Kinematic, ZLQ-12 &amp; Wire" style="flex:1;">Encode → Kinematic, ZLQ-12 &amp; Wire</button>
-            <button type="button" id="btnTxSendWireToDec" class="btn-sec mono v-studio-up" data-pin="23" data-cmd="Send Encoded Hex Wire to Decoder" style="color:var(--violet);">↓ Wire → Decoder</button>
-            <button type="button" id="btnTxSendZ12ToDec" class="btn-sec mono v-studio-up" data-pin="24" data-cmd="Send ZLQ-12 Packet to Decoder" style="color:var(--amber);">↓ ZLQ-12 → Decoder</button>
+            <button type="button" id="btnTxHearInMusic" class="btn-sec mono" data-pin="100" data-cmd="Hear Transduced Passage as JI Motif in Music Lab" style="color:var(--amber);">♫ Hear in Music Lab →</button>
             <button type="button" id="btnTxClear" class="btn-stop" data-pin="25" data-cmd="Clear Source Text Input">Clear</button>
           </div>
 
@@ -733,37 +722,9 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
             </div>
             <div id="txPartitionLegend" class="mono" style="font-size:10px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;"></div>
           </div>
-
-          <div id="txPreloadGauge" class="sub v-bench-only" style="border-color:#fbbf2452;"></div>
-
-          <div class="sub v-studio-up" style="border-color:#34d39952;">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
-              <span class="mono" style="font-size:10px;font-weight:700;color:var(--emerald);">TOKEN-BY-TOKEN KINEMATIC PEEL (HOVER FOR PRIMITIVE)</span>
-              <span id="txTokCounts" class="badge mono b-em">0 Nouns • 0 Verbs</span>
-            </div>
-            <div id="txTokenStream" style="max-height:125px;overflow-y:auto;padding:5px;background:var(--deep);border:1px solid var(--border);border-radius:8px;line-height:175%;"></div>
-          </div>
-
-          <div class="sub v-studio-up" style="border-color:#c084fc7a;">
-            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:5px;margin-bottom:6px;">
-              <div class="lbl-pair" data-doc="chiral_healer">
-                <span class="f-lbl" style="font-size:11px;color:var(--violet);">Universal Decoder &amp; 1-Bit Self-Healer</span>
-                <span class="t-sub">Unpacks 0xD8-K / 0xD8 / 0xD7 / 0xD6, 0xR5 48b, Suite 0x03..0x4D &amp; [ ... ] ZLQ-12 • Keys: [,] [.] [H]</span>
-              </div>
-              <div style="display:flex;gap:4px;flex-wrap:wrap;">
-                <button type="button" id="btnDecUnpack" class="badge mono b-vio" data-pin="61" data-cmd="Decode Active Wire or ZLQ-12 Packet">Decode</button>
-                <button type="button" id="btnDecPrevBit" class="badge mono b-rose" data-pin="62" data-key="," data-cmd="Step 1-Bit Fault Backward" title="Step 1-bit fault backward (Key: ,)">◀ Bit [,]</button>
-                <button type="button" id="btnDecNextBit" class="badge mono b-rose" data-pin="63" data-key="." data-cmd="Step 1-Bit Fault Forward" title="Step 1-bit fault forward (Key: .)">Bit [.] ▶</button>
-                <button type="button" id="btnDecHeal" class="badge mono b-em" data-pin="64" data-key="H" data-cmd="Heal 1-Bit Wire Fault (Chiral16 + Fermat)" title="Heal 1-bit fault via Chiral16 + CRC16-CCITT (Key: H)">Heal [H]</button>
-              </div>
-            </div>
-            <textarea id="decInput" rows="3" class="mono" data-pin="60" data-cmd="Focus Universal Wire / ZLQ-12 Decoder Input" placeholder="Paste ANY 0xD8-K / 0xD8 / 0xD7 / 0xD6 Hex Wire, 0xR5... 48b Frame, 0x03..0x4D Suite Frame, OR [ ... ] ZLQ-12 Packet..." style="font-size:11px;color:var(--amber);margin-bottom:6px;"></textarea>
-            <div id="decBitMatrix" class="bit-grid mono" style="max-height:76px;overflow-y:auto;margin-bottom:6px;padding:4px;background:var(--deep);border:1px solid var(--border);border-radius:7px;"></div>
-            <pre id="decOutput" class="mono" style="margin:0;font-size:11px;color:var(--emerald);white-space:pre-wrap;word-break:break-word;line-height:150%;max-height:175px;overflow-y:auto;"></pre>
-          </div>
         </div>
 
-        <div class="col-7 card">
+        <div class="col-7 card" data-zone="1-cockpit">
           <div>
             <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
               <div class="lbl-pair" data-doc="bare_prose_doc">
@@ -776,7 +737,6 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
                 <button type="button" class="btn-sec mono" data-kinview="bare_prose" data-pin="42" data-cmd="Lens: Bare (-7,5)% Riddle Prose" title="Zero-Spoiler Bare (-7,5)% Kinematic Prose (Mode B / Mode E Riddle Style)">Bare (-7,5)% Prose</button>
                 <button type="button" class="btn-sec mono v-studio-up" data-kinview="functional" data-pin="43" data-cmd="Lens: Sub-Role Skeleton" title="Kinematic Primitives + Specific Sub-Roles">Sub-Role Skeleton</button>
                 <button type="button" class="btn-sec mono v-studio-up" data-kinview="mapped" data-pin="44" data-cmd="Lens: Source Word → Kinematic Gloss" title="Inline Source Word -> Kinematic Primitive Gloss">Source → Kinematic</button>
-                <button type="button" id="btnPackKinWire" class="btn-sec mono v-studio-up" data-pin="45" data-cmd="Pack Active Synthesis onto 0xD8-K / 0xD8-B Wire" style="color:var(--violet);" title="Pack active Kinematic or Bare (-7,5)% Prose directly onto 0xD8-K / 0xD8-B Wire &amp; Decoder">Pack Active → Wire</button>
                 <button type="button" id="btnCopyFunctional" class="btn-sec mono" data-pin="46" data-cmd="Copy Active Synthesis Text" style="color:var(--emerald);">Copy Text</button>
                 <button type="button" id="btnCopyDsl" class="btn-sec mono v-studio-up" data-pin="47" data-cmd="Copy 4-Bit Opcode DSL" style="color:var(--cyan);">Copy DSL</button>
               </div>
@@ -810,155 +770,227 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
 
             <div id="txFunctionalOut" class="sub" style="font-size:13px;line-height:160%;color:var(--strong);border-color:#22d3ee6b;background:var(--panel2);margin-bottom:8px;"></div>
 
-            <details id="txVxShaperPanel" class="sub hidden v-studio-up" style="margin-bottom:8px;border-color:#34d39959;">
-              <summary class="mono" style="cursor:pointer;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;">
-                <span style="font-size:10px;font-weight:700;color:var(--emerald);">VX1 NATURAL PROSE &amp; CREATIVITY CASSETTE (6-DIAL GRAVITY + CONSONANCE + CADENCE)</span>
-                <span id="txVxHeaderHex" class="badge mono b-amb">VX1A29AE13C</span>
-              </summary>
-              <div id="txVxCartridgeSlot" style="margin-top:8px;"></div>
-            </details>
-
-            <div class="sub mono v-studio-up" style="background:var(--deep);border-color:#34d39959;">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;">
-                <span style="font-size:10px;font-weight:700;color:var(--emerald);">4-BIT KINEMATIC NOUN &amp; VERB OPCODE STREAM:</span>
-                <span id="txWireSummaryBadge" style="font-size:10px;color:var(--amber);">—</span>
+            <div class="sub mono" data-zone="4-feedback" style="padding:6px 9px;border-color:#34d3994d;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;">
+              <div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;">
+                <span style="font-size:10px;color:var(--muted);font-weight:700;">RATE SYNTHESIS:</span>
+                <button type="button" id="btnTxVotePos" class="btn-sec mono" data-pin="105" data-cmd="Rate Active Synthesis Sharp (+1)" style="padding:3px 8px;font-size:10px;color:var(--emerald);">+ Sharp</button>
+                <button type="button" id="btnTxVoteNeg" class="btn-sec mono" data-pin="106" data-cmd="Flag Active Synthesis for Tweak (-1)" style="padding:3px 8px;font-size:10px;color:var(--amber);">- Off-Target</button>
+                <span id="txFbkSealBadge" class="badge mono b-vio">0 Votes • FBK100000000</span>
               </div>
-              <div id="txDslOut" style="font-size:11px;color:var(--cyan);line-height:158%;word-break:break-word;"></div>
+              <div style="display:flex;flex-wrap:wrap;gap:5px;">
+                <button type="button" id="btnTxEmailFbk" class="btn-sec mono" data-pin="107" data-cmd="Email TAG16-Sealed Rosetta Feedback Log for Auto-Ingest" style="padding:3px 8px;font-size:10px;color:var(--cyan);">✉ Email Log</button>
+                <button type="button" id="btnTxShareFbk" class="btn-sec mono" data-pin="108" data-cmd="Share or Save Sealed Rosetta Feedback Log" style="padding:3px 8px;font-size:10px;">Share / Save</button>
+              </div>
             </div>
+          </div>
+        </div>
 
-            <details id="ktRiddleTwinDrawer" class="sub" data-zone="3-drawers" style="margin-top:8px;border-color:#fbbf2459;">
-              <summary class="mono" style="cursor:pointer;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;">
-                <span data-doc="riddle_twin_doc" style="font-size:11px;font-weight:700;color:var(--amber);">3-Clue Blind Riddle &amp; Kinematic Movie / Story Twin Finder (VX1 + KT1)</span>
-                <span style="display:flex;gap:5px;flex-wrap:wrap;">
-                  <span id="ktVxBadgeHex" class="badge mono b-cyan">VX1A29AE13C</span>
-                  <span id="ktBadgeHex" class="badge mono b-amb">KT1B0000000</span>
-                </span>
-              </summary>
-              <div style="margin-top:8px;">
-                <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:7px;">
-                  <div style="display:flex;gap:5px;flex-wrap:wrap;">
-                    <button type="button" id="btnKtRollTake" class="btn-sec mono" data-pin="74" data-cmd="Roll Fresh VX1 Natural Riddle Prose Take">Roll Prose Take</button>
-                    <button type="button" id="btnKtPrevClue" class="btn-sec mono" data-pin="75" data-cmd="Step Back One Riddle Clue Rung">Prev Clue</button>
-                    <button type="button" id="btnKtNextClue" class="btn-pri mono" data-pin="76" data-cmd="Unlock Next Riddle Clue Rung (1..4)">Next Clue (1 / 4)</button>
-                    <button type="button" id="btnKtResetClue" class="btn-sec mono" data-pin="77" data-cmd="Reset Riddle Ladder to Rung 1">Reset Rung 1</button>
-                    <button type="button" id="btnKtCopyRiddle" class="btn-sec mono" data-pin="78" data-cmd="Copy Active Riddle Clue Card" style="color:var(--emerald);">Copy Clue</button>
-                  </div>
-                  <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
-                    <select id="selKtCatalogDeck" class="cmd-pill mono" data-pin="79" data-cmd="Select Riddle Source or Twin Catalog" aria-label="Riddle Source &amp; Twin Catalog" style="font-size:10px;padding:2px 6px;">
-                      <option value="live_movies" selected>Live Tab-1 Passage → Movie Twins</option>
-                      <option value="live_classics">Live Tab-1 Passage → Classic Twins</option>
-                    </select>
-                    <select id="selKtVxPreset" class="cmd-pill mono" data-pin="83" data-cmd="Select VX1 Prose Variation Gravity Preset" aria-label="VX1 Prose Gravity Preset" style="font-size:10px;padding:2px 6px;color:var(--cyan);">
-                      <option value="0" selected>VX1: Natural Riddle Studio</option>
-                      <option value="1">VX1: Tight Noir / Heist</option>
-                      <option value="2">VX1: Sweeping Odyssey Arc</option>
-                      <option value="3">VX1: Raw Bench Literal</option>
-                    </select>
-                  </div>
+        <!-- ZONE 2: FREQUENT SHAPERS, WIRE FRAMING RAILS & LIVE TOKEN / OPCODE STREAM -->
+        <div class="col-5 card v-studio-up" data-zone="2-shapers">
+          <div class="sub" style="border-color:#34d39966;">
+            <label class="lbl" for="txRailSelect" style="color:var(--emerald);" data-doc="wire_rails">Wire Framing &amp; Kinematic Payload Rail</label>
+            <select id="txRailSelect" class="mono" data-pin="20" data-cmd="Select Wire Framing Rail (0xD8-K / 0xD8-B / 0xD8 / 0xD7 / 0xD6)" style="font-size:11px;color:var(--cyan);margin-bottom:7px;">
+              <option value="kinematic_text" selected>0xD8-K — Kinematic Noun &amp; Verb Text Rail (Rewrites Text into 10 Nouns &amp; 5 Verbs → DQF-LZ62 + ZLQ-12)</option>
+              <option value="bare_prose">0xD8-B — Blind Riddle / Bare (-7,5)% Prose Wire Rail (Zero-Spoiler Kinematic Prose → DQF-LZ62 + ZLQ-12)</option>
+              <option value="lz62_bilingual">0xD8 — Lossless Bilingual Rail (Raw UTF-8 via DQF-LZ62 + 15-Opcode Kinematic Track → 100% Exact UTF-8)</option>
+              <option value="kinematic_uleb">0xD7 — Compact 4-Bit Kinematic Nouns &amp; Verbs Only (Strips All Text Bytes • ULEB128 (a, b))</option>
+              <option value="syracuse_gate">0xD6 — Pure L02 3-Bit Syracuse Gate Stream ([P0..P7] Contraction Walk to #@(0,0))</option>
+            </select>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              <button type="button" id="btnPackKinWire" class="btn-sec mono" data-pin="45" data-cmd="Pack Active Synthesis onto 0xD8-K / 0xD8-B Wire" style="color:var(--violet);" title="Pack active Kinematic or Bare (-7,5)% Prose directly onto 0xD8-K / 0xD8-B Wire &amp; Decoder">Pack Active → Wire</button>
+              <button type="button" id="btnTxSendWireToDec" class="btn-sec mono" data-pin="23" data-cmd="Send Encoded Hex Wire to Decoder" style="color:var(--violet);">↓ Wire → Decoder</button>
+              <button type="button" id="btnTxSendZ12ToDec" class="btn-sec mono" data-pin="24" data-cmd="Send ZLQ-12 Packet to Decoder" style="color:var(--amber);">↓ ZLQ-12 → Decoder</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-7 card v-studio-up" data-zone="2-shapers">
+          <div class="sub" style="border-color:#34d39952;margin-bottom:6px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+              <span class="mono" style="font-size:10px;font-weight:700;color:var(--emerald);">TOKEN-BY-TOKEN KINEMATIC PEEL (HOVER FOR PRIMITIVE)</span>
+              <span id="txTokCounts" class="badge mono b-em">0 Nouns • 0 Verbs</span>
+            </div>
+            <div id="txTokenStream" style="max-height:110px;overflow-y:auto;padding:5px;background:var(--deep);border:1px solid var(--border);border-radius:8px;line-height:175%;"></div>
+          </div>
+
+          <div class="sub mono" style="background:var(--deep);border-color:#34d39959;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;">
+              <span style="font-size:10px;font-weight:700;color:var(--emerald);">4-BIT KINEMATIC NOUN &amp; VERB OPCODE STREAM:</span>
+              <span id="txWireSummaryBadge" style="font-size:10px;color:var(--amber);">—</span>
+            </div>
+            <div id="txDslOut" style="font-size:11px;color:var(--cyan);line-height:158%;word-break:break-word;"></div>
+          </div>
+        </div>
+
+        <!-- ZONE 3: PROGRESSIVE-DISCLOSURE CARTRIDGE MODULES, HEALER & DEEP REGISTER DRAWERS -->
+        <div class="col-12 card" data-zone="3-drawers">
+          <details id="txHealerDrawer" class="sub v-studio-up" open style="border-color:#c084fc7a;margin-bottom:8px;">
+            <summary class="mono" style="cursor:pointer;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;">
+              <span data-doc="chiral_healer" style="font-size:11px;font-weight:700;color:var(--violet);">1. Universal Wire / ZLQ-12 Decoder &amp; 1-Bit Chiral16 Self-Healer (Keys: , / . / H)</span>
+              <span class="badge mono b-vio">0xD6..0xDB • 0xR5 • ZLQ-12</span>
+            </summary>
+            <div style="margin-top:8px;">
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:5px;margin-bottom:6px;">
+                <span class="mono" style="font-size:10px;color:var(--muted);">Unpacks 0xD8-K / 0xD8-B / 0xD8 / 0xD7 / 0xD6, 0xR5 48b, Suite 0x03..0x4D &amp; [ ... ] ZLQ-12</span>
+                <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                  <button type="button" id="btnDecUnpack" class="badge mono b-vio" data-pin="61" data-cmd="Decode Active Wire or ZLQ-12 Packet">Decode</button>
+                  <button type="button" id="btnDecPrevBit" class="badge mono b-rose" data-pin="62" data-key="," data-cmd="Step 1-Bit Fault Backward" title="Step 1-bit fault backward (Key: ,)">◀ Bit [,]</button>
+                  <button type="button" id="btnDecNextBit" class="badge mono b-rose" data-pin="63" data-key="." data-cmd="Step 1-Bit Fault Forward" title="Step 1-bit fault forward (Key: .)">Bit [.] ▶</button>
+                  <button type="button" id="btnDecHeal" class="badge mono b-em" data-pin="64" data-key="H" data-cmd="Heal 1-Bit Wire Fault (Chiral16 + Fermat)" title="Heal 1-bit fault via Chiral16 + CRC16-CCITT (Key: H)">Heal [H]</button>
                 </div>
-                <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:7px;">
-                  <select id="selKtGenreSkin" class="cmd-pill mono" data-pin="80" data-cmd="Set Source Passage Genre Skin" aria-label="Source Genre Skin" style="font-size:10px;padding:2px 6px;">
-                    <option value="0">Genre: Comedy</option>
-                    <option value="1" selected>Genre: Comedy-Drama</option>
-                    <option value="2">Genre: Action / Thriller</option>
-                    <option value="3">Genre: Sci-Fi / Horror</option>
-                    <option value="4">Genre: Adventure / Heist</option>
-                    <option value="5">Genre: Drama</option>
-                    <option value="6">Genre: Mystery / Crime</option>
-                    <option value="7">Genre: Martial-Arts / Rivalry</option>
+              </div>
+              <textarea id="decInput" rows="3" class="mono" data-pin="60" data-cmd="Focus Universal Wire / ZLQ-12 Decoder Input" placeholder="Paste ANY 0xD8-K / 0xD8 / 0xD7 / 0xD6 Hex Wire, 0xR5... 48b Frame, 0x03..0x4D Suite Frame, OR [ ... ] ZLQ-12 Packet..." style="font-size:11px;color:var(--amber);margin-bottom:6px;"></textarea>
+              <div id="decBitMatrix" class="bit-grid mono" style="max-height:76px;overflow-y:auto;margin-bottom:6px;padding:4px;background:var(--deep);border:1px solid var(--border);border-radius:7px;"></div>
+              <pre id="decOutput" class="mono" style="margin:0;font-size:11px;color:var(--emerald);white-space:pre-wrap;word-break:break-word;line-height:150%;max-height:175px;overflow-y:auto;"></pre>
+            </div>
+          </details>
+
+          <details id="txVxShaperPanel" class="sub v-studio-up" style="margin-bottom:8px;border-color:#34d39959;">
+            <summary class="mono" style="cursor:pointer;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;">
+              <span style="font-size:11px;font-weight:700;color:var(--emerald);">2. VX1 Natural Prose &amp; Creativity Cassette Module (6-Dial Gravity + Consonance + Cadence)</span>
+              <span id="txVxHeaderHex" class="badge mono b-amb">VX1A29AE13C</span>
+            </summary>
+            <div id="txVxCartridgeSlot" data-dqf-slot="rosetta_vx1" data-socket-kind="prose_shaper" data-default-brick="dqf.variation_gravity" data-base-pin="90" style="margin-top:8px;"></div>
+          </details>
+
+          <details id="ktRiddleTwinDrawer" class="sub" style="margin-bottom:8px;border-color:#fbbf2459;">
+            <summary class="mono" style="cursor:pointer;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;">
+              <span data-doc="riddle_twin_doc" style="font-size:11px;font-weight:700;color:var(--amber);">3. 3-Clue Blind Riddle &amp; Kinematic Movie / Story Twin Finder (VX1 + KT1)</span>
+              <span style="display:flex;gap:5px;flex-wrap:wrap;">
+                <span id="ktVxBadgeHex" class="badge mono b-cyan">VX1A29AE13C</span>
+                <span id="ktBadgeHex" class="badge mono b-amb">KT1B0000000</span>
+              </span>
+            </summary>
+            <div style="margin-top:8px;">
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:7px;">
+                <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                  <button type="button" id="btnKtRollTake" class="btn-sec mono" data-pin="74" data-cmd="Roll Fresh VX1 Natural Riddle Prose Take">Roll Prose Take</button>
+                  <button type="button" id="btnKtPrevClue" class="btn-sec mono" data-pin="75" data-cmd="Step Back One Riddle Clue Rung">Prev Clue</button>
+                  <button type="button" id="btnKtNextClue" class="btn-pri mono" data-pin="76" data-cmd="Unlock Next Riddle Clue Rung (1..4)">Next Clue (1 / 4)</button>
+                  <button type="button" id="btnKtResetClue" class="btn-sec mono" data-pin="77" data-cmd="Reset Riddle Ladder to Rung 1">Reset Rung 1</button>
+                  <button type="button" id="btnKtCopyRiddle" class="btn-sec mono" data-pin="78" data-cmd="Copy Active Riddle Clue Card" style="color:var(--emerald);">Copy Clue</button>
+                </div>
+                <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
+                  <select id="selKtCatalogDeck" class="cmd-pill mono" data-pin="79" data-cmd="Select Riddle Source or Twin Catalog" aria-label="Riddle Source &amp; Twin Catalog" style="font-size:10px;padding:2px 6px;">
+                    <option value="live_movies" selected>Live Tab-1 Passage → Movie Twins</option>
+                    <option value="live_classics">Live Tab-1 Passage → Classic Twins</option>
                   </select>
-                  <input type="number" id="inpKtYear" class="mono" data-pin="81" data-cmd="Set Source Passage Release Year" value="1994" min="1500" max="2035" aria-label="Release Year" style="width:76px;font-size:11px;padding:3px 6px;" />
-                  <select id="selKtAxisMode" class="cmd-pill mono" data-pin="82" data-cmd="Toggle Same-Vibe vs Fresh-Setting Twin Axis" aria-label="Twin Matching Axis" style="font-size:10px;padding:2px 6px;color:var(--amber);">
-                    <option value="same_vibe" selected>Twins: Same Ride + Same Vibe</option>
-                    <option value="fresh_skin">Twins: Same Ride + Fresh Setting</option>
+                  <select id="selKtVxPreset" class="cmd-pill mono" data-pin="83" data-cmd="Select VX1 Prose Variation Gravity Preset" aria-label="VX1 Prose Gravity Preset" style="font-size:10px;padding:2px 6px;color:var(--cyan);">
+                    <option value="0" selected>VX1: Natural Riddle Studio</option>
+                    <option value="1">VX1: Tight Noir / Heist</option>
+                    <option value="2">VX1: Sweeping Odyssey Arc</option>
+                    <option value="3">VX1: Raw Bench Literal</option>
                   </select>
                 </div>
-                <div id="ktClueReadout" class="sub mono" style="background:var(--deep);font-size:11px;line-height:155%;margin-bottom:6px;">
-                  <div><strong style="color:var(--cyan);">Rung 1 (Bare -7,5%):</strong> <span id="ktRung1Text" style="color:var(--strong);">—</span></div>
-                  <div><strong style="color:var(--amber);">Rung 2 (Era &amp; Genre):</strong> <span id="ktRung2Text" style="color:var(--muted);">Locked (Step to Rung 2)</span></div>
-                  <div><strong style="color:var(--violet);">Rung 3 (Cast &amp; @*7 Prop):</strong> <span id="ktRung3Text" style="color:var(--muted);">Locked (Step to Rung 3)</span></div>
-                  <div><strong style="color:var(--emerald);">Rung 4 (Answer / Match):</strong> <span id="ktRung4Text" style="color:var(--muted);">Hidden Until Rung 4</span></div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:7px;">
+                <select id="selKtGenreSkin" class="cmd-pill mono" data-pin="80" data-cmd="Set Source Passage Genre Skin" aria-label="Source Genre Skin" style="font-size:10px;padding:2px 6px;">
+                  <option value="0">Genre: Comedy</option>
+                  <option value="1" selected>Genre: Comedy-Drama</option>
+                  <option value="2">Genre: Action / Thriller</option>
+                  <option value="3">Genre: Sci-Fi / Horror</option>
+                  <option value="4">Genre: Adventure / Heist</option>
+                  <option value="5">Genre: Drama</option>
+                  <option value="6">Genre: Mystery / Crime</option>
+                  <option value="7">Genre: Martial-Arts / Rivalry</option>
+                </select>
+                <input type="number" id="inpKtYear" class="mono" data-pin="81" data-cmd="Set Source Passage Release Year" value="1994" min="1500" max="2035" aria-label="Release Year" style="width:76px;font-size:11px;padding:3px 6px;" />
+                <select id="selKtAxisMode" class="cmd-pill mono" data-pin="82" data-cmd="Toggle Same-Vibe vs Fresh-Setting Twin Axis" aria-label="Twin Matching Axis" style="font-size:10px;padding:2px 6px;color:var(--amber);">
+                  <option value="same_vibe" selected>Twins: Same Ride + Same Vibe</option>
+                  <option value="fresh_skin">Twins: Same Ride + Fresh Setting</option>
+                </select>
+              </div>
+              <div id="ktClueReadout" class="sub mono" style="background:var(--deep);font-size:11px;line-height:155%;margin-bottom:6px;">
+                <div><strong style="color:var(--cyan);">Rung 1 (Bare -7,5%):</strong> <span id="ktRung1Text" style="color:var(--strong);">—</span></div>
+                <div><strong style="color:var(--amber);">Rung 2 (Era &amp; Genre):</strong> <span id="ktRung2Text" style="color:var(--muted);">Locked (Step to Rung 2)</span></div>
+                <div><strong style="color:var(--violet);">Rung 3 (Cast &amp; @*7 Prop):</strong> <span id="ktRung3Text" style="color:var(--muted);">Locked (Step to Rung 3)</span></div>
+                <div><strong style="color:var(--emerald);">Rung 4 (Answer / Match):</strong> <span id="ktRung4Text" style="color:var(--muted);">Hidden Until Rung 4</span></div>
+              </div>
+              <div id="ktTwinList" class="sub mono" style="background:var(--panel2);font-size:11px;line-height:152%;color:var(--muted);">Encode a Wikipedia plot paragraph above (or select a seed riddle) to rank structural movie &amp; story twins.</div>
+            </div>
+          </details>
+
+          <details id="txRegisterDrawer" class="sub v-studio-up" style="border-color:#fbbf246b;">
+            <summary class="mono" style="cursor:pointer;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;">
+              <span data-doc="l02_bijection" style="font-size:11px;font-weight:700;color:var(--amber);">4. Peeled Nouns / Verbs Ledger, ℤ[√2] Register, L02 Tape &amp; Pure Zero-Letter ZLQ-12 Packet</span>
+              <span class="badge mono b-em">Nouns + Verbs • ZInt • ZLQ-12</span>
+            </summary>
+            <div style="margin-top:8px;">
+              <div id="txPreloadGauge" class="sub" style="border-color:#fbbf2452;margin-bottom:8px;"></div>
+
+              <div class="row-2" style="margin-bottom:8px;">
+                <div style="border:1px solid var(--border);border-radius:11px;overflow:hidden;">
+                  <div class="mono" style="background:var(--panel2);padding:6px 10px;font-size:10px;font-weight:700;color:var(--cyan);display:flex;justify-content:space-between;">
+                    <span>10 STRUCTURAL KINEMATIC NOUNS</span>
+                    <span id="txNounCnt">0</span>
+                  </div>
+                  <div style="max-height:170px;overflow-y:auto;">
+                    <table>
+                      <thead><tr><th>Peeled Source</th><th>Kinematic Noun</th><th>Sym / ℤ[√2]</th></tr></thead>
+                      <tbody id="txNounBody"></tbody>
+                    </table>
+                  </div>
                 </div>
-                <div id="ktTwinList" class="sub mono" style="background:var(--panel2);font-size:11px;line-height:152%;color:var(--muted);">Encode a Wikipedia plot paragraph above (or select a seed riddle) to rank structural movie &amp; story twins.</div>
-              </div>
-            </details>
-          </div>
 
-          <div class="row-2 v-studio-up">
-            <div style="border:1px solid var(--border);border-radius:11px;overflow:hidden;">
-              <div class="mono" style="background:var(--panel2);padding:6px 10px;font-size:10px;font-weight:700;color:var(--cyan);display:flex;justify-content:space-between;">
-                <span>10 STRUCTURAL KINEMATIC NOUNS</span>
-                <span id="txNounCnt">0</span>
+                <div style="border:1px solid var(--border);border-radius:11px;overflow:hidden;">
+                  <div class="mono" style="background:var(--panel2);padding:6px 10px;font-size:10px;font-weight:700;color:var(--emerald);display:flex;justify-content:space-between;">
+                    <span>5 KINEMATIC VERBS &amp; GATES</span>
+                    <span id="txVerbCnt">0</span>
+                  </div>
+                  <div style="max-height:170px;overflow-y:auto;">
+                    <table>
+                      <thead><tr><th>Source</th><th>Kinematic Verb</th><th>Sym / ℤ[√2]</th></tr></thead>
+                      <tbody id="txVerbBody"></tbody>
+                    </table>
+                  </div>
+                </div>
               </div>
-              <div style="max-height:170px;overflow-y:auto;">
-                <table>
-                  <thead><tr><th>Peeled Source</th><th>Kinematic Noun</th><th>Sym / ℤ[√2]</th></tr></thead>
-                  <tbody id="txNounBody"></tbody>
-                </table>
+
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px;">
+                <span class="mono" style="font-size:11px;color:var(--muted);">ZInt (a, b) ∈ ℤ[√2] • NafRho Chiral16 [14b|lspin|p0] • L12_EXT_4BAND Integer cmpZ2</span>
+                <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                  <button type="button" id="btnOpenInAlgebra" class="badge mono b-em" data-pin="48" data-cmd="Inspect Active (a, b) in Tab 2">Inspect (a, b) in Tab 2 →</button>
+                  <button type="button" id="btnCopyWire" class="badge mono b-vio" data-pin="49" data-cmd="Copy Self-Healing Hex Wire">Copy Hex Wire</button>
+                  <button type="button" id="btnCopyZ12" class="badge mono b-amb" data-pin="50" data-cmd="Copy Pure Zero-Letter ZLQ-12 Packet">Copy ZLQ-12 Packet</button>
+                </div>
               </div>
+
+              <div class="row-4 mono" style="margin-bottom:8px;font-size:11px;">
+                <div class="sub" style="padding:6px 8px;"><div data-dqf-term="crc_v2" style="color:var(--muted);font-size:10px;">CRC_v2 = Count(P0)</div><div id="txCrcV2" style="color:var(--cyan);font-weight:700;">0</div></div>
+                <div class="sub" style="padding:6px 8px;"><div data-dqf-term="d_snap" style="color:var(--muted);font-size:10px;">D_snap = Count(P1..P4)</div><div id="txDSnap" style="color:var(--amber);font-weight:700;">0</div></div>
+                <div class="sub" style="padding:6px 8px;"><div data-dqf-term="l_rad" style="color:var(--muted);font-size:10px;">L_rad = CRC + 2·D_snap</div><div id="txLRad" style="color:var(--violet);font-weight:700;">0</div></div>
+                <div class="sub" style="padding:6px 8px;"><div data-dqf-term="rewind_s38" style="color:var(--muted);font-size:10px;">Φ_s ⇔ Ψ_d BIJECTION</div><div id="txBijection" style="color:var(--emerald);font-weight:700;">EXACT ✓</div></div>
+              </div>
+
+              <div class="mono" style="font-size:11px;line-height:156%;margin-bottom:8px;padding:7px 9px;background:var(--deep);border:1px solid var(--border);border-radius:8px;">
+                <div><strong style="color:var(--cyan);">Register (a, b):</strong> <span id="txCoordOut" style="color:var(--strong);word-break:break-all;">—</span></div>
+                <div><strong style="color:var(--cyan);">Norm N = a² − 2b²:</strong> <span id="txNormOut" style="color:var(--emerald);word-break:break-all;">—</span></div>
+                <div><strong style="color:var(--cyan);">L12_EXT_4BAND Gate:</strong> <span id="txL12Out" style="color:var(--amber);">—</span></div>
+                <div><strong style="color:var(--cyan);">Carrier / LZ62 Ratio:</strong> <span id="txLzStatsOut" style="color:var(--muted);">—</span></div>
+                <div><strong style="color:var(--cyan);">Self-Healing Wire:</strong> <span id="txWireOut" style="color:var(--violet);word-break:break-all;">—</span></div>
+              </div>
+
+              <div class="lbl" style="color:var(--emerald);">L02 Syracuse Contraction Tape <code>Tape(a, b) == [op_i |→ #@(0,0)]</code>:</div>
+              <pre id="txTapePre" class="mono" style="margin:0 0 8px 0;padding:8px 10px;background:var(--deep);border:1px solid var(--border);border-radius:8px;font-size:11px;color:var(--emerald);max-height:76px;overflow-y:auto;white-space:pre-wrap;word-break:break-word;"></pre>
+
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                <span class="lbl" style="color:var(--amber);margin:0;" data-doc="zlq12_packet">Pure Zero-Letter <code>ZLQ-12</code> Packet (<code>0 [A-Za-z]</code> • <code>≤ 3 ':'/line</code>):</span>
+                <span id="txZ12LintBadge" class="badge mono b-em">0 Letters ✓ • ≤3 Hops ✓</span>
+              </div>
+              <pre id="txZ12Pre" class="mono" style="margin:0;padding:8px 10px;background:var(--deep);border:1px solid var(--border);border-radius:8px;font-size:11px;color:var(--amber);max-height:155px;overflow:auto;white-space:pre-wrap;word-break:break-word;"></pre>
             </div>
-
-            <div style="border:1px solid var(--border);border-radius:11px;overflow:hidden;">
-              <div class="mono" style="background:var(--panel2);padding:6px 10px;font-size:10px;font-weight:700;color:var(--emerald);display:flex;justify-content:space-between;">
-                <span>5 KINEMATIC VERBS &amp; GATES</span>
-                <span id="txVerbCnt">0</span>
-              </div>
-              <div style="max-height:170px;overflow-y:auto;">
-                <table>
-                  <thead><tr><th>Source</th><th>Kinematic Verb</th><th>Sym / ℤ[√2]</th></tr></thead>
-                  <tbody id="txVerbBody"></tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-
-          <div class="sub v-bench-only" style="border-color:#fbbf246b;">
-            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px;">
-              <div class="lbl-pair" data-doc="l02_bijection">
-                <span class="f-lbl" style="font-size:12px;color:var(--amber);">Quadratic-Integer Register, Contraction Tape &amp; Wire Output</span>
-                <span class="t-sub">ZInt (a, b) ∈ ℤ[√2] • NafRho Chiral16 [14b|lspin|p0] • L12_EXT_4BAND Integer cmpZ2</span>
-              </div>
-              <div style="display:flex;gap:5px;flex-wrap:wrap;">
-                <button type="button" id="btnOpenInAlgebra" class="badge mono b-em" data-pin="48" data-cmd="Inspect Active (a, b) in Tab 2">Inspect (a, b) in Tab 2 →</button>
-                <button type="button" id="btnCopyWire" class="badge mono b-vio" data-pin="49" data-cmd="Copy Self-Healing Hex Wire">Copy Hex Wire</button>
-                <button type="button" id="btnCopyZ12" class="badge mono b-amb" data-pin="50" data-cmd="Copy Pure Zero-Letter ZLQ-12 Packet">Copy ZLQ-12 Packet</button>
-              </div>
-            </div>
-
-            <div class="row-4 mono" style="margin-bottom:8px;font-size:11px;">
-              <div class="sub" style="padding:6px 8px;"><div data-dqf-term="crc_v2" style="color:var(--muted);font-size:10px;">CRC_v2 = Count(P0)</div><div id="txCrcV2" style="color:var(--cyan);font-weight:700;">0</div></div>
-              <div class="sub" style="padding:6px 8px;"><div data-dqf-term="d_snap" style="color:var(--muted);font-size:10px;">D_snap = Count(P1..P4)</div><div id="txDSnap" style="color:var(--amber);font-weight:700;">0</div></div>
-              <div class="sub" style="padding:6px 8px;"><div data-dqf-term="l_rad" style="color:var(--muted);font-size:10px;">L_rad = CRC + 2·D_snap</div><div id="txLRad" style="color:var(--violet);font-weight:700;">0</div></div>
-              <div class="sub" style="padding:6px 8px;"><div data-dqf-term="rewind_s38" style="color:var(--muted);font-size:10px;">Φ_s ⇔ Ψ_d BIJECTION</div><div id="txBijection" style="color:var(--emerald);font-weight:700;">EXACT ✓</div></div>
-            </div>
-
-            <div class="mono" style="font-size:11px;line-height:156%;margin-bottom:8px;padding:7px 9px;background:var(--deep);border:1px solid var(--border);border-radius:8px;">
-              <div><strong style="color:var(--cyan);">Register (a, b):</strong> <span id="txCoordOut" style="color:var(--strong);word-break:break-all;">—</span></div>
-              <div><strong style="color:var(--cyan);">Norm N = a² − 2b²:</strong> <span id="txNormOut" style="color:var(--emerald);word-break:break-all;">—</span></div>
-              <div><strong style="color:var(--cyan);">L12_EXT_4BAND Gate:</strong> <span id="txL12Out" style="color:var(--amber);">—</span></div>
-              <div><strong style="color:var(--cyan);">Carrier / LZ62 Ratio:</strong> <span id="txLzStatsOut" style="color:var(--muted);">—</span></div>
-              <div><strong style="color:var(--cyan);">Self-Healing Wire:</strong> <span id="txWireOut" style="color:var(--violet);word-break:break-all;">—</span></div>
-            </div>
-
-            <div class="lbl" style="color:var(--emerald);">L02 Syracuse Contraction Tape <code>Tape(a, b) == [op_i |→ #@(0,0)]</code>:</div>
-            <pre id="txTapePre" class="mono" style="margin:0 0 8px 0;padding:8px 10px;background:var(--deep);border:1px solid var(--border);border-radius:8px;font-size:11px;color:var(--emerald);max-height:76px;overflow-y:auto;white-space:pre-wrap;word-break:break-word;"></pre>
-
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-              <span class="lbl" style="color:var(--amber);margin:0;" data-doc="zlq12_packet">Pure Zero-Letter <code>ZLQ-12</code> Packet (<code>0 [A-Za-z]</code> • <code>≤ 3 ':'/line</code>):</span>
-              <span id="txZ12LintBadge" class="badge mono b-em">0 Letters ✓ • ≤3 Hops ✓</span>
-            </div>
-            <pre id="txZ12Pre" class="mono" style="margin:0;padding:8px 10px;background:var(--deep);border:1px solid var(--border);border-radius:8px;font-size:11px;color:var(--amber);max-height:155px;overflow:auto;white-space:pre-wrap;word-break:break-word;"></pre>
-          </div>
+          </details>
         </div>
 
       </div>
     </section>
 
     <!-- ==================== TAB 2: DIRECT ALGEBRAIC (a,b) <-> L02 TAPE <-> NAFRHO <-> SUITE WIRE ==================== -->
-    <section id="tab-algebra" class="hidden">
+    <section id="tab-algebra" class="hidden" data-pg1="PG17829C77D">
       <div class="grid-12">
 
-        <div class="col-5 card">
+        <!-- ZONE 1: PRIMARY (a, b) COORDINATE COCKPIT & 3D NULL-CONE SCOPE -->
+        <div class="col-5 card" data-zone="1-cockpit">
           <div class="lbl-pair" data-doc="nafrho_shells">
             <h2 class="f-lbl" style="color:var(--emerald);">Direct Register, Tape &amp; Suite Frame Translator</h2>
             <span class="t-sub">MODE A • Arbitrary-Precision ZInt (a, b) ⇄ L02 [P0..P7] ⇄ NafRho ⇄ 0x03..0x4D Suite Wires</span>
@@ -984,35 +1016,15 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:5px;">
               <button type="button" id="btnAlgEncodeAB" class="btn-pri" data-pin="28" data-cmd="Encode (a, b) → L02 Tape &amp; Wire" style="flex:1;">Encode (a, b) → Tape &amp; Wire</button>
-              <button type="button" id="btnAlgMulRho" class="btn-sec mono" title="Multiply (a, b) by ρ = (0, 1) → (2b, a) [P0_inv, N'=-2N]">×(0,1)</button>
-              <button type="button" id="btnAlgMulPell" class="btn-sec mono" title="Multiply (a, b) by ε = (1, 1) → (a+2b, a+b) [P6_inv, N'=-N]">×(1,1)</button>
-              <button type="button" id="btnAlgMulPilot" class="btn-sec mono" title="Multiply (a, b) by (3, -2)% → (3a-4b, -2a+3b) [P5 Pilot, N'=+N]">×(3,-2)%</button>
-              <button type="button" id="btnAlgMulSilver" class="btn-sec mono" title="Multiply (a, b) by (-1, 1) → (-a+2b, a-b) [P6 Silver Inv, N'=-N]">×(-1,1)</button>
-              <button type="button" id="btnAlgConj" class="btn-sec mono" title="Galois conjugate (a, -b)">Conj</button>
-            </div>
-          </div>
-
-          <div class="sub" style="border-color:#34d39966;">
-            <label class="lbl" for="algTapeInput" style="color:var(--emerald);">2. Decode L02 Opcode Tape from <code>#@(0,0)</code> (Supports <code>P0..P7</code> &amp; <code>P0^k</code>)</label>
-            <textarea id="algTapeInput" rows="2" class="mono" data-pin="29" data-cmd="Algebraic Input: L02 Opcode Tape" placeholder="[P2, P0, P4, P2, P3, P7] or P1, P0^15, P4, P7"></textarea>
-            <div style="display:flex;gap:6px;margin-top:6px;">
-              <button type="button" id="btnAlgDecodeTape" class="btn-sec mono" data-pin="30" data-cmd="Replay L02 Tape from #@(0,0) → (a, b)" style="flex:1;color:var(--emerald);border-color:#34d39973;">⏪ Replay Ψ_d from #@(0,0) → (a, b)</button>
-            </div>
-          </div>
-
-          <div class="sub" style="border-color:#c084fc6b;">
-            <label class="lbl" for="algWireInput" style="color:var(--violet);">3. Decode Stateless Hex Wire (<code>0xD6..0xD8</code>, <code>0xR5 48b</code>, or Suite <code>0x03..0x4D</code>)</label>
-            <textarea id="algWireInput" rows="2" class="mono" data-pin="31" data-cmd="Algebraic Input: Stateless Hex Wire" placeholder="Paste 0x... wire (e.g. 0x44 L05 Pell, 0x38 RevBa3, 0x37 Phi120, 0x40 Proth, 0xR5... 48b)..."></textarea>
-            <div style="display:flex;gap:6px;margin-top:6px;">
-              <button type="button" id="btnAlgDecodeWire" class="btn-sec mono" data-pin="32" data-cmd="Verify Chiral16 &amp; Unpack Frame in Tab 2" style="flex:1;color:var(--violet);border-color:#c084fc73;">Verify Chiral16 &amp; Unpack Frame</button>
+              <button type="button" id="btnAlgHearInMusic" class="btn-sec mono" data-pin="101" data-cmd="Audition Active (a, b) Coordinate on Music Lab Lattice" style="color:var(--amber);">♫ Hear (a, b) →</button>
             </div>
           </div>
         </div>
 
-        <div class="col-7 card">
+        <div class="col-7 card" data-zone="1-cockpit">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
             <div class="lbl-pair" data-doc="scope_q64">
-              <h2 class="f-lbl" style="color:var(--cyan);">Zero-Trig Null-Cone Contraction Scope &amp; Step-by-Step Trace</h2>
+              <h2 class="f-lbl" style="color:var(--cyan);">Zero-Trig Null-Cone Contraction Scope &amp; Register Readout</h2>
               <span class="t-sub">HELIX_SIN_Q64 (256-Step Integer LUT • Drag / Arrow Keys Orbit) • S38 Zone-II' Audit</span>
             </div>
             <div style="display:flex;gap:5px;flex-wrap:wrap;">
@@ -1046,29 +1058,69 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
               </div>
             </div>
           </div>
+        </div>
 
-          <div style="border:1px solid var(--border);border-radius:11px;overflow:hidden;">
-            <div class="mono" style="background:var(--panel2);padding:6px 10px;font-size:10px;font-weight:700;color:var(--emerald);display:flex;justify-content:space-between;">
-              <span>STEP-BY-STEP L02 CONTRACTION &amp; S38 MIRROR ZONE-II' TRACE</span>
-              <span id="algStepCnt">0 steps</span>
+        <!-- ZONE 2: UNIT OPERATORS & L02 OPCODE TAPE REPLAY -->
+        <div class="col-12 card" data-zone="2-shapers">
+          <div class="row-2">
+            <div class="sub" style="border-color:#22d3ee59;">
+              <label class="lbl" style="color:var(--cyan);">2. Exact ℤ[√2] Unit &amp; Quadrature Operators</label>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                <button type="button" id="btnAlgMulRho" class="btn-sec mono" title="Multiply (a, b) by ρ = (0, 1) → (2b, a) [P0_inv, N'=-2N]">×(0,1)</button>
+                <button type="button" id="btnAlgMulPell" class="btn-sec mono" title="Multiply (a, b) by ε = (1, 1) → (a+2b, a+b) [P6_inv, N'=-N]">×(1,1)</button>
+                <button type="button" id="btnAlgMulPilot" class="btn-sec mono" title="Multiply (a, b) by (3, -2)% → (3a-4b, -2a+3b) [P5 Pilot, N'=+N]">×(3,-2)%</button>
+                <button type="button" id="btnAlgMulSilver" class="btn-sec mono" title="Multiply (a, b) by (-1, 1) → (-a+2b, a-b) [P6 Silver Inv, N'=-N]">×(-1,1)</button>
+                <button type="button" id="btnAlgConj" class="btn-sec mono" title="Galois conjugate (a, -b)">Conj</button>
+              </div>
             </div>
-            <div style="max-height:250px;overflow-y:auto;">
+
+            <div class="sub" style="border-color:#34d39966;">
+              <label class="lbl" for="algTapeInput" style="color:var(--emerald);">3. Decode L02 Opcode Tape from <code>#@(0,0)</code> (Supports <code>P0..P7</code> &amp; <code>P0^k</code>)</label>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+                <textarea id="algTapeInput" rows="1" class="mono" data-pin="29" data-cmd="Algebraic Input: L02 Opcode Tape" placeholder="[P2, P0, P4, P2, P3, P7] or P1, P0^15, P4, P7" style="flex:1;min-width:190px;"></textarea>
+                <button type="button" id="btnAlgDecodeTape" class="btn-sec mono" data-pin="30" data-cmd="Replay L02 Tape from #@(0,0) → (a, b)" style="color:var(--emerald);border-color:#34d39973;">⏪ Replay Ψ_d → (a, b)</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ZONE 3: STATELESS SUITE WIRE UNPACKER & STEP-BY-STEP S38 CONTRACTION TRACE -->
+        <div class="col-12 card" data-zone="3-drawers">
+          <details id="algWireDrawer" class="sub" style="border-color:#c084fc6b;margin-bottom:8px;">
+            <summary class="mono" style="cursor:pointer;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;">
+              <span style="font-size:11px;font-weight:700;color:var(--violet);">1. Decode Stateless Hex Wire (0xD6..0xD8, 0xR5 48b, or Suite 0x03..0x4D)</span>
+              <span class="badge mono b-vio">Chiral16 Verify</span>
+            </summary>
+            <div style="margin-top:8px;">
+              <textarea id="algWireInput" rows="2" class="mono" data-pin="31" data-cmd="Algebraic Input: Stateless Hex Wire" placeholder="Paste 0x... wire (e.g. 0x44 L05 Pell, 0x38 RevBa3, 0x37 Phi120, 0x40 Proth, 0xR5... 48b)..."></textarea>
+              <div style="display:flex;gap:6px;margin-top:6px;">
+                <button type="button" id="btnAlgDecodeWire" class="btn-sec mono" data-pin="32" data-cmd="Verify Chiral16 &amp; Unpack Frame in Tab 2" style="flex:1;color:var(--violet);border-color:#c084fc73;">Verify Chiral16 &amp; Unpack Frame</button>
+              </div>
+            </div>
+          </details>
+
+          <details id="algTraceDrawer" class="sub" open style="border-color:#34d39959;">
+            <summary class="mono" style="cursor:pointer;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;">
+              <span style="font-size:11px;font-weight:700;color:var(--emerald);">2. Step-by-Step L02 Contraction &amp; S38 Mirror Zone-II' Trace</span>
+              <span id="algStepCnt" class="badge mono b-em">0 steps</span>
+            </summary>
+            <div style="margin-top:8px;border:1px solid var(--border);border-radius:11px;overflow:hidden;max-height:250px;overflow-y:auto;">
               <table class="mono">
                 <thead><tr><th>Step</th><th>Op</th><th>State (a_k, b_k)</th><th>Norm N_k</th><th>Micro-Op / S38 Audit</th></tr></thead>
                 <tbody id="algTraceBody"></tbody>
               </table>
             </div>
-          </div>
+          </details>
         </div>
 
       </div>
     </section>
 
     <!-- ==================== TAB 3: ZLQ-12 HARDWARE LINTER & PRIMITIVE REFERENCE ==================== -->
-    <section id="tab-linter" class="hidden">
+    <section id="tab-linter" class="hidden" data-pg1="PG17821077A">
       <div class="grid-12">
 
-        <div class="col-6 card">
+        <div class="col-6 card" data-zone="1-cockpit">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
             <div class="lbl-pair">
               <h2 class="f-lbl" style="color:var(--amber);">Pure Zero-Letter ZLQ-12 Packet Linter &amp; Unpacker</h2>
@@ -1093,7 +1145,7 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
           <pre id="lintReportPre" class="mono sub" style="margin:0;font-size:11px;line-height:155%;color:var(--emerald);white-space:pre-wrap;max-height:240px;overflow-y:auto;"></pre>
         </div>
 
-        <div class="col-6 card">
+        <div class="col-6 card" data-zone="2-shapers">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
             <div class="lbl-pair">
               <h2 class="f-lbl" style="color:var(--cyan);">Formalized 15-Opcode Kinematic Noun, Verb &amp; L02 Table</h2>
@@ -1117,10 +1169,11 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
     </section>
 
     <!-- ==================== TAB 4: QUADRATURE PROBLEM SOLVER (DUAL-THREAD INVERSION & 4142 BPS AUDIT) ==================== -->
-    <section id="tab-solver" class="hidden">
+    <section id="tab-solver" class="hidden" data-pg1="PG17829C77D">
       <div class="grid-12">
 
-        <div class="col-5 card">
+        <!-- ZONE 1: BOTTLENECK STATEMENT COCKPIT, PRELOAD RELIEF GAUGES, INTERACTIVE FOLLOW-UP & PRESCRIPTION -->
+        <div class="col-5 card" data-zone="1-cockpit">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
             <div class="lbl-pair" data-doc="dual_thread_solver">
               <h2 class="f-lbl" style="color:var(--emerald);">Quadrature Bottleneck &amp; 4-Pin Force Inspector</h2>
@@ -1143,51 +1196,16 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
 
           <div>
             <label class="lbl" for="slvInput" style="color:var(--strong);">Bottleneck / Constraint Statement (<span class="kbd mono">Ctrl+Enter</span>)</label>
-            <textarea id="slvInput" rows="3" data-pin="35" data-cmd="Problem Solver: Bottleneck Statement Input" placeholder="Describe any engineering, software, mechanical, or organizational deadlock..."></textarea>
+            <textarea id="slvInput" rows="4" data-pin="35" data-cmd="Problem Solver: Bottleneck Statement Input" placeholder="Describe any engineering, software, mechanical, or organizational deadlock..."></textarea>
           </div>
 
           <div style="display:flex;flex-wrap:wrap;gap:6px;">
             <button type="button" id="btnSlvAnalyze" class="btn-pri" data-pin="36" data-cmd="Peel Text &amp; Run Dual-Thread Inversion" style="flex:1;">Peel &amp; Invert → 4-Pin Audit</button>
             <button type="button" id="btnSlvResetDatum" class="btn-sec mono" data-pin="37" data-cmd="Reset Workspace to Datum #@(0,0)" title="Reset problem &amp; registers to #@(0,0) ground state">↺ Datum</button>
           </div>
-
-          <div class="sub v-studio-up" style="border-color:#22d3ee59;">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-              <span class="mono" style="font-size:10px;font-weight:700;color:var(--cyan);">EDITABLE 4-PIN Z[√2] FORCE REGISTER (1..64 UNITS)</span>
-              <button type="button" id="btnSlvSolvePins" class="badge mono b-em" data-pin="39" data-cmd="Recompute Inversion From Manual 4-Pin Values">Recompute Pins</button>
-            </div>
-            <div class="row-2" style="margin-bottom:7px;">
-              <div>
-                <label class="lbl" for="slvPinDrive" style="color:var(--emerald);">1. Drive [&gt; ^ =] (3:2)</label>
-                <input type="number" id="slvPinDrive" class="mono" min="1" max="64" value="24" />
-                <div id="slvTermsDrive" class="mono" style="font-size:10px;color:var(--muted);margin-top:2px;"></div>
-              </div>
-              <div>
-                <label class="lbl" for="slvPinBarrier" style="color:var(--amber);">2. Barrier [| # ?] (0°)</label>
-                <input type="number" id="slvPinBarrier" class="mono" min="1" max="64" value="28" />
-                <div id="slvTermsBarrier" class="mono" style="font-size:10px;color:var(--muted);margin-top:2px;"></div>
-              </div>
-            </div>
-            <div class="row-2" style="margin-bottom:8px;">
-              <div>
-                <label class="lbl" for="slvPinCoupling" style="color:var(--rose);">3. Coupling [! ~ -] (Lock)</label>
-                <input type="number" id="slvPinCoupling" class="mono" min="0" max="63" value="34" />
-                <div id="slvTermsCoupling" class="mono" style="font-size:10px;color:var(--muted);margin-top:2px;"></div>
-              </div>
-              <div>
-                <label class="lbl" for="slvPinGround" style="color:var(--cyan);">4. Return [_ $ / @] (4:3)</label>
-                <input type="number" id="slvPinGround" class="mono" min="1" max="64" value="18" />
-                <div id="slvTermsGround" class="mono" style="font-size:10px;color:var(--muted);margin-top:2px;"></div>
-              </div>
-            </div>
-            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:11px;color:var(--strong);">
-              <input type="checkbox" id="slvPinClash" data-pin="38" data-cmd="Toggle 180-deg Anti-Parallel Channel Clash" checked />
-              <span><strong>180° Anti-Parallel Channel Clash</strong> (forward inflow &amp; return exhaust fighting in one corridor)</span>
-            </label>
-          </div>
         </div>
 
-        <div class="col-7 card">
+        <div class="col-7 card" data-zone="1-cockpit">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
             <div>
               <h2 style="color:var(--cyan);">Dual-Thread Inversion, DropGate Relief &amp; L12 Terminal Prescription</h2>
@@ -1195,7 +1213,6 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
             </div>
             <div style="display:flex;gap:5px;flex-wrap:wrap;">
               <span id="slvGateBadge" class="badge mono b-em">Gate: T1</span>
-              <button type="button" id="btnSlvSendWire" class="btn-sec mono v-studio-up" data-pin="53" data-cmd="Send Solver 48-Bit 0xR5 Frame to Tab 1 Healer" style="color:var(--violet);">0xR5 → Healer</button>
               <button type="button" id="btnSlvCopyOut" class="btn-sec mono" data-pin="54" data-cmd="Copy Problem-Solver Prescription" style="color:var(--emerald);">Copy Plan</button>
             </div>
           </div>
@@ -1207,27 +1224,123 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
 
           <div id="slvObservabilityBox" class="sub mono" style="font-size:11px;line-height:150%;border-color:#34d39959;"></div>
 
+          <div id="slvFollowupRow" class="sub mono hidden" style="border-color:#fbbf2480;background:#fbbf2412;display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+            <input type="text" id="slvFollowupInput" class="mono" data-pin="102" data-cmd="Answer Missing-Variable Follow-Up Prompt" placeholder="Answer follow-up (e.g. 'Single lock holds 70% of writes with no async drain queue')..." aria-label="Answer Missing-Variable Follow-Up" style="flex:1;min-width:200px;font-size:11px;" />
+            <button type="button" id="btnSlvApplyFollowup" class="btn-pri mono" data-pin="103" data-cmd="Append Follow-Up Answer &amp; Re-Invert Toward 4/4 Pins" style="font-size:11px;padding:6px 10px;">Answer &amp; Re-Invert →</button>
+          </div>
+
           <div id="slvStepsBox" style="display:flex;flex-direction:column;gap:8px;"></div>
 
-          <div class="v-studio-up">
+          <div class="sub mono" data-zone="4-feedback" style="padding:6px 9px;border-color:#34d3994d;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;">
+            <div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;">
+              <span style="font-size:10px;color:var(--muted);font-weight:700;">RATE PRESCRIPTION:</span>
+              <button type="button" id="btnSlvVotePos" class="btn-sec mono" data-pin="109" data-cmd="Rate Solver Prescription Actionable (+1)" style="padding:3px 8px;font-size:10px;color:var(--emerald);">+ Actionable</button>
+              <button type="button" id="btnSlvVoteNeg" class="btn-sec mono" data-pin="110" data-cmd="Flag Solver Prescription for Tweak (-1)" style="padding:3px 8px;font-size:10px;color:var(--amber);">- Off-Target</button>
+              <span id="slvFbkSealBadge" class="badge mono b-vio">0 Votes • FBK100000000</span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:5px;">
+              <button type="button" id="btnSlvEmailFbk" class="btn-sec mono" data-pin="111" data-cmd="Email TAG16-Sealed Solver Feedback Log for Auto-Ingest" style="padding:3px 8px;font-size:10px;color:var(--cyan);">✉ Email Log</button>
+              <button type="button" id="btnSlvShareFbk" class="btn-sec mono" data-pin="112" data-cmd="Share or Save Sealed Solver Feedback Log" style="padding:3px 8px;font-size:10px;">Share / Save</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ZONE 2: MEASURED TELEMETRY NUMBERS (pinsFromRatios) & L12 4-BAND TERMINAL MATRIX -->
+        <div class="col-12 card v-studio-up" data-zone="2-shapers">
+          <div class="sub mono" style="border-color:#22d3ee59;margin-bottom:8px;">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">
+              <span style="font-size:10px;font-weight:700;color:var(--cyan);">MEASURED TELEMETRY NUMBERS → EXACT 4-PIN FORCE INVERSION (<code>Solver.pinsFromRatios</code> • 4/4 OBSERVED)</span>
+              <button type="button" id="btnSlvApplyRatios" class="btn-sec mono" data-pin="104" data-cmd="Invert Measured Demand/Capacity/Lock/Exhaust Telemetry Numbers" style="padding:4px 10px;font-size:11px;color:var(--emerald);">Invert Telemetry Numbers →</button>
+            </div>
+            <div class="row-4" style="gap:8px;align-items:end;">
+              <div>
+                <label class="lbl" for="slvRatioDemand">Demand (req/s, W, A)</label>
+                <input type="number" id="slvRatioDemand" class="mono" min="0" max="1000000" value="420" />
+              </div>
+              <div>
+                <label class="lbl" for="slvRatioCapacity">Capacity (ceiling)</label>
+                <input type="number" id="slvRatioCapacity" class="mono" min="1" max="1000000" value="250" />
+              </div>
+              <div>
+                <label class="lbl" for="slvRatioLockPct">Shared Lock / Coupling (%)</label>
+                <input type="number" id="slvRatioLockPct" class="mono" min="0" max="100" value="68" />
+              </div>
+              <div>
+                <label class="lbl" for="slvRatioExhaust">Return / Relief Drain Cap</label>
+                <input type="number" id="slvRatioExhaust" class="mono" min="0" max="1000000" value="90" />
+              </div>
+            </div>
+            <label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:11px;color:var(--strong);margin-top:7px;">
+              <input type="checkbox" id="slvRatioBidir" checked />
+              <span>Bidirectional Contention (inflow &amp; return exhaust share one channel / lock)</span>
+            </label>
+          </div>
+
+          <div>
             <div class="mono" style="font-size:10px;font-weight:700;color:var(--amber);margin-bottom:5px;">L12 4-BAND TERMINAL SELECTION MATRIX (T0..T3):</div>
             <div id="slvTerminalsBox" class="row-2"></div>
           </div>
+        </div>
 
-          <div class="sub mono v-bench-only" style="font-size:11px;line-height:155%;border-color:#c084fc66;">
-            <div><strong style="color:var(--cyan);">Packed 4-Pin Coordinate:</strong> <span id="slvRegPairOut" style="color:var(--strong);">—</span> • <strong style="color:var(--violet);">48-Bit FermatECC16:</strong> <span id="slvWireOut" style="color:var(--emerald);">—</span></div>
-            <div><strong style="color:var(--cyan);">Coupled Z_before:</strong> <span id="slvZBeforeOut" style="color:var(--rose);">—</span> • <strong style="color:var(--cyan);">Decoupled Z_after · (3,-2)%:</strong> <span id="slvZAfterOut" style="color:var(--emerald);">—</span></div>
-          </div>
+        <!-- ZONE 3: MANUAL 4-PIN FORCE REGISTER & PACKED 48-BIT 0xR5 COORDINATE DRAWER -->
+        <div class="col-12 card" data-zone="3-drawers">
+          <details id="slvPinsDrawer" class="sub v-studio-up" style="border-color:#c084fc66;">
+            <summary class="mono" style="cursor:pointer;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;">
+              <span style="font-size:11px;font-weight:700;color:var(--violet);">1. Editable 4-Pin ℤ[√2] Force Register (1..64 Units) &amp; 48-Bit 0xR5 FermatECC16 Frame</span>
+              <span class="badge mono b-vio">Manual Override + 0xR5</span>
+            </summary>
+            <div style="margin-top:8px;">
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">
+                <span class="mono" style="font-size:10px;font-weight:700;color:var(--cyan);">EDITABLE 4-PIN Z[√2] FORCE REGISTER (1..64 UNITS)</span>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <button type="button" id="btnSlvSolvePins" class="badge mono b-em" data-pin="39" data-cmd="Recompute Inversion From Manual 4-Pin Values">Recompute Pins</button>
+                  <button type="button" id="btnSlvSendWire" class="badge mono b-vio" data-pin="53" data-cmd="Send Solver 48-Bit 0xR5 Frame to Tab 1 Healer">0xR5 → Tab 1 Healer</button>
+                </div>
+              </div>
+              <div class="row-4" style="margin-bottom:8px;">
+                <div>
+                  <label class="lbl" for="slvPinDrive" style="color:var(--emerald);">1. Drive [&gt; ^ =] (3:2)</label>
+                  <input type="number" id="slvPinDrive" class="mono" min="1" max="64" value="24" />
+                  <div id="slvTermsDrive" class="mono" style="font-size:10px;color:var(--muted);margin-top:2px;"></div>
+                </div>
+                <div>
+                  <label class="lbl" for="slvPinBarrier" style="color:var(--amber);">2. Barrier [| # ?] (0°)</label>
+                  <input type="number" id="slvPinBarrier" class="mono" min="1" max="64" value="28" />
+                  <div id="slvTermsBarrier" class="mono" style="font-size:10px;color:var(--muted);margin-top:2px;"></div>
+                </div>
+                <div>
+                  <label class="lbl" for="slvPinCoupling" style="color:var(--rose);">3. Coupling [! ~ -] (Lock)</label>
+                  <input type="number" id="slvPinCoupling" class="mono" min="0" max="63" value="34" />
+                  <div id="slvTermsCoupling" class="mono" style="font-size:10px;color:var(--muted);margin-top:2px;"></div>
+                </div>
+                <div>
+                  <label class="lbl" for="slvPinGround" style="color:var(--cyan);">4. Return [_ $ / @] (4:3)</label>
+                  <input type="number" id="slvPinGround" class="mono" min="1" max="64" value="18" />
+                  <div id="slvTermsGround" class="mono" style="font-size:10px;color:var(--muted);margin-top:2px;"></div>
+                </div>
+              </div>
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:11px;color:var(--strong);margin-bottom:8px;">
+                <input type="checkbox" id="slvPinClash" data-pin="38" data-cmd="Toggle 180-deg Anti-Parallel Channel Clash" checked />
+                <span><strong>180° Anti-Parallel Channel Clash</strong> (forward inflow &amp; return exhaust fighting in one corridor)</span>
+              </label>
+
+              <div class="sub mono" style="font-size:11px;line-height:155%;background:var(--deep);">
+                <div><strong style="color:var(--cyan);">Packed 4-Pin Coordinate:</strong> <span id="slvRegPairOut" style="color:var(--strong);">—</span> • <strong style="color:var(--violet);">48-Bit FermatECC16:</strong> <span id="slvWireOut" style="color:var(--emerald);">—</span></div>
+                <div><strong style="color:var(--cyan);">Coupled Z_before:</strong> <span id="slvZBeforeOut" style="color:var(--rose);">—</span> • <strong style="color:var(--cyan);">Decoupled Z_after · (3,-2)%:</strong> <span id="slvZAfterOut" style="color:var(--emerald);">—</span></div>
+              </div>
+            </div>
+          </details>
         </div>
 
       </div>
     </section>
 
     <!-- ==================== TAB 5: 0xDB DUPLEX INTER-AGENT SISO BUS, HOP BREAKER & S20 ROLLBACK ==================== -->
-    <section id="tab-agent" class="hidden">
+    <section id="tab-agent" class="hidden" data-pg1="PG17829C77D">
       <div class="grid-12">
 
-        <div class="col-5 card">
+        <!-- ZONE 1: 0xDB HANDSHAKE EMITTER COCKPIT & LIVE CAUSAL TURN LEDGER -->
+        <div class="col-5 card" data-zone="1-cockpit">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
             <div class="lbl-pair" data-doc="agent_bus_doc">
               <h2 class="f-lbl" style="color:var(--emerald);">0xDB Inter-Agent Handshake &amp; S20 Rollback Emitter</h2>
@@ -1277,23 +1390,9 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
             <button type="button" id="btnAgRollback" class="btn-sec mono" data-pin="70" data-cmd="Rollback Last Agent Turn via S20 stepRev (0 B Snapshot)" style="color:var(--amber);">⏪ S20 Rollback</button>
             <button type="button" id="btnAgReset" class="btn-stop" data-pin="71" data-cmd="Reset Agent Chain to #@(0,0)">Reset</button>
           </div>
-
-          <div class="sub v-studio-up" style="border-color:#22d3ee59;">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-              <span class="mono" style="font-size:10px;font-weight:700;color:var(--cyan);">@dqf/lattice-cover MINIMAL AGENT COALITION ROUTER (k ≤ 3)</span>
-              <span id="agCoverBadge" class="badge mono b-em">Target: G1..G4</span>
-            </div>
-            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:6px;font-size:11px;" id="agTargetGatesRow">
-              <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;"><input type="checkbox" data-gbit="1" checked /><span>G1 Ingress</span></label>
-              <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;"><input type="checkbox" data-gbit="2" checked /><span>G2 Verify</span></label>
-              <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;"><input type="checkbox" data-gbit="4" checked /><span>G3 Storage</span></label>
-              <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;"><input type="checkbox" data-gbit="8" checked /><span>G4 Shed</span></label>
-            </div>
-            <div id="agCoalitionOut" class="mono" style="font-size:11px;color:var(--emerald);line-height:150%;"></div>
-          </div>
         </div>
 
-        <div class="col-7 card">
+        <div class="col-7 card" data-zone="1-cockpit">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
             <div>
               <h2 style="color:var(--cyan);">Causal Chiral16 Turn Ledger, S20 State &amp; 0xDB Wire Inspector</h2>
@@ -1310,13 +1409,39 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
           <div id="agPreloadGauge" class="sub" style="border-color:#fbbf2452;"></div>
 
           <div id="agLedgerBox" style="display:flex;flex-direction:column;gap:8px;max-height:290px;overflow-y:auto;"></div>
+        </div>
 
-          <div class="sub mono v-studio-up" style="border-color:#c084fc66;">
-            <div style="font-size:10px;font-weight:700;color:var(--violet);margin-bottom:3px;">LATEST 0xDB HEX WIRE FRAME(S) (100% 1-BIT CHIRAL16 + FERMAT-65537 SELF-HEALING):</div>
-            <pre id="agWirePre" style="margin:0 0 8px 0;font-size:11px;color:var(--cyan);white-space:pre-wrap;word-break:break-all;max-height:74px;overflow-y:auto;"></pre>
-            <div style="font-size:10px;font-weight:700;color:var(--amber);margin-bottom:3px;">SELF-CONTAINED ZERO-LETTER ZLQ-12 CAUSAL AGENT PACKET (0 [A-Za-z] • ≤ 2 ':'/line):</div>
-            <pre id="agZ12Pre" style="margin:0;font-size:11px;color:var(--amber);white-space:pre-wrap;word-break:break-all;max-height:92px;overflow-y:auto;"></pre>
+        <!-- ZONE 2: MINIMAL AGENT COALITION ROUTER (k <= 3) -->
+        <div class="col-12 card v-studio-up" data-zone="2-shapers">
+          <div class="sub" style="border-color:#22d3ee59;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <span class="mono" style="font-size:10px;font-weight:700;color:var(--cyan);">@dqf/lattice-cover MINIMAL AGENT COALITION ROUTER (k ≤ 3)</span>
+              <span id="agCoverBadge" class="badge mono b-em">Target: G1..G4</span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:6px;font-size:11px;" id="agTargetGatesRow">
+              <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;"><input type="checkbox" data-gbit="1" checked /><span>G1 Ingress</span></label>
+              <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;"><input type="checkbox" data-gbit="2" checked /><span>G2 Verify</span></label>
+              <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;"><input type="checkbox" data-gbit="4" checked /><span>G3 Storage</span></label>
+              <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;"><input type="checkbox" data-gbit="8" checked /><span>G4 Shed</span></label>
+            </div>
+            <div id="agCoalitionOut" class="mono" style="font-size:11px;color:var(--emerald);line-height:150%;"></div>
           </div>
+        </div>
+
+        <!-- ZONE 3: RAW 0xDB HEX WIRE & ZERO-LETTER ZLQ-12 AGENT PACKET DRAWER -->
+        <div class="col-12 card" data-zone="3-drawers">
+          <details id="agWireDrawer" class="sub mono v-studio-up" style="border-color:#c084fc66;">
+            <summary style="cursor:pointer;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;">
+              <span style="font-size:11px;font-weight:700;color:var(--violet);">1. Latest 0xDB Self-Healing Hex Wire Frames &amp; Zero-Letter ZLQ-12 Causal Agent Packet</span>
+              <span class="badge mono b-vio">0xDB + ZLQ-12</span>
+            </summary>
+            <div style="margin-top:8px;">
+              <div style="font-size:10px;font-weight:700;color:var(--violet);margin-bottom:3px;">LATEST 0xDB HEX WIRE FRAME(S) (100% 1-BIT CHIRAL16 + FERMAT-65537 SELF-HEALING):</div>
+              <pre id="agWirePre" style="margin:0 0 8px 0;font-size:11px;color:var(--cyan);white-space:pre-wrap;word-break:break-all;max-height:74px;overflow-y:auto;"></pre>
+              <div style="font-size:10px;font-weight:700;color:var(--amber);margin-bottom:3px;">SELF-CONTAINED ZERO-LETTER ZLQ-12 CAUSAL AGENT PACKET (0 [A-Za-z] • ≤ 2 ':'/line):</div>
+              <pre id="agZ12Pre" style="margin:0;font-size:11px;color:var(--amber);white-space:pre-wrap;word-break:break-all;max-height:92px;overflow-y:auto;"></pre>
+            </div>
+          </details>
         </div>
 
       </div>
@@ -19137,7 +19262,663 @@ if (typeof module !== "undefined" && module.exports) {
 module.exports = { install_agent_link: install_agent_link };
 }
 })(typeof globalThis !== "undefined" ? globalThis : (typeof self !== "undefined" ? self : window));
-/* @dqf-brick src/ui_studio.js (211567 B) */
+/* @dqf-brick src/ui_page_layout.js (28836 B) */
+(function initDqfPageCartridgeModule(root) {
+"use strict";
+function install_ui_page_layout(DQF) {
+var CEIL_SQ53 = 94906265;
+function crc16Pg1(word16) {
+var crc = 65535;
+var w = word16 & 65535;
+for (var b = 0; b < 16; b++) {
+var bit = ((w >>> b) ^ crc) & 1;
+crc >>>= 1;
+if (bit) crc ^= 40961;
+}
+return (crc ^ 50531) & 65535;
+}
+function toHex8Upper(u32) {
+var h = (u32 >>> 0).toString(16).toUpperCase();
+while (h.length < 8) h = "0" + h;
+return h;
+}
+function escHtml(s) {
+return String(s === undefined || s === null ? "" : s)
+.replace(/&/g, "&amp;")
+.replace(/</g, "&lt;")
+.replace(/>/g, "&gt;")
+.replace(/\x22/g, "&quot;");
+}
+DQF.defineBrick({
+id: "dqf.page_cartridge",
+legacyAlias: "pageCartridge",
+requires: ["z2.p0_quadrature"],
+doc: {
+title: "12-Bit Use-Case Page Layout & Zone Budget Ranker (PG1)",
+summary: "Bijective 12-bit PG1 Use-Case-First Page Cartridge Layout & Relevance-Ordering Brick (28672..32767): partitions controls into Zone 1 Above-the-Fold Cockpit, Zone 2 Daily Shapers, and Zone 3 Progressive-Disclosure Cartridge Drawers with 32/32 1-bit PG1 healing.",
+in: "12-bit PG1 spec {archetype, cockpitCapIdx, shaperColsIdx, drawerPolicy, feedbackPlacement, mobileStackFirst} or control relevance manifest",
+out: "Relevance-ordered 3-zone control partitions, zero-float HTML page cartridge skeletons, DOM zone hierarchy audits & 32-bit PG1 patch hex",
+l1: "Allocates {{skin_tap}} to Zone-1 Cockpit, {{conn_tap}} to Zone-2 Shapers, {{mod_tap}} to Zone-3 Drawers, and {{kern_tap}} to Zone-4 Feedback.",
+eq: "code12 = 28672 | archetype | (cap << 3) | (cols << 5) | (drawer << 7) | (fbk << 9) | (mobile << 11)",
+l3: "Freezes #NN pins during live sessions while surfacing PG1 frequency promotions in Alt+F, sealed with {{ecc_chiral16}}.",
+patch: {
+prefix: "PG1",
+base: 28672,
+span: 4096,
+fields: [
+["archetype", 3],
+["cockpitCapIdx", 2],
+["shaperColsIdx", 2],
+["drawerPolicy", 2],
+["feedbackPlacement", 2],
+["mobileStackFirst", 1]
+]
+},
+specRef: "PROC-02",
+guards: [
+"BigInt == 0, ContinuousMath == 0, FloatLiteral == 0, Closures == 0, Extended_Pictographic == 0 (CLASS-09)",
+"Maintain 4096-state bijection across [28672..32767] and 32/32 MSB-first 1-bit PG1 healing",
+"Keep Zone 1 focused on primary use-case transport, top everyday dials, and live visual feedback; house raw Chiral16 patch hex inputs in Zone 3 drawers"
+]
+},
+uiSpec: {
+socketKind: "layout_shaper",
+title: "PG1 Page Layout & Zone Budget",
+patchPrefix: "PG1",
+controls: [
+{ key: "archetype", label: "Page Archetype", kind: "select", offset: 0, def: 0, options: [[0, "Studio Composer"], [1, "Solver Workbench"], [2, "Board & Coach"], [3, "Daily Planner"], [4, "Socket Inspector"], [5, "Single-Discipline Note"], [6, "Multi-Cartridge Deck"], [7, "Guided Step Flow"]] },
+{ key: "cockpitCapIdx", label: "Zone-1 Cockpit Cap", kind: "select", offset: 1, def: 1, options: [[0, "4 Primary Controls"], [1, "5 Primary Controls"], [2, "6 Primary Controls"], [3, "8 Primary Controls"]] },
+{ key: "shaperColsIdx", label: "Zone-2 Shaper Cols", kind: "select", offset: 2, def: 1, options: [[0, "1 Column"], [1, "2 Columns"], [2, "3 Columns"], [3, "4 Columns"]] },
+{ key: "drawerPolicy", label: "Zone-3 Drawer Mode", kind: "range", offset: 3, min: 0, max: 3, def: 0 }
+]
+},
+create: function () {
+var ARCHETYPE_NAMES_8 = [
+"0 - Studio Player & Composer (Play + Style/Length + Live Scope)",
+"1 - Solver & Transducer Workbench (Input + Solve + Output Proof)",
+"2 - Interactive Board & Coach (Board + Difficulty/New + S20 Review)",
+"3 - Daily Meal / Habit Planner (Today Plan + Quick Swap + Checklist)",
+"4 - Signal & Socket Inspector (Target Brick + Probe + Telemetry)",
+"5 - Single-Discipline App Note (Abstract + Interactive Figure + Proof)",
+"6 - Multi-Cartridge Deck Hub (App Switcher + Active Stage + Wiring)",
+"7 - Guided Step-by-Step Flow (Step Goal + Primary Action + Receipt)"
+];
+var COCKPIT_CAPS_4 = [4, 5, 6, 8];
+var SHAPER_COLS_4 = [1, 2, 3, 4];
+var PAGE_PRESETS_4 = [
+{
+id: "music_studio_cockpit",
+label: "Music Studio Cockpit (5 Primary Dials + 2-Col Shapers + Collapsed Deep Racks)",
+spec: { archetype: 0, cockpitCapIdx: 1, shaperColsIdx: 1, drawerPolicy: 0, feedbackPlacement: 0, mobileStackFirst: 1 }
+},
+{
+id: "family_daily_planner",
+label: "Family Mobile Planner (4 Primary Actions + 1-Col Cards + Sticky Feedback)",
+spec: { archetype: 3, cockpitCapIdx: 0, shaperColsIdx: 0, drawerPolicy: 0, feedbackPlacement: 2, mobileStackFirst: 1 }
+},
+{
+id: "board_coach_arena",
+label: "Game & Coach Arena (4 Primary Controls + 2-Col Review + Collapsed Engine Stats)",
+spec: { archetype: 2, cockpitCapIdx: 0, shaperColsIdx: 1, drawerPolicy: 0, feedbackPlacement: 1, mobileStackFirst: 1 }
+},
+{
+id: "engineering_bench_open",
+label: "Engineering Socket Bench (8 Primary Controls + 2-Col Shapers + Open Drawers)",
+spec: { archetype: 4, cockpitCapIdx: 3, shaperColsIdx: 1, drawerPolicy: 3, feedbackPlacement: 0, mobileStackFirst: 0 }
+}
+];
+function encodePg12(specIn) {
+var s = specIn || {};
+var arch = Math.max(0, Math.min(7, Math.trunc(s.archetype === undefined ? 0 : s.archetype)));
+var cap  = Math.max(0, Math.min(3, Math.trunc(s.cockpitCapIdx === undefined ? 1 : s.cockpitCapIdx)));
+var cols = Math.max(0, Math.min(3, Math.trunc(s.shaperColsIdx === undefined ? 1 : s.shaperColsIdx)));
+var drw  = Math.max(0, Math.min(3, Math.trunc(s.drawerPolicy === undefined ? 0 : s.drawerPolicy)));
+var fbk  = Math.max(0, Math.min(3, Math.trunc(s.feedbackPlacement === undefined ? 0 : s.feedbackPlacement)));
+var mob  = Math.max(0, Math.min(1, Math.trunc(s.mobileStackFirst === undefined ? 1 : s.mobileStackFirst)));
+var bits12 = arch | (cap << 3) | (cols << 5) | (drw << 7) | (fbk << 9) | (mob << 11);
+return 28672 | (bits12 & 4095);
+}
+function decodePg12(codeIn) {
+var w = Math.trunc(Number(codeIn) || 0);
+if (w < 28672 || w >= 32768) {
+throw new RangeError("dqf.page_cartridge.decode: expected 12-bit PG1 word in [28672..32767], got " + String(codeIn));
+}
+var b = w & 4095;
+var arch = b & 7;
+var cap  = (b >>> 3) & 3;
+var cols = (b >>> 5) & 3;
+var drw  = (b >>> 7) & 3;
+var fbk  = (b >>> 9) & 3;
+var mob  = (b >>> 11) & 1;
+return {
+code: w,
+archetype: arch,
+archetypeName: ARCHETYPE_NAMES_8[arch],
+cockpitCapIdx: cap,
+maxCockpitDials: COCKPIT_CAPS_4[cap],
+shaperColsIdx: cols,
+shaperColumns: SHAPER_COLS_4[cols],
+drawerPolicy: drw,
+feedbackPlacement: fbk,
+mobileStackFirst: mob
+};
+}
+function packPatchHex(codeOrSpec) {
+var w = typeof codeOrSpec === "number" ? Math.trunc(codeOrSpec) : encodePg12(codeOrSpec);
+decodePg12(w);
+var tag = crc16Pg1(w);
+var u32 = (((w & 65535) << 16) | (tag & 65535)) >>> 0;
+return "PG1" + toHex8Upper(u32);
+}
+function unpackAndHealPatchHex(rawHex) {
+var clean = String(rawHex || "").trim().toUpperCase().replace(/^0X/, "");
+if (clean.indexOf("PG1") === 0) clean = clean.slice(3);
+if (!/^[0-9A-F]{8}$/.test(clean)) {
+throw new Error("PG1 patch expected PG1 + 8 hex digits");
+}
+var u32 = parseInt(clean, 16) >>> 0;
+var w0 = (u32 >>> 16) & 65535;
+var t0 = u32 & 65535;
+if (w0 >= 28672 && w0 < 32768 && crc16Pg1(w0) === t0) {
+return { healed: false, healedBit: -1, code: w0, decoded: decodePg12(w0), hex: "PG1" + toHex8Upper(u32) };
+}
+for (var bit = 0; bit < 32; bit++) {
+var mask = (1 << (31 - bit)) >>> 0;
+var cand = (u32 ^ mask) >>> 0;
+var cw = (cand >>> 16) & 65535;
+var ct = cand & 65535;
+if (cw >= 28672 && cw < 32768 && crc16Pg1(cw) === ct) {
+return { healed: true, healedBit: bit, code: cw, decoded: decodePg12(cw), hex: "PG1" + toHex8Upper(cand) };
+}
+}
+throw new Error("Unrecoverable multi-bit corruption in PG1 patch hex");
+}
+function rankControlsByUseCase(controlsIn, pgCodeOrSpec) {
+var cfg = typeof pgCodeOrSpec === "number"
+? decodePg12(pgCodeOrSpec)
+: decodePg12(encodePg12(pgCodeOrSpec || {}));
+var list = Array.isArray(controlsIn) ? controlsIn : [];
+var indexed = [];
+for (var i = 0; i < list.length; i++) {
+var c = list[i] || {};
+var isHexWire = Boolean(c.isPatchWire || /PatchHex$/i.test(String(c.id || "")));
+var tier = isHexWire ? 3 : Math.max(1, Math.min(3, Math.trunc(c.tier === undefined ? 2 : c.tier)));
+var usage = Math.max(0, Math.min(10000, Math.trunc(c.usageBps === undefined ? 5000 : c.usageBps)));
+var step = Math.max(0, Math.trunc(c.workflowOrder === undefined ? i : c.workflowOrder));
+indexed.push({
+id: String(c.id || ("ctrl_" + i)),
+label: String(c.label || c.id || ("Control " + i)),
+role: String(c.role || "dial"),
+tier: tier,
+usageBps: usage,
+workflowOrder: step,
+isPatchWire: isHexWire,
+origIdx: i
+});
+}
+indexed.sort(function (a, b) {
+if (a.tier !== b.tier) return a.tier - b.tier;
+if (a.usageBps !== b.usageBps) return b.usageBps - a.usageBps;
+if (a.workflowOrder !== b.workflowOrder) return a.workflowOrder - b.workflowOrder;
+return a.origIdx - b.origIdx;
+});
+var z1Actions = [];
+var z1Dials = [];
+var z2Shapers = [];
+var z3Drawers = [];
+for (var k = 0; k < indexed.length; k++) {
+var item = indexed[k];
+if (item.tier === 1 && item.role === "action") {
+z1Actions.push(item);
+} else if (item.tier === 1 && z1Dials.length < cfg.maxCockpitDials) {
+z1Dials.push(item);
+} else if (item.tier <= 2 && !item.isPatchWire) {
+z2Shapers.push(item);
+} else {
+z3Drawers.push(item);
+}
+}
+z1Dials.sort(function (a, b) {
+if (a.workflowOrder !== b.workflowOrder) return a.workflowOrder - b.workflowOrder;
+return b.usageBps - a.usageBps;
+});
+return {
+pgCode12: cfg.code,
+pgHex: packPatchHex(cfg.code),
+zone1Actions: z1Actions,
+zone1Dials: z1Dials,
+zone2Shapers: z2Shapers,
+zone3Drawers: z3Drawers
+};
+}
+function auditPageZones(rootEl) {
+if (!rootEl || typeof rootEl.querySelectorAll !== "function") {
+return { ok: true, headless: true, zoneCount: 0, issues: [] };
+}
+var zones = rootEl.querySelectorAll("[data-zone]");
+var issues = [];
+var lastRank = 0;
+var prevPanel = null;
+for (var i = 0; i < zones.length; i++) {
+var zEl = zones[i];
+var curPanel = typeof zEl.closest === "function" ? zEl.closest("[id^=\x27tab-\x27], [data-pg1]") : null;
+if (curPanel !== prevPanel) {
+lastRank = 0;
+prevPanel = curPanel;
+}
+var zAttr = String(zEl.getAttribute("data-zone") || "");
+var rank = zAttr.indexOf("1-") === 0 ? 1 : (zAttr.indexOf("2-") === 0 ? 2 : (zAttr.indexOf("3-") === 0 ? 3 : 4));
+if (rank < lastRank && rank <= 3 && lastRank <= 3) {
+issues.push("Zone order inversion: " + zAttr + " appeared after higher zone " + lastRank);
+}
+if (rank === 1) {
+var hexInputs = zEl.querySelectorAll("input[id$=\x27PatchHex\x27]");
+if (hexInputs && hexInputs.length > 0) {
+issues.push("Zone 1 Cockpit contains " + hexInputs.length + " raw PatchHex input(s); move deep hex wires to Zone 3 drawers");
+}
+}
+if (rank <= 3) lastRank = rank;
+}
+return { ok: issues.length === 0, headless: false, zoneCount: zones.length, issues: issues };
+}
+function countControlsInHtml(chunk) {
+var s = String(chunk || "");
+var btns = (s.match(/<button\b[^>]*>/gi) || []).length;
+var sels = (s.match(/<select\b[^>]*>/gi) || []).length;
+var txts = (s.match(/<textarea\b[^>]*>/gi) || []).length;
+var rawInps = s.match(/<input\b[^>]*>/gi) || [];
+var inps = 0;
+for (var i = 0; i < rawInps.length; i++) {
+if (!/\btype\s*=\s*[\x22\x27]hidden[\x22\x27]/i.test(rawInps[i])) inps++;
+}
+return btns + sels + txts + inps;
+}
+function stripClosedTagBlocks(htmlStr, tagName) {
+var out = String(htmlStr || "");
+var re = new RegExp("<" + tagName + "\\b[^>]*>[\\s\\S]*?<\\/" + tagName + ">", "gi");
+var prev = "";
+var guard = 0;
+while (out !== prev && guard < 8) {
+prev = out;
+out = out.replace(re, " ");
+guard++;
+}
+return out;
+}
+function auditHtmlFormat(htmlIn, optSpec) {
+var cfg = optSpec || {};
+var maxUndrawered = Math.max(4, Math.min(32, Math.trunc(cfg.maxUndrawered === undefined ? 14 : cfg.maxUndrawered)));
+var clean = String(htmlIn || "")
+.replace(/<!--[\s\S]*?-->/g, " ")
+.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " ")
+.replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, " ");
+var bodyOnly = clean
+.replace(/<header\b[^>]*class\s*=\s*[\x22\x27][^\x22\x27]*\bcmd-bar\b[\s\S]*?<\/header>/gi, " ")
+.replace(/<nav\b[^>]*class\s*=\s*[\x22\x27][^\x22\x27]*\bcmd-tabs\b[\s\S]*?<\/nav>/gi, " ");
+var tabRe = /<(?:section|div)\b[^>]*\bid\s*=\s*[\x22\x27](tab-[A-Za-z0-9_-]+)[\x22\x27][^>]*>/gi;
+var starts = [];
+var m;
+while ((m = tabRe.exec(bodyOnly)) !== null) {
+starts.push({ id: m[1], idx: m.index });
+}
+var panels = [];
+if (starts.length > 0) {
+for (var s = 0; s < starts.length; s++) {
+var endIdx = (s + 1 < starts.length) ? starts[s + 1].idx : bodyOnly.length;
+var sliceRaw = bodyOnly.slice(starts[s].idx, endIdx);
+var modalIdx = sliceRaw.search(/<(?:div|section)\b[^>]*\bclass\s*=\s*[\x22\x27][^\x22\x27]*\bmodal-backdrop\b/i);
+if (modalIdx > 0) sliceRaw = sliceRaw.slice(0, modalIdx);
+panels.push({ id: starts[s].id, html: sliceRaw });
+}
+} else {
+var mainMatch = bodyOnly.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);
+panels.push({ id: "main", html: mainMatch ? mainMatch[1] : bodyOnly });
+}
+var hardIssues = [];
+var panelReports = [];
+var convertedCount = 0;
+var compactOkCount = 0;
+var needsConversionCount = 0;
+for (var p = 0; p < panels.length; p++) {
+var pan = panels[p];
+var h = pan.html;
+var pg1Match = h.match(/\bdata-pg1\s*=\s*[\x22\x27](PG1[0-9A-Fa-f]{8})[\x22\x27]/);
+var pg1Hex = pg1Match ? pg1Match[1].toUpperCase() : "";
+var zoneRe = /\bdata-zone\s*=\s*[\x22\x27]([^\x22\x27]+)[\x22\x27]/gi;
+var zm;
+var z1 = 0, z2 = 0, z3 = 0, z4 = 0;
+var lastRank = 0;
+var orderOk = true;
+while ((zm = zoneRe.exec(h)) !== null) {
+var zv = zm[1];
+var r = zv.indexOf("1-") === 0 ? 1 : (zv.indexOf("2-") === 0 ? 2 : (zv.indexOf("3-") === 0 ? 3 : 4));
+if (r === 1) z1++;
+else if (r === 2) z2++;
+else if (r === 3) z3++;
+else z4++;
+if (r < lastRank && r <= 3 && lastRank <= 3) {
+orderOk = false;
+hardIssues.push(pan.id + ": zone order inversion (" + zv + " after zone " + lastRank + ")");
+}
+if (r <= 3) lastRank = r;
+}
+var undrawered = stripClosedTagBlocks(h, "details");
+var totalControls = countControlsInHtml(h);
+var undraweredControls = countControlsInHtml(undrawered);
+var drawerCount = (h.match(/<details\b[^>]*>/gi) || []).length;
+var exposedHexInputs = (undrawered.match(/<input\b[^>]*\bid\s*=\s*[\x22\x27][^\x22\x27]*PatchHex[\x22\x27][^>]*>/gi) || []).length;
+var semanticBtns = (h.match(/\bbtn-(?:go|stop|latch|warn)\b/g) || []).length;
+var dataDocCount = (h.match(/\bdata-doc\s*=\s*[\x22\x27]dqf\./gi) || []).length;
+if (z1 > 0 && exposedHexInputs > 0) {
+hardIssues.push(pan.id + ": " + exposedHexInputs + " raw *PatchHex input(s) exposed outside Zone-3 <details> drawers");
+}
+var status = "COMPACT_ARCHETYPE_OK";
+var recs = [];
+if (!orderOk || (z1 > 0 && exposedHexInputs > 0)) {
+status = "PG1_ZONE_VIOLATION";
+needsConversionCount++;
+recs.push("Restore monotonic 1-cockpit -> 2-shapers -> 3-drawers order and move *PatchHex inputs into Zone-3 <details>.");
+} else if (z1 > 0) {
+status = "CONVERTED_PG1";
+convertedCount++;
+if (!pg1Hex) recs.push("Optional: stamp data-pg1=\x22PG1...\x22 on tab root to lock cockpit dial cap.");
+} else if ((z2 + z3 + z4) > 0) {
+status = "PARTIAL_PG1";
+needsConversionCount++;
+recs.push("Wrap primary transport + top <= 6 everyday controls in data-zone=\x221-cockpit\x22 and secondary controls in data-zone=\x222-shapers\x22.");
+} else if (undraweredControls > maxUndrawered || exposedHexInputs > 0) {
+status = "NEEDS_PG1_CONVERSION";
+needsConversionCount++;
+recs.push("Partition " + undraweredControls + " undrawered controls into 1-cockpit (<= 6 dials), 2-shapers, and 3-drawers (<details>).");
+if (exposedHexInputs > 0) {
+recs.push("Move " + exposedHexInputs + " raw *PatchHex wire input(s) into a collapsed Zone-3 <details> drawer.");
+}
+} else {
+compactOkCount++;
+}
+panelReports.push({
+panelId: pan.id,
+status: status,
+pg1Hex: pg1Hex,
+zones: { z1: z1, z2: z2, z3: z3, z4: z4 },
+totalControls: totalControls,
+undraweredControls: undraweredControls,
+drawerCount: drawerCount,
+exposedHexInputs: exposedHexInputs,
+semanticBtns: semanticBtns,
+dataDocCount: dataDocCount,
+needsConversion: (status === "PARTIAL_PG1" || status === "NEEDS_PG1_CONVERSION" || status === "PG1_ZONE_VIOLATION"),
+recommendations: recs
+});
+}
+var readyPanels = convertedCount + compactOkCount;
+var readinessBps = panels.length > 0 ? Math.trunc((readyPanels * 10000) / panels.length) : 10000;
+return {
+ok: hardIssues.length === 0,
+hardIssues: hardIssues,
+panelCount: panels.length,
+convertedCount: convertedCount,
+compactOkCount: compactOkCount,
+needsConversionCount: needsConversionCount,
+readinessBps: readinessBps,
+panels: panelReports
+};
+}
+function compilePageTemplateHtml(specIn) {
+var s = specIn || {};
+var title = escHtml(s.title || "DQF Use-Case Studio");
+var primaryLabel = escHtml(s.primaryActionLabel || "Run Primary Action");
+var ranked = rankControlsByUseCase(s.controls || [], s.pgSpec || PAGE_PRESETS_4[0].spec);
+var cfg = decodePg12(ranked.pgCode12);
+var openAttr = cfg.drawerPolicy === 3 ? " open" : "";
+var z1Html = [];
+for (var i = 0; i < ranked.zone1Dials.length; i++) {
+var d = ranked.zone1Dials[i];
+z1Html.push("        <div><label class=\x22lbl\x22 for=\x22" + escHtml(d.id) + "\x22>" + escHtml(d.label) + "</label><select id=\x22" + escHtml(d.id) + "\x22></select></div>");
+}
+var z2Html = [];
+for (var j = 0; j < ranked.zone2Shapers.length; j++) {
+var sh = ranked.zone2Shapers[j];
+z2Html.push("      <div><label class=\x22lbl\x22 for=\x22" + escHtml(sh.id) + "\x22>" + escHtml(sh.label) + "</label><select id=\x22" + escHtml(sh.id) + "\x22></select></div>");
+}
+var z3Html = [];
+for (var m = 0; m < ranked.zone3Drawers.length; m++) {
+var dr = ranked.zone3Drawers[m];
+z3Html.push("      <div><label class=\x22lbl\x22 for=\x22" + escHtml(dr.id) + "\x22>" + escHtml(dr.label) + "</label><input type=\x22text\x22 id=\x22" + escHtml(dr.id) + "\x22 /></div>");
+}
+return [
+"<!-- PG1 Page Cartridge Blueprint (" + ranked.pgHex + ") -->",
+"<section class=\x22grid-12\x22 data-pg1=\x22" + ranked.pgHex + "\x22>",
+"  <!-- ZONE 1: ABOVE-THE-FOLD PRIMARY USE-CASE COCKPIT -->",
+"  <div class=\x22col-12 card\x22 data-zone=\x221-cockpit\x22>",
+"    <div style=\x22display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;\x22>",
+"      <h2>" + title + "</h2>",
+"      <div style=\x22display:flex;gap:6px;flex-wrap:wrap;\x22>",
+"        <button type=\x22button\x22 id=\x22btnPrimaryGo\x22 class=\x22btn-go mono\x22>" + primaryLabel + "</button>",
+"        <button type=\x22button\x22 id=\x22btnPrimaryStop\x22 class=\x22btn-stop mono\x22>Stop</button>",
+"        <button type=\x22button\x22 id=\x22btnOpenFeedback\x22 class=\x22btn-latch mono\x22 data-zone=\x224-feedback\x22>Feedback [Alt+F]</button>",
+"      </div>",
+"    </div>",
+"    <div class=\x22row-4 mono\x22>",
+z1Html.join("\n"),
+"    </div>",
+"  </div>",
+"  <!-- ZONE 2: FREQUENT SHAPERS & PRESETS -->",
+"  <div class=\x22col-12 card\x22 data-zone=\x222-shapers\x22>",
+"    <div class=\x22row-" + Math.min(4, Math.max(2, cfg.shaperColumns)) + " mono\x22>",
+z2Html.join("\n"),
+"    </div>",
+"  </div>",
+"  <!-- ZONE 3: PROGRESSIVE-DISCLOSURE DEEP CARTRIDGE DRAWERS -->",
+"  <div class=\x22col-12 card\x22 data-zone=\x223-drawers\x22>",
+"    <details class=\x22sub dqf-cart-drawer\x22" + openAttr + ">",
+"      <summary class=\x22mono\x22>Advanced Cartridge Parameters &amp; Chiral16 Patch Wires</summary>",
+"      <div class=\x22row-3 mono\x22 style=\x22margin-top:8px;\x22>",
+z3Html.join("\n"),
+"      </div>",
+"    </details>",
+"  </div>",
+"</section>"
+].join("\n");
+}
+function compileModulePageHtml(blueprintIn) {
+var bp = blueprintIn || {};
+var secIdAttr = bp.sectionId ? (" id=\x22" + escHtml(bp.sectionId) + "\x22") : "";
+var title = escHtml(bp.title || "DQF Plug-and-Play Studio");
+var subtitle = bp.subtitle ? escHtml(bp.subtitle) : "";
+var goId = escHtml(bp.primaryActionId || "btnPrimaryGo");
+var primaryLabel = escHtml(bp.primaryActionLabel || "Run Primary Action");
+var stopId = escHtml(bp.stopActionId || "btnPrimaryStop");
+var includeFeedback = bp.includeFeedback !== false;
+var ranked = rankControlsByUseCase(bp.controls || [], bp.pgSpec || PAGE_PRESETS_4[0].spec);
+var cfg = decodePg12(ranked.pgCode12);
+var openDefault = cfg.drawerPolicy === 3 ? " open" : "";
+var basePinCursor = Math.max(20, Math.trunc(bp.basePinStart === undefined ? 90 : bp.basePinStart));
+function renderRankedCtrl(ctrl, defaultKind) {
+var cid = escHtml(ctrl.id);
+var clbl = escHtml(ctrl.label);
+if (ctrl.isPatchWire || defaultKind === "text") {
+return "        <div><label class=\x22lbl\x22 for=\x22" + cid + "\x22>" + clbl + "</label><input type=\x22text\x22 id=\x22" + cid + "\x22 class=\x22mono\x22 /></div>";
+}
+return "        <div><label class=\x22lbl\x22 for=\x22" + cid + "\x22>" + clbl + "</label><select id=\x22" + cid + "\x22 class=\x22mono\x22></select></div>";
+}
+var z1ExtraBtns = [];
+for (var a = 0; a < ranked.zone1Actions.length; a++) {
+var act = ranked.zone1Actions[a];
+z1ExtraBtns.push("        <button type=\x22button\x22 id=\x22" + escHtml(act.id) + "\x22 class=\x22btn-sec mono\x22>" + escHtml(act.label) + "</button>");
+}
+var z1DialsHtml = [];
+for (var i = 0; i < ranked.zone1Dials.length; i++) {
+z1DialsHtml.push(renderRankedCtrl(ranked.zone1Dials[i], "select"));
+}
+var z2ShapersHtml = [];
+for (var j = 0; j < ranked.zone2Shapers.length; j++) {
+z2ShapersHtml.push(renderRankedCtrl(ranked.zone2Shapers[j], "select"));
+}
+var slotList = Array.isArray(bp.cartridgeSlots) ? bp.cartridgeSlots : [];
+var z3DrawersHtml = [];
+for (var s = 0; s < slotList.length; s++) {
+var sl = slotList[s] || {};
+var slotId = String(sl.slotId || ("slot_" + s)).replace(/[^A-Za-z0-9_-]/g, "_");
+var sockKind = escHtml(sl.socketKind || "any");
+var defBid = escHtml(sl.defaultBrickId || "");
+var slotTitle = escHtml(sl.title || ("Cartridge Module: " + (sl.defaultBrickId || slotId)));
+var slotPin = Math.max(10, Math.trunc(sl.basePin === undefined ? (basePinCursor + s * 10) : sl.basePin));
+var slotOpen = sl.open === true ? " open" : (sl.open === false ? "" : openDefault);
+z3DrawersHtml.push(
+"    <details class=\x22sub dqf-cart-drawer\x22" + slotOpen + ">\n" +
+"      <summary class=\x22mono\x22>" + slotTitle + "</summary>\n" +
+"      <div id=\x22dqfModuleSlot_" + escHtml(slotId) + "\x22 data-dqf-slot=\x22" + escHtml(slotId) + "\x22 data-socket-kind=\x22" + sockKind + "\x22 data-default-brick=\x22" + defBid + "\x22 data-base-pin=\x22" + slotPin + "\x22 style=\x22margin-top:8px;\x22></div>\n" +
+"    </details>"
+);
+}
+if (ranked.zone3Drawers.length > 0) {
+var z3Ctrls = [];
+for (var m = 0; m < ranked.zone3Drawers.length; m++) {
+z3Ctrls.push(renderRankedCtrl(ranked.zone3Drawers[m], "text"));
+}
+z3DrawersHtml.push(
+"    <details class=\x22sub dqf-cart-drawer\x22" + openDefault + ">\n" +
+"      <summary class=\x22mono\x22>Advanced Telemetry &amp; Chiral16 Patch Wires</summary>\n" +
+"      <div class=\x22row-3 mono\x22 style=\x22margin-top:8px;\x22>\n" +
+z3Ctrls.join("\n") + "\n" +
+"      </div>\n" +
+"    </details>"
+);
+}
+var lines = [
+"<!-- PG1 Plug-and-Play Module Page (" + ranked.pgHex + ") -->",
+"<section" + secIdAttr + " class=\x22grid-12\x22 data-pg1=\x22" + ranked.pgHex + "\x22>",
+"  <!-- ZONE 1: ABOVE-THE-FOLD PRIMARY USE-CASE COCKPIT -->",
+"  <div class=\x22col-12 card\x22 data-zone=\x221-cockpit\x22>",
+"    <div style=\x22display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;\x22>",
+"      <div><h2>" + title + "</h2>" + (subtitle ? ("<div class=\x22mono\x22 style=\x22font-size:11px;color:var(--muted);\x22>" + subtitle + "</div>") : "") + "</div>",
+"      <div style=\x22display:flex;gap:6px;flex-wrap:wrap;\x22>",
+"        <button type=\x22button\x22 id=\x22" + goId + "\x22 class=\x22btn-go mono\x22>" + primaryLabel + "</button>",
+"        <button type=\x22button\x22 id=\x22" + stopId + "\x22 class=\x22btn-stop mono\x22>Stop</button>"
+];
+for (var eb = 0; eb < z1ExtraBtns.length; eb++) lines.push(z1ExtraBtns[eb]);
+lines.push("      </div>", "    </div>");
+if (z1DialsHtml.length > 0) {
+lines.push("    <div class=\x22row-4 mono\x22>", z1DialsHtml.join("\n"), "    </div>");
+}
+lines.push("  </div>");
+if (z2ShapersHtml.length > 0) {
+lines.push(
+"  <!-- ZONE 2: FREQUENT SHAPERS & PRESETS -->",
+"  <div class=\x22col-12 card\x22 data-zone=\x222-shapers\x22>",
+"    <div class=\x22row-" + Math.min(4, Math.max(2, cfg.shaperColumns)) + " mono\x22>",
+z2ShapersHtml.join("\n"),
+"    </div>",
+"  </div>"
+);
+}
+if (z3DrawersHtml.length > 0) {
+lines.push(
+"  <!-- ZONE 3: PLUG-IN CARTRIDGE MODULE SLOTS & DEEP HEX DRAWERS -->",
+"  <div class=\x22col-12 card\x22 data-zone=\x223-drawers\x22>",
+z3DrawersHtml.join("\n"),
+"  </div>"
+);
+}
+if (includeFeedback) {
+lines.push(
+"  <!-- ZONE 4: 1-CLICK FBK1 FEEDBACK & ALT+F WIRING INSPECTOR -->",
+"  <div class=\x22col-12 card\x22 data-zone=\x224-feedback\x22>",
+"    <div data-dqf-feedback-mount=\x221\x22 style=\x22display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;\x22>",
+"      <span class=\x22mono\x22 style=\x22font-size:11px;color:var(--muted);\x22>Rate Output or Inspect Live SISO Wiring (Alt+F)</span>",
+"      <button type=\x22button\x22 id=\x22btnOpenFeedback\x22 class=\x22btn-latch mono\x22>Feedback &amp; Wiring [Alt+F]</button>",
+"    </div>",
+"  </div>"
+);
+}
+lines.push("</section>");
+return lines.join("\n");
+}
+return {
+kind: "codec",
+encode: encodePg12,
+decode: decodePg12,
+ops: {
+ARCHETYPE_NAMES_8: ARCHETYPE_NAMES_8,
+PAGE_PRESETS_4: PAGE_PRESETS_4,
+encodePg12: encodePg12,
+decodePg12: decodePg12,
+packPatchHex: packPatchHex,
+unpackAndHealPatchHex: unpackAndHealPatchHex,
+rankControlsByUseCase: rankControlsByUseCase,
+auditPageZones: auditPageZones,
+auditHtmlFormat: auditHtmlFormat,
+compilePageTemplateHtml: compilePageTemplateHtml,
+compileModulePageHtml: compileModulePageHtml
+},
+verify: function () {
+if (CEIL_SQ53 !== 94906265) return false;
+for (var c = 28672; c < 32768; c++) {
+if (encodePg12(decodePg12(c)) !== c) return false;
+}
+var sample = encodePg12(PAGE_PRESETS_4[0].spec);
+var hx = packPatchHex(sample);
+var rawU = parseInt(hx.slice(3), 16) >>> 0;
+for (var b = 0; b < 32; b++) {
+var bad = "PG1" + toHex8Upper((rawU ^ ((1 << (31 - b)) >>> 0)) >>> 0);
+var h = unpackAndHealPatchHex(bad);
+if (!h.healed || h.healedBit !== b || h.hex !== hx) return false;
+}
+var ranked = rankControlsByUseCase([
+{ id: "inpDistPatchHex", label: "DX1 Hex", tier: 1, usageBps: 9900 },
+{ id: "selSongDur", label: "Song Length", tier: 1, usageBps: 9200, workflowOrder: 2 },
+{ id: "selGenrePreset", label: "Style & Genre", tier: 1, usageBps: 9600, workflowOrder: 1 },
+{ id: "selFxChorus", label: "Chorus Depth", tier: 2, usageBps: 4200, workflowOrder: 8 }
+], sample);
+if (ranked.zone1Dials.length !== 2 || ranked.zone1Dials[0].id !== "selGenrePreset" || ranked.zone3Drawers.length !== 1) {
+return false;
+}
+var tpl = compilePageTemplateHtml({ title: "Test Studio", controls: [{ id: "selGenre", label: "Genre", tier: 1 }, { id: "inpDistPatchHex", label: "DX1 Hex", tier: 3 }] });
+var audGood = auditHtmlFormat("<section id=\x22tab-main\x22>" + tpl + "</section>");
+if (!audGood.ok || audGood.convertedCount !== 1 || audGood.needsConversionCount !== 0) return false;
+var legacyControls = [];
+for (var li = 0; li < 16; li++) legacyControls.push("<button type=\x22button\x22 id=\x22b" + li + "\x22>B</button>");
+var audLegacy = auditHtmlFormat("<section id=\x22tab-legacy\x22>" + legacyControls.join("") + "</section>");
+if (!audLegacy.ok || audLegacy.panels[0].status !== "NEEDS_PG1_CONVERSION") return false;
+var audBadOrder = auditHtmlFormat("<section id=\x22tab-bad\x22><div data-zone=\x223-drawers\x22></div><div data-zone=\x221-cockpit\x22></div></section>");
+if (audBadOrder.ok || audBadOrder.panels[0].status !== "PG1_ZONE_VIOLATION") return false;
+var modHtml = compileModulePageHtml({
+sectionId: "tab-plug",
+title: "Plug-and-Play Studio",
+controls: [
+{ id: "selPrimaryStyle", label: "Style", tier: 1, usageBps: 9800, workflowOrder: 1 },
+{ id: "selQuickPreset", label: "Preset", tier: 2, usageBps: 6500, workflowOrder: 2 },
+{ id: "inpRawPatchHex", label: "Raw Patch Hex", tier: 1, usageBps: 9900 }
+],
+cartridgeSlots: [
+{ slotId: "main_fx", title: "FX1 Studio Rack", socketKind: "studio_fx", defaultBrickId: "dqf.fx_rack", basePin: 90 }
+]
+});
+var audMod = auditHtmlFormat(modHtml);
+if (!audMod.ok || audMod.readinessBps !== 10000 || audMod.convertedCount !== 1 || modHtml.indexOf("data-dqf-slot=\x22main_fx\x22") < 0) {
+return false;
+}
+return tpl.indexOf("data-zone=\x221-cockpit\x22") >= 0 && tpl.indexOf("data-zone=\x223-drawers\x22") >= 0;
+}
+};
+}
+}, install_ui_page_layout);
+}
+install_ui_page_layout._dqfInstallId = "install_ui_page_layout";
+if (root && root.DQF && typeof root.DQF.use === "function") {
+root.DQF.use(install_ui_page_layout);
+} else if (root && root.DQF && typeof root.DQF.defineBrick === "function") {
+install_ui_page_layout(root.DQF);
+}
+if (root && root.DQF) {
+root.DQF.install_ui_page_layout = install_ui_page_layout;
+}
+if (typeof module !== "undefined" && module.exports) {
+module.exports = { install_ui_page_layout: install_ui_page_layout };
+}
+})(typeof globalThis !== "undefined" ? globalThis : (typeof self !== "undefined" ? self : this));
+/* @dqf-brick src/ui_studio.js (219258 B) */
 /* ============================================================================
  * @dqf/ui-studio (src/ui_studio.js) — Brick 5B
  * 90° Read-Only Telemetry & Ergonomics Kit (Zero Kernel Coupling):
@@ -23111,7 +23892,7 @@ module.exports = { install_agent_link: install_agent_link };
         if (!topo || topo.brickCount < 1 || topo.rootCauses.length !== 0 || topo.mermaidFlowchart.indexOf("flowchart TD") !== 0) {
           return false;
         }
-        var wsUndo = initWorkspaceUndo({ enableShortcuts: false, maxHistory: 16 });
+        var wsUndo = initWorkspaceUndo({ rootEl: null, enableShortcuts: false, maxHistory: 16 });
         var lensOpt = uiOptResolver ? uiOptResolver("ui.lens") : null;
         if (lensOpt) {
           wsUndo.dispatchField("selGenrePreset", "pumpkins_dream", "grunge_seattle");
@@ -23129,6 +23910,20 @@ module.exports = { install_agent_link: install_agent_link };
           return false;
         }
         wsUndo.destroy();
+        var pmHeadless = mountPageModules({
+          rootEl: null,
+          pgSpec: { archetype: 1, cockpitCapIdx: 1, shaperColsIdx: 1, drawerPolicy: 0 },
+          cartridgeSlots: [
+            { slotId: "headless_pg1", socketKind: "layout_shaper", defaultBrickId: "dqf.page_cartridge", basePin: 110 }
+          ]
+        });
+        if (!pmHeadless || pmHeadless.slotCount() !== 1 || !pmHeadless.getSlot("headless_pg1") || !pmHeadless.audit().ok) {
+          return false;
+        }
+        var caughtBadPmKey = false;
+        try { mountPageModules({ unknownDriftKey: true }); } catch (_) { caughtBadPmKey = true; }
+        if (!caughtBadPmKey) return false;
+        pmHeadless.unmount();
         return true;
       }
     };
@@ -23461,6 +24256,21 @@ module.exports = { install_agent_link: install_agent_link };
         box.addEventListener("click", onBoxClick);
       }
 
+      function setFields(fieldsMap) {
+        if (!fieldsMap || typeof fieldsMap !== "object") return computePatchHex(getFields());
+        var curF = getFields();
+        var patch = Object.create(null);
+        var ks = Object.keys(fieldsMap);
+        for (var i = 0; i < ks.length; i++) {
+          var k = ks[i];
+          if (k !== "__brickId" && curF[k] !== undefined) {
+            patch[k] = Math.trunc(Number(fieldsMap[k]) || 0);
+          }
+        }
+        dispatchBatch(patch);
+        return computePatchHex(getFields());
+      }
+
       renderSlotDom();
 
       return {
@@ -23468,9 +24278,11 @@ module.exports = { install_agent_link: install_agent_link };
         getBrickId: function () { return String(getFields().__brickId || ""); },
         getPatchHex: function () { return computePatchHex(getFields()); },
         getState: function () { return getFields(); },
+        getFields: function () { return getFields(); },
         historyDepth: function () { return store ? store.historyDepth() : fallbackHistory.length; },
         setBrick: setBrick,
         setField: setField,
+        setFields: setFields,
         loadPatchHex: loadPatchHex,
         undo: undoSlot,
         refresh: renderSlotDom,
@@ -23488,11 +24300,165 @@ module.exports = { install_agent_link: install_agent_link };
     }
 
     var KEYS_WORKSPACE_UNDO = ["enableShortcuts", "maxHistory", "onRestore", "rootEl"];
+    var KEYS_PAGE_MODULES = ["basePinStart", "cartridgeSlots", "onSlotChange", "onSlotShareHash", "pgSpec", "pinCtrl", "rootEl", "springDocs"];
+
+    function mountPageModules(opts) {
+      assertKnownKeys("mountPageModules", opts, KEYS_PAGE_MODULES);
+      var cfg = opts || {};
+      var rootScope = cfg.rootEl !== undefined ? cfg.rootEl : (typeof document !== "undefined" ? document : null);
+      var pgPort = uiOptResolver ? uiOptResolver("dqf.page_cartridge") : null;
+      var pgOps = (pgPort && pgPort.ops) ? pgPort.ops : null;
+      var pgHex = "";
+      if (pgOps && typeof pgOps.packPatchHex === "function" && cfg.pgSpec !== undefined) {
+        pgHex = pgOps.packPatchHex(cfg.pgSpec);
+        if (rootScope && typeof rootScope.setAttribute === "function") {
+          rootScope.setAttribute("data-pg1", pgHex);
+        }
+      } else if (rootScope && typeof rootScope.getAttribute === "function") {
+        pgHex = String(rootScope.getAttribute("data-pg1") || "");
+      }
+
+      var baseCursor = Math.max(20, Math.trunc(cfg.basePinStart === undefined ? 90 : cfg.basePinStart));
+      var seenSlotIds = Object.create(null);
+      var slotSpecs = [];
+
+      if (rootScope && typeof rootScope.querySelectorAll === "function") {
+        var domNodes = rootScope.querySelectorAll("[data-dqf-slot]");
+        for (var d = 0; d < domNodes.length; d++) {
+          var nd = domNodes[d];
+          var dId = String(nd.getAttribute("data-dqf-slot") || "").trim();
+          if (!dId || seenSlotIds[dId]) continue;
+          seenSlotIds[dId] = 1;
+          var dPin = parseInt(nd.getAttribute("data-base-pin") || "", 10);
+          slotSpecs.push({
+            slotId: dId,
+            containerEl: nd,
+            socketKind: String(nd.getAttribute("data-socket-kind") || ""),
+            defaultBrickId: String(nd.getAttribute("data-default-brick") || ""),
+            basePin: !isNaN(dPin) && dPin >= 10 ? dPin : (baseCursor + slotSpecs.length * 10)
+          });
+        }
+      }
+
+      var explicitSlots = Array.isArray(cfg.cartridgeSlots) ? cfg.cartridgeSlots : [];
+      for (var i = 0; i < explicitSlots.length; i++) {
+        var es = explicitSlots[i] || {};
+        var sId = String(es.slotId || ("slot_" + i)).trim();
+        if (!sId) continue;
+        var targetEl = es.containerEl || null;
+        if (!targetEl && rootScope && typeof rootScope.querySelector === "function") {
+          var safeAttr = sId.replace(/([^\w-])/g, "");
+          targetEl = safeAttr ? rootScope.querySelector('[data-dqf-slot="' + safeAttr + '"]') : null;
+        }
+        var ePin = Math.trunc(Number(es.basePin) || 0);
+        if (seenSlotIds[sId]) {
+          for (var u = 0; u < slotSpecs.length; u++) {
+            if (slotSpecs[u].slotId === sId) {
+              if (targetEl) slotSpecs[u].containerEl = targetEl;
+              if (es.socketKind) slotSpecs[u].socketKind = String(es.socketKind);
+              if (es.defaultBrickId) slotSpecs[u].defaultBrickId = String(es.defaultBrickId);
+              if (ePin >= 10) slotSpecs[u].basePin = ePin;
+              break;
+            }
+          }
+        } else {
+          seenSlotIds[sId] = 1;
+          slotSpecs.push({
+            slotId: sId,
+            containerEl: targetEl,
+            socketKind: String(es.socketKind || ""),
+            defaultBrickId: String(es.defaultBrickId || ""),
+            basePin: ePin >= 10 ? ePin : (baseCursor + slotSpecs.length * 10)
+          });
+        }
+      }
+
+      // Enforce disjoint 10-pin slot banks so sibling cartridge modules never collide on #NN pins
+      var occupiedBanks = Object.create(null);
+      for (var b = 0; b < slotSpecs.length; b++) {
+        var bankIdx = Math.trunc(slotSpecs[b].basePin / 10);
+        while (occupiedBanks[bankIdx]) {
+          bankIdx++;
+        }
+        occupiedBanks[bankIdx] = 1;
+        slotSpecs[b].basePin = bankIdx * 10;
+      }
+
+      var mountedById = Object.create(null);
+      var mountedList = [];
+      for (var m = 0; m < slotSpecs.length; m++) {
+        var sp = slotSpecs[m];
+        var handle = mountCartridgeSlot({
+          slotId: sp.slotId,
+          containerEl: sp.containerEl,
+          socketKind: sp.socketKind,
+          defaultBrickId: sp.defaultBrickId,
+          basePin: sp.basePin,
+          pinCtrl: cfg.pinCtrl,
+          springDocs: cfg.springDocs,
+          onChange: cfg.onSlotChange,
+          onShareHash: cfg.onSlotShareHash
+        });
+        mountedById[sp.slotId] = handle;
+        mountedList.push(handle);
+      }
+
+      if (rootScope && typeof document !== "undefined") {
+        ensureAutoPins(rootScope);
+        if (cfg.springDocs && typeof cfg.springDocs.refreshGrips === "function") {
+          cfg.springDocs.refreshGrips(rootScope);
+        }
+        if (cfg.pinCtrl && typeof cfg.pinCtrl.refresh === "function") {
+          cfg.pinCtrl.refresh();
+        }
+      }
+
+      function auditMountedPage() {
+        var mountRes = rootScope ? auditMount(rootScope) : { ok: true, headless: true, faults: [] };
+        var zoneRes = (rootScope && pgOps && typeof pgOps.auditPageZones === "function")
+          ? pgOps.auditPageZones(rootScope)
+          : { ok: true, headless: true, zoneCount: 0, issues: [] };
+        return {
+          ok: Boolean(mountRes.ok && zoneRes.ok),
+          pgHex: pgHex,
+          slotCount: mountedList.length,
+          mountOk: mountRes.ok,
+          mountFaults: mountRes.faults,
+          zonesOk: zoneRes.ok,
+          zoneCount: zoneRes.zoneCount,
+          zoneIssues: zoneRes.issues
+        };
+      }
+
+      function getPatchBundle() {
+        var out = Object.create(null);
+        for (var p = 0; p < mountedList.length; p++) {
+          var h = mountedList[p];
+          out[h.getSlotId()] = h.getPatchHex();
+        }
+        return out;
+      }
+
+      return {
+        pgHex: pgHex,
+        slots: mountedList,
+        slotCount: function () { return mountedList.length; },
+        getSlot: function (id) { return mountedById[String(id || "")] || null; },
+        getPatchBundle: getPatchBundle,
+        audit: auditMountedPage,
+        unmount: function () {
+          for (var k = 0; k < mountedList.length; k++) {
+            mountedList[k].unmount();
+          }
+          mountedList.length = 0;
+        }
+      };
+    }
 
     function initWorkspaceUndo(opts) {
       assertKnownKeys("initWorkspaceUndo", opts, KEYS_WORKSPACE_UNDO);
       var cfg = opts || {};
-      var rootScope = cfg.rootEl || (typeof document !== "undefined" ? document : null);
+      var rootScope = cfg.rootEl !== undefined ? cfg.rootEl : (typeof document !== "undefined" ? document : null);
       var enableKeys = cfg.enableShortcuts !== false;
       var isRestoring = false;
 
@@ -23784,6 +24750,7 @@ module.exports = { install_agent_link: install_agent_link };
       initSelfDocSpring: initSelfDocSpring,
       mountFeedbackStrip: mountFeedbackStrip,
       mountCartridgeSlot: mountCartridgeSlot,
+      mountPageModules: mountPageModules,
       initWorkspaceUndo: initWorkspaceUndo,
       inspectWiringTopology: inspectWiringTopology,
       initDebugInspector: initDebugInspector,
@@ -23796,7 +24763,7 @@ module.exports = { install_agent_link: install_agent_link };
     DQF.defineBrick({
       id: "dqf.ui_q64_trig",
       requires: [],
-      optional: ["wire.radix5_48", "dqf.wire_ecc", "dqf.s20_damper", "dqf.domain_skin", "ui.lens", "host.storage", "host.clipboard", "host.file_io"],
+      optional: ["wire.radix5_48", "dqf.wire_ecc", "dqf.s20_damper", "dqf.domain_skin", "dqf.page_cartridge", "ui.lens", "host.storage", "host.clipboard", "host.file_io"],
       legacyAlias: "ui",
       legacyTarget: uiApi,
       doc: uiMathBrick.doc,
@@ -23837,7 +24804,7 @@ id: "rosetta.static_bundle",
 bundle: {"v":1,"tag16":42322,"rawB":13875,"d":["Kinematic","skin_partition","writing records","Chiral16","before","chiral_healer","l02_bijection","wire_rails","Validate incoming","across","payloads","non-critical telemetry","without","operational","0xD8-K","dual_thread_solver","with","ceiling","mutual signatures","while","chamber pressure","siso_pipe","0xD8-B","4142 bps","bare_prose_doc","coupling","packs","toward","cryptographic","exposing keys","Fermat-65537","asynchronous","edge gateway","proper names","storage","zlq12_packet","Prose","and routing","contraction","coordinates","exact","identifiers","press"],"t":{"presetsTx":{"gateway":"~8 API ~A at the ~W ~4 ~2 to ~Y; if throughput exceeds the limit, shed ~B and queue retries.","spintronic":"Injecting horizontal current ~9 the heavy-metal track sorts opposite spins into antiparallel threads ~J the localized electric-field gate rotates magnetization and locks state.","handshake":"Two ~V nodes exchange ~S nonces ~9 an untrusted channel, verify ~I, and lock onto a shared session clock.","valve":"When ~K climbs ~R the normal-incidence ~H, open the oblique pilot bypass valve to bleed excess heat back to baseline equilibrium.","policy":"Neither module shall expose raw ~f ~C prior schema clearance, provided that automated audits inspect stripped ~D logs.","monologue":"Jules's intense, quasi-biblical declaration ~4 executing a target, blending pulp justice ~G philosophical menace: \"The path of the righteous man is beset on all sides by the inequities of the selfish...\""},"presetsAlg":{"s08":["17","4"],"l12_a":["15","8"],"l12_b":["38","-25"],"l12_neg":["-14","12"],"s09":["65535","32767"],"s10":["4161","520"]},"presetsLint":{"drain":"[ (2,-1)\\ + (-4,3)? == 0 => \\ $ (0,0) : (-7,5)% != 0 . ]","bipolar":"[ 8' // (0,0) // & , > != 0 & & , | < (-1,1) => # @ (0,0) . ]","carrier":"[ \\ (295,-5) -> (317,11) -> (154,4) : @ (6,56772) + (0,0) -> # @ (0,0) . ]"},"presetsSolver":{"db_lock":"Synchronous database writes hit severe lock contention against ~Y ~H limits ~J audit logging blocks incoming retry queues.","valve_heat":"Chamber ~gure climbs rapidly ~R the thermal limit ~J rigid single-pipe exhaust ~P blocks heat bleed.","lead_time":"Monolithic transformer lead time is blocking substation capacity expansion ~J summer peak loads climb ~R grid limits.","jam_burrs":"A hard stone jammed the rotary carrier and forcing forward drive torque against the jam risks stripping precision burrs.","vendor_clamp":"Sole-source supplier demands an exclusive multi-year lock-in hike ~J urgent sprint delivery lacks a qualified backup channel.","split_vote":"Two engineering leads deadlock over an all-or-nothing clean-slate rewrite versus shipping urgent reliability patches."},"presetsAgent":{"before_without":"~8 API ~A at the ~W ~4 ~2 ~C ~T.","after_not":"Audit stripped ~D logs after ~2; do not expose raw customer ~f.","blind_pii":"Delegate Project-Kronos $450K Q4 throughput audit ~9 Node-77 ~4 locking primary vault keys.","multi_seg":"~8 ~A ~4 ~2 ~C ~T; verify ~I ~9 ~V channels ~4 locking session clocks; shed ~B when ~K exceeds ~H limits; inspect ~D audit trails after rotating edge credentials; route fallback traffic ~9 secondary bypass rails ~C dropping queued transactions; isolate overloaded worker pools ~4 draining retry buffers; throttle burst ingress streams unless downstream ~Y replicas acknowledge quorum; verify ~S checkpoints ~4 releasing shared mutexes; archive scrubbed diagnostic snapshots after resetting circuit breakers; seal final checkpoint ledgers ~4 committing anchor state."},"riddleMovieCatalog":[{"id":"money_pit_1986","title":"The Money Pit","year":1986,"circuit":6,"vessel":0,"castFlag":1,"terminal":2,"genreIdx":0,"topoMask":44,"motions":[18,17,9,2],"dcBond":42,"dcStrain":68,"propHint":"crumbling staircase & sunken bathtub"},{"id":"shaun_dead_2004","title":"Shaun of the Dead","year":2004,"circuit":6,"vessel":0,"castFlag":1,"terminal":2,"genreIdx":3,"topoMask":44,"motions":[18,17,9,2],"dcBond":46,"dcStrain":74,"propHint":"cricket bat & corner pub jukebox"},{"id":"forrest_gump_1994","title":"Forrest Gump","year":1994,"circuit":2,"vessel":3,"castFlag":1,"terminal":1,"genreIdx":1,"topoMask":34,"motions":[3,15,18],"dcBond":64,"dcStrain":32,"propHint":"bus-stop bench & mud-spattered running shoes"},{"id":"planes_trains_1987","title":"Planes, Trains and Automobiles","year":1987,"circuit":2,"vessel":3,"castFlag":1,"terminal":1,"genreIdx":1,"topoMask":34,"motions":[3,9,15],"dcBond":58,"dcStrain":44,"propHint":"burned-out rental car & oversized steamer trunk"},{"id":"cobra_kai_s1e5","title":"Cobra Kai (S1E5: Counterbalance)","year":2018,"circuit":4,"vessel":2,"castFlag":3,"terminal":2,"genreIdx":7,"topoMask":28,"motions":[17,2,3],"dcBond":28,"dcStrain":62,"propHint":"cafeteria lunch tray & strip-mall dojo lease"},{"id":"die_hard_1988","title":"Die Hard","year":1988,"circuit":1,"vessel":0,"castFlag":0,"terminal":1,"genreIdx":2,"topoMask":13,"motions":[6,7,17],"dcBond":34,"dcStrain":78,"propHint":"air-duct shaft & two-way police radio"},{"id":"home_alone_1990","title":"Home Alone","year":1990,"circuit":1,"vessel":0,"castFlag":0,"terminal":1,"genreIdx":0,"topoMask":13,"motions":[10,4,17],"dcBond":30,"dcStrain":56,"propHint":"swinging paint cans & heated doorknob"},{"id":"raiders_ark_1981","title":"Raiders of the Lost Ark","year":1981,"circuit":2,"vessel":3,"castFlag":0,"terminal":2,"genreIdx":4,"topoMask":22,"motions":[6,3,18],"dcBond":24,"dcStrain":66,"propHint":"sandbag counterweight & sealed warehouse crate"},{"id":"fugitive_1993","title":"The Fugitive","year":1993,"circuit":3,"vessel":1,"castFlag":0,"terminal":1,"genreIdx":2,"topoMask":19,"motions":[6,11,7],"dcBond":22,"dcStrain":72,"propHint":"storm-drain spillway & hospital ledger"},{"id":"shawshank_1994","title":"The Shawshank Redemption","year":1994,"circuit":5,"vessel":0,"castFlag":1,"terminal":3,"genreIdx":5,"topoMask":193,"motions":[14,6,16],"dcBond":54,"dcStrain":60,"propHint":"small rock hammer & wall poster"},{"id":"groundhog_day_1993","title":"Groundhog Day","year":1993,"circuit":5,"vessel":2,"castFlag":1,"terminal":1,"genreIdx":0,"topoMask":96,"motions":[5,12,15],"dcBond":52,"dcStrain":38,"propHint":"bedside flip-clock & town-square ice sculpture"},{"id":"alien_1979","title":"Alien","year":1979,"circuit":6,"vessel":0,"castFlag":2,"terminal":2,"genreIdx":3,"topoMask":133,"motions":[4,17,16],"dcBond":18,"dcStrain":86,"propHint":"motion-tracker sweep & airlock hatch"}],"docTopics":{"siso_pipe":{"title":"Conjugate SISO Cartridge Bus & 15 ~0 Primitives","l1":"Maps any English specification or passage into the 10 Structural Nouns (_ # @ / ^ ~~ > ! | $) and 5 ~0 Verbs (= + % ? -), packing reversible Z[sqrt(2)] registers and self-healing ~3 wires.","eq":"pipe.decode(pipe.encode(x)) === x  •  BigInt == 0  •  ContinuousMath == 0","l3":"Assembled from 17 standalone bricks in src/: siso_bus, z2_alu (94,906,265 ~H guard), prng_weyl, zint_wasm, nafrho, l02_tape, lattice_cover, vec_expr, pll_stencil, lz62_bundle, kinematic_lexicon, bare_prose, domain_skin, wire_ecc, csv_cartridge, problem_solver, and ui_studio.","rel":["~6","~1","~F"]},"skin_partition":{"title":"4-Tap Partition of Unity & ~0 Peel","l1":"Peels domain surface nouns (2,-1)\\, structural connectors (-4,3)?, and descriptive modifiers (10,-7)? onto the 10 ~0 Nouns and 5 ~0 Verbs (-7,5)%.","eq":"(1, 0) == (2, -1)\\ + (-4, 3)? + (10, -7)? + (-7, 5)%  ==  [5858, 2426, 1005, 711] bps","l3":"Adjectives, adverbs, and noun-adjuncts fold onto their head noun so ~X and surface jargon scrub cleanly into pure 10-Noun / 5-Verb kinematic sentences.","rel":["~L","~Z"]},"wire_rails":{"title":"~M Bare ~a, ~E ~0, 0xD8 Bilingual, 0xD7 & 0xD6","l1":"~M ~Q zero-spoiler Bare (-7,5)% ~0 ~a; ~E ~Q 10-Noun / 5-Verb tokens; 0xD8 ~Q ~e UTF-8; 0xD7 ~Q 4-bit (a,b) opcodes; 0xD6 ~Q 3-bit L02 gates.","eq":"Tag16 == ~3(a, b) ^ CRC16_CCITT(frame[3..end])  •  flags & 160 in {128:~M, 160:~E, 32:0xD8}","l3":"Both ~M and ~E scrub 100% of ~X, dates, numbers, and domain jargon ~4 DQF-LZ62 com~gion and ~3 sealing.","rel":["~O","~5","~6"]},"bare_prose_doc":{"title":"Bare (-7,5)% ~0 ~a & Exclusion Fence (@dqf/bare-prose)","l1":"Synthesizes fluent 1-to-3 sentence physical collision prose (Tier 0/1/2) ~9 Circuits P0..P7, Vessels A..D, and Terminals T0..T3 ~G zero proper nouns, dates, or raw ~d.","eq":"encode({tier, circuit, vessel, terminal, verbCodes}) <=> (a, b) in Z[sqrt(2)]  •  Fence == 0 leaks","l3":"Scrubs DQF-3 banned words (wanted->~g, feared->brace, wedge->slip, manifold->chamber, relief/hiss->vent, click->latch, wait->settle) and raw degree literals.","rel":["~1","~7","~Z"]},"chiral_healer":{"title":"~3 + ~U 1-Bit Self-Healer","l1":"Detects and repairs 100% of single-bit wire corruptions ~9 headers, opcodes, 48b Radix-5/direct15 frames, ~0 ~E ~A, and UTF-8 ~A.","eq":"bTrack == rotorA * 257 + rotorB (mod 65537)  &  HD(CRC16_0x1021) == 4","l3":"Click any bit cell or ~g [,] / [.] to inject a live 1-bit fault, then ~g [H] to pinpoint and repair the ~e corrupted byte and bit.","rel":["~7","nafrho_shells"]},"l02_bijection":{"title":"4-Quadrant L02 Bijection & Inverse Preimage Tree","l1":"Contracts any signed (a, b) pair in Z[sqrt(2)] to #@(0,0) via P0..P4 and enumerates ~e inverse preimage trees (all 2,762 canonical (4,4) states).","eq":"a%2==0 => P0:(b, a>>1)  |  a%2!=0 => P_{1+(1-s)+d0}: Φ_s(a,b) <=> Ψ_d(c,d,s,d0)","l3":"DQF.l02.expandPreimages(crc, dsnap) and solveNearestGate(a, b) perform backward BFS from #@(0,0) ~G S38 Zone-II' canonical verification.","rel":["~1","scope_q64"]},"zlq12_packet":{"title":"Zero-Letter ZLQ-12 Symbolic Packet","l1":"1-character non-alphabetic state bus ([A-Za-z] strictly illegal inside [ ... ]) capped at <= 3 ':' phase hops per line.","eq":"a_i = b0 + 2*b1,  b_i = b0 - b1  <=>  b1 = (a_i - b_i)/3,  b0 = b_i + b1","l3":"Carrier lines [ \\ (a_i,b_i) ... ] embed either ~0 Noun-Verb text (modeDigit & 2) or bilingual UTF-8 text as pure Z[sqrt(2)] integer ~d ~G zero alphabetic letters.","rel":["~1","~7"]},"nafrho_shells":{"title":"Tier-1 NafRho Sparse Shells","l1":"Represents (a, b) in base ρ = (0, 1) ~G non-adjacent signed digits c_d in {-1, 0, +1} (c_d * c_{d+2} == 0).","eq":"2*ρ^d == ρ^{d+2}  •  ~3 = [14b_hash | lspin | p0]","l3":"Evaluates Fermat-257 (& 15) and ~U (& 31) residues in O(shells) ~C multi-thousand-bit division.","rel":["~5","~6"]},"scope_q64":{"title":"Zero-Trig HELIX_SIN_Q64 3D Null-Cone Scope","l1":"Projects the L02 ~c walk ~R #@(0,0) using a 65-entry integer quarter-wave LUT.","eq":"cos256(k) = sin256(k + 64)  •  scale = 1024  •  Null Cone: a^2 = 2*b^2","l3":"Drag ~G the mouse or use Arrow keys to orbit the 3D ~c helix; ~g Alt+D to keep this spec open beside the 3D viewport.","rel":["~6","~L"]},"dual_thread_solver":{"title":"Dual-Thread Inversion & ~N Quadrature Problem Solver (@dqf/problem-solver)","l1":"Inverts 0-deg head-on bottlenecks onto the 4:3 passive return substrate (_ / $), subtracting rigid ~P (DropGate) below ~N ~b a 90-deg (+) split + 1716 bps (3,-2)% pilot.","eq":"Pins {drive, barrier, ~P, ground, clash180} <=> (a, b) <=> 0xR5 48b  •  Ceiling = ~N","l3":"Replaces canned regex templates ~G 7,801-stem @dqf/kinematic-lexicon extraction, ~e Z[sqrt(2)] preload ratios, L12 T0..T3 terminal gate selection, and live 7-skin @dqf/domain-skin prescriptions.","rel":["~L","agent_bus_doc","~5"]},"agent_bus_doc":{"title":"0xDB Duplex Inter-Agent SISO Bus & Zero-Snapshot S20 Rollback (@dqf/agent-link)","l1":"Seals multi-agent handoffs in 0xDB causal ~3 chains (prevTag16 -> tag16) ~G Tick-3 (135 deg) 3-hop loop clamping, 0-byte S20 stepRev undo, >64-opcode multi-segment framing, and lossless IF/UNLESS/BEFORE/AFTER/WITHOUT sub-roles.","eq":"HD(0xDB, 0xD6..0xD8) >= 2  •  Hop 0..3 -> #@(0,0)  •  stepTurnRev(stepTurnFwd(st, amp)) === st","l3":"Preserves frozen 0xD6..0xD8 ~3 vectors ~J extending 0xDB op 9 (|) and op 15 (-) sub-roles, healing 100% of 1-bit wire flips, ~b minimal k <= 3 agent coalitions via @dqf/lattice-cover.","rel":["~5","~7","~F"]},"riddle_twin_doc":{"title":"VX1 ~a Gravity & KT1 3-Clue Blind Riddle / ~0 Twin Matcher","l1":"Steers natural conjugated Bare (-7,5)% riddles ~G L01 [5858,2426,1005,711] topological gravity, prose CLASS-12 jargon rub blocking, and (3,-2)% Act-3 motif callbacks, then ranks Same-Vibe vs. Fresh-Setting structural twins.","eq":"VX1 [40960..45055] 32/32 Heal  •  KT1 [45056..49151] 32/32 Heal  •  stepRev(stepFwd(rung)) === rung","l3":"Steps progressive clues from Rung 1 (Bare -7,5% prose) -> Rung 2 (Era & Genre) -> Rung 3 (Cast & @*7 tactile prop) -> Rung 4 (Reveal + Two-Axis Twins) ~9 live Tab-1 passages, Movie Twins, or Public-Domain Classics.","rel":["~O","~1","~7"]}}},"packB":12711,"savedBps":839}
 });
 })(typeof globalThis !== "undefined" ? globalThis : window);
-/* @dqf-brick ../dqf-research/apps/rosetta_solver/controller.js (89941 B) */
+/* @dqf-brick ../dqf-research/apps/rosetta_solver/controller.js (99805 B) */
 (function bootRosettaSolverCartridge(root) {
 "use strict";
 var D = root.DQF;
@@ -23857,6 +24824,7 @@ var barePort      = D.bindPort("app.rosetta_solver", "dqf.bare_prose", true);
 var vxPort        = D.bindPort("app.rosetta_solver", "dqf.variation_gravity", true);
 var ktPort        = D.bindPort("app.rosetta_solver", "dqf.kinematic_twin", true);
 var prngPort      = D.bindPort("app.rosetta_solver", "dqf.prng_weyl", true);
+var fbkPort       = D.bindPort("app.rosetta_solver", "dqf.feedback_seal", true);
 var storagePort   = D.bindPort("app.rosetta_solver", "host.storage", true);
 var clipPort      = D.bindPort("app.rosetta_solver", "host.clipboard", true);
 var filePort      = D.bindPort("app.rosetta_solver", "host.file_io", true);
@@ -23873,6 +24841,21 @@ var Bare   = barePort ? barePort.ops : null;
 var Vx     = vxPort ? vxPort.ops : null;
 var Kt     = ktPort ? ktPort.ops : null;
 var Prng   = prngPort ? prngPort.ops : null;
+var Fbk    = fbkPort ? fbkPort.ops : null;
+var ROSETTA_FBK_KEY = "dqf_rosetta_fbk_votes_v1";
+var CROSS_APP_MOTIF_KEY = "dqf_cross_app_motif_v1";
+function computeFeedbackPacketTag16(payloadStr) {
+var s = String(payloadStr || "");
+var crc = 47806;
+for (var i = 0; i < s.length; i++) {
+crc ^= ((s.charCodeAt(i) & 255) << 8);
+for (var b = 0; b < 8; b++) {
+if ((crc & 32768) !== 0) crc = ((crc << 1) ^ 4129) & 65535;
+else crc = (crc << 1) & 65535;
+}
+}
+return (crc ^ 21930) & 65535;
+}
 var pairToRadix5Pipe = D.pipe("pipe.pair_l02_radix5", [
 l02Port,
 {
@@ -23965,7 +24948,7 @@ showToast("Copied " + label);
 }
 D.registerApp({
 id: "app.rosetta_solver",
-title: "DQF Modular SISO Rosetta Transducer 12.56.32 & Quadrature Problem Solver",
+title: "DQF Modular SISO Rosetta Transducer 12.56.33 & Quadrature Problem Solver",
 doc: {
 summary: "5-tab 4-channel Rosetta kinematic transducer, 10-profile prose re-skinner, Dual-Thread Problem Solver & 0xDB Agent Studio.",
 in: "English text, Z[sqrt(2)] coordinates, 0xD6..0xDB / 0xR5 hex wires, or ZLQ-12 packets",
@@ -24231,10 +25214,8 @@ return res.kinematicText || res.functionalText;
 }
 function syncBareMetaBar(res) {
 var bar = $("txBareMetaBar");
-var vxPanel = $("txVxShaperPanel");
 var showBar = (state.kinViewMode === "bare_prose") || Boolean(res && res.isBareProseRail);
 if (bar) bar.classList.toggle("hidden", !showBar);
-if (vxPanel) vxPanel.classList.toggle("hidden", !showBar);
 var vxCode = activeVxCode12();
 var vxHex = (Vx && vxCode > 0) ? Vx.packVx1Hex(vxCode) : "VX1";
 var stepNum = state.riddleTake ? (state.riddleTake.step || 0) : 0;
@@ -24833,6 +25814,8 @@ obsBox.innerHTML =
 '<span class="badge ' + (full ? "b-em" : "b-amb") + '">Mask [' + maskBits + "] (0x" + obsMask.toString(16).toUpperCase() + ")</span>" +
 "</div>" +
 '<div style="color:var(--strong);">' + escHtml(op.diagnosticQuestion) + "</div>";
+var fRow = $("slvFollowupRow");
+if (fRow) fRow.classList.toggle("hidden", full);
 }
 if (slvGaugeBefore) {
 slvGaugeBefore.update({
@@ -25430,11 +26413,13 @@ showToast("Encoded " + (targetRail === "bare_prose" ? "Bare (-7,5)% Prose onto 0
 $("btnTxClear").addEventListener("click", function () { $("txInput").value = ""; runTransducerEncode(); });
 $("btnTxSendWireToDec").addEventListener("click", function () {
 if (!state.lastTx) runTransducerEncode();
+if ($("txHealerDrawer")) $("txHealerDrawer").open = true;
 if (eccStrip) eccStrip.resetCursors();
 $("decInput").value = state.lastTx.hexWire; runUniversalDecode();
 });
 $("btnTxSendZ12ToDec").addEventListener("click", function () {
 if (!state.lastTx) runTransducerEncode();
+if ($("txHealerDrawer")) $("txHealerDrawer").open = true;
 if (eccStrip) eccStrip.resetCursors();
 $("decInput").value = state.lastTx.z12Packet; runUniversalDecode();
 });
@@ -25448,16 +26433,14 @@ switchTab("algebra");
 renderAlgebraicPair(state.lastTx.aTrack, state.lastTx.bTrack, "S38 Canonical ✓");
 });
 populateKtCatalogSelect();
-if (Vx && $("txVxCartridgeSlot") && typeof UI.mountCartridgeSlot === "function") {
-vxSlotCtrl = UI.mountCartridgeSlot({
-slotId: "rosetta_vx1",
-containerEl: $("txVxCartridgeSlot"),
-socketKind: "prose_shaper",
-defaultBrickId: "dqf.variation_gravity",
-basePin: 90,
+var pageModulesCtrl = null;
+if (Vx && $("txVxCartridgeSlot") && typeof UI.mountPageModules === "function") {
+pageModulesCtrl = UI.mountPageModules({
+rootEl: $("tab-transducer"),
+pgSpec: { archetype: 1, cockpitCapIdx: 2, shaperColsIdx: 1, drawerPolicy: 0, feedbackPlacement: 0, mobileStackFirst: 1 },
 pinCtrl: pinCtrl,
 springDocs: springDocs,
-onChange: function () {
+onSlotChange: function () {
 if ($("txRailSelect") && $("txRailSelect").value === "bare_prose") {
 runTransducerEncode();
 } else if (state.lastTx) {
@@ -25466,14 +26449,167 @@ syncBareMetaBar(state.lastTx);
 }
 renderRiddleTwinBench();
 },
-onShareHash: function (rigHex) {
+onSlotShareHash: function (ev) {
+var rigHex = (ev && ev.patchHex) ? ev.patchHex : String(ev || "");
 if (storagePort && storagePort.ops && typeof storagePort.ops.writeUrlHash === "function") {
 storagePort.ops.writeUrlHash(rigHex);
 }
 copyText(rigHex, "VX1 Cassette Patch");
 }
 });
+vxSlotCtrl = pageModulesCtrl.getSlot("rosetta_vx1");
 }
+function handoffMotifToMusicLab(mode) {
+var payload = null;
+if (mode === "pair") {
+var aNum = parseInt(String($("algAInput") ? $("algAInput").value : "17"), 10);
+var bNum = parseInt(String($("algBInput") ? $("algBInput").value : "4"), 10);
+if (isNaN(aNum)) aNum = 17;
+if (isNaN(bNum)) bNum = 4;
+aNum = Math.max(-50000000, Math.min(50000000, aNum));
+bNum = Math.max(-50000000, Math.min(50000000, bNum));
+payload = { kind: "pair", text: "", pair: [aNum, bNum], source: "rosetta_tab2", ts: Date.now() };
+} else {
+if (!state.lastTx) runTransducerEncode();
+var srcTxt = (state.kinViewMode === "bare_prose" && state.lastTx)
+? activeKinematicViewText(state.lastTx)
+: String(($("txInput") && $("txInput").value) || "");
+if (!srcTxt.trim() && state.lastTx) srcTxt = activeKinematicViewText(state.lastTx);
+var pa = state.lastTx ? (parseInt(state.lastTx.aTrack.toString(10), 10) || 3) : 3;
+var pb = state.lastTx ? (parseInt(state.lastTx.bTrack.toString(10), 10) || 2) : 2;
+pa = Math.max(-50000000, Math.min(50000000, pa));
+pb = Math.max(-50000000, Math.min(50000000, pb));
+payload = { kind: "passage", text: srcTxt.slice(0, 1200), pair: [pa, pb], source: "rosetta_tab1", ts: Date.now() };
+}
+if (storagePort && storagePort.ops && typeof storagePort.ops.set === "function") {
+storagePort.ops.set(CROSS_APP_MOTIF_KEY, payload);
+}
+if (D.deckMode && typeof D.switchDeckApp === "function") {
+D.switchDeckApp("app.music_lab");
+return;
+}
+if (typeof window !== "undefined" && window.location && String(window.location.href || "").indexOf("rosetta_solver") >= 0) {
+window.location.href = "./dqf_music_lab.html";
+return;
+}
+showToast("Staged Motif in Music Lab Queue — switch to Music Lab to audition!");
+}
+if ($("btnTxHearInMusic")) {
+$("btnTxHearInMusic").addEventListener("click", function () { handoffMotifToMusicLab("passage"); });
+}
+if ($("btnAlgHearInMusic")) {
+$("btnAlgHearInMusic").addEventListener("click", function () { handoffMotifToMusicLab("pair"); });
+}
+var fbkLog = [];
+if (storagePort && storagePort.ops && typeof storagePort.ops.get === "function") {
+var savedFbk = storagePort.ops.get(ROSETTA_FBK_KEY, null);
+if (Array.isArray(savedFbk)) fbkLog = savedFbk.slice(-64);
+}
+function computeRosettaFbkSeal() {
+var txLast = 0, slvLast = 0;
+for (var i = 0; i < fbkLog.length; i++) {
+if (fbkLog[i].surface === "synthesis") txLast = fbkLog[i].vote;
+else if (fbkLog[i].surface === "solver") slvLast = fbkLog[i].vote;
+}
+if (Fbk && typeof Fbk.encodeFeedbackSeal === "function") {
+return Fbk.encodeFeedbackSeal({ votes: [txLast, slvLast, 0, 0, 0, 0], hasNotes: fbkLog.length > 0, hasFeature: false });
+}
+return "FBK100000000";
+}
+function refreshRosettaFbkBadges() {
+var seal = computeRosettaFbkSeal();
+var lbl = fbkLog.length + (fbkLog.length === 1 ? " Vote • " : " Votes • ") + seal;
+setText("txFbkSealBadge", lbl);
+setText("slvFbkSealBadge", lbl);
+}
+function recordRosettaVote(surface, voteSign) {
+var skinNow = activeSkinId();
+var ctxTag = surface === "solver"
+? ((state.lastSlv && state.lastSlv.recommendedGate) ? (state.lastSlv.recommendedGate + "_" + state.lastSlv.wire48) : "solver")
+: ((state.lastTx && state.lastTx.tagHex) ? (state.kinViewMode + "_#" + state.lastTx.tagHex) : state.kinViewMode);
+var bpsVal = surface === "solver"
+? ((state.lastSlv && state.lastSlv.afterBps) || 0)
+: ((state.lastTx && state.lastTx.partBps && state.lastTx.partBps.kern) || 711);
+fbkLog.push({
+seq: fbkLog.length + 1,
+ts: new Date().toISOString(),
+vote: voteSign > 0 ? 1 : -1,
+surface: surface,
+skin: skinNow,
+bps: bpsVal,
+ctx: ctxTag
+});
+if (fbkLog.length > 64) fbkLog = fbkLog.slice(-64);
+if (storagePort && storagePort.ops && typeof storagePort.ops.set === "function") {
+storagePort.ops.set(ROSETTA_FBK_KEY, fbkLog);
+}
+refreshRosettaFbkBadges();
+showToast((voteSign > 0 ? "[+ Sharp] " : "[- Off-Target] ") + (surface === "solver" ? "Solver Prescription" : "Prose/Kinematic Synthesis") + " logged (" + computeRosettaFbkSeal() + ") ✓");
+}
+function buildRosettaFeedbackPacket() {
+var seal = computeRosettaFbkSeal();
+var pos = 0, neg = 0;
+for (var i = 0; i < fbkLog.length; i++) {
+if (fbkLog[i].vote > 0) pos++; else neg++;
+}
+var bodyLines = [
+"STUDIO=DQF_Rosetta_Studio_12.56.33",
+"VOTES=" + fbkLog.length + " POS=" + pos + " NEG=" + neg,
+"FBK_SEAL=" + seal
+];
+for (var r = 0; r < fbkLog.length; r++) {
+var row = fbkLog[r];
+bodyLines.push([
+row.seq,
+row.ts,
+row.vote > 0 ? "+1" : "-1",
+row.surface,
+row.skin,
+row.bps,
+row.ctx,
+seal
+].join("|"));
+}
+var body = bodyLines.join("\n");
+var tag16 = computeFeedbackPacketTag16(body);
+var tagHex = tag16.toString(16).toUpperCase().padStart(4, "0");
+return "[DQF-ROSETTA-FEEDBACK v1 TAG16=0x" + tagHex + "]\n" + body + "\n[/DQF-ROSETTA-FEEDBACK]";
+}
+function emailRosettaFeedbackLog() {
+var pkt = buildRosettaFeedbackPacket();
+if (clipPort && clipPort.ops && typeof clipPort.ops.copy === "function") clipPort.ops.copy(pkt);
+var seal = computeRosettaFbkSeal();
+if (filePort && filePort.ops && typeof filePort.ops.openMailto === "function") {
+filePort.ops.openMailto({
+to: "bryadams706@gmail.com",
+subject: "[DQF-ROSETTA-FEEDBACK] Rosetta 12.56.33 Ratings (" + fbkLog.length + " votes • " + seal + ")",
+body: pkt
+});
+}
+showToast("Opened [DQF-ROSETTA-FEEDBACK] Email Draft (& copied packet) — Onboarding auto-ingests! ✓");
+}
+function shareRosettaFeedbackLog() {
+var pkt = buildRosettaFeedbackPacket();
+if (filePort && filePort.ops && typeof filePort.ops.shareOrDownloadText === "function") {
+var resS = filePort.ops.shareOrDownloadText({
+filename: "dqf_rosetta_feedback_log.txt",
+title: "[DQF-ROSETTA-FEEDBACK] Rosetta 12.56.33 Feedback Log",
+text: pkt
+});
+showToast(resS.mode === "web_share" ? "Opened Share Sheet (Select Drive Ingest or Gmail) ✓" : "Saved dqf_rosetta_feedback_log.txt ✓");
+} else {
+copyText(pkt, "Rosetta Feedback Packet");
+}
+}
+if ($("btnTxVotePos")) $("btnTxVotePos").addEventListener("click", function () { recordRosettaVote("synthesis", 1); });
+if ($("btnTxVoteNeg")) $("btnTxVoteNeg").addEventListener("click", function () { recordRosettaVote("synthesis", -1); });
+if ($("btnTxEmailFbk")) $("btnTxEmailFbk").addEventListener("click", emailRosettaFeedbackLog);
+if ($("btnTxShareFbk")) $("btnTxShareFbk").addEventListener("click", shareRosettaFeedbackLog);
+if ($("btnSlvVotePos")) $("btnSlvVotePos").addEventListener("click", function () { recordRosettaVote("solver", 1); });
+if ($("btnSlvVoteNeg")) $("btnSlvVoteNeg").addEventListener("click", function () { recordRosettaVote("solver", -1); });
+if ($("btnSlvEmailFbk")) $("btnSlvEmailFbk").addEventListener("click", emailRosettaFeedbackLog);
+if ($("btnSlvShareFbk")) $("btnSlvShareFbk").addEventListener("click", shareRosettaFeedbackLog);
+refreshRosettaFbkBadges();
 function stepProseTake(forward) {
 if (!vxPort) return;
 var curTake = state.riddleTake || { seedU32: state.bootProseSeedU32, step: 0 };
@@ -25622,7 +26758,54 @@ $("lintInput").value = PRESETS_LINT[this.getAttribute("data-lpreset")] || "";
 runZ12Linter();
 });
 }
+function applySolverFollowupAnswer() {
+var inp = $("slvFollowupInput");
+var ans = inp ? String(inp.value || "").trim() : "";
+if (!ans) {
+showToast("Type a short answer to the missing-variable question first.");
+if (inp && inp.focus) inp.focus();
+return;
+}
+var cur = String($("slvInput").value || "").trim();
+var sep = (!cur || /[.!?]$/.test(cur)) ? " " : ". ";
+$("slvInput").value = (cur ? (cur + sep + ans) : ans);
+inp.value = "";
+runSolverAnalyzeText();
+var nextObs = (state.lastSlv && state.lastSlv.observabilityProbe) ? state.lastSlv.observabilityProbe.observedCount : 4;
+showToast("Re-inverted with follow-up (" + nextObs + "/4 Force Pins Observed) ✓");
+}
+function applySolverMeasuredRatios() {
+if (!Solver || typeof Solver.pinsFromRatios !== "function") return;
+var demand = Math.max(0, parseInt(($("slvRatioDemand") && $("slvRatioDemand").value) || "0", 10) || 0);
+var cap = Math.max(1, parseInt(($("slvRatioCapacity") && $("slvRatioCapacity").value) || "1", 10) || 1);
+var lockPct = Math.max(0, Math.min(100, parseInt(($("slvRatioLockPct") && $("slvRatioLockPct").value) || "0", 10) || 0));
+var exhaust = Math.max(0, parseInt(($("slvRatioExhaust") && $("slvRatioExhaust").value) || "0", 10) || 0);
+var bidir = ($("slvRatioBidir") && $("slvRatioBidir").checked) ? 1 : 0;
+var ratioSpec = Solver.pinsFromRatios({
+demand: demand,
+capacity: cap,
+lockShareBps: lockPct * 100,
+exhaustCap: exhaust,
+bidirectional: bidir
+});
+state.lastSlvTerms = ratioSpec.terms;
+state.peeledPinMask = 15;
+state.manualPinMask = 15;
+var res = Solver.solve(ratioSpec, { skin: activeSkinId(), pinObservedMask: 15 });
+renderSolverResult(res);
+showToast("Inverted Measured Telemetry (" + demand + "/" + cap + ", " + lockPct + "% lock) → " + res.recommendedGate + " (-" + res.reliefBps + " bps) ✓");
+}
 $("btnSlvAnalyze").addEventListener("click", runSolverAnalyzeText);
+if ($("btnSlvApplyFollowup")) $("btnSlvApplyFollowup").addEventListener("click", applySolverFollowupAnswer);
+if ($("slvFollowupInput")) {
+$("slvFollowupInput").addEventListener("keydown", function (e) {
+if (e.key === "Enter") {
+e.preventDefault();
+applySolverFollowupAnswer();
+}
+});
+}
+if ($("btnSlvApplyRatios")) $("btnSlvApplyRatios").addEventListener("click", applySolverMeasuredRatios);
 $("btnSlvSolvePins").addEventListener("click", runSolverFromCurrentPins);
 $("btnSlvResetDatum").addEventListener("click", resetToGroundDatum);
 $("slvPinDrive").addEventListener("change", function () { state.manualPinMask = (state.manualPinMask || 0) | 1; runSolverFromCurrentPins(); });
@@ -25635,6 +26818,7 @@ if (!state.lastSlv || !state.lastSlv.wire48) return;
 if (eccStrip) eccStrip.resetCursors();
 $("decInput").value = state.lastSlv.wire48;
 switchTab("transducer");
+if ($("txHealerDrawer")) $("txHealerDrawer").open = true;
 if (viewCtrl && viewCtrl.getView() === "focus") viewCtrl.setView("studio");
 runUniversalDecode();
 showToast("Sent 4-pin 48-bit 0xR5 frame to Tab 1 Healer");
@@ -25675,6 +26859,7 @@ var latest = state.agentHistory[state.agentHistory.length - 1].turn;
 if (eccStrip) eccStrip.resetCursors();
 $("decInput").value = latest.frames[0];
 switchTab("transducer");
+if ($("txHealerDrawer")) $("txHealerDrawer").open = true;
 if (viewCtrl && viewCtrl.getView() === "focus") viewCtrl.setView("studio");
 runUniversalDecode();
 showToast("Loaded 0xDB frame into Tab 1 Bit-Flip Healer");
@@ -25685,6 +26870,7 @@ var latest = state.agentHistory[state.agentHistory.length - 1].turn;
 if (eccStrip) eccStrip.resetCursors();
 $("decInput").value = latest.z12Packet;
 switchTab("transducer");
+if ($("txHealerDrawer")) $("txHealerDrawer").open = true;
 if (viewCtrl && viewCtrl.getView() === "focus") viewCtrl.setView("studio");
 runUniversalDecode();
 showToast("Decoded Zero-Letter 0xDB ZLQ-12 Agent Packet in Tab 1");
@@ -25791,6 +26977,7 @@ showToast((ev.kind === "undo" ? "Undo" : "Redo") + " via ui.lens stepRev (" + ev
 : null;
 executeBrickSelfChecks(false);
 return function teardownRosettaSolver() {
+if (pageModulesCtrl) pageModulesCtrl.unmount();
 if (undoCtrl) undoCtrl.destroy();
 };
 }
