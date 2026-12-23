@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="DQF Rosetta" />
   <meta name="theme-color" content="#050912" />
-  <title>DQF Modular SISO Rosetta Transducer 12.56.28 &amp; Quadrature Problem Solver</title>
+  <title>DQF Modular SISO Rosetta Transducer 12.56.29 &amp; Quadrature Problem Solver</title>
   <meta name="description" content="4-Channel Modular DQF SISO Cartridge (@dqf/siso-bus..@dqf/problem-solver + @dqf/ui-studio v2). Zero-float, zero-BigInt Kinematic Noun-Verb Transducer &amp; Dual-Thread Problem Solver." />
   <style>
 /* @dqf-skin src/skins/workbench.css (32363 B) */
@@ -612,7 +612,7 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
         <button type="button" id="btnRunSelfCheck" class="cmd-brand" data-pin="02" data-key="B" data-cmd="Verify All SISO Bricks &amp; Seams" data-doc="siso_pipe" aria-label="Verify all registered SISO bricks &amp; composite DQF.pipe seams (Key: B)">
           <span id="hdrStatusDot" class="status-dot"></span>
           <span><span class="hide-xs">_dqf </span>Rosetta</span>
-          <span style="color:var(--amber);font-size:10px;">12.56.28</span>
+          <span style="color:var(--amber);font-size:10px;">12.56.29</span>
           <span id="hdrChiralBadge" class="hide-xs" style="color:var(--violet);font-size:10px;">#0000</span>
         </button>
 
@@ -788,8 +788,8 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
                 <span id="txTierBadge" class="badge b-cyan">Tier 0</span>
                 <span id="txMotionVerbsBadge" class="badge b-em">Motion Verbs: —</span>
                 <select id="txProseProfileSelect" class="cmd-pill mono" data-pin="56" data-cmd="Select Bare (-7,5)% or Genre/Domain Prose Profile" aria-label="Narrative Prose Re-Skinner Profile" style="font-size:10px;padding:2px 6px;color:var(--cyan);">
-                  <option value="auto" selected>Profile: Auto (Alt+S / Alt+L)</option>
-                  <option value="riddle_vx1">VX1 Natural Riddle Studio (Let-Ring)</option>
+                  <option value="auto" selected>Profile: Auto (VX1 / Alt+S)</option>
+                  <option value="riddle_vx1">VX1 Natural Prose Studio (Let-Ring)</option>
                   <option value="bare">Bare (-7,5)% Classic Bench</option>
                   <option value="sci_fi">Genre: Sci-Fi</option>
                   <option value="fantasy">Genre: Fantasy</option>
@@ -801,11 +801,22 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
                   <option value="chem">Domain: Chemistry</option>
                   <option value="nt">Domain: Number Theory</option>
                 </select>
+                <button type="button" id="btnTxProsePrev" class="btn-sec mono" data-pin="84" data-cmd="Rewind Previous VX1 / Weyl Prose Take (stepRev)" style="padding:2px 7px;font-size:10px;color:var(--cyan);">◀ Prev</button>
+                <button type="button" id="btnTxProseRoll" class="btn-pri mono" data-pin="85" data-cmd="Roll Fresh DQF Weyl Creative Prose Take (stepFwd)" style="padding:2px 8px;font-size:10px;">Roll Prose ↻</button>
+                <span id="txProseTakeBadge" class="badge mono b-em">Take #0</span>
               </div>
               <span id="txFenceBadge" class="badge b-amb" title="Proper nouns, numbers, dates &amp; domain skin tokens scrubbed by Exclusion Fence">Exclusion Fence: 0 scrubbed</span>
             </div>
 
             <div id="txFunctionalOut" class="sub" style="font-size:13px;line-height:160%;color:var(--strong);border-color:#22d3ee6b;background:var(--panel2);margin-bottom:8px;"></div>
+
+            <details id="txVxShaperPanel" class="sub hidden v-studio-up" style="margin-bottom:8px;border-color:#34d39959;">
+              <summary class="mono" style="cursor:pointer;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;">
+                <span style="font-size:10px;font-weight:700;color:var(--emerald);">VX1 NATURAL PROSE &amp; CREATIVITY CASSETTE (6-DIAL GRAVITY + CONSONANCE + CADENCE)</span>
+                <span id="txVxHeaderHex" class="badge mono b-amb">VX1A29AE13C</span>
+              </summary>
+              <div id="txVxCartridgeSlot" style="margin-top:8px;"></div>
+            </details>
 
             <div class="sub mono v-studio-up" style="background:var(--deep);border-color:#34d39959;">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;">
@@ -9979,7 +9990,7 @@ if (typeof module !== "undefined" && module.exports) {
 module.exports = { install_kinematic_lexicon: install_kinematic_lexicon };
 }
 })(typeof globalThis !== "undefined" ? globalThis : (typeof self !== "undefined" ? self : window));
-/* @dqf-brick src/variation_gravity.js (20483 B) */
+/* @dqf-brick src/variation_gravity.js (20749 B) */
 (function initDqfVariationGravityModule(root) {
 "use strict";
 function install_variation_gravity(DQF) {
@@ -10067,13 +10078,15 @@ guards: [
 },
 uiSpec: {
 socketKind: "prose_shaper",
+title: "VX1 Natural Prose & Creativity Shaper",
+patchPrefix: "VX1",
 controls: [
-{ key: "freedomLevel", label: "Roam Freedom", kind: "select", min: 0, max: 3, def: 2, options: ["0: Top Lock", "1: Top-2 Tight", "2: Top-3 Balanced", "3: Top-5 Wide"] },
-{ key: "gravityPull", label: "Topology Pull", kind: "range", min: 0, max: 3, def: 2 },
-{ key: "cadenceMode", label: "Clause Cadence", kind: "select", min: 0, max: 7, def: 1, options: ["0: Short-Long-Short", "1: Ammann-239", "2: Odyssey Sweep", "3: Crisp Noir", "4: Flowing Stride", "5: Ammann-Inv", "6: Rising Build", "7: Hook-Pivot-Close"] },
-{ key: "rubGuard", label: "Jargon Rub Guard", kind: "select", min: 0, max: 3, def: 2, options: ["0: Off (Bench OK)", "1: Cast-Gated", "2: Strict Physical", "3: Genre-Strict"] },
-{ key: "delayEcho", label: "Act-3 Callback", kind: "select", min: 0, max: 3, def: 1, options: ["0: Dry", "1: (3,-2)% Motif Echo", "2: Wide Conjugate", "3: Strong Anchor"] },
-{ key: "limiterLook", label: "Clue-Spike Limiter", kind: "select", min: 0, max: 1, def: 1, options: ["0: Bypass", "1: Guard Back-to-Back"] }
+{ key: "freedomLevel", label: "Roam Freedom", kind: "select", offset: 0, min: 0, max: 3, def: 2, options: [[0, "0 - Top Lock"], [1, "1 - Top-2 Tight"], [2, "2 - Top-3 Balanced"], [3, "3 - Top-5 Wide"]] },
+{ key: "gravityPull", label: "Topology Pull", kind: "range", offset: 1, min: 0, max: 3, def: 2 },
+{ key: "cadenceMode", label: "Clause Cadence", kind: "select", offset: 2, min: 0, max: 7, def: 1, options: [[0, "0 - Short-Long-Short"], [1, "1 - Ammann-239"], [2, "2 - Odyssey Sweep"], [3, "3 - Crisp Noir"], [4, "4 - Flowing Stride"], [5, "5 - Ammann-Inv"], [6, "6 - Rising Build"], [7, "7 - Hook-Pivot-Close"]] },
+{ key: "rubGuard", label: "Jargon Rub Guard", kind: "select", offset: 3, min: 0, max: 3, def: 2, options: [[0, "0 - Off (Bench OK)"], [1, "1 - Cast-Gated"], [2, "2 - Strict Physical"], [3, "3 - Genre-Strict"]] },
+{ key: "delayEcho", label: "Act-3 Callback", kind: "select", offset: 4, min: 0, max: 3, def: 1, options: [[0, "0 - Dry"], [1, "1 - (3,-2)% Motif Echo"], [2, "2 - Wide Conjugate"], [3, "3 - Strong Anchor"]] },
+{ key: "limiterLook", label: "Clue-Spike Limiter", kind: "select", offset: 5, min: 0, max: 1, def: 1, options: [[0, "0 - Bypass"], [1, "1 - Guard Back-to-Back"]] }
 ]
 },
 datum: function () {
@@ -10534,7 +10547,7 @@ if (typeof module === "object" && module && module.exports) {
 module.exports = { install_variation_gravity: install_variation_gravity };
 }
 })(typeof globalThis !== "undefined" ? globalThis : (typeof self !== "undefined" ? self : this));
-/* @dqf-brick src/bare_prose.js (177644 B) */
+/* @dqf-brick src/bare_prose.js (185035 B) */
 (function initDqfBareProseModule(root) {
 "use strict";
 function install_bare_prose(DQF) {
@@ -12443,6 +12456,8 @@ engagementBps: 0
 };
 }
 var rawVx = composeVxBareProse(VX_PROSE_BANKS, getVxOps(), {
+tier: tier,
+isQuestion: isQuestion,
 vessel: vessel,
 terminal: terminal,
 t3Mode: t3Mode,
@@ -12464,14 +12479,27 @@ return rawVx;
 var vxDefault = composeVxTake(ctx.vxCode12, ctx.seedU32);
 function formatInProfile(profileId, optVxOverride) {
 var pid = normalizeProseProfileId(profileId);
-if (pid === "bare") return cleanProse;
+var hasCustomSeed = Boolean(optVxOverride && optVxOverride.seedU32 !== undefined);
+if (pid === "bare") {
+if (hasCustomSeed && tier > 0 && !ctx._reseededBareGuard) {
+var mixFnB = (prngOps && typeof prngOps.mixU32 === "function") ? prngOps.mixU32 : null;
+var s32B = mixFnB ? mixFnB(((seed16 ^ (optVxOverride.seedU32 >>> 0)) + 2654435769) >>> 0) : ((seed16 ^ (optVxOverride.seedU32 >>> 0)) >>> 0);
+var subCtx = Object.create(null);
+var cKeys = Object.keys(ctx);
+for (var cki = 0; cki < cKeys.length; cki++) subCtx[cKeys[cki]] = ctx[cKeys[cki]];
+subCtx.chiral16 = ((s32B >>> 16) ^ (s32B & 65535)) & 65535;
+subCtx._reseededBareGuard = 1;
+return synthesizeFromRosetta(subCtx).bareProse;
+}
+return cleanProse;
+}
 if (pid === "riddle_vx1") {
 if (optVxOverride && (optVxOverride.vxCode12 !== undefined || optVxOverride.seedU32 !== undefined)) {
 return composeVxTake(optVxOverride.vxCode12, optVxOverride.seedU32).prose;
 }
 return vxDefault.prose;
 }
-return composeProfiledProse(pid, profileCtx);
+return composeProfiledProse(pid, profileCtx, hasCustomSeed ? (optVxOverride.seedU32 >>> 0) : undefined);
 }
 var requestedProfile = ctx && ctx.profile ? normalizeProseProfileId(ctx.profile) : "bare";
 return {
@@ -12524,13 +12552,16 @@ clueBps: clue
 var OPENERS = {
 A: [
 { id: "op_a_solo",  sig: "op_a_solo",  lead: "Inside a closed room, a lone figure",             plural: 0, topoMask: 9,   castMask: 1,  registerTag: "physical", motifFamily: "room", wordCount: 7, clueBps: 1400 },
+{ id: "op_a_quiet", sig: "op_a_quiet", lead: "Behind quiet walls, one watchful soul",           plural: 0, topoMask: 65,  castMask: 1,  registerTag: "physical", motifFamily: "room", wordCount: 6, clueBps: 1450 },
 { id: "op_a_dyad",  sig: "op_a_dyad",  lead: "Behind closed doors, two guarded counterparts",   plural: 1, topoMask: 40,  castMask: 2,  registerTag: "physical", motifFamily: "room", wordCount: 6, clueBps: 1500 },
+{ id: "op_a_pair",  sig: "op_a_pair",  lead: "Sharing a sheltered room, two close allies",      plural: 1, topoMask: 33,  castMask: 2,  registerTag: "physical", motifFamily: "bond", wordCount: 7, clueBps: 1500 },
 { id: "op_a_crew",  sig: "op_a_crew",  lead: "Within a quiet station, a tight-knit crew",       plural: 1, topoMask: 3,   castMask: 4,  registerTag: "physical", motifFamily: "room", wordCount: 7, clueBps: 1500 },
 { id: "op_a_rival", sig: "op_a_rival", lead: "Inside a cramped hall, two opposing sides",       plural: 1, topoMask: 12,  castMask: 8,  registerTag: "physical", motifFamily: "room", wordCount: 7, clueBps: 1600 },
 { id: "op_a_bench", sig: "op_a_bench", lead: "Within an isolated chamber, an active node",      plural: 0, topoMask: 8,   castMask: 15, registerTag: "bench",    motifFamily: "room", wordCount: 7, clueBps: 1200 }
 ],
 B: [
 { id: "op_b_solo",  sig: "op_b_solo",  lead: "Along a narrow corridor, a lone runner",          plural: 0, topoMask: 18,  castMask: 1,  registerTag: "physical", motifFamily: "road", wordCount: 7, clueBps: 1500 },
+{ id: "op_b_gate",  sig: "op_b_gate",  lead: "Stepping up to a watched crossing, one newcomer", plural: 0, topoMask: 5,   castMask: 1,  registerTag: "physical", motifFamily: "line", wordCount: 8, clueBps: 1500 },
 { id: "op_b_dyad",  sig: "op_b_dyad",  lead: "Midway down a shared path, two companions",       plural: 1, topoMask: 34,  castMask: 2,  registerTag: "physical", motifFamily: "road", wordCount: 7, clueBps: 1500 },
 { id: "op_b_crew",  sig: "op_b_crew",  lead: "Moving through a busy passage, a small team",     plural: 1, topoMask: 19,  castMask: 4,  registerTag: "physical", motifFamily: "road", wordCount: 8, clueBps: 1500 },
 { id: "op_b_rival", sig: "op_b_rival", lead: "Down a contested lane, rival contenders",         plural: 1, topoMask: 20,  castMask: 8,  registerTag: "physical", motifFamily: "line", wordCount: 6, clueBps: 1600 },
@@ -12538,6 +12569,7 @@ B: [
 ],
 C: [
 { id: "op_c_solo",  sig: "op_c_solo",  lead: "At a guarded threshold, a lone challenger",       plural: 0, topoMask: 13,  castMask: 1,  registerTag: "physical", motifFamily: "line", wordCount: 7, clueBps: 1600 },
+{ id: "op_c_edge",  sig: "op_c_edge",  lead: "Backed against a shrinking margin, one defender", plural: 0, topoMask: 12,  castMask: 1,  registerTag: "physical", motifFamily: "room", wordCount: 7, clueBps: 1650 },
 { id: "op_c_dyad",  sig: "op_c_dyad",  lead: "At a dividing line, two estranged partners",      plural: 1, topoMask: 40,  castMask: 2,  registerTag: "physical", motifFamily: "bond", wordCount: 7, clueBps: 1700 },
 { id: "op_c_crew",  sig: "op_c_crew",  lead: "Pinned near a bottleneck, an outnumbered group",  plural: 1, topoMask: 12,  castMask: 4,  registerTag: "physical", motifFamily: "line", wordCount: 7, clueBps: 1700 },
 { id: "op_c_rival", sig: "op_c_rival", lead: "On contested ground, rival factions",             plural: 1, topoMask: 140, castMask: 8,  registerTag: "physical", motifFamily: "line", wordCount: 5, clueBps: 1600 },
@@ -12547,6 +12579,7 @@ D: [
 { id: "op_d_solo",  sig: "op_d_solo",  lead: "Across wide-open country, a lone traveler",       plural: 0, topoMask: 18,  castMask: 1,  registerTag: "physical", motifFamily: "road", wordCount: 6, clueBps: 1600 },
 { id: "op_d_guard", sig: "op_d_guard", lead: "Out on exposed ground, a lone protector",         plural: 0, topoMask: 12,  castMask: 9,  registerTag: "physical", motifFamily: "line", wordCount: 7, clueBps: 1600 },
 { id: "op_d_dyad",  sig: "op_d_dyad",  lead: "Across a long divide, two drifting lives",        plural: 1, topoMask: 34,  castMask: 2,  registerTag: "physical", motifFamily: "bond", wordCount: 7, clueBps: 1700 },
+{ id: "op_d_pair",  sig: "op_d_pair",  lead: "Along a far horizon, two steadfast companions",   plural: 1, topoMask: 38,  castMask: 2,  registerTag: "physical", motifFamily: "road", wordCount: 7, clueBps: 1650 },
 { id: "op_d_crew",  sig: "op_d_crew",  lead: "Out across open terrain, a determined group",     plural: 1, topoMask: 18,  castMask: 4,  registerTag: "physical", motifFamily: "road", wordCount: 7, clueBps: 1600 },
 { id: "op_d_rival", sig: "op_d_rival", lead: "Across open turf, two rival camps",               plural: 1, topoMask: 28,  castMask: 8,  registerTag: "physical", motifFamily: "line", wordCount: 6, clueBps: 1600 },
 { id: "op_d_bench", sig: "op_d_bench", lead: "Along an unshielded frontier, an isolated datum", plural: 0, topoMask: 2,   castMask: 15, registerTag: "bench",    motifFamily: "road", wordCount: 7, clueBps: 1200 }
@@ -12681,12 +12714,15 @@ vSlot("v18_bn", "preserves state custody below the saturation cap", "preserve st
 ]
 };
 var ACT2_HINGES = [
-{ id: "h2_road",  sig: "h2_road",  lead: "As the miles and years take their toll,",         topoMask: 2,   castMask: 7,  registerTag: "physical", motifFamily: "road", wordCount: 8, clueBps: 1700 },
-{ id: "h2_room",  sig: "h2_room",  lead: "As the walls close in and options narrow,",       topoMask: 9,   castMask: 7,  registerTag: "physical", motifFamily: "room", wordCount: 8, clueBps: 1600 },
-{ id: "h2_rival", sig: "h2_rival", lead: "As rival pressure escalates toward a flashpoint,",topoMask: 28,  castMask: 8,  registerTag: "physical", motifFamily: "line", wordCount: 7, clueBps: 1600 },
-{ id: "h2_bond",  sig: "h2_bond",  lead: "When mounting strain tests every loyalty,",       topoMask: 36,  castMask: 6,  registerTag: "physical", motifFamily: "bond", wordCount: 6, clueBps: 1600 },
-{ id: "h2_chase", sig: "h2_chase", lead: "With pursuit closing in and time running short,", topoMask: 16,  castMask: 15, registerTag: "physical", motifFamily: "road", wordCount: 8, clueBps: 1700, requiresPursuit: 1 },
-{ id: "h2_bench", sig: "h2_bench", lead: "As intermediate load climbs toward saturation,",  topoMask: 8,   castMask: 15, registerTag: "bench",    motifFamily: "line", wordCount: 6, clueBps: 1200 }
+{ id: "h2_road",  sig: "h2_road",  lead: "As the miles and years take their toll,",          topoMask: 2,   castMask: 7,  registerTag: "physical", motifFamily: "road", wordCount: 8, clueBps: 1700 },
+{ id: "h2_turn",  sig: "h2_turn",  lead: "Midway through the push, when footing grows thin,",topoMask: 6,   castMask: 7,  registerTag: "physical", motifFamily: "road", wordCount: 8, clueBps: 1600 },
+{ id: "h2_room",  sig: "h2_room",  lead: "As the walls close in and options narrow,",        topoMask: 9,   castMask: 7,  registerTag: "physical", motifFamily: "room", wordCount: 8, clueBps: 1600 },
+{ id: "h2_clock", sig: "h2_clock", lead: "As the quiet window shrinks and tension rises,",   topoMask: 13,  castMask: 15, registerTag: "physical", motifFamily: "room", wordCount: 8, clueBps: 1650 },
+{ id: "h2_rival", sig: "h2_rival", lead: "As rival pressure escalates toward a flashpoint,", topoMask: 28,  castMask: 8,  registerTag: "physical", motifFamily: "line", wordCount: 7, clueBps: 1600 },
+{ id: "h2_line",  sig: "h2_line",  lead: "Caught at a sudden crossroads under sharp resistance,", topoMask: 12, castMask: 15, registerTag: "physical", motifFamily: "line", wordCount: 8, clueBps: 1650 },
+{ id: "h2_bond",  sig: "h2_bond",  lead: "When mounting strain tests every loyalty,",        topoMask: 36,  castMask: 6,  registerTag: "physical", motifFamily: "bond", wordCount: 6, clueBps: 1600 },
+{ id: "h2_chase", sig: "h2_chase", lead: "With pursuit closing in and time running short,",  topoMask: 16,  castMask: 15, registerTag: "physical", motifFamily: "road", wordCount: 8, clueBps: 1700, requiresPursuit: 1 },
+{ id: "h2_bench", sig: "h2_bench", lead: "As intermediate load climbs toward saturation,",   topoMask: 8,   castMask: 15, registerTag: "bench",    motifFamily: "line", wordCount: 6, clueBps: 1200 }
 ];
 var TERMINAL_TAILS = {
 T0: [
@@ -12781,22 +12817,88 @@ var isPl = op.plural === 1;
 var act1Verb = v1[picks[1] % v1.length];
 var hinge2 = hingePool[picks[2] % hingePool.length];
 var act2VerbA = v2[picks[3] % v2.length];
-var pron = isPl
-? (castFlag === 3 ? "the rivals " : (castFlag === 2 ? "the crew " : "the two "))
-: "the lone figure ";
+var carryRot = (((plan.seedU32 >>> 3) + plan.vxCode12) >>> 0) & 3;
+var plCarries = castFlag === 3
+? ["the rivals ", "both camps ", "neither side flinches as they ", "the contenders "]
+: (castFlag === 2
+? ["they ", "the crew ", "shoulder to shoulder, they ", "the companions "]
+: ["they ", "the two ", "side by side, they ", "both partners "]);
+var sgCarries = isIndoor
+? ["that lone lead ", "one steady hand ", "without backing down, the lead ", "holding poise, one quiet figure "]
+: ["the lone figure ", "that lone lead ", "without slowing down, the traveler ", "holding course, one steady hand "];
+if (isPl && castFlag === 2) {
+plCarries = ["they ", "the teammates ", "shoulder to shoulder, they ", "the companions "];
+}
+var pron = isPl ? plCarries[carryRot] : sgCarries[carryRot];
+if (Boolean(s.isQuestion)) {
+var qParts = op.lead.split(", ");
+var qScene = qParts.length > 1 ? qParts[0] : "At the decisive moment";
+var qSubj = qParts.length > 1 ? qParts.slice(1).join(", ") : op.lead.toLowerCase();
+var qHasSecond = Boolean(codes.length > 1 && act2VerbA.sig !== act1Verb.sig);
+var qSecond = qHasSecond ? (" and still " + act2VerbA.plText) : "";
+var qTemplates = [
+qScene + ", can " + qSubj + " " + act1Verb.plText + qSecond + " before the window closes?",
+qScene + ", what does it take for " + qSubj + " to " + act1Verb.plText + (qHasSecond ? (" without failing to " + act2VerbA.plText) : " when pressure rises") + "?",
+"When push comes to shove " + qScene.charAt(0).toLowerCase() + qScene.slice(1) + ", can " + qSubj + " " + act1Verb.plText + qSecond + " in time?",
+qScene + ", is there still room for " + qSubj + " to " + act1Verb.plText + (qHasSecond ? (" while moving to " + act2VerbA.plText) : " cleanly") + "?"
+];
+return {
+prose: qTemplates[(plan.seedU32 >>> 1) & 3],
+vxCode12: plan.vxCode12,
+vxHex: plan.vxHex,
+seedU32: plan.seedU32,
+engagementBps: plan.audit ? plan.audit.scoreBps : 3100
+};
+}
+if (Math.trunc(s.tier || 2) === 1) {
+var hasT1Second = Boolean(codes.length > 1 && act2VerbA.sig !== act1Verb.sig);
+var t1Act1 = isPl ? act1Verb.plText : act1Verb.text;
+var t1Close = terminal === "T0"
+? "keeping the space calm and unstrained."
+: (terminal === "T2"
+? "holding the line poised without giving ground."
+: (terminal === "T3" ? "making a clean break before tension locks up." : "bringing the moment cleanly into stride."));
+var t1Templates = hasT1Second
+? [
+op.lead + " " + t1Act1 + " before moving to " + act2VerbA.plText + ", " + t1Close,
+op.lead + " " + t1Act1 + ", then steps up to " + act2VerbA.plText + "—" + t1Close,
+op.lead + " moves first to " + act1Verb.plText + " and " + act2VerbA.plText + ", " + t1Close,
+op.lead + " " + t1Act1 + " while staying ready to " + act2VerbA.plText + ", " + t1Close
+]
+: [
+op.lead + " " + t1Act1 + ", " + t1Close,
+op.lead + " moves decisively to " + act1Verb.plText + ", " + t1Close,
+op.lead + " " + t1Act1 + " without wasted motion, " + t1Close,
+op.lead + " takes a steady beat to " + act1Verb.plText + ", " + t1Close
+];
+return {
+prose: t1Templates[(plan.seedU32 >>> 2) & 3],
+vxCode12: plan.vxCode12,
+vxHex: plan.vxHex,
+seedU32: plan.seedU32,
+engagementBps: plan.audit ? plan.audit.scoreBps : 3000
+};
+}
 var sent1 = op.lead + " " + (isPl ? act1Verb.plText : act1Verb.text) + ".";
 var sent2;
 var tail;
+var joinWords = [" and ", " while working to ", ", then moves to ", " before stepping in to "];
 if (v3) {
 var act2VerbB = v3[picks[4] % v3.length];
 tail = tailPool[picks[5] % tailPool.length];
-var joiner = (act2VerbA.sig === act2VerbB.sig)
-? ""
-: (" and " + (isPl ? act2VerbB.plText : act2VerbB.text));
+var jPick = carryRot === 0
+? (" and " + (isPl ? act2VerbB.plText : act2VerbB.text))
+: (carryRot === 1
+? (" while moving to " + act2VerbB.plText)
+: (carryRot === 2
+? (" before acting to " + act2VerbB.plText)
+: (" and " + (isPl ? act2VerbB.plText : act2VerbB.text))));
+var joiner = (act2VerbA.sig === act2VerbB.sig) ? "" : jPick;
 sent2 = hinge2.lead + " " + pron + (isPl ? act2VerbA.plText : act2VerbA.text) + joiner + ".";
 } else {
 tail = tailPool[picks[4] % tailPool.length];
 sent2 = hinge2.lead + " " + pron + (isPl ? act2VerbA.plText : act2VerbA.text) + ".";
+void joinWords;
 }
 return {
 prose: sent1 + " " + sent2 + " " + tail.clause,
@@ -13267,7 +13369,7 @@ var list = prof.verbs[verbName] || MOTION_PHRASE_BANK[verbName];
 if (!list || !list.length) return String(verbName || "pivot");
 return list[((seed16 >>> 0) + Math.abs(Math.trunc(slotIdx || 0))) % list.length];
 }
-function composeProfiledProse(profileId, ctx) {
+function composeProfiledProse(profileId, ctx, optSeedU32) {
 var prof = PROSE_PROFILES[profileId];
 if (!prof) return "";
 var vTuple = prof.vessels[ctx.vessel] || prof.vessels.A;
@@ -13275,7 +13377,13 @@ var vLead = vTuple[0];
 var vMid = vTuple[1].toLowerCase();
 var vClose = vTuple[2];
 var tm = prof.terms;
-var seed16 = ctx.seed16 >>> 0;
+var rawSeed = ctx.seed16 >>> 0;
+var seed16 = optSeedU32 !== undefined
+? ((prngOps && typeof prngOps.mixU32 === "function")
+? prngOps.mixU32(((rawSeed ^ (optSeedU32 >>> 0)) + 2654435769) >>> 0)
+: (((rawSeed ^ (optSeedU32 >>> 0)) + 2654435769) >>> 0))
+: rawSeed;
+var rotShift = optSeedU32 !== undefined ? ((seed16 >>> 5) & 7) : 0;
 if (ctx.tier === 0) {
 return ctx.rawText
 ? tm.idle
@@ -13287,30 +13395,32 @@ var mv0 = mVerbs[0] || "pivot";
 var mv1 = (mVerbs[1] && mVerbs[1] !== mv0) ? mVerbs[1] : "";
 if (ctx.isQuestion) {
 return vLead + ", a targeted check asks whether " + tm.carrier + " can " +
-pickProfVerb(prof, mv0, seed16, 0) +
-(mv1 ? (" and " + pickProfVerb(prof, mv1, seed16, 1)) : "") +
+pickProfVerb(prof, mv0, seed16, rotShift) +
+(mv1 ? (" and " + pickProfVerb(prof, mv1, seed16, rotShift + 1)) : "") +
 " before committing state " + vClose + ".";
 }
 if (mv1) {
-return vLead + ", " + tm.carrier + " moves to " + pickProfVerb(prof, mv0, seed16, 0) +
-" before acting to " + pickProfVerb(prof, mv1, seed16, 1) +
+return vLead + ", " + tm.carrier + " moves to " + pickProfVerb(prof, mv0, seed16, rotShift) +
+" before acting to " + pickProfVerb(prof, mv1, seed16, rotShift + 1) +
 ", clearing " + vMid + " without lockup.";
 }
-return vLead + ", " + tm.checker + " acts to " + pickProfVerb(prof, mv0, seed16, 0) +
+return vLead + ", " + tm.checker + " acts to " + pickProfVerb(prof, mv0, seed16, rotShift) +
 " before returning cleanly to baseline " + vClose + ".";
 }
 var tailArr = prof.tails[ctx.tailBankKey] || prof.tails.T0;
-var tailTxt = tailArr[seed16 % tailArr.length];
+var tailTxt = tailArr[(seed16 + rotShift) % tailArr.length];
 if (ctx.useThreeActArc) {
 var cArr = prof.cast[ctx.castKey] || prof.cast.solitary;
-var castSubj = cArr[seed16 % cArr.length];
-var pA1 = pickProfVerb(prof, ctx.vAct1 || "anchor", seed16, 0);
-var pA1b = ctx.vAct1b ? pickProfVerb(prof, ctx.vAct1b, seed16, 1) : "";
-var pA2 = pickProfVerb(prof, ctx.vAct2 || "pivot", seed16 + 1, 1);
-var pA3 = pickProfVerb(prof, ctx.vAct3 || "settle", seed16 + 2, 0);
+var castSubj = cArr[((seed16 >>> 2) + rotShift) % cArr.length];
+var pA1 = pickProfVerb(prof, ctx.vAct1 || "anchor", seed16, rotShift);
+var pA1b = ctx.vAct1b ? pickProfVerb(prof, ctx.vAct1b, seed16, rotShift + 1) : "";
+var pA2 = pickProfVerb(prof, ctx.vAct2 || "pivot", seed16 + 1, rotShift + 1);
+var pA3 = pickProfVerb(prof, ctx.vAct3 || "settle", seed16 + 2, rotShift);
+var leadVerbs4 = ["works to ", "moves steadily to ", "steps forward to ", "commits early effort to "];
+var leadVerbPick = optSeedU32 !== undefined ? leadVerbs4[(seed16 >>> 4) & 3] : "works to ";
 var b1 = ctx.earlyLossRevengeArc
 ? (vLead + ", an acute opening disruption fractures " + castSubj + ", prompting a determined recovery effort to " + pA1 + ".")
-: (vLead + ", " + castSubj + " works to " + pA1 + (pA1b ? (" while acting to " + pA1b) : (" as " + tm.flow + " engage")) + ".");
+: (vLead + ", " + castSubj + " " + leadVerbPick + pA1 + (pA1b ? (" while acting to " + pA1b) : (" as " + tm.flow + " engage")) + ".");
 var b2;
 if (ctx.circuit === "P6") {
 b2 = "Midway across " + vMid + ", rising " + tm.load + " triggers an inward squeeze and forces " + tm.carrier + " to " + pA2 + ".";
@@ -13594,6 +13704,26 @@ tag16: 24002
 if (!vxRival.prose || !vxOdyssey.prose || vxRival.prose === vxOdyssey.prose) return false;
 if (/\b(?:interacting vectors|lockup ceiling|sets out to|while working to|wanted|feared|wedge|manifold|relief|click|hiss)\b/i.test(vxRival.prose + " " + vxOdyssey.prose)) return false;
 if (hasCrossSentenceFourgramEcho(vxRival.prose) || hasCrossSentenceFourgramEcho(vxOdyssey.prose)) return false;
+var qRes = synthesizeFromRosetta({
+rawText: "Can a lone operator bypass the blocked front door and vent pressure before midnight?",
+wordCount: 14,
+nouns: [{ src: "operator", sym: "@", role: "agent_anchor" }, { src: "door", sym: "|", role: "barrier_interface" }],
+verbs: [{ src: "bypass", sym: "%", role: "lever_bypass" }, { src: "vent", sym: "?", role: "damper_vent" }]
+});
+var qVx = qRes.formatInProfile("riddle_vx1");
+if (qVx.indexOf("?") === -1) return false;
+var seenVxTakes = Object.create(null);
+var seenSciTakes = Object.create(null);
+var uniqVx = 0, uniqSci = 0;
+var rollS = 2654435769;
+for (var rt = 0; rt < 6; rt++) {
+rollS = (rollS + 2654435769) >>> 0;
+var tkV = openArc.formatInProfile("riddle_vx1", { seedU32: rollS });
+var tkS = openArc.formatInProfile("sci_fi", { seedU32: rollS });
+if (!seenVxTakes[tkV]) { seenVxTakes[tkV] = 1; uniqVx++; }
+if (!seenSciTakes[tkS]) { seenSciTakes[tkS] = 1; uniqSci++; }
+}
+if (uniqVx < 2 || uniqSci < 2) return false;
 return syn.tier === 2 && syn.prose.length > 40;
 }
 };
@@ -23653,7 +23783,7 @@ id: "rosetta.static_bundle",
 bundle: {"v":1,"tag16":42322,"rawB":13875,"d":["Kinematic","skin_partition","writing records","Chiral16","before","chiral_healer","l02_bijection","wire_rails","Validate incoming","across","payloads","non-critical telemetry","without","operational","0xD8-K","dual_thread_solver","with","ceiling","mutual signatures","while","chamber pressure","siso_pipe","0xD8-B","4142 bps","bare_prose_doc","coupling","packs","toward","cryptographic","exposing keys","Fermat-65537","asynchronous","edge gateway","proper names","storage","zlq12_packet","Prose","and routing","contraction","coordinates","exact","identifiers","press"],"t":{"presetsTx":{"gateway":"~8 API ~A at the ~W ~4 ~2 to ~Y; if throughput exceeds the limit, shed ~B and queue retries.","spintronic":"Injecting horizontal current ~9 the heavy-metal track sorts opposite spins into antiparallel threads ~J the localized electric-field gate rotates magnetization and locks state.","handshake":"Two ~V nodes exchange ~S nonces ~9 an untrusted channel, verify ~I, and lock onto a shared session clock.","valve":"When ~K climbs ~R the normal-incidence ~H, open the oblique pilot bypass valve to bleed excess heat back to baseline equilibrium.","policy":"Neither module shall expose raw ~f ~C prior schema clearance, provided that automated audits inspect stripped ~D logs.","monologue":"Jules's intense, quasi-biblical declaration ~4 executing a target, blending pulp justice ~G philosophical menace: \"The path of the righteous man is beset on all sides by the inequities of the selfish...\""},"presetsAlg":{"s08":["17","4"],"l12_a":["15","8"],"l12_b":["38","-25"],"l12_neg":["-14","12"],"s09":["65535","32767"],"s10":["4161","520"]},"presetsLint":{"drain":"[ (2,-1)\\ + (-4,3)? == 0 => \\ $ (0,0) : (-7,5)% != 0 . ]","bipolar":"[ 8' // (0,0) // & , > != 0 & & , | < (-1,1) => # @ (0,0) . ]","carrier":"[ \\ (295,-5) -> (317,11) -> (154,4) : @ (6,56772) + (0,0) -> # @ (0,0) . ]"},"presetsSolver":{"db_lock":"Synchronous database writes hit severe lock contention against ~Y ~H limits ~J audit logging blocks incoming retry queues.","valve_heat":"Chamber ~gure climbs rapidly ~R the thermal limit ~J rigid single-pipe exhaust ~P blocks heat bleed.","lead_time":"Monolithic transformer lead time is blocking substation capacity expansion ~J summer peak loads climb ~R grid limits.","jam_burrs":"A hard stone jammed the rotary carrier and forcing forward drive torque against the jam risks stripping precision burrs.","vendor_clamp":"Sole-source supplier demands an exclusive multi-year lock-in hike ~J urgent sprint delivery lacks a qualified backup channel.","split_vote":"Two engineering leads deadlock over an all-or-nothing clean-slate rewrite versus shipping urgent reliability patches."},"presetsAgent":{"before_without":"~8 API ~A at the ~W ~4 ~2 ~C ~T.","after_not":"Audit stripped ~D logs after ~2; do not expose raw customer ~f.","blind_pii":"Delegate Project-Kronos $450K Q4 throughput audit ~9 Node-77 ~4 locking primary vault keys.","multi_seg":"~8 ~A ~4 ~2 ~C ~T; verify ~I ~9 ~V channels ~4 locking session clocks; shed ~B when ~K exceeds ~H limits; inspect ~D audit trails after rotating edge credentials; route fallback traffic ~9 secondary bypass rails ~C dropping queued transactions; isolate overloaded worker pools ~4 draining retry buffers; throttle burst ingress streams unless downstream ~Y replicas acknowledge quorum; verify ~S checkpoints ~4 releasing shared mutexes; archive scrubbed diagnostic snapshots after resetting circuit breakers; seal final checkpoint ledgers ~4 committing anchor state."},"riddleMovieCatalog":[{"id":"money_pit_1986","title":"The Money Pit","year":1986,"circuit":6,"vessel":0,"castFlag":1,"terminal":2,"genreIdx":0,"topoMask":44,"motions":[18,17,9,2],"dcBond":42,"dcStrain":68,"propHint":"crumbling staircase & sunken bathtub"},{"id":"shaun_dead_2004","title":"Shaun of the Dead","year":2004,"circuit":6,"vessel":0,"castFlag":1,"terminal":2,"genreIdx":3,"topoMask":44,"motions":[18,17,9,2],"dcBond":46,"dcStrain":74,"propHint":"cricket bat & corner pub jukebox"},{"id":"forrest_gump_1994","title":"Forrest Gump","year":1994,"circuit":2,"vessel":3,"castFlag":1,"terminal":1,"genreIdx":1,"topoMask":34,"motions":[3,15,18],"dcBond":64,"dcStrain":32,"propHint":"bus-stop bench & mud-spattered running shoes"},{"id":"planes_trains_1987","title":"Planes, Trains and Automobiles","year":1987,"circuit":2,"vessel":3,"castFlag":1,"terminal":1,"genreIdx":1,"topoMask":34,"motions":[3,9,15],"dcBond":58,"dcStrain":44,"propHint":"burned-out rental car & oversized steamer trunk"},{"id":"cobra_kai_s1e5","title":"Cobra Kai (S1E5: Counterbalance)","year":2018,"circuit":4,"vessel":2,"castFlag":3,"terminal":2,"genreIdx":7,"topoMask":28,"motions":[17,2,3],"dcBond":28,"dcStrain":62,"propHint":"cafeteria lunch tray & strip-mall dojo lease"},{"id":"die_hard_1988","title":"Die Hard","year":1988,"circuit":1,"vessel":0,"castFlag":0,"terminal":1,"genreIdx":2,"topoMask":13,"motions":[6,7,17],"dcBond":34,"dcStrain":78,"propHint":"air-duct shaft & two-way police radio"},{"id":"home_alone_1990","title":"Home Alone","year":1990,"circuit":1,"vessel":0,"castFlag":0,"terminal":1,"genreIdx":0,"topoMask":13,"motions":[10,4,17],"dcBond":30,"dcStrain":56,"propHint":"swinging paint cans & heated doorknob"},{"id":"raiders_ark_1981","title":"Raiders of the Lost Ark","year":1981,"circuit":2,"vessel":3,"castFlag":0,"terminal":2,"genreIdx":4,"topoMask":22,"motions":[6,3,18],"dcBond":24,"dcStrain":66,"propHint":"sandbag counterweight & sealed warehouse crate"},{"id":"fugitive_1993","title":"The Fugitive","year":1993,"circuit":3,"vessel":1,"castFlag":0,"terminal":1,"genreIdx":2,"topoMask":19,"motions":[6,11,7],"dcBond":22,"dcStrain":72,"propHint":"storm-drain spillway & hospital ledger"},{"id":"shawshank_1994","title":"The Shawshank Redemption","year":1994,"circuit":5,"vessel":0,"castFlag":1,"terminal":3,"genreIdx":5,"topoMask":193,"motions":[14,6,16],"dcBond":54,"dcStrain":60,"propHint":"small rock hammer & wall poster"},{"id":"groundhog_day_1993","title":"Groundhog Day","year":1993,"circuit":5,"vessel":2,"castFlag":1,"terminal":1,"genreIdx":0,"topoMask":96,"motions":[5,12,15],"dcBond":52,"dcStrain":38,"propHint":"bedside flip-clock & town-square ice sculpture"},{"id":"alien_1979","title":"Alien","year":1979,"circuit":6,"vessel":0,"castFlag":2,"terminal":2,"genreIdx":3,"topoMask":133,"motions":[4,17,16],"dcBond":18,"dcStrain":86,"propHint":"motion-tracker sweep & airlock hatch"}],"docTopics":{"siso_pipe":{"title":"Conjugate SISO Cartridge Bus & 15 ~0 Primitives","l1":"Maps any English specification or passage into the 10 Structural Nouns (_ # @ / ^ ~~ > ! | $) and 5 ~0 Verbs (= + % ? -), packing reversible Z[sqrt(2)] registers and self-healing ~3 wires.","eq":"pipe.decode(pipe.encode(x)) === x  •  BigInt == 0  •  ContinuousMath == 0","l3":"Assembled from 17 standalone bricks in src/: siso_bus, z2_alu (94,906,265 ~H guard), prng_weyl, zint_wasm, nafrho, l02_tape, lattice_cover, vec_expr, pll_stencil, lz62_bundle, kinematic_lexicon, bare_prose, domain_skin, wire_ecc, csv_cartridge, problem_solver, and ui_studio.","rel":["~6","~1","~F"]},"skin_partition":{"title":"4-Tap Partition of Unity & ~0 Peel","l1":"Peels domain surface nouns (2,-1)\\, structural connectors (-4,3)?, and descriptive modifiers (10,-7)? onto the 10 ~0 Nouns and 5 ~0 Verbs (-7,5)%.","eq":"(1, 0) == (2, -1)\\ + (-4, 3)? + (10, -7)? + (-7, 5)%  ==  [5858, 2426, 1005, 711] bps","l3":"Adjectives, adverbs, and noun-adjuncts fold onto their head noun so ~X and surface jargon scrub cleanly into pure 10-Noun / 5-Verb kinematic sentences.","rel":["~L","~Z"]},"wire_rails":{"title":"~M Bare ~a, ~E ~0, 0xD8 Bilingual, 0xD7 & 0xD6","l1":"~M ~Q zero-spoiler Bare (-7,5)% ~0 ~a; ~E ~Q 10-Noun / 5-Verb tokens; 0xD8 ~Q ~e UTF-8; 0xD7 ~Q 4-bit (a,b) opcodes; 0xD6 ~Q 3-bit L02 gates.","eq":"Tag16 == ~3(a, b) ^ CRC16_CCITT(frame[3..end])  •  flags & 160 in {128:~M, 160:~E, 32:0xD8}","l3":"Both ~M and ~E scrub 100% of ~X, dates, numbers, and domain jargon ~4 DQF-LZ62 com~gion and ~3 sealing.","rel":["~O","~5","~6"]},"bare_prose_doc":{"title":"Bare (-7,5)% ~0 ~a & Exclusion Fence (@dqf/bare-prose)","l1":"Synthesizes fluent 1-to-3 sentence physical collision prose (Tier 0/1/2) ~9 Circuits P0..P7, Vessels A..D, and Terminals T0..T3 ~G zero proper nouns, dates, or raw ~d.","eq":"encode({tier, circuit, vessel, terminal, verbCodes}) <=> (a, b) in Z[sqrt(2)]  •  Fence == 0 leaks","l3":"Scrubs DQF-3 banned words (wanted->~g, feared->brace, wedge->slip, manifold->chamber, relief/hiss->vent, click->latch, wait->settle) and raw degree literals.","rel":["~1","~7","~Z"]},"chiral_healer":{"title":"~3 + ~U 1-Bit Self-Healer","l1":"Detects and repairs 100% of single-bit wire corruptions ~9 headers, opcodes, 48b Radix-5/direct15 frames, ~0 ~E ~A, and UTF-8 ~A.","eq":"bTrack == rotorA * 257 + rotorB (mod 65537)  &  HD(CRC16_0x1021) == 4","l3":"Click any bit cell or ~g [,] / [.] to inject a live 1-bit fault, then ~g [H] to pinpoint and repair the ~e corrupted byte and bit.","rel":["~7","nafrho_shells"]},"l02_bijection":{"title":"4-Quadrant L02 Bijection & Inverse Preimage Tree","l1":"Contracts any signed (a, b) pair in Z[sqrt(2)] to #@(0,0) via P0..P4 and enumerates ~e inverse preimage trees (all 2,762 canonical (4,4) states).","eq":"a%2==0 => P0:(b, a>>1)  |  a%2!=0 => P_{1+(1-s)+d0}: Φ_s(a,b) <=> Ψ_d(c,d,s,d0)","l3":"DQF.l02.expandPreimages(crc, dsnap) and solveNearestGate(a, b) perform backward BFS from #@(0,0) ~G S38 Zone-II' canonical verification.","rel":["~1","scope_q64"]},"zlq12_packet":{"title":"Zero-Letter ZLQ-12 Symbolic Packet","l1":"1-character non-alphabetic state bus ([A-Za-z] strictly illegal inside [ ... ]) capped at <= 3 ':' phase hops per line.","eq":"a_i = b0 + 2*b1,  b_i = b0 - b1  <=>  b1 = (a_i - b_i)/3,  b0 = b_i + b1","l3":"Carrier lines [ \\ (a_i,b_i) ... ] embed either ~0 Noun-Verb text (modeDigit & 2) or bilingual UTF-8 text as pure Z[sqrt(2)] integer ~d ~G zero alphabetic letters.","rel":["~1","~7"]},"nafrho_shells":{"title":"Tier-1 NafRho Sparse Shells","l1":"Represents (a, b) in base ρ = (0, 1) ~G non-adjacent signed digits c_d in {-1, 0, +1} (c_d * c_{d+2} == 0).","eq":"2*ρ^d == ρ^{d+2}  •  ~3 = [14b_hash | lspin | p0]","l3":"Evaluates Fermat-257 (& 15) and ~U (& 31) residues in O(shells) ~C multi-thousand-bit division.","rel":["~5","~6"]},"scope_q64":{"title":"Zero-Trig HELIX_SIN_Q64 3D Null-Cone Scope","l1":"Projects the L02 ~c walk ~R #@(0,0) using a 65-entry integer quarter-wave LUT.","eq":"cos256(k) = sin256(k + 64)  •  scale = 1024  •  Null Cone: a^2 = 2*b^2","l3":"Drag ~G the mouse or use Arrow keys to orbit the 3D ~c helix; ~g Alt+D to keep this spec open beside the 3D viewport.","rel":["~6","~L"]},"dual_thread_solver":{"title":"Dual-Thread Inversion & ~N Quadrature Problem Solver (@dqf/problem-solver)","l1":"Inverts 0-deg head-on bottlenecks onto the 4:3 passive return substrate (_ / $), subtracting rigid ~P (DropGate) below ~N ~b a 90-deg (+) split + 1716 bps (3,-2)% pilot.","eq":"Pins {drive, barrier, ~P, ground, clash180} <=> (a, b) <=> 0xR5 48b  •  Ceiling = ~N","l3":"Replaces canned regex templates ~G 7,801-stem @dqf/kinematic-lexicon extraction, ~e Z[sqrt(2)] preload ratios, L12 T0..T3 terminal gate selection, and live 7-skin @dqf/domain-skin prescriptions.","rel":["~L","agent_bus_doc","~5"]},"agent_bus_doc":{"title":"0xDB Duplex Inter-Agent SISO Bus & Zero-Snapshot S20 Rollback (@dqf/agent-link)","l1":"Seals multi-agent handoffs in 0xDB causal ~3 chains (prevTag16 -> tag16) ~G Tick-3 (135 deg) 3-hop loop clamping, 0-byte S20 stepRev undo, >64-opcode multi-segment framing, and lossless IF/UNLESS/BEFORE/AFTER/WITHOUT sub-roles.","eq":"HD(0xDB, 0xD6..0xD8) >= 2  •  Hop 0..3 -> #@(0,0)  •  stepTurnRev(stepTurnFwd(st, amp)) === st","l3":"Preserves frozen 0xD6..0xD8 ~3 vectors ~J extending 0xDB op 9 (|) and op 15 (-) sub-roles, healing 100% of 1-bit wire flips, ~b minimal k <= 3 agent coalitions via @dqf/lattice-cover.","rel":["~5","~7","~F"]},"riddle_twin_doc":{"title":"VX1 ~a Gravity & KT1 3-Clue Blind Riddle / ~0 Twin Matcher","l1":"Steers natural conjugated Bare (-7,5)% riddles ~G L01 [5858,2426,1005,711] topological gravity, prose CLASS-12 jargon rub blocking, and (3,-2)% Act-3 motif callbacks, then ranks Same-Vibe vs. Fresh-Setting structural twins.","eq":"VX1 [40960..45055] 32/32 Heal  •  KT1 [45056..49151] 32/32 Heal  •  stepRev(stepFwd(rung)) === rung","l3":"Steps progressive clues from Rung 1 (Bare -7,5% prose) -> Rung 2 (Era & Genre) -> Rung 3 (Cast & @*7 tactile prop) -> Rung 4 (Reveal + Two-Axis Twins) ~9 live Tab-1 passages, Movie Twins, or Public-Domain Classics.","rel":["~O","~1","~7"]}}},"packB":12711,"savedBps":839}
 });
 })(typeof globalThis !== "undefined" ? globalThis : window);
-/* @dqf-brick ../dqf-research/apps/rosetta_solver/controller.js (86660 B) */
+/* @dqf-brick ../dqf-research/apps/rosetta_solver/controller.js (89941 B) */
 (function bootRosettaSolverCartridge(root) {
 "use strict";
 var D = root.DQF;
@@ -23672,6 +23802,7 @@ var lexPort       = D.bindPort("app.rosetta_solver", "dqf.kinematic_lexicon", tr
 var barePort      = D.bindPort("app.rosetta_solver", "dqf.bare_prose", true);
 var vxPort        = D.bindPort("app.rosetta_solver", "dqf.variation_gravity", true);
 var ktPort        = D.bindPort("app.rosetta_solver", "dqf.kinematic_twin", true);
+var prngPort      = D.bindPort("app.rosetta_solver", "dqf.prng_weyl", true);
 var storagePort   = D.bindPort("app.rosetta_solver", "host.storage", true);
 var clipPort      = D.bindPort("app.rosetta_solver", "host.clipboard", true);
 var filePort      = D.bindPort("app.rosetta_solver", "host.file_io", true);
@@ -23687,6 +23818,7 @@ var Lex    = lexPort ? lexPort.ops : null;
 var Bare   = barePort ? barePort.ops : null;
 var Vx     = vxPort ? vxPort.ops : null;
 var Kt     = ktPort ? ktPort.ops : null;
+var Prng   = prngPort ? prngPort.ops : null;
 var pairToRadix5Pipe = D.pipe("pipe.pair_l02_radix5", [
 l02Port,
 {
@@ -23746,6 +23878,7 @@ peeledPinMask: 15,
 manualPinMask: 0,
 riddleState: { rung: 1, clampedTicks: 0, targetIdx: 0, axisCode: 0 },
 riddleTake: { seedU32: 2654435769, step: 0 },
+bootProseSeedU32: 2654435769,
 vxPresetIdx: 0,
 agentState: agentPort ? agentPort.datum() : { hop: 0, prevTag16: 0, dc: [0, 0], preloadCap: 8388607, gateMask: 0 },
 agentHistory: []
@@ -23778,7 +23911,7 @@ showToast("Copied " + label);
 }
 D.registerApp({
 id: "app.rosetta_solver",
-title: "DQF Modular SISO Rosetta Transducer 12.56.28 & Quadrature Problem Solver",
+title: "DQF Modular SISO Rosetta Transducer 12.56.29 & Quadrature Problem Solver",
 doc: {
 summary: "5-tab 4-channel Rosetta kinematic transducer, 10-profile prose re-skinner, Dual-Thread Problem Solver & 0xDB Agent Studio.",
 in: "English text, Z[sqrt(2)] coordinates, 0xD6..0xDB / 0xR5 hex wires, or ZLQ-12 packets",
@@ -23832,7 +23965,39 @@ var scopeViewport = null;
 var eccStrip = null;
 var pinCtrl = null;
 var shortcutCtrl = null;
+var vxSlotCtrl = null;
 var refTableExportRows = [];
+var PROSE_RNG_KEY = "dqf_rosetta_vx_rng_v1";
+function initSessionProseSeedU32() {
+var base = 2654435769;
+if (storagePort && storagePort.ops && typeof storagePort.ops.get === "function") {
+var saved = parseInt(String(storagePort.ops.get(PROSE_RNG_KEY) || ""), 10);
+if (!isNaN(saved) && saved > 0) base = (saved >>> 0);
+}
+var csprngWord = 0;
+if (typeof root.crypto === "object" && root.crypto && typeof root.crypto.getRandomValues === "function") {
+var uArr = new Uint32Array(1);
+root.crypto.getRandomValues(uArr);
+csprngWord = uArr[0] >>> 0;
+} else {
+csprngWord = (Date.now() >>> 0);
+}
+var mixed = Prng && typeof Prng.mixU32 === "function"
+? Prng.mixU32(((base ^ csprngWord) + 2654435769) >>> 0)
+: (((base ^ csprngWord) + 2654435769) >>> 0);
+if (mixed === 0) mixed = 2654435769;
+if (storagePort && storagePort.ops && typeof storagePort.ops.set === "function") {
+storagePort.ops.set(PROSE_RNG_KEY, String(mixed >>> 0));
+}
+return mixed >>> 0;
+}
+function persistProseSeedU32(u32Val) {
+if (storagePort && storagePort.ops && typeof storagePort.ops.set === "function") {
+storagePort.ops.set(PROSE_RNG_KEY, String((u32Val >>> 0)));
+}
+}
+state.bootProseSeedU32 = initSessionProseSeedU32();
+state.riddleTake = { seedU32: state.bootProseSeedU32, step: 0 };
 var viewCtrl = UI.initViews({
 storageKey: "dqf_workbench_view_v1",
 onChange: function (v) {
@@ -23879,14 +24044,14 @@ return profSel.value;
 }
 var sid = activeSkinId();
 if (sid && sid !== "rosetta") return sid;
-if (!Lex || typeof Lex.atlasPacks !== "function") return "bare";
+if (!Lex || typeof Lex.atlasPacks !== "function") return Vx ? "riddle_vx1" : "bare";
 var packs = Lex.atlasPacks();
-if (!packs || !packs.length) return "bare";
+if (!packs || !packs.length) return Vx ? "riddle_vx1" : "bare";
 var en = [];
 for (var i = 0; i < packs.length; i++) {
 if (packs[i].enabled) en.push(packs[i].id);
 }
-if (en.length === 0 || en.length === packs.length) return "bare";
+if (en.length === 0 || en.length === packs.length) return Vx ? "riddle_vx1" : "bare";
 if (en.indexOf("sci_fi") >= 0 && en.indexOf("fantasy") < 0) return "sci_fi";
 if (en.indexOf("fantasy") >= 0 && en.indexOf("sci_fi") < 0) return "fantasy";
 if (en.indexOf("modern_adventure") >= 0) return "modern_adventure";
@@ -23895,7 +24060,7 @@ if (en.indexOf("chemistry") >= 0 && en.indexOf("physics_ece") < 0) return "chem"
 if (en.indexOf("physics_ece") >= 0 && en.indexOf("chemistry") < 0) return "ece";
 if (en.indexOf("chemistry") >= 0) return "chem";
 if (en.indexOf("general_narrative") >= 0) return "simple";
-return "bare";
+return Vx ? "riddle_vx1" : "bare";
 }
 function activeProseProfileShort() {
 var pid = activeProseProfileId();
@@ -23989,6 +24154,11 @@ for (var j = 0; j < btns.length; j++) btns[j].classList.toggle("active", btns[j]
 if (tabId === "algebra" && scopeViewport) scopeViewport.redraw();
 if (pinCtrl) pinCtrl.refresh();
 }
+function activeProseSeedU32() {
+return (state.riddleTake && typeof state.riddleTake.seedU32 === "number")
+? (state.riddleTake.seedU32 >>> 0)
+: (state.bootProseSeedU32 >>> 0);
+}
 function activeKinematicViewText(res) {
 if (!res) return "";
 if (state.kinViewMode === "skinned") {
@@ -23996,9 +24166,7 @@ return typeof res.formatInSkin === "function" ? res.formatInSkin(activeSkinId())
 }
 if (state.kinViewMode === "bare_prose") {
 var profId = activeProseProfileId();
-var vxOvr = (profId === "riddle_vx1" && state.riddleTake && state.riddleTake.step !== 0)
-? { vxCode12: activeVxCode12(), seedU32: state.riddleTake.seedU32 }
-: (profId === "riddle_vx1" ? { vxCode12: activeVxCode12() } : undefined);
+var vxOvr = { vxCode12: activeVxCode12(), seedU32: activeProseSeedU32() };
 return typeof res.formatBareProse === "function"
 ? res.formatBareProse(profId, vxOvr)
 : (res.bareProseText || res.kinematicText);
@@ -24009,9 +24177,15 @@ return res.kinematicText || res.functionalText;
 }
 function syncBareMetaBar(res) {
 var bar = $("txBareMetaBar");
-if (!bar) return;
+var vxPanel = $("txVxShaperPanel");
 var showBar = (state.kinViewMode === "bare_prose") || Boolean(res && res.isBareProseRail);
-bar.classList.toggle("hidden", !showBar);
+if (bar) bar.classList.toggle("hidden", !showBar);
+if (vxPanel) vxPanel.classList.toggle("hidden", !showBar);
+var vxCode = activeVxCode12();
+var vxHex = (Vx && vxCode > 0) ? Vx.packVx1Hex(vxCode) : "VX1";
+var stepNum = state.riddleTake ? (state.riddleTake.step || 0) : 0;
+setText("txProseTakeBadge", "Take #" + stepNum);
+setText("txVxHeaderHex", vxHex + " • Take #" + stepNum);
 if (!res) return;
 var profId = activeProseProfileId();
 var profLabel = profId === "bare" ? "Blind Riddle" : activeProseProfileShort();
@@ -24087,7 +24261,14 @@ vRows.push('<tr class="hover-row"><td>' + escHtml(vv.src) + '</td><td class="mon
 $("txVerbBody").innerHTML = vRows.join("") || '<tr><td colspan="3" style="color:var(--muted);">None</td></tr>';
 }
 function activeVxCode12() {
-if (!Vx || !Array.isArray(Vx.PRESETS) || !Vx.PRESETS.length) return 0;
+if (!Vx) return 0;
+if (vxSlotCtrl && typeof vxSlotCtrl.getFields === "function") {
+var f = vxSlotCtrl.getFields();
+if (f && f.__brickId === "dqf.variation_gravity") {
+return Vx.encodeVx12(f);
+}
+}
+if (!Array.isArray(Vx.PRESETS) || !Vx.PRESETS.length) return Vx.encodeVx12({});
 var idx = $("selKtVxPreset") ? parseInt($("selKtVxPreset").value, 10) : (state.vxPresetIdx || 0);
 if (isNaN(idx) || idx < 0 || idx >= Vx.PRESETS.length) idx = 0;
 state.vxPresetIdx = idx;
@@ -24133,9 +24314,10 @@ if (activeCat[i].id === wantId) { targetEntry = activeCat[i]; break; }
 if (!targetEntry) targetEntry = activeCat[0];
 var decSpec = Kt.decodeKt12(targetEntry.ktCode12);
 if (Bare && typeof Bare.composeVxBareProse === "function") {
-var seedForEntry = (state.riddleTake && state.riddleTake.step !== 0)
-? state.riddleTake.seedU32
-: (Vx ? Vx.deriveSeedU32(targetEntry.ktCode12, targetEntry.year, targetEntry.topoMask) : 2654435769);
+var baseEntrySeed = Vx ? Vx.deriveSeedU32(targetEntry.ktCode12, targetEntry.year, targetEntry.topoMask) : 2654435769;
+var seedForEntry = Prng && typeof Prng.mixU32 === "function"
+? Prng.mixU32((baseEntrySeed ^ activeProseSeedU32()) >>> 0)
+: ((baseEntrySeed ^ activeProseSeedU32()) >>> 0);
 bareRung1 = Bare.composeVxBareProse(Bare.VX_PROSE_BANKS, Vx, {
 vessel: decSpec.vesselCode,
 terminal: decSpec.terminalCode,
@@ -24157,10 +24339,7 @@ year: yrVal,
 genreIdx: genreIdx
 });
 if (tx && tx.wordCount > 0 && typeof tx.formatBareProse === "function") {
-var liveOvr = (state.riddleTake && state.riddleTake.step !== 0)
-? { vxCode12: vxCode, seedU32: state.riddleTake.seedU32 }
-: { vxCode12: vxCode };
-bareRung1 = tx.formatBareProse("riddle_vx1", liveOvr);
+bareRung1 = tx.formatBareProse("riddle_vx1", { vxCode12: vxCode, seedU32: activeProseSeedU32() });
 } else {
 bareRung1 = "Enter or load a passage in Tab 1 above (or pick a Blind Seed Riddle from the selector).";
 }
@@ -24204,14 +24383,11 @@ twinBox.innerHTML = lines.join("");
 }
 function runTransducerEncode() {
 var activeProf = activeProseProfileId();
-var txOpts = {};
-if (activeProf === "riddle_vx1") {
-txOpts.proseProfile = "riddle_vx1";
-txOpts.vxCode12 = activeVxCode12();
-if (state.riddleTake && state.riddleTake.step !== 0) {
-txOpts.vxSeedU32 = state.riddleTake.seedU32;
-}
-}
+var txOpts = {
+proseProfile: activeProf,
+vxCode12: activeVxCode12(),
+vxSeedU32: activeProseSeedU32()
+};
 var res = Wire.encodeTextToRosetta($("txInput").value, $("txRailSelect").value, txOpts);
 state.lastTx = res;
 setText("txSpeechBadge", res.speechLabel);
@@ -25082,8 +25258,11 @@ state.lastSlvTerms = { drive: [], barrier: [], coupling: [], ground: [] };
 state.peeledPinMask = 15;
 state.manualPinMask = 0;
 state.riddleState = { rung: 1, clampedTicks: 0, targetIdx: 0, axisCode: 0 };
-state.riddleTake = { seedU32: 2654435769, step: 0 };
+state.riddleTake = { seedU32: state.bootProseSeedU32, step: 0 };
 state.vxPresetIdx = 0;
+if (vxSlotCtrl && Vx && typeof vxSlotCtrl.setFields === "function") {
+vxSlotCtrl.setFields(Vx.PRESETS[0].spec);
+}
 if ($("selKtCatalogDeck")) $("selKtCatalogDeck").value = "live_movies";
 if ($("selKtVxPreset")) $("selKtVxPreset").value = "0";
 if ($("selKtGenreSkin")) $("selKtGenreSkin").value = "1";
@@ -25215,28 +25394,61 @@ switchTab("algebra");
 renderAlgebraicPair(state.lastTx.aTrack, state.lastTx.bTrack, "S38 Canonical ✓");
 });
 populateKtCatalogSelect();
-if ($("btnKtRollTake")) {
-$("btnKtRollTake").addEventListener("click", function () {
-if (!vxPort) return;
-var baseSeed = (state.riddleTake && state.riddleTake.step !== 0)
-? state.riddleTake.seedU32
-: (state.lastTx && state.lastTx.bareProse && state.lastTx.bareProse.vxSeedU32
-? state.lastTx.bareProse.vxSeedU32
-: 2654435769);
-state.riddleTake = vxPort.stepFwd({ seedU32: baseSeed, step: state.riddleTake ? state.riddleTake.step : 0 });
-if ($("txProseProfileSelect") && ($("txProseProfileSelect").value === "auto" || $("txProseProfileSelect").value === "bare")) {
-$("txProseProfileSelect").value = "riddle_vx1";
-syncProseLensButton();
+if (Vx && $("txVxCartridgeSlot") && typeof UI.mountCartridgeSlot === "function") {
+vxSlotCtrl = UI.mountCartridgeSlot({
+slotId: "rosetta_vx1",
+containerEl: $("txVxCartridgeSlot"),
+socketKind: "prose_shaper",
+defaultBrickId: "dqf.variation_gravity",
+basePin: 90,
+pinCtrl: pinCtrl,
+springDocs: springDocs,
+onChange: function () {
+if ($("txRailSelect") && $("txRailSelect").value === "bare_prose") {
+runTransducerEncode();
+} else if (state.lastTx) {
+setText("txFunctionalOut", activeKinematicViewText(state.lastTx));
+syncBareMetaBar(state.lastTx);
 }
+renderRiddleTwinBench();
+},
+onShareHash: function (rigHex) {
+if (storagePort && storagePort.ops && typeof storagePort.ops.writeUrlHash === "function") {
+storagePort.ops.writeUrlHash(rigHex);
+}
+copyText(rigHex, "VX1 Cassette Patch");
+}
+});
+}
+function stepProseTake(forward) {
+if (!vxPort) return;
+var curTake = state.riddleTake || { seedU32: state.bootProseSeedU32, step: 0 };
+var nextTake = forward ? vxPort.stepFwd(curTake) : vxPort.stepRev(curTake);
+if (nextTake.step === 0) {
+nextTake = { seedU32: state.bootProseSeedU32, step: 0 };
+}
+state.riddleTake = nextTake;
+persistProseSeedU32(nextTake.seedU32);
 setKinViewMode("bare_prose");
 if ($("txRailSelect") && $("txRailSelect").value === "bare_prose") {
 runTransducerEncode();
 } else {
-if (state.lastTx) setText("txFunctionalOut", activeKinematicViewText(state.lastTx));
+if (state.lastTx) {
+setText("txFunctionalOut", activeKinematicViewText(state.lastTx));
+syncBareMetaBar(state.lastTx);
+}
 renderRiddleTwinBench();
 }
-showToast("Rolled VX1 Riddle Prose Take #" + state.riddleTake.step);
-});
+showToast((forward ? "Rolled" : "Rewound") + " Creative Prose Take #" + state.riddleTake.step);
+}
+if ($("btnTxProseRoll")) {
+$("btnTxProseRoll").addEventListener("click", function () { stepProseTake(true); });
+}
+if ($("btnTxProsePrev")) {
+$("btnTxProsePrev").addEventListener("click", function () { stepProseTake(false); });
+}
+if ($("btnKtRollTake")) {
+$("btnKtRollTake").addEventListener("click", function () { stepProseTake(true); });
 }
 if ($("btnKtNextClue")) {
 $("btnKtNextClue").addEventListener("click", function () {
@@ -25255,9 +25467,12 @@ renderRiddleTwinBench();
 if ($("btnKtResetClue")) {
 $("btnKtResetClue").addEventListener("click", function () {
 state.riddleState = { rung: 1, clampedTicks: 0, targetIdx: 0, axisCode: 0 };
-state.riddleTake = { seedU32: 2654435769, step: 0 };
+state.riddleTake = { seedU32: state.bootProseSeedU32, step: 0 };
 renderRiddleTwinBench();
-if (state.lastTx) setText("txFunctionalOut", activeKinematicViewText(state.lastTx));
+if (state.lastTx) {
+setText("txFunctionalOut", activeKinematicViewText(state.lastTx));
+syncBareMetaBar(state.lastTx);
+}
 });
 }
 if ($("btnKtCopyRiddle")) {
@@ -25278,10 +25493,16 @@ if (!$(cid)) return;
 $(cid).addEventListener("change", function () {
 if (cid === "selKtCatalogDeck") {
 state.riddleState = { rung: 1, clampedTicks: 0, targetIdx: 0, axisCode: 0 };
-state.riddleTake = { seedU32: 2654435769, step: 0 };
+state.riddleTake = { seedU32: state.bootProseSeedU32, step: 0 };
 }
-if (cid === "selKtVxPreset" && state.lastTx) {
+if (cid === "selKtVxPreset" && Vx) {
+var pIdx = parseInt($("selKtVxPreset").value, 10) || 0;
+if (Vx.PRESETS[pIdx] && vxSlotCtrl && typeof vxSlotCtrl.setFields === "function") {
+vxSlotCtrl.setFields(Vx.PRESETS[pIdx].spec);
+} else if (state.lastTx) {
 setText("txFunctionalOut", activeKinematicViewText(state.lastTx));
+syncBareMetaBar(state.lastTx);
+}
 }
 renderRiddleTwinBench();
 });
