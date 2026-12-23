@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="DQF UI Lab" />
   <meta name="theme-color" content="#050912" />
-  <title>DQF UI Playground 2.1.49 &amp; SISO Socket Bench — @dqf/ui-studio v2, PG1 Page Cartridge &amp; workbench.css Tuner</title>
+  <title>DQF UI Playground 2.1.50 &amp; SISO Socket Bench — @dqf/ui-studio v2, PG1 Page Cartridge &amp; workbench.css Tuner</title>
   <meta name="description" content="4-Channel Modular DQF UI Playground &amp; Live Zero-Float CSS Token Tuner (@dqf/ui-studio v2 + workbench.css)." />
   <style>
 /* @dqf-skin src/skins/workbench.css (32363 B) */
@@ -618,7 +618,7 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
         <button type="button" id="btnRunSelfCheck" class="cmd-brand" data-pin="02" data-key="B" data-cmd="Verify All SISO Bricks &amp; UI Audit" data-doc="ui_lab_overview" aria-label="Verify registered SISO bricks &amp; UI geometry audit (Key: B)">
           <span id="hdrStatusDot" class="status-dot"></span>
           <span><span class="hide-xs">_dqf </span>UI Lab</span>
-          <span style="color:var(--amber);font-size:10px;">2.1.49</span>
+          <span style="color:var(--amber);font-size:10px;">2.1.50</span>
           <span id="hdrWireBadge" class="hide-xs" style="color:var(--violet);font-size:10px;">0xR5</span>
         </button>
 
@@ -19804,19 +19804,19 @@ var tRawR = Math.trunc((cone2R * 840) / 1024);
 avgL = Math.abs(tRawL) > 940 ? Math.trunc((tRawL * 1130) / (300 + Math.abs(tRawL))) : tRawL;
 avgR = Math.abs(tRawR) > 940 ? Math.trunc((tRawR * 1130) / (300 + Math.abs(tRawR))) : tRawR;
 } else if (isBass) {
-var inBL = avgL + ((effPickQ10 * 108) >> 10);
-var inBR = avgR + ((effPickQ10 * 108) >> 10);
-var satL = Math.trunc((inBL * 1440) / (980 + Math.abs(inBL)));
-var satR = Math.trunc((inBR * 1440) / (980 + Math.abs(inBR)));
-cone1L += ((satL - cone1L) * 208) >> 10;
-cone1R += ((satR - cone1R) * 208) >> 10;
-cone2L += ((cone1L - cone2L) * 208) >> 10;
-cone2R += ((cone1R - cone2R) * 208) >> 10;
+var inBL = avgL + ((effPickQ10 * 96) >> 10);
+var inBR = avgR + ((effPickQ10 * 96) >> 10);
+var satL = Math.trunc((inBL * 1320) / (1024 + Math.abs(inBL)));
+var satR = Math.trunc((inBR * 1320) / (1024 + Math.abs(inBR)));
+cone1L += ((satL - cone1L) * 185) >> 10;
+cone1R += ((satR - cone1R) * 185) >> 10;
+cone2L += ((cone1L - cone2L) * 185) >> 10;
+cone2R += ((cone1R - cone2R) * 185) >> 10;
 var dcBL = dspOps.stepDcBlockQ18(cone2L, dcAccL);
 var dcBR = dspOps.stepDcBlockQ18(cone2R, dcAccR);
 dcAccL = dcBL[1]; dcAccR = dcBR[1];
-avgL = Math.trunc((dcBL[0] * 1120) / 1024);
-avgR = Math.trunc((dcBR[0] * 1120) / 1024);
+avgL = Math.trunc((dcBL[0] * 1060) / 1024);
+avgR = Math.trunc((dcBR[0] * 1060) / 1024);
 } else if (isWg || waveMode === "fir8") {
 var mono20 = Math.max(-20, Math.min(20, Math.trunc((avgL + avgR) / 88)));
 var old20 = firRing[firPtr];
@@ -24660,7 +24660,7 @@ function mixBassSegment(seg, startSample, gainPct) {
 bassQueue.push({
 seg: seg,
 startSample: startSample,
-effPct: Math.max(6, Math.min(228, Math.trunc((gainPct * bassMixPct * 175) / 10000)))
+effPct: Math.max(4, Math.min(145, Math.trunc((gainPct * bassMixPct * 112) / 10000)))
 });
 }
 function mixGuitarDirectSegment(seg, startSample, gainPct) {
@@ -35499,7 +35499,7 @@ paper: cloneMap(b.paperPalette || {})
 }
 D.registerApp({
 id: "app.ui_playground",
-title: "DQF UI Playground 2.1.49, SISO Socket Bench, PG1 Hot-Swap Slots, Alt+F Wiring & Zero-Float CSS Tuner",
+title: "DQF UI Playground 2.1.50, SISO Socket Bench, PG1 Hot-Swap Slots, Alt+F Wiring & Zero-Float CSS Tuner",
 doc: {
 summary: "4-tab workbench.css integer geometry tuner, SISO widget bench, 390/768/1380 px stage auditor & isolated SISO cartridge / DSP signal probe.",
 in: "integer px CSS sliders, Paper/Obsidian presets, or isolated SISO brick payloads & DSP test stimuli",
