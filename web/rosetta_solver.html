@@ -10,7 +10,7 @@
   <title>DQF Modular SISO Rosetta Transducer 12.56.33 &amp; Quadrature Problem Solver</title>
   <meta name="description" content="4-Channel Modular DQF SISO Cartridge (@dqf/siso-bus..@dqf/problem-solver + @dqf/ui-studio v2). Zero-float, zero-BigInt Kinematic Noun-Verb Transducer &amp; Dual-Thread Problem Solver." />
   <style>
-/* @dqf-skin src/skins/workbench.css (32363 B) */
+/* @dqf-skin src/skins/workbench.css (32628 B) */
 /*
  * @dqf/skin-workbench — Shared Zero-Float Obsidian / Paper Workbench CSS Skin.
  * Invariants (dqf_static_audit.py CORE+UI STRICT):
@@ -548,13 +548,17 @@ button.motif-tok.active-tok { box-shadow:0 0 0 2px var(--amber); border-color:va
   background:#34d39921; border:1px solid #34d39975; color:var(--emerald); font-size:11px; font-weight:700;
 }
 .mvt-track {
-  position:relative; display:flex; width:100%; height:22px; border-radius:8px;
-  overflow:hidden; border:1px solid var(--border); background:var(--deep);
+  position:relative; display:flex; width:100%; height:24px; border-radius:8px;
+  overflow-x:auto; overflow-y:hidden; scrollbar-width:none; border:1px solid var(--border); background:var(--deep);
 }
-.mvt-seg {
-  height:100%; display:flex; align-items:center; justify-content:center;
-  font-size:10px; font-weight:700; color:#ffffff; white-space:nowrap; overflow:hidden; border-right:1px solid #00000045;
+.mvt-track::-webkit-scrollbar { display:none; }
+.mvt-seg, button.mvt-seg {
+  height:100%; min-width:20px; min-height:22px; flex:1 0 auto; padding:0 3px;
+  display:flex; align-items:center; justify-content:center; border:0; border-radius:0;
+  font-size:10px; font-weight:700; color:#ffffff; white-space:nowrap; overflow:hidden;
+  border-right:1px solid #00000045; cursor:pointer;
 }
+button.mvt-seg:hover { filter:brightness(116%); }
 .mvt-cursor {
   position:absolute; top:0; bottom:0; width:3px; background:#ffffff;
   box-shadow:0 0 8px #fbbf24; pointer-events:none; left:0%;
@@ -1494,7 +1498,7 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
 
   <!-- 0-deg SISO Kernel Bricks -->
   <script>
-/* @dqf-brick src/siso_bus.js (40546 B) */
+/* @dqf-brick src/siso_bus.js (40638 B) */
 /* ============================================================================
  * @dqf/siso-bus (src/siso_bus.js) — Base (_) Router & Interface (|) Port Gate v2
  * Fractal Conjugate SISO Cartridge Registry, Frozen Port Dependency Injection,
@@ -2027,14 +2031,16 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
         var b = bricks[id];
         var ok = false;
         var errMsg = "";
+        var bt0 = Date.now();
         try {
           ok = Boolean(b.verify());
         } catch (err) {
           ok = false;
           errMsg = err && err.message ? err.message : String(err);
         }
+        var bElapsed = Date.now() - bt0;
         if (!ok) allOk = false;
-        results.push({ id: id, ok: ok, error: errMsg });
+        results.push({ id: id, ok: ok, elapsedMs: bElapsed, error: errMsg });
       }
       return { allOk: allOk, elapsedMs: Date.now() - t0, count: results.length, results: results };
     }
