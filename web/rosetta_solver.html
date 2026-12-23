@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="DQF Rosetta" />
   <meta name="theme-color" content="#050912" />
-  <title>DQF Modular SISO Rosetta Transducer 12.56.26 &amp; Quadrature Problem Solver</title>
+  <title>DQF Modular SISO Rosetta Transducer 12.56.27 &amp; Quadrature Problem Solver</title>
   <meta name="description" content="4-Channel Modular DQF SISO Cartridge (@dqf/siso-bus..@dqf/problem-solver + @dqf/ui-studio v2). Zero-float, zero-BigInt Kinematic Noun-Verb Transducer &amp; Dual-Thread Problem Solver." />
   <style>
 /* @dqf-skin src/skins/workbench.css (32363 B) */
@@ -612,7 +612,7 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
         <button type="button" id="btnRunSelfCheck" class="cmd-brand" data-pin="02" data-key="B" data-cmd="Verify All SISO Bricks &amp; Seams" data-doc="siso_pipe" aria-label="Verify all registered SISO bricks &amp; composite DQF.pipe seams (Key: B)">
           <span id="hdrStatusDot" class="status-dot"></span>
           <span><span class="hide-xs">_dqf </span>Rosetta</span>
-          <span style="color:var(--amber);font-size:10px;">12.56.26</span>
+          <span style="color:var(--amber);font-size:10px;">12.56.27</span>
           <span id="hdrChiralBadge" class="hide-xs" style="color:var(--violet);font-size:10px;">#0000</span>
         </button>
 
@@ -1358,7 +1358,7 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
 
   <!-- 0-deg SISO Kernel Bricks -->
   <script>
-/* @dqf-brick src/siso_bus.js (40472 B) */
+/* @dqf-brick src/siso_bus.js (40546 B) */
 /* ============================================================================
  * @dqf/siso-bus (src/siso_bus.js) — Base (_) Router & Interface (|) Port Gate v2
  * Fractal Conjugate SISO Cartridge Registry, Frozen Port Dependency Injection,
@@ -1442,6 +1442,7 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
       "dqf.interest_scanner": ["KERNEL", "L01", "L12", "S20"],
       "dqf.orbital_band_field": ["KERNEL", "L01", "L12", "S20"],
       "dqf.macro_song_form": ["KERNEL", "L01", "L12"],
+      "dqf.full_band_kit": ["KERNEL", "L01", "L02", "S17", "S20", "S23"],
       "dqf.dsp_filter": ["KERNEL", "L01", "S20"],
       "dqf.distortion_cartridge": ["KERNEL", "L01", "S23"],
       "dqf.fx_rack": ["KERNEL", "L01", "S20", "S23"],
@@ -23777,7 +23778,7 @@ showToast("Copied " + label);
 }
 D.registerApp({
 id: "app.rosetta_solver",
-title: "DQF Modular SISO Rosetta Transducer 12.56.26 & Quadrature Problem Solver",
+title: "DQF Modular SISO Rosetta Transducer 12.56.27 & Quadrature Problem Solver",
 doc: {
 summary: "5-tab 4-channel Rosetta kinematic transducer, 10-profile prose re-skinner, Dual-Thread Problem Solver & 0xDB Agent Studio.",
 in: "English text, Z[sqrt(2)] coordinates, 0xD6..0xDB / 0xR5 hex wires, or ZLQ-12 packets",
