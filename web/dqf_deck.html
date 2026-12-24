@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="DQF Deck" />
   <meta name="theme-color" content="#050912" />
-  <title>DQF Unified SISO Cartridge Deck 1.4.67 — Shared Base (_) Kernel &amp; Master Lexicon Shell</title>
+  <title>DQF Unified SISO Cartridge Deck 1.4.68 — Shared Base (_) Kernel &amp; Master Lexicon Shell</title>
   <meta name="description" content="Single-File Offline DQF Multi-Cartridge Deck: Loads workbench.css, WasmALU, and the 7,801-stem Master Lexicon Atlas once and hot-swaps registered DQF.registerApp cartridges in < 5 ms." />
   <style>
 /* @dqf-skin src/skins/workbench.css (32628 B) */
@@ -634,7 +634,7 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
   <div class="deck-strip mono" role="navigation" aria-label="DQF Cartridge Deck Switcher">
     <div class="wrap deck-inner">
       <div class="deck-pills">
-        <span style="color:var(--cyan);font-weight:700;">_dqf Deck 1.4.67</span>
+        <span style="color:var(--cyan);font-weight:700;">_dqf Deck 1.4.68</span>
         <div id="deckAppButtons" class="deck-pills"></div>
       </div>
       <div id="deckTelemetryBadge" style="color:var(--muted);font-size:10px;">Shared Base (_) • Alt+C Switch</div>
@@ -655,7 +655,7 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
         <button type="button" id="btnRunSelfCheck" class="cmd-brand" data-pin="02" data-key="B" data-cmd="Verify All SISO Bricks &amp; Seams" data-doc="siso_pipe" aria-label="Verify all registered SISO bricks &amp; composite DQF.pipe seams (Key: B)">
           <span id="hdrStatusDot" class="status-dot"></span>
           <span><span class="hide-xs">_dqf </span>Rosetta</span>
-          <span style="color:var(--amber);font-size:10px;">12.56.34</span>
+          <span style="color:var(--amber);font-size:10px;">12.56.35</span>
           <span id="hdrChiralBadge" class="hide-xs" style="color:var(--violet);font-size:10px;">#0000</span>
         </button>
 
@@ -911,7 +911,7 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
                   <button type="button" id="btnKtPrevClue" class="btn-sec mono" data-pin="75" data-cmd="Step Back One Riddle Clue Rung">Prev Clue</button>
                   <button type="button" id="btnKtNextClue" class="btn-pri mono" data-pin="76" data-cmd="Unlock Next Riddle Clue Rung (1..4)">Next Clue (1 / 4)</button>
                   <button type="button" id="btnKtResetClue" class="btn-sec mono" data-pin="77" data-cmd="Reset Riddle Ladder to Rung 1">Reset Rung 1</button>
-                  <button type="button" id="btnKtCopyRiddle" class="btn-sec mono" data-pin="78" data-cmd="Copy Active Riddle Clue Card" style="color:var(--emerald);">Copy Clue</button>
+                  <button type="button" id="btnKtCopyRiddle" class="btn-sec mono" data-pin="78" data-cmd="Copy Full Unlocked Riddle Text for Chat / SMS" style="color:var(--emerald);">Copy Full Riddle</button>
                 </div>
                 <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
                   <select id="selKtCatalogDeck" class="cmd-pill mono" data-pin="79" data-cmd="Select Riddle Source or Twin Catalog" aria-label="Riddle Source &amp; Twin Catalog" style="font-size:10px;padding:2px 6px;">
@@ -944,10 +944,25 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
                 </select>
               </div>
               <div id="ktClueReadout" class="sub mono" style="background:var(--deep);font-size:11px;line-height:155%;margin-bottom:6px;">
-                <div><strong style="color:var(--cyan);">Rung 1 (Bare -7,5%):</strong> <span id="ktRung1Text" style="color:var(--strong);">—</span></div>
-                <div><strong style="color:var(--amber);">Rung 2 (Era &amp; Genre):</strong> <span id="ktRung2Text" style="color:var(--muted);">Locked (Step to Rung 2)</span></div>
-                <div><strong style="color:var(--violet);">Rung 3 (Cast &amp; @*7 Prop):</strong> <span id="ktRung3Text" style="color:var(--muted);">Locked (Step to Rung 3)</span></div>
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:4px;">
+                  <div><strong style="color:var(--cyan);">Rung 1 (Bare -7,5%):</strong> <span id="ktRung1Text" style="color:var(--strong);">—</span></div>
+                  <button type="button" id="btnKtCopyClue1" class="btn-sec mono" data-pin="113" data-cmd="Copy Riddle Clue 1 for Chat / SMS" style="padding:2px 7px;font-size:10px;white-space:nowrap;flex-shrink:0;">Copy 1</button>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
+                  <div><strong style="color:var(--amber);">Rung 2 (Era &amp; Genre):</strong> <span id="ktRung2Text" style="color:var(--muted);">Locked (Step to Rung 2)</span></div>
+                  <button type="button" id="btnKtCopyClue2" class="btn-sec mono" data-pin="114" data-cmd="Copy Riddle Clue 2 for Chat / SMS" style="padding:2px 7px;font-size:10px;white-space:nowrap;flex-shrink:0;" disabled>Copy 2</button>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
+                  <div><strong style="color:var(--violet);">Rung 3 (Cast &amp; @*7 Prop):</strong> <span id="ktRung3Text" style="color:var(--muted);">Locked (Step to Rung 3)</span></div>
+                  <button type="button" id="btnKtCopyClue3" class="btn-sec mono" data-pin="115" data-cmd="Copy Riddle Clue 3 for Chat / SMS" style="padding:2px 7px;font-size:10px;white-space:nowrap;flex-shrink:0;" disabled>Copy 3</button>
+                </div>
                 <div><strong style="color:var(--emerald);">Rung 4 (Answer / Match):</strong> <span id="ktRung4Text" style="color:var(--muted);">Hidden Until Rung 4</span></div>
+              </div>
+              <div id="ktWikiAttribBox" class="sub mono hidden" style="background:var(--deep);border-color:#22d3ee52;font-size:10px;line-height:150%;color:var(--muted);margin-bottom:6px;">
+                <strong style="color:var(--cyan);">Source &amp; Fact-Check:</strong>
+                <a id="ktWikiArticleLink" href="https://en.wikipedia.org/wiki/Main_Page" target="_blank" rel="noopener noreferrer" style="color:var(--emerald);text-decoration:underline;">Wikipedia Article ↗</a>
+                <span> · Credit: Wikipedia contributors · License: </span>
+                <a id="ktWikiLicenseLink" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" style="color:var(--amber);text-decoration:underline;">CC BY-SA 4.0 ↗</a>
               </div>
               <div id="ktTwinList" class="sub mono" style="background:var(--panel2);font-size:11px;line-height:152%;color:var(--muted);">Encode a Wikipedia plot paragraph above (or select a seed riddle) to rank structural movie &amp; story twins.</div>
             </div>
@@ -17014,7 +17029,7 @@ if (typeof module !== "undefined" && module.exports) {
 module.exports = { install_bare_prose: install_bare_prose };
 }
 })(typeof globalThis !== "undefined" ? globalThis : (typeof self !== "undefined" ? self : window));
-/* @dqf-brick src/kinematic_twin.js (20292 B) */
+/* @dqf-brick src/kinematic_twin.js (24793 B) */
 (function initDqfKinematicTwinModule(root) {
 "use strict";
 function install_kinematic_twin(DQF) {
@@ -17120,6 +17135,17 @@ var CAST_LABELS = [
 "Rival Factions"
 ];
 var TERMINAL_CODES = ["T0", "T1", "T2", "T3"];
+var WIKIPEDIA_BASE_URL = "https://en.wikipedia.org/wiki/";
+var CC_BY_SA_LICENSE_LABEL = "CC BY-SA 4.0";
+var CC_BY_SA_LICENSE_URL = "https://creativecommons.org/licenses/by-sa/4.0/";
+function deriveWikiSlug(slugOrTitle) {
+var raw = String(slugOrTitle || "").trim();
+if (!raw) return "";
+if (/^https?:\/\/[a-z]+\.wikipedia\.org\/wiki\//i.test(raw)) {
+raw = raw.replace(/^https?:\/\/[a-z]+\.wikipedia\.org\/wiki\//i, "");
+}
+return raw.replace(/\s+/g, "_").replace(/[#?].*$/, "");
+}
 var GENRE_LABELS = [
 "Comedy",
 "Comedy-Drama",
@@ -17226,8 +17252,9 @@ healedBit: healedBit,
 hex: packKt1Hex(validCode)
 };
 }
-function makeSeedEntry(id, title, year, spec, topoMask, motions, dcBond, dcStrain, propHint) {
+function makeSeedEntry(id, title, year, spec, topoMask, motions, dcBond, dcStrain, propHint, wikiSlug) {
 var code12 = encodeKt12(spec);
+var slug = deriveWikiSlug(wikiSlug || title);
 return {
 id: id,
 title: title,
@@ -17238,46 +17265,47 @@ topoMask: topoMask,
 motions: motions,
 dcBond: dcBond,
 dcStrain: dcStrain,
-propHint: propHint
+propHint: propHint,
+wikiSlug: slug
 };
 }
 var SEED_CATALOG = Object.freeze([
 makeSeedEntry("three_men_boat_1889", "Three Men in a Boat", 1889,
 { circuit: 6, vessel: 0, castFlag: 1, terminal: 2, genreIdx: 0 },
-44, [18, 17, 9, 2], 44, 66, "canvas cabin tarpaulin & stubborn tin-opener"),
+44, [18, 17, 9, 2], 44, 66, "canvas cabin tarpaulin & stubborn tin-opener", "Three_Men_in_a_Boat"),
 makeSeedEntry("war_worlds_1898", "The War of the Worlds", 1898,
 { circuit: 6, vessel: 0, castFlag: 1, terminal: 2, genreIdx: 3 },
-44, [18, 17, 9, 2], 46, 74, "collapsed scullery wall & heat-ray cylinder"),
+44, [18, 17, 9, 2], 46, 74, "collapsed scullery wall & heat-ray cylinder", "The_War_of_the_Worlds"),
 makeSeedEntry("eighty_days_1872", "Around the World in Eighty Days", 1872,
 { circuit: 2, vessel: 3, castFlag: 1, terminal: 1, genreIdx: 1 },
-34, [3, 15, 18], 60, 38, "carpetbag bankroll & club reform wall-clock"),
+34, [3, 15, 18], 60, 38, "carpetbag bankroll & club reform wall-clock", "Around_the_World_in_Eighty_Days"),
 makeSeedEntry("don_quixote_1605", "Don Quixote", 1605,
 { circuit: 2, vessel: 3, castFlag: 1, terminal: 1, genreIdx: 1 },
-34, [3, 9, 15], 58, 42, "dented barber-basin helm & windmill sail"),
+34, [3, 9, 15], 58, 42, "dented barber-basin helm & windmill sail", "Don_Quixote"),
 makeSeedEntry("robin_hood_1883", "The Merry Adventures of Robin Hood", 1883,
 { circuit: 4, vessel: 2, castFlag: 3, terminal: 2, genreIdx: 7 },
-28, [17, 2, 3], 30, 62, "quarterstaff footbridge & split yew arrow"),
+28, [17, 2, 3], 30, 62, "quarterstaff footbridge & split yew arrow", "The_Merry_Adventures_of_Robin_Hood"),
 makeSeedEntry("scarlet_pimpernel_1905", "The Scarlet Pimpernel", 1905,
 { circuit: 1, vessel: 0, castFlag: 0, terminal: 1, genreIdx: 2 },
-13, [6, 7, 17], 36, 72, "wax signet blossom & disguised barricade cart"),
+13, [6, 7, 17], 36, 72, "wax signet blossom & disguised barricade cart", "The_Scarlet_Pimpernel"),
 makeSeedEntry("importance_earnest_1895", "The Importance of Being Earnest", 1895,
 { circuit: 1, vessel: 0, castFlag: 1, terminal: 1, genreIdx: 0 },
-33, [6, 11, 15], 52, 36, "station cloakroom handbag & cucumber-sandwich tray"),
+33, [6, 11, 15], 52, 36, "station cloakroom handbag & cucumber-sandwich tray", "The_Importance_of_Being_Earnest"),
 makeSeedEntry("treasure_island_1883", "Treasure Island", 1883,
 { circuit: 2, vessel: 3, castFlag: 2, terminal: 2, genreIdx: 4 },
-22, [6, 3, 18], 26, 68, "oilskin sea-chest map & stockade blockhouse"),
+22, [6, 3, 18], 26, 68, "oilskin sea-chest map & stockade blockhouse", "Treasure_Island"),
 makeSeedEntry("hound_baskervilles_1902", "The Hound of the Baskervilles", 1902,
 { circuit: 3, vessel: 1, castFlag: 1, terminal: 1, genreIdx: 6 },
-19, [6, 11, 7], 34, 70, "missing hotel boot & mire stepping-stones"),
+19, [6, 11, 7], 34, 70, "missing hotel boot & mire stepping-stones", "The_Hound_of_the_Baskervilles"),
 makeSeedEntry("monte_cristo_1844", "The Count of Monte Cristo", 1844,
 { circuit: 5, vessel: 0, castFlag: 1, terminal: 3, genreIdx: 5 },
-193, [14, 6, 16], 54, 60, "chiseled flagstone mortar & weighted canvas sack"),
+193, [14, 6, 16], 54, 60, "chiseled flagstone mortar & weighted canvas sack", "The_Count_of_Monte_Cristo"),
 makeSeedEntry("christmas_carol_1843", "A Christmas Carol", 1843,
 { circuit: 5, vessel: 0, castFlag: 0, terminal: 1, genreIdx: 5 },
-96, [5, 12, 15], 50, 40, "forged ledger chain & brass bedpost bell"),
+96, [5, 12, 15], 50, 40, "forged ledger chain & brass bedpost bell", "A_Christmas_Carol"),
 makeSeedEntry("twenty_thousand_1870", "Twenty Thousand Leagues Under the Sea", 1870,
 { circuit: 6, vessel: 0, castFlag: 2, terminal: 2, genreIdx: 3 },
-133, [4, 17, 16], 20, 84, "iron observation shutter & maelstrom skiff hatch")
+133, [4, 17, 16], 20, 84, "iron observation shutter & maelstrom skiff hatch", "Twenty_Thousand_Leagues_Under_the_Sea")
 ]);
 function parseCatalogRows(rows) {
 var out = [];
@@ -17301,7 +17329,8 @@ topoMask: Math.trunc(r.topoMask || 2),
 motions: Array.isArray(r.motions) ? r.motions.slice(0, 6) : [3, 15],
 dcBond: Math.trunc(r.dcBond === undefined ? 40 : r.dcBond),
 dcStrain: Math.trunc(r.dcStrain === undefined ? 50 : r.dcStrain),
-propHint: String(r.propHint || "shared anchor prop")
+propHint: String(r.propHint || "shared anchor prop"),
+wikiSlug: deriveWikiSlug(r.wikiSlug !== undefined ? r.wikiSlug : r.title)
 });
 }
 return out;
@@ -17420,7 +17449,8 @@ motions: Array.isArray(bp.motionCodes) && bp.motionCodes.length > 0 ? bp.motionC
 dcBond: Math.trunc(bp.dcBondCenti !== undefined ? bp.dcBondCenti : 40),
 dcStrain: Math.trunc(bp.dcStrainCenti !== undefined ? bp.dcStrainCenti : 50),
 propHint: String(bp.propHint || meta.propHint || "peeled tactile anchor"),
-bareText: String(bp.text || tx.bareText || "")
+bareText: String(bp.text || tx.bareText || ""),
+wikiSlug: deriveWikiSlug(meta.wikiSlug || meta.wikiUrl || "")
 };
 }
 function stepClueFwd(stateIn) {
@@ -17479,6 +17509,27 @@ var code12 = (typeof ent.ktCode12 === "number" && ent.ktCode12 >= KT1_BASE && en
 var dec = decodeKt12(code12);
 var yr = Math.trunc(ent.year || 1900);
 var decade = Math.trunc(yr / 10) * 10;
+var slug = deriveWikiSlug(ent.wikiSlug !== undefined ? ent.wikiSlug : (ent.id && ent.id.indexOf("live_") === 0 ? "" : ent.title));
+var allowReveal = rung >= 4;
+var attrib = allowReveal
+? {
+revealed: 1,
+articleTitle: slug ? String(ent.title || slug.replace(/_/g, " ")) : "Wikipedia Reference",
+articleUrl: slug ? (WIKIPEDIA_BASE_URL + slug) : "https://en.wikipedia.org/wiki/Main_Page",
+hasExactSlug: slug ? 1 : 0,
+creditText: "Source plot summary adapted from Wikipedia contributors",
+licenseLabel: CC_BY_SA_LICENSE_LABEL,
+licenseUrl: CC_BY_SA_LICENSE_URL
+}
+: {
+revealed: 0,
+articleTitle: "",
+articleUrl: "",
+hasExactSlug: 0,
+creditText: "Wikipedia attribution locked until Rung 4 reveal (spoiler-guarded)",
+licenseLabel: CC_BY_SA_LICENSE_LABEL,
+licenseUrl: CC_BY_SA_LICENSE_URL
+};
 return {
 rung: rung,
 ktHex: packKt1Hex(code12),
@@ -17486,10 +17537,47 @@ topologyBadge: "[" + dec.circuitCode + " | Vessel " + dec.vesselCode + " | " + d
 clue1BareProse: String(optBareProse || ent.bareText || (dec.vesselLabel + " • " + dec.castLabel)),
 clue2EraGenre: rung >= 2 ? (yr + " " + dec.genreLabel + " (" + decade + "s)") : "Locked (Step to Rung 2)",
 clue3CastAndProp: rung >= 3 ? (dec.castLabel + " • @*7 Prop: " + String(ent.propHint || "shared anchor prop")) : "Locked (Step to Rung 3)",
-revealedTitle: rung >= 4 ? (ent.title + " (" + yr + ")") : "Hidden Until Rung 4",
-sameVibeTwins: rung >= 4 ? rankTwins(ent, "same_vibe", 3, cat) : [],
-freshSkinTwins: rung >= 4 ? rankTwins(ent, "fresh_skin", 3, cat) : []
+revealedTitle: allowReveal ? (ent.title + " (" + yr + ")") : "Hidden Until Rung 4",
+sourceAttribution: attrib,
+sameVibeTwins: allowReveal ? rankTwins(ent, "same_vibe", 3, cat) : [],
+freshSkinTwins: allowReveal ? rankTwins(ent, "fresh_skin", 3, cat) : []
 };
+}
+function formatRiddleShareText(cardIn, modeIn) {
+var card = cardIn || {};
+var rung = clampInt(card.rung || 1, 1, 4);
+var mode = String(modeIn || "full");
+if (mode === "clue1") {
+return "Story Riddle — Clue 1 (Plot Mechanics):\n" + String(card.clue1BareProse || "") + "\n\nCan you guess the movie or story?";
+}
+if (mode === "clue2") {
+if (rung < 2) return "";
+return "Story Riddle — Clue 2 (Era & Genre):\n" + String(card.clue2EraGenre || "");
+}
+if (mode === "clue3") {
+if (rung < 3) return "";
+return "Story Riddle — Clue 3 (Cast & Key Prop):\n" + String(card.clue3CastAndProp || "");
+}
+var unlockedCnt = Math.min(3, rung);
+var blocks = [];
+blocks.push(rung >= 4
+? ("Story Riddle + Answer (" + String(card.ktHex || "KT1") + "):")
+: ("Guess the Movie / Story (" + unlockedCnt + " of 3 Clues):"));
+blocks.push("Clue 1 (Plot Mechanics): " + String(card.clue1BareProse || ""));
+if (rung >= 2) blocks.push("Clue 2 (Era & Genre): " + String(card.clue2EraGenre || ""));
+if (rung >= 3) blocks.push("Clue 3 (Cast & Key Prop): " + String(card.clue3CastAndProp || ""));
+if (rung >= 4) {
+blocks.push("Answer: " + String(card.revealedTitle || ""));
+var att = card.sourceAttribution;
+if (att && att.revealed === 1 && att.articleUrl) {
+blocks.push("Source: " + att.articleUrl + " (Wikipedia contributors, " + att.licenseLabel + ")");
+}
+} else {
+blocks.push(rung < 3
+? ("Reply with your guess — or ask for Clue " + (rung + 1) + "!")
+: "Final clue unlocked — reply with your guess!");
+}
+return blocks.join("\n\n");
 }
 function verifyKinematicTwin() {
 for (var c = KT1_BASE; c < KT1_LIMIT; c++) {
@@ -17517,10 +17605,19 @@ for (var f = 0; f < 6; f++) cur = stepClueFwd(cur);
 if (cur.rung !== 4 || cur.clampedTicks !== 3) return false;
 for (var b = 0; b < 6; b++) cur = stepClueRev(cur);
 if (JSON.stringify(cur) !== JSON.stringify(s1)) return false;
+var card1 = buildClueCard(SEED_CATALOG[0], 1, "Bare prose sample.");
+if (formatRiddleShareText(card1, "clue2") !== "" || formatRiddleShareText(card1, "clue3") !== "") return false;
+if (formatRiddleShareText(card1, "clue1").indexOf("Bare prose sample.") < 0) return false;
 var card3 = buildClueCard(SEED_CATALOG[0], 3, "Bare prose sample.");
 if (card3.revealedTitle.indexOf("Three Men") >= 0) return false;
+if (!card3.sourceAttribution || card3.sourceAttribution.revealed !== 0 || card3.sourceAttribution.articleUrl !== "") return false;
+var share3 = formatRiddleShareText(card3, "full");
+if (share3.indexOf("Three Men") >= 0 || share3.indexOf("Clue 3") < 0) return false;
 var card4 = buildClueCard(SEED_CATALOG[0], 4, "Bare prose sample.");
 if (card4.revealedTitle.indexOf("Three Men") < 0) return false;
+if (!card4.sourceAttribution || card4.sourceAttribution.revealed !== 1 || card4.sourceAttribution.articleUrl.indexOf("Three_Men_in_a_Boat") < 0 || card4.sourceAttribution.licenseUrl.indexOf("by-sa/4.0") < 0) return false;
+var share4 = formatRiddleShareText(card4, "full");
+if (share4.indexOf("Answer: Three Men in a Boat (1889)") < 0 || share4.indexOf("Wikipedia contributors, CC BY-SA 4.0") < 0) return false;
 var freshTwins = rankTwins("three_men_boat_1889", "fresh_skin", 3);
 if (!freshTwins.length || freshTwins[0].id !== "war_worlds_1898") return false;
 var vibeTwins = rankTwins("eighty_days_1872", "same_vibe", 3);
@@ -17548,7 +17645,12 @@ parseCatalogRows: parseCatalogRows,
 scoreTwinPairBps: scoreTwinPairBps,
 fingerprintFromPassage: fingerprintFromPassage,
 rankTwins: rankTwins,
-buildClueCard: buildClueCard
+buildClueCard: buildClueCard,
+deriveWikiSlug: deriveWikiSlug,
+formatRiddleShareText: formatRiddleShareText,
+WIKIPEDIA_BASE_URL: WIKIPEDIA_BASE_URL,
+CC_BY_SA_LICENSE_LABEL: CC_BY_SA_LICENSE_LABEL,
+CC_BY_SA_LICENSE_URL: CC_BY_SA_LICENSE_URL
 },
 verify: verifyKinematicTwin
 };
@@ -52051,7 +52153,7 @@ module.exports = { install_ui_page_layout: install_ui_page_layout };
 
   <!-- Registered 180-deg Data & 90-deg Cartridge Controllers -->
   <script>
-/* @dqf-brick ../dqf-research/apps/rosetta_solver/data.js (14541 B) */
+/* @dqf-brick ../dqf-research/apps/rosetta_solver/data.js (15024 B) */
 /* ============================================================================
 * apps/rosetta_solver/data.js — 180-deg Chiral16-Sealed Static Data Cartridge
 * Packed at compile time via DQF-LZ62 and verified at boot via DQF.registerData.
@@ -52063,10 +52165,10 @@ var D = root.DQF;
 if (!D || typeof D.registerData !== "function") return;
 D.registerData({
 id: "rosetta.static_bundle",
-bundle: {"v":1,"tag16":42322,"rawB":13875,"d":["Kinematic","skin_partition","writing records","Chiral16","before","chiral_healer","l02_bijection","wire_rails","Validate incoming","across","payloads","non-critical telemetry","without","operational","0xD8-K","dual_thread_solver","with","ceiling","mutual signatures","while","chamber pressure","siso_pipe","0xD8-B","4142 bps","bare_prose_doc","coupling","packs","toward","cryptographic","exposing keys","Fermat-65537","asynchronous","edge gateway","proper names","storage","zlq12_packet","Prose","and routing","contraction","coordinates","exact","identifiers","press"],"t":{"presetsTx":{"gateway":"~8 API ~A at the ~W ~4 ~2 to ~Y; if throughput exceeds the limit, shed ~B and queue retries.","spintronic":"Injecting horizontal current ~9 the heavy-metal track sorts opposite spins into antiparallel threads ~J the localized electric-field gate rotates magnetization and locks state.","handshake":"Two ~V nodes exchange ~S nonces ~9 an untrusted channel, verify ~I, and lock onto a shared session clock.","valve":"When ~K climbs ~R the normal-incidence ~H, open the oblique pilot bypass valve to bleed excess heat back to baseline equilibrium.","policy":"Neither module shall expose raw ~f ~C prior schema clearance, provided that automated audits inspect stripped ~D logs.","monologue":"Jules's intense, quasi-biblical declaration ~4 executing a target, blending pulp justice ~G philosophical menace: \"The path of the righteous man is beset on all sides by the inequities of the selfish...\""},"presetsAlg":{"s08":["17","4"],"l12_a":["15","8"],"l12_b":["38","-25"],"l12_neg":["-14","12"],"s09":["65535","32767"],"s10":["4161","520"]},"presetsLint":{"drain":"[ (2,-1)\\ + (-4,3)? == 0 => \\ $ (0,0) : (-7,5)% != 0 . ]","bipolar":"[ 8' // (0,0) // & , > != 0 & & , | < (-1,1) => # @ (0,0) . ]","carrier":"[ \\ (295,-5) -> (317,11) -> (154,4) : @ (6,56772) + (0,0) -> # @ (0,0) . ]"},"presetsSolver":{"db_lock":"Synchronous database writes hit severe lock contention against ~Y ~H limits ~J audit logging blocks incoming retry queues.","valve_heat":"Chamber ~gure climbs rapidly ~R the thermal limit ~J rigid single-pipe exhaust ~P blocks heat bleed.","lead_time":"Monolithic transformer lead time is blocking substation capacity expansion ~J summer peak loads climb ~R grid limits.","jam_burrs":"A hard stone jammed the rotary carrier and forcing forward drive torque against the jam risks stripping precision burrs.","vendor_clamp":"Sole-source supplier demands an exclusive multi-year lock-in hike ~J urgent sprint delivery lacks a qualified backup channel.","split_vote":"Two engineering leads deadlock over an all-or-nothing clean-slate rewrite versus shipping urgent reliability patches."},"presetsAgent":{"before_without":"~8 API ~A at the ~W ~4 ~2 ~C ~T.","after_not":"Audit stripped ~D logs after ~2; do not expose raw customer ~f.","blind_pii":"Delegate Project-Kronos $450K Q4 throughput audit ~9 Node-77 ~4 locking primary vault keys.","multi_seg":"~8 ~A ~4 ~2 ~C ~T; verify ~I ~9 ~V channels ~4 locking session clocks; shed ~B when ~K exceeds ~H limits; inspect ~D audit trails after rotating edge credentials; route fallback traffic ~9 secondary bypass rails ~C dropping queued transactions; isolate overloaded worker pools ~4 draining retry buffers; throttle burst ingress streams unless downstream ~Y replicas acknowledge quorum; verify ~S checkpoints ~4 releasing shared mutexes; archive scrubbed diagnostic snapshots after resetting circuit breakers; seal final checkpoint ledgers ~4 committing anchor state."},"riddleMovieCatalog":[{"id":"money_pit_1986","title":"The Money Pit","year":1986,"circuit":6,"vessel":0,"castFlag":1,"terminal":2,"genreIdx":0,"topoMask":44,"motions":[18,17,9,2],"dcBond":42,"dcStrain":68,"propHint":"crumbling staircase & sunken bathtub"},{"id":"shaun_dead_2004","title":"Shaun of the Dead","year":2004,"circuit":6,"vessel":0,"castFlag":1,"terminal":2,"genreIdx":3,"topoMask":44,"motions":[18,17,9,2],"dcBond":46,"dcStrain":74,"propHint":"cricket bat & corner pub jukebox"},{"id":"forrest_gump_1994","title":"Forrest Gump","year":1994,"circuit":2,"vessel":3,"castFlag":1,"terminal":1,"genreIdx":1,"topoMask":34,"motions":[3,15,18],"dcBond":64,"dcStrain":32,"propHint":"bus-stop bench & mud-spattered running shoes"},{"id":"planes_trains_1987","title":"Planes, Trains and Automobiles","year":1987,"circuit":2,"vessel":3,"castFlag":1,"terminal":1,"genreIdx":1,"topoMask":34,"motions":[3,9,15],"dcBond":58,"dcStrain":44,"propHint":"burned-out rental car & oversized steamer trunk"},{"id":"cobra_kai_s1e5","title":"Cobra Kai (S1E5: Counterbalance)","year":2018,"circuit":4,"vessel":2,"castFlag":3,"terminal":2,"genreIdx":7,"topoMask":28,"motions":[17,2,3],"dcBond":28,"dcStrain":62,"propHint":"cafeteria lunch tray & strip-mall dojo lease"},{"id":"die_hard_1988","title":"Die Hard","year":1988,"circuit":1,"vessel":0,"castFlag":0,"terminal":1,"genreIdx":2,"topoMask":13,"motions":[6,7,17],"dcBond":34,"dcStrain":78,"propHint":"air-duct shaft & two-way police radio"},{"id":"home_alone_1990","title":"Home Alone","year":1990,"circuit":1,"vessel":0,"castFlag":0,"terminal":1,"genreIdx":0,"topoMask":13,"motions":[10,4,17],"dcBond":30,"dcStrain":56,"propHint":"swinging paint cans & heated doorknob"},{"id":"raiders_ark_1981","title":"Raiders of the Lost Ark","year":1981,"circuit":2,"vessel":3,"castFlag":0,"terminal":2,"genreIdx":4,"topoMask":22,"motions":[6,3,18],"dcBond":24,"dcStrain":66,"propHint":"sandbag counterweight & sealed warehouse crate"},{"id":"fugitive_1993","title":"The Fugitive","year":1993,"circuit":3,"vessel":1,"castFlag":0,"terminal":1,"genreIdx":2,"topoMask":19,"motions":[6,11,7],"dcBond":22,"dcStrain":72,"propHint":"storm-drain spillway & hospital ledger"},{"id":"shawshank_1994","title":"The Shawshank Redemption","year":1994,"circuit":5,"vessel":0,"castFlag":1,"terminal":3,"genreIdx":5,"topoMask":193,"motions":[14,6,16],"dcBond":54,"dcStrain":60,"propHint":"small rock hammer & wall poster"},{"id":"groundhog_day_1993","title":"Groundhog Day","year":1993,"circuit":5,"vessel":2,"castFlag":1,"terminal":1,"genreIdx":0,"topoMask":96,"motions":[5,12,15],"dcBond":52,"dcStrain":38,"propHint":"bedside flip-clock & town-square ice sculpture"},{"id":"alien_1979","title":"Alien","year":1979,"circuit":6,"vessel":0,"castFlag":2,"terminal":2,"genreIdx":3,"topoMask":133,"motions":[4,17,16],"dcBond":18,"dcStrain":86,"propHint":"motion-tracker sweep & airlock hatch"}],"docTopics":{"siso_pipe":{"title":"Conjugate SISO Cartridge Bus & 15 ~0 Primitives","l1":"Maps any English specification or passage into the 10 Structural Nouns (_ # @ / ^ ~~ > ! | $) and 5 ~0 Verbs (= + % ? -), packing reversible Z[sqrt(2)] registers and self-healing ~3 wires.","eq":"pipe.decode(pipe.encode(x)) === x  •  BigInt == 0  •  ContinuousMath == 0","l3":"Assembled from 17 standalone bricks in src/: siso_bus, z2_alu (94,906,265 ~H guard), prng_weyl, zint_wasm, nafrho, l02_tape, lattice_cover, vec_expr, pll_stencil, lz62_bundle, kinematic_lexicon, bare_prose, domain_skin, wire_ecc, csv_cartridge, problem_solver, and ui_studio.","rel":["~6","~1","~F"]},"skin_partition":{"title":"4-Tap Partition of Unity & ~0 Peel","l1":"Peels domain surface nouns (2,-1)\\, structural connectors (-4,3)?, and descriptive modifiers (10,-7)? onto the 10 ~0 Nouns and 5 ~0 Verbs (-7,5)%.","eq":"(1, 0) == (2, -1)\\ + (-4, 3)? + (10, -7)? + (-7, 5)%  ==  [5858, 2426, 1005, 711] bps","l3":"Adjectives, adverbs, and noun-adjuncts fold onto their head noun so ~X and surface jargon scrub cleanly into pure 10-Noun / 5-Verb kinematic sentences.","rel":["~L","~Z"]},"wire_rails":{"title":"~M Bare ~a, ~E ~0, 0xD8 Bilingual, 0xD7 & 0xD6","l1":"~M ~Q zero-spoiler Bare (-7,5)% ~0 ~a; ~E ~Q 10-Noun / 5-Verb tokens; 0xD8 ~Q ~e UTF-8; 0xD7 ~Q 4-bit (a,b) opcodes; 0xD6 ~Q 3-bit L02 gates.","eq":"Tag16 == ~3(a, b) ^ CRC16_CCITT(frame[3..end])  •  flags & 160 in {128:~M, 160:~E, 32:0xD8}","l3":"Both ~M and ~E scrub 100% of ~X, dates, numbers, and domain jargon ~4 DQF-LZ62 com~gion and ~3 sealing.","rel":["~O","~5","~6"]},"bare_prose_doc":{"title":"Bare (-7,5)% ~0 ~a & Exclusion Fence (@dqf/bare-prose)","l1":"Synthesizes fluent 1-to-3 sentence physical collision prose (Tier 0/1/2) ~9 Circuits P0..P7, Vessels A..D, and Terminals T0..T3 ~G zero proper nouns, dates, or raw ~d.","eq":"encode({tier, circuit, vessel, terminal, verbCodes}) <=> (a, b) in Z[sqrt(2)]  •  Fence == 0 leaks","l3":"Scrubs DQF-3 banned words (wanted->~g, feared->brace, wedge->slip, manifold->chamber, relief/hiss->vent, click->latch, wait->settle) and raw degree literals.","rel":["~1","~7","~Z"]},"chiral_healer":{"title":"~3 + ~U 1-Bit Self-Healer","l1":"Detects and repairs 100% of single-bit wire corruptions ~9 headers, opcodes, 48b Radix-5/direct15 frames, ~0 ~E ~A, and UTF-8 ~A.","eq":"bTrack == rotorA * 257 + rotorB (mod 65537)  &  HD(CRC16_0x1021) == 4","l3":"Click any bit cell or ~g [,] / [.] to inject a live 1-bit fault, then ~g [H] to pinpoint and repair the ~e corrupted byte and bit.","rel":["~7","nafrho_shells"]},"l02_bijection":{"title":"4-Quadrant L02 Bijection & Inverse Preimage Tree","l1":"Contracts any signed (a, b) pair in Z[sqrt(2)] to #@(0,0) via P0..P4 and enumerates ~e inverse preimage trees (all 2,762 canonical (4,4) states).","eq":"a%2==0 => P0:(b, a>>1)  |  a%2!=0 => P_{1+(1-s)+d0}: Φ_s(a,b) <=> Ψ_d(c,d,s,d0)","l3":"DQF.l02.expandPreimages(crc, dsnap) and solveNearestGate(a, b) perform backward BFS from #@(0,0) ~G S38 Zone-II' canonical verification.","rel":["~1","scope_q64"]},"zlq12_packet":{"title":"Zero-Letter ZLQ-12 Symbolic Packet","l1":"1-character non-alphabetic state bus ([A-Za-z] strictly illegal inside [ ... ]) capped at <= 3 ':' phase hops per line.","eq":"a_i = b0 + 2*b1,  b_i = b0 - b1  <=>  b1 = (a_i - b_i)/3,  b0 = b_i + b1","l3":"Carrier lines [ \\ (a_i,b_i) ... ] embed either ~0 Noun-Verb text (modeDigit & 2) or bilingual UTF-8 text as pure Z[sqrt(2)] integer ~d ~G zero alphabetic letters.","rel":["~1","~7"]},"nafrho_shells":{"title":"Tier-1 NafRho Sparse Shells","l1":"Represents (a, b) in base ρ = (0, 1) ~G non-adjacent signed digits c_d in {-1, 0, +1} (c_d * c_{d+2} == 0).","eq":"2*ρ^d == ρ^{d+2}  •  ~3 = [14b_hash | lspin | p0]","l3":"Evaluates Fermat-257 (& 15) and ~U (& 31) residues in O(shells) ~C multi-thousand-bit division.","rel":["~5","~6"]},"scope_q64":{"title":"Zero-Trig HELIX_SIN_Q64 3D Null-Cone Scope","l1":"Projects the L02 ~c walk ~R #@(0,0) using a 65-entry integer quarter-wave LUT.","eq":"cos256(k) = sin256(k + 64)  •  scale = 1024  •  Null Cone: a^2 = 2*b^2","l3":"Drag ~G the mouse or use Arrow keys to orbit the 3D ~c helix; ~g Alt+D to keep this spec open beside the 3D viewport.","rel":["~6","~L"]},"dual_thread_solver":{"title":"Dual-Thread Inversion & ~N Quadrature Problem Solver (@dqf/problem-solver)","l1":"Inverts 0-deg head-on bottlenecks onto the 4:3 passive return substrate (_ / $), subtracting rigid ~P (DropGate) below ~N ~b a 90-deg (+) split + 1716 bps (3,-2)% pilot.","eq":"Pins {drive, barrier, ~P, ground, clash180} <=> (a, b) <=> 0xR5 48b  •  Ceiling = ~N","l3":"Replaces canned regex templates ~G 7,801-stem @dqf/kinematic-lexicon extraction, ~e Z[sqrt(2)] preload ratios, L12 T0..T3 terminal gate selection, and live 7-skin @dqf/domain-skin prescriptions.","rel":["~L","agent_bus_doc","~5"]},"agent_bus_doc":{"title":"0xDB Duplex Inter-Agent SISO Bus & Zero-Snapshot S20 Rollback (@dqf/agent-link)","l1":"Seals multi-agent handoffs in 0xDB causal ~3 chains (prevTag16 -> tag16) ~G Tick-3 (135 deg) 3-hop loop clamping, 0-byte S20 stepRev undo, >64-opcode multi-segment framing, and lossless IF/UNLESS/BEFORE/AFTER/WITHOUT sub-roles.","eq":"HD(0xDB, 0xD6..0xD8) >= 2  •  Hop 0..3 -> #@(0,0)  •  stepTurnRev(stepTurnFwd(st, amp)) === st","l3":"Preserves frozen 0xD6..0xD8 ~3 vectors ~J extending 0xDB op 9 (|) and op 15 (-) sub-roles, healing 100% of 1-bit wire flips, ~b minimal k <= 3 agent coalitions via @dqf/lattice-cover.","rel":["~5","~7","~F"]},"riddle_twin_doc":{"title":"VX1 ~a Gravity & KT1 3-Clue Blind Riddle / ~0 Twin Matcher","l1":"Steers natural conjugated Bare (-7,5)% riddles ~G L01 [5858,2426,1005,711] topological gravity, prose CLASS-12 jargon rub blocking, and (3,-2)% Act-3 motif callbacks, then ranks Same-Vibe vs. Fresh-Setting structural twins.","eq":"VX1 [40960..45055] 32/32 Heal  •  KT1 [45056..49151] 32/32 Heal  •  stepRev(stepFwd(rung)) === rung","l3":"Steps progressive clues from Rung 1 (Bare -7,5% prose) -> Rung 2 (Era & Genre) -> Rung 3 (Cast & @*7 tactile prop) -> Rung 4 (Reveal + Two-Axis Twins) ~9 live Tab-1 passages, Movie Twins, or Public-Domain Classics.","rel":["~O","~1","~7"]}}},"packB":12711,"savedBps":839}
+bundle: {"v":1,"tag16":33548,"rawB":14358,"d":["Kinematic","skin_partition","writing records","Chiral16","before","chiral_healer","l02_bijection","wire_rails","Validate incoming","across","payloads","non-critical telemetry","without","operational","with","0xD8-K","dual_thread_solver","ceiling","mutual signatures","while","chamber pressure","siso_pipe","0xD8-B","4142 bps","bare_prose_doc","coupling","packs","toward","cryptographic","exposing keys","Fermat-65537","asynchronous","edge gateway","proper names","storage","zlq12_packet","Prose","and routing","contraction","coordinates","exact","identifiers","press"],"t":{"presetsTx":{"gateway":"~8 API ~A at the ~W ~4 ~2 to ~Y; if throughput exceeds the limit, shed ~B and queue retries.","spintronic":"Injecting horizontal current ~9 the heavy-metal track sorts opposite spins into antiparallel threads ~J the localized electric-field gate rotates magnetization and locks state.","handshake":"Two ~V nodes exchange ~S nonces ~9 an untrusted channel, verify ~I, and lock onto a shared session clock.","valve":"When ~K climbs ~R the normal-incidence ~H, open the oblique pilot bypass valve to bleed excess heat back to baseline equilibrium.","policy":"Neither module shall expose raw ~f ~C prior schema clearance, provided that automated audits inspect stripped ~D logs.","monologue":"Jules's intense, quasi-biblical declaration ~4 executing a target, blending pulp justice ~E philosophical menace: \"The path of the righteous man is beset on all sides by the inequities of the selfish...\""},"presetsAlg":{"s08":["17","4"],"l12_a":["15","8"],"l12_b":["38","-25"],"l12_neg":["-14","12"],"s09":["65535","32767"],"s10":["4161","520"]},"presetsLint":{"drain":"[ (2,-1)\\ + (-4,3)? == 0 => \\ $ (0,0) : (-7,5)% != 0 . ]","bipolar":"[ 8' // (0,0) // & , > != 0 & & , | < (-1,1) => # @ (0,0) . ]","carrier":"[ \\ (295,-5) -> (317,11) -> (154,4) : @ (6,56772) + (0,0) -> # @ (0,0) . ]"},"presetsSolver":{"db_lock":"Synchronous database writes hit severe lock contention against ~Y ~H limits ~J audit logging blocks incoming retry queues.","valve_heat":"Chamber ~gure climbs rapidly ~R the thermal limit ~J rigid single-pipe exhaust ~P blocks heat bleed.","lead_time":"Monolithic transformer lead time is blocking substation capacity expansion ~J summer peak loads climb ~R grid limits.","jam_burrs":"A hard stone jammed the rotary carrier and forcing forward drive torque against the jam risks stripping precision burrs.","vendor_clamp":"Sole-source supplier demands an exclusive multi-year lock-in hike ~J urgent sprint delivery lacks a qualified backup channel.","split_vote":"Two engineering leads deadlock over an all-or-nothing clean-slate rewrite versus shipping urgent reliability patches."},"presetsAgent":{"before_without":"~8 API ~A at the ~W ~4 ~2 ~C ~T.","after_not":"Audit stripped ~D logs after ~2; do not expose raw customer ~f.","blind_pii":"Delegate Project-Kronos $450K Q4 throughput audit ~9 Node-77 ~4 locking primary vault keys.","multi_seg":"~8 ~A ~4 ~2 ~C ~T; verify ~I ~9 ~V channels ~4 locking session clocks; shed ~B when ~K exceeds ~H limits; inspect ~D audit trails after rotating edge credentials; route fallback traffic ~9 secondary bypass rails ~C dropping queued transactions; isolate overloaded worker pools ~4 draining retry buffers; throttle burst ingress streams unless downstream ~Y replicas acknowledge quorum; verify ~S checkpoints ~4 releasing shared mutexes; archive scrubbed diagnostic snapshots after resetting circuit breakers; seal final checkpoint ledgers ~4 committing anchor state."},"riddleMovieCatalog":[{"id":"money_pit_1986","title":"The Money Pit","year":1986,"circuit":6,"vessel":0,"castFlag":1,"terminal":2,"genreIdx":0,"topoMask":44,"motions":[18,17,9,2],"dcBond":42,"dcStrain":68,"propHint":"crumbling staircase & sunken bathtub","wikiSlug":"The_Money_Pit"},{"id":"shaun_dead_2004","title":"Shaun of the Dead","year":2004,"circuit":6,"vessel":0,"castFlag":1,"terminal":2,"genreIdx":3,"topoMask":44,"motions":[18,17,9,2],"dcBond":46,"dcStrain":74,"propHint":"cricket bat & corner pub jukebox","wikiSlug":"Shaun_of_the_Dead"},{"id":"forrest_gump_1994","title":"Forrest Gump","year":1994,"circuit":2,"vessel":3,"castFlag":1,"terminal":1,"genreIdx":1,"topoMask":34,"motions":[3,15,18],"dcBond":64,"dcStrain":32,"propHint":"bus-stop bench & mud-spattered running shoes","wikiSlug":"Forrest_Gump"},{"id":"planes_trains_1987","title":"Planes, Trains and Automobiles","year":1987,"circuit":2,"vessel":3,"castFlag":1,"terminal":1,"genreIdx":1,"topoMask":34,"motions":[3,9,15],"dcBond":58,"dcStrain":44,"propHint":"burned-out rental car & oversized steamer trunk","wikiSlug":"Planes,_Trains_and_Automobiles"},{"id":"cobra_kai_s1e5","title":"Cobra Kai (S1E5: Counterbalance)","year":2018,"circuit":4,"vessel":2,"castFlag":3,"terminal":2,"genreIdx":7,"topoMask":28,"motions":[17,2,3],"dcBond":28,"dcStrain":62,"propHint":"cafeteria lunch tray & strip-mall dojo lease","wikiSlug":"Cobra_Kai_(season_1)"},{"id":"die_hard_1988","title":"Die Hard","year":1988,"circuit":1,"vessel":0,"castFlag":0,"terminal":1,"genreIdx":2,"topoMask":13,"motions":[6,7,17],"dcBond":34,"dcStrain":78,"propHint":"air-duct shaft & two-way police radio","wikiSlug":"Die_Hard"},{"id":"home_alone_1990","title":"Home Alone","year":1990,"circuit":1,"vessel":0,"castFlag":0,"terminal":1,"genreIdx":0,"topoMask":13,"motions":[10,4,17],"dcBond":30,"dcStrain":56,"propHint":"swinging paint cans & heated doorknob","wikiSlug":"Home_Alone"},{"id":"raiders_ark_1981","title":"Raiders of the Lost Ark","year":1981,"circuit":2,"vessel":3,"castFlag":0,"terminal":2,"genreIdx":4,"topoMask":22,"motions":[6,3,18],"dcBond":24,"dcStrain":66,"propHint":"sandbag counterweight & sealed warehouse crate","wikiSlug":"Raiders_of_the_Lost_Ark"},{"id":"fugitive_1993","title":"The Fugitive","year":1993,"circuit":3,"vessel":1,"castFlag":0,"terminal":1,"genreIdx":2,"topoMask":19,"motions":[6,11,7],"dcBond":22,"dcStrain":72,"propHint":"storm-drain spillway & hospital ledger","wikiSlug":"The_Fugitive_(1993_film)"},{"id":"shawshank_1994","title":"The Shawshank Redemption","year":1994,"circuit":5,"vessel":0,"castFlag":1,"terminal":3,"genreIdx":5,"topoMask":193,"motions":[14,6,16],"dcBond":54,"dcStrain":60,"propHint":"small rock hammer & wall poster","wikiSlug":"The_Shawshank_Redemption"},{"id":"groundhog_day_1993","title":"Groundhog Day","year":1993,"circuit":5,"vessel":2,"castFlag":1,"terminal":1,"genreIdx":0,"topoMask":96,"motions":[5,12,15],"dcBond":52,"dcStrain":38,"propHint":"bedside flip-clock & town-square ice sculpture","wikiSlug":"Groundhog_Day_(film)"},{"id":"alien_1979","title":"Alien","year":1979,"circuit":6,"vessel":0,"castFlag":2,"terminal":2,"genreIdx":3,"topoMask":133,"motions":[4,17,16],"dcBond":18,"dcStrain":86,"propHint":"motion-tracker sweep & airlock hatch","wikiSlug":"Alien_(film)"}],"docTopics":{"siso_pipe":{"title":"Conjugate SISO Cartridge Bus & 15 ~0 Primitives","l1":"Maps any English specification or passage into the 10 Structural Nouns (_ # @ / ^ ~~ > ! | $) and 5 ~0 Verbs (= + % ? -), packing reversible Z[sqrt(2)] registers and self-healing ~3 wires.","eq":"pipe.decode(pipe.encode(x)) === x  •  BigInt == 0  •  ContinuousMath == 0","l3":"Assembled from 17 standalone bricks in src/: siso_bus, z2_alu (94,906,265 ~H guard), prng_weyl, zint_wasm, nafrho, l02_tape, lattice_cover, vec_expr, pll_stencil, lz62_bundle, kinematic_lexicon, bare_prose, domain_skin, wire_ecc, csv_cartridge, problem_solver, and ui_studio.","rel":["~6","~1","~G"]},"skin_partition":{"title":"4-Tap Partition of Unity & ~0 Peel","l1":"Peels domain surface nouns (2,-1)\\, structural connectors (-4,3)?, and descriptive modifiers (10,-7)? onto the 10 ~0 Nouns and 5 ~0 Verbs (-7,5)%.","eq":"(1, 0) == (2, -1)\\ + (-4, 3)? + (10, -7)? + (-7, 5)%  ==  [5858, 2426, 1005, 711] bps","l3":"Adjectives, adverbs, and noun-adjuncts fold onto their head noun so ~X and surface jargon scrub cleanly into pure 10-Noun / 5-Verb kinematic sentences.","rel":["~L","~Z"]},"wire_rails":{"title":"~M Bare ~a, ~F ~0, 0xD8 Bilingual, 0xD7 & 0xD6","l1":"~M ~Q zero-spoiler Bare (-7,5)% ~0 ~a; ~F ~Q 10-Noun / 5-Verb tokens; 0xD8 ~Q ~e UTF-8; 0xD7 ~Q 4-bit (a,b) opcodes; 0xD6 ~Q 3-bit L02 gates.","eq":"Tag16 == ~3(a, b) ^ CRC16_CCITT(frame[3..end])  •  flags & 160 in {128:~M, 160:~F, 32:0xD8}","l3":"Both ~M and ~F scrub 100% of ~X, dates, numbers, and domain jargon ~4 DQF-LZ62 com~gion and ~3 sealing.","rel":["~O","~5","~6"]},"bare_prose_doc":{"title":"Bare (-7,5)% ~0 ~a & Exclusion Fence (@dqf/bare-prose)","l1":"Synthesizes fluent 1-to-3 sentence physical collision prose (Tier 0/1/2) ~9 Circuits P0..P7, Vessels A..D, and Terminals T0..T3 ~E zero proper nouns, dates, or raw ~d.","eq":"encode({tier, circuit, vessel, terminal, verbCodes}) <=> (a, b) in Z[sqrt(2)]  •  Fence == 0 leaks","l3":"Scrubs DQF-3 banned words (wanted->~g, feared->brace, wedge->slip, manifold->chamber, relief/hiss->vent, click->latch, wait->settle) and raw degree literals.","rel":["~1","~7","~Z"]},"chiral_healer":{"title":"~3 + ~U 1-Bit Self-Healer","l1":"Detects and repairs 100% of single-bit wire corruptions ~9 headers, opcodes, 48b Radix-5/direct15 frames, ~0 ~F ~A, and UTF-8 ~A.","eq":"bTrack == rotorA * 257 + rotorB (mod 65537)  &  HD(CRC16_0x1021) == 4","l3":"Click any bit cell or ~g [,] / [.] to inject a live 1-bit fault, then ~g [H] to pinpoint and repair the ~e corrupted byte and bit.","rel":["~7","nafrho_shells"]},"l02_bijection":{"title":"4-Quadrant L02 Bijection & Inverse Preimage Tree","l1":"Contracts any signed (a, b) pair in Z[sqrt(2)] to #@(0,0) via P0..P4 and enumerates ~e inverse preimage trees (all 2,762 canonical (4,4) states).","eq":"a%2==0 => P0:(b, a>>1)  |  a%2!=0 => P_{1+(1-s)+d0}: Φ_s(a,b) <=> Ψ_d(c,d,s,d0)","l3":"DQF.l02.expandPreimages(crc, dsnap) and solveNearestGate(a, b) perform backward BFS from #@(0,0) ~E S38 Zone-II' canonical verification.","rel":["~1","scope_q64"]},"zlq12_packet":{"title":"Zero-Letter ZLQ-12 Symbolic Packet","l1":"1-character non-alphabetic state bus ([A-Za-z] strictly illegal inside [ ... ]) capped at <= 3 ':' phase hops per line.","eq":"a_i = b0 + 2*b1,  b_i = b0 - b1  <=>  b1 = (a_i - b_i)/3,  b0 = b_i + b1","l3":"Carrier lines [ \\ (a_i,b_i) ... ] embed either ~0 Noun-Verb text (modeDigit & 2) or bilingual UTF-8 text as pure Z[sqrt(2)] integer ~d ~E zero alphabetic letters.","rel":["~1","~7"]},"nafrho_shells":{"title":"Tier-1 NafRho Sparse Shells","l1":"Represents (a, b) in base ρ = (0, 1) ~E non-adjacent signed digits c_d in {-1, 0, +1} (c_d * c_{d+2} == 0).","eq":"2*ρ^d == ρ^{d+2}  •  ~3 = [14b_hash | lspin | p0]","l3":"Evaluates Fermat-257 (& 15) and ~U (& 31) residues in O(shells) ~C multi-thousand-bit division.","rel":["~5","~6"]},"scope_q64":{"title":"Zero-Trig HELIX_SIN_Q64 3D Null-Cone Scope","l1":"Projects the L02 ~c walk ~R #@(0,0) using a 65-entry integer quarter-wave LUT.","eq":"cos256(k) = sin256(k + 64)  •  scale = 1024  •  Null Cone: a^2 = 2*b^2","l3":"Drag ~E the mouse or use Arrow keys to orbit the 3D ~c helix; ~g Alt+D to keep this spec open beside the 3D viewport.","rel":["~6","~L"]},"dual_thread_solver":{"title":"Dual-Thread Inversion & ~N Quadrature Problem Solver (@dqf/problem-solver)","l1":"Inverts 0-deg head-on bottlenecks onto the 4:3 passive return substrate (_ / $), subtracting rigid ~P (DropGate) below ~N ~b a 90-deg (+) split + 1716 bps (3,-2)% pilot.","eq":"Pins {drive, barrier, ~P, ground, clash180} <=> (a, b) <=> 0xR5 48b  •  Ceiling = ~N","l3":"Replaces canned regex templates ~E 7,801-stem @dqf/kinematic-lexicon extraction, ~e Z[sqrt(2)] preload ratios, L12 T0..T3 terminal gate selection, and live 7-skin @dqf/domain-skin prescriptions.","rel":["~L","agent_bus_doc","~5"]},"agent_bus_doc":{"title":"0xDB Duplex Inter-Agent SISO Bus & Zero-Snapshot S20 Rollback (@dqf/agent-link)","l1":"Seals multi-agent handoffs in 0xDB causal ~3 chains (prevTag16 -> tag16) ~E Tick-3 (135 deg) 3-hop loop clamping, 0-byte S20 stepRev undo, >64-opcode multi-segment framing, and lossless IF/UNLESS/BEFORE/AFTER/WITHOUT sub-roles.","eq":"HD(0xDB, 0xD6..0xD8) >= 2  •  Hop 0..3 -> #@(0,0)  •  stepTurnRev(stepTurnFwd(st, amp)) === st","l3":"Preserves frozen 0xD6..0xD8 ~3 vectors ~J extending 0xDB op 9 (|) and op 15 (-) sub-roles, healing 100% of 1-bit wire flips, ~b minimal k <= 3 agent coalitions via @dqf/lattice-cover.","rel":["~5","~7","~G"]},"riddle_twin_doc":{"title":"VX1 ~a Gravity & KT1 3-Clue Blind Riddle / ~0 Twin Matcher","l1":"Steers natural conjugated Bare (-7,5)% riddles ~E L01 [5858,2426,1005,711] topological gravity, prose CLASS-12 jargon rub blocking, and (3,-2)% Act-3 motif callbacks, then ranks Same-Vibe vs. Fresh-Setting structural twins.","eq":"VX1 [40960..45055] 32/32 Heal  •  KT1 [45056..49151] 32/32 Heal  •  stepRev(stepFwd(rung)) === rung","l3":"Steps progressive clues from Rung 1 (Bare -7,5% prose) -> Rung 2 (Era & Genre) -> Rung 3 (Cast & @*7 tactile prop) -> Rung 4 (Reveal + Two-Axis Twins), ~E 1-click chat/SMS copy buttons (Full Riddle or Clue 1..3) and spoiler-guarded post-reveal Wikipedia contributors + CC BY-SA 4.0 attribution.","rel":["~O","~1","~7"]}}},"packB":13172,"savedBps":826}
 });
 })(typeof globalThis !== "undefined" ? globalThis : window);
-/* @dqf-brick ../dqf-research/apps/rosetta_solver/controller.js (99555 B) */
+/* @dqf-brick ../dqf-research/apps/rosetta_solver/controller.js (101272 B) */
 (function bootRosettaSolverCartridge(root) {
 "use strict";
 var D = root.DQF;
@@ -52210,7 +52312,7 @@ showToast("Copied " + label);
 }
 D.registerApp({
 id: "app.rosetta_solver",
-title: "DQF Modular SISO Rosetta Transducer 12.56.34 & Quadrature Problem Solver",
+title: "DQF Modular SISO Rosetta Transducer 12.56.35 & Quadrature Problem Solver",
 doc: {
 summary: "5-tab 4-channel Rosetta kinematic transducer, 10-profile prose re-skinner, Dual-Thread Problem Solver & 0xDB Agent Studio.",
 in: "English text, Z[sqrt(2)] coordinates, 0xD6..0xDB / 0xR5 hex wires, or ZLQ-12 packets",
@@ -52628,11 +52730,15 @@ seedU32: seedForEntry
 }
 } else {
 var tx = state.lastTx;
+var rawInputTxt = ($("txInput") && $("txInput").value) ? String($("txInput").value) : "";
+var wikiMatch = rawInputTxt.match(/https?:\/\/[a-z]+\.wikipedia\.org\/wiki\/([^\s)\x22\x27<>]+)/i);
+var detectedSlug = wikiMatch ? wikiMatch[1] : "";
 targetEntry = Kt.fingerprintFromPassage(tx, {
 id: "live_tab1_passage",
-title: "Active Tab-1 Source Passage",
+title: detectedSlug ? decodeURIComponent(detectedSlug).replace(/_/g, " ") : "Active Tab-1 Source Passage",
 year: yrVal,
-genreIdx: genreIdx
+genreIdx: genreIdx,
+wikiSlug: detectedSlug
 });
 if (tx && tx.wordCount > 0 && typeof tx.formatBareProse === "function") {
 bareRung1 = tx.formatBareProse("riddle_vx1", { vxCode12: vxCode, seedU32: activeProseSeedU32() });
@@ -52641,6 +52747,7 @@ bareRung1 = "Enter or load a passage in Tab 1 above (or pick a Blind Seed Riddle
 }
 }
 var card = Kt.buildClueCard(targetEntry, rung, bareRung1, activeCat);
+state.lastKtCard = card;
 setText("ktBadgeHex", card.ktHex + " " + card.topologyBadge);
 setText("btnKtNextClue", rung < 4 ? ("Next Clue (" + rung + " / 4)") : "Revealed (4 / 4)");
 setText("ktRung1Text", card.clue1BareProse);
@@ -52650,7 +52757,29 @@ setText("ktRung4Text", card.revealedTitle);
 $("ktRung2Text").style.color = rung >= 2 ? "var(--amber)" : "var(--muted)";
 $("ktRung3Text").style.color = rung >= 3 ? "var(--violet)" : "var(--muted)";
 $("ktRung4Text").style.color = rung >= 4 ? "var(--emerald)" : "var(--muted)";
+if ($("btnKtCopyClue2")) $("btnKtCopyClue2").disabled = (rung < 2);
+if ($("btnKtCopyClue3")) $("btnKtCopyClue3").disabled = (rung < 3);
 var isLive = (deckVal.indexOf("live_") === 0);
+var wikiBox = $("ktWikiAttribBox");
+if (wikiBox) {
+var att = card.sourceAttribution;
+var showWiki = Boolean(att && att.revealed === 1 && (!isLive || att.hasExactSlug === 1));
+if (showWiki) {
+wikiBox.classList.remove("hidden");
+var artLink = $("ktWikiArticleLink");
+var licLink = $("ktWikiLicenseLink");
+if (artLink) {
+artLink.href = att.articleUrl;
+artLink.textContent = "Wikipedia: " + att.articleTitle + " ↗";
+}
+if (licLink) {
+licLink.href = att.licenseUrl;
+licLink.textContent = att.licenseLabel + " ↗";
+}
+} else {
+wikiBox.classList.add("hidden");
+}
+}
 var showTwins = isLive ? Boolean(state.lastTx && state.lastTx.wordCount > 0) : (rung >= 4);
 var twinBox = $("ktTwinList");
 if (!showTwins) {
@@ -53814,7 +53943,7 @@ for (var i = 0; i < fbkLog.length; i++) {
 if (fbkLog[i].vote > 0) pos++; else neg++;
 }
 var bodyLines = [
-"STUDIO=DQF_Rosetta_Studio_12.56.34",
+"STUDIO=DQF_Rosetta_Studio_12.56.35",
 "VOTES=" + fbkLog.length + " POS=" + pos + " NEG=" + neg,
 "FBK_SEAL=" + seal
 ];
@@ -53843,7 +53972,7 @@ var seal = computeRosettaFbkSeal();
 if (filePort && filePort.ops && typeof filePort.ops.openMailto === "function") {
 filePort.ops.openMailto({
 to: "bryadams706@gmail.com",
-subject: "[DQF-ROSETTA-FEEDBACK] Rosetta 12.56.34 Ratings (" + fbkLog.length + " votes • " + seal + ")",
+subject: "[DQF-ROSETTA-FEEDBACK] Rosetta 12.56.35 Ratings (" + fbkLog.length + " votes • " + seal + ")",
 body: pkt
 });
 }
@@ -53854,7 +53983,7 @@ var pkt = buildRosettaFeedbackPacket();
 if (filePort && filePort.ops && typeof filePort.ops.shareOrDownloadText === "function") {
 var resS = filePort.ops.shareOrDownloadText({
 filename: "dqf_rosetta_feedback_log.txt",
-title: "[DQF-ROSETTA-FEEDBACK] Rosetta 12.56.34 Feedback Log",
+title: "[DQF-ROSETTA-FEEDBACK] Rosetta 12.56.35 Feedback Log",
 text: pkt
 });
 showToast(resS.mode === "web_share" ? "Opened Share Sheet (Select Drive Ingest or Gmail) ✓" : "Saved dqf_rosetta_feedback_log.txt ✓");
@@ -53926,15 +54055,44 @@ syncBareMetaBar(state.lastTx);
 }
 });
 }
+function flashCopyBtnState(btnEl, defaultLabel) {
+if (!btnEl) return;
+btnEl.textContent = "Copied ✓";
+setTimeout(function () {
+if (btnEl) btnEl.textContent = defaultLabel;
+}, 1200);
+}
+function copyKtRiddleShare(mode, btnEl, defaultLabel, toastLabel) {
+if (!Kt || !state.lastKtCard) renderRiddleTwinBench();
+var cardNow = state.lastKtCard;
+if (!cardNow || !Kt || typeof Kt.formatRiddleShareText !== "function") return;
+var shareTxt = Kt.formatRiddleShareText(cardNow, mode);
+if (!shareTxt) {
+showToast("Step to unlock that clue before copying.");
+return;
+}
+copyText(shareTxt, toastLabel);
+flashCopyBtnState(btnEl, defaultLabel);
+}
 if ($("btnKtCopyRiddle")) {
 $("btnKtCopyRiddle").addEventListener("click", function () {
 var r = state.riddleState ? state.riddleState.rung : 1;
-var lines = ["[DQF Blind 0xD8-B Riddle • " + (($("ktBadgeHex") && $("ktBadgeHex").textContent) || "KT1") + "]"];
-lines.push("Rung 1 (Bare -7,5%): " + (($("ktRung1Text") && $("ktRung1Text").textContent) || ""));
-if (r >= 2) lines.push("Rung 2 (Era & Genre): " + (($("ktRung2Text") && $("ktRung2Text").textContent) || ""));
-if (r >= 3) lines.push("Rung 3 (Cast & Prop): " + (($("ktRung3Text") && $("ktRung3Text").textContent) || ""));
-if (r >= 4) lines.push("Rung 4 (Answer): " + (($("ktRung4Text") && $("ktRung4Text").textContent) || ""));
-copyText(lines.join("\n"), "Riddle Clue Card (Rung " + r + ")");
+copyKtRiddleShare("full", $("btnKtCopyRiddle"), "Copy Full Riddle", "Full Riddle (" + (r >= 4 ? "Revealed" : (r + "/3 Clues")) + ")");
+});
+}
+if ($("btnKtCopyClue1")) {
+$("btnKtCopyClue1").addEventListener("click", function () {
+copyKtRiddleShare("clue1", $("btnKtCopyClue1"), "Copy 1", "Riddle Clue 1");
+});
+}
+if ($("btnKtCopyClue2")) {
+$("btnKtCopyClue2").addEventListener("click", function () {
+copyKtRiddleShare("clue2", $("btnKtCopyClue2"), "Copy 2", "Riddle Clue 2");
+});
+}
+if ($("btnKtCopyClue3")) {
+$("btnKtCopyClue3").addEventListener("click", function () {
+copyKtRiddleShare("clue3", $("btnKtCopyClue3"), "Copy 3", "Riddle Clue 3");
 });
 }
 var ktChangeIds = ["selKtCatalogDeck", "selKtVxPreset", "selKtGenreSkin", "inpKtYear", "selKtAxisMode"];
