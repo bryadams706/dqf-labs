@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="DQF Rosetta" />
   <meta name="theme-color" content="#050912" />
-  <title>DQF Modular SISO Rosetta Transducer 12.56.39 &amp; Quadrature Problem Solver</title>
+  <title>DQF Modular SISO Rosetta Transducer 12.56.40 &amp; Quadrature Problem Solver</title>
   <meta name="description" content="4-Channel Modular DQF SISO Cartridge (@dqf/siso-bus..@dqf/problem-solver + @dqf/ui-studio v2). Zero-float, zero-BigInt Kinematic Noun-Verb Transducer &amp; Dual-Thread Problem Solver." />
   <style>
 /* @dqf-skin src/skins/workbench.css (32628 B) */
@@ -616,7 +616,7 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
         <button type="button" id="btnRunSelfCheck" class="cmd-brand" data-pin="02" data-key="B" data-cmd="Verify All SISO Bricks &amp; Seams" data-doc="siso_pipe" aria-label="Verify all registered SISO bricks &amp; composite DQF.pipe seams (Key: B)">
           <span id="hdrStatusDot" class="status-dot"></span>
           <span><span class="hide-xs">_dqf </span>Rosetta</span>
-          <span style="color:var(--amber);font-size:10px;">12.56.39</span>
+          <span style="color:var(--amber);font-size:10px;">12.56.40</span>
           <span id="hdrChiralBadge" class="hide-xs" style="color:var(--violet);font-size:10px;">#0000</span>
         </button>
 
@@ -1515,7 +1515,7 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
 
   <!-- 0-deg SISO Kernel Bricks -->
   <script>
-/* @dqf-brick src/siso_bus.js (65312 B) */
+/* @dqf-brick src/siso_bus.js (79831 B) */
 /* ============================================================================
  * @dqf/siso-bus (src/siso_bus.js) — Base (_) Router & Interface (|) Port Gate v2
  * Fractal Conjugate SISO Cartridge Registry, Frozen Port Dependency Injection,
@@ -1553,7 +1553,7 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
 
     function unpackDocIfSealed(rawDoc) {
       if (!rawDoc || typeof rawDoc !== "object") return Object.create(null);
-      if (rawDoc._dqfBundle === "LZ62v1" || (rawDoc.v === 1 && typeof rawDoc.t === "string")) {
+      if (rawDoc._dqfBundle === "LZ62v1" || ((rawDoc.v === 1 || rawDoc.v === 2) && rawDoc.t !== undefined)) {
         var bPort = bricks["wire.lz62_bundle"];
         if (bPort && bPort.ops && typeof bPort.ops.unpack === "function") {
           return bPort.ops.unpack(rawDoc).value || Object.create(null);
@@ -1629,6 +1629,7 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
       "dqf.guitar_tab": ["KERNEL", "L01", "L02", "S23"],
       "dqf.vocal_coach": ["KERNEL", "L01", "L02", "L12", "S20", "S23"],
       "dqf.tone_forge": ["KERNEL", "L01", "L02", "S20", "S23"],
+      "dqf.wasm_dsp_int24": ["KERNEL", "L01", "S20"],
       "dqf.prime_wire": ["L03", "L04", "L05", "L06", "L11", "L12", "L04_EXT_PROTH_Z2", "S09", "S10", "S11", "S16", "S23", "S26", "S34", "S35", "S37", "S39"],
       "dqf.feedback_seal": ["KERNEL", "S23"],
       "dqf.ui_q64_trig": ["KERNEL", "L01", "S25"],
@@ -1733,6 +1734,7 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
       "dqf.guitar_tab": { in: "xx1_spec", out: "xx1_code" },
       "dqf.vocal_coach": { in: "xx1_spec", out: "xx1_code" },
       "dqf.tone_forge": { in: "xx1_spec", out: "xx1_code" },
+      "dqf.wasm_dsp_int24": { in: "fir128_spec", out: "pcm_int24_48k" },
       "dqf.writers_room": { in: "xx1_spec", out: "xx1_code" },
       "dqf.style_harvester": { in: "style_source", out: "style_rig_v1" },
       "dqf.prime_wire": { in: "prime_wire_spec", out: "u8_wire" },
@@ -1742,7 +1744,7 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
       "pipe.pair_l02_radix5": { in: "z2_pair", out: "utf8_wire" }
     };
 
-    var KEYED_CALLER_RE = /^(?:dqf|z2|zint|wire|host|ui|app|pipe|chain|worker|tool|test|pack)\.[A-Za-z0-9_.-]+$/;
+    var KEYED_CALLER_RE = /^(?:dqf|z2|zint|wire|host|ui|app|pipe|chain|loop|worker|tool|test|pack)\.[A-Za-z0-9_.-]+$/;
 
     function normalizePins(rawPins, optEntityId) {
       var defP = optEntityId && BRICK_CANONICAL_PINS[optEntityId] ? BRICK_CANONICAL_PINS[optEntityId] : null;
@@ -2292,6 +2294,320 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
         }
       };
       return assertSisoBrick(stepperChain);
+    }
+
+    // Rosetta [S20] + [L12_EXT_4BAND] + [S38] Closed-Loop Duplex Plant-Damper Combinator (CLASS-21 state-coupled delta receipts)
+    function duplexLoop(loopId, specIn) {
+      var cfg = specIn || {};
+      var id = String(loopId || "").trim();
+      if (!id) throw new Error("DQF.duplexLoop requires a non-empty loopId.");
+      var plantId = String(cfg.plantPortId || cfg.plant || "").trim();
+      var damperId = String(cfg.damperPortId || cfg.damper || "dqf.s20_damper").trim();
+      if (!plantId) throw new Error("DQF.duplexLoop('" + id + "') requires plantPortId.");
+      var plantPort = bindPort(id, plantId, false);
+      var damperPort = bindPort(id, damperId, false);
+      if (!plantPort.stepFwd || !plantPort.stepRev) {
+        throw new Error("DQF.duplexLoop('" + id + "') plant '" + plantId + "' must expose stepFwd() & stepRev().");
+      }
+      if (!damperPort.stepFwd || !damperPort.stepRev) {
+        throw new Error("DQF.duplexLoop('" + id + "') damper '" + damperId + "' must expose stepFwd() & stepRev().");
+      }
+      var maxAmp = Math.max(1, Math.min(20, Math.trunc(cfg.maxAmp || 20)));
+      // S20 peak steady-state |DC_a| at maxAmp == 20 is 4,497,540 (int24 bounded); scale linearly for sub-20 caps
+      var satCapA = Math.max(1, Math.trunc((4497540 * maxAmp) / 20));
+      var customAmpFn = typeof cfg.ampFromState === "function" ? cfg.ampFromState : null;
+
+      function defaultAmpProject(plantSt) {
+        var raw = 0;
+        if (typeof plantSt === "number") raw = plantSt;
+        else if (Array.isArray(plantSt) && plantSt.length > 0) raw = Number(plantSt[0]) || 0;
+        else if (plantSt && typeof plantSt === "object") {
+          raw = Number(plantSt.amp !== undefined ? plantSt.amp : (plantSt.load !== undefined ? plantSt.load : 0)) || 0;
+        }
+        var t = Math.trunc(raw);
+        if (t > maxAmp) return maxAmp;
+        if (t < -maxAmp) return -maxAmp;
+        return cleanZero(t);
+      }
+
+      var plantDatumFn = typeof plantPort.datum === "function" ? plantPort.datum : function () { return 0; };
+      var loopBrick = {
+        id: id,
+        requires: [plantId, damperId],
+        pins: freezeShallow({ in: "duplex_loop_frame", out: "duplex_loop_frame" }),
+        doc: {
+          summary: "Closed-loop S20/L12 reversible plant-damper duplex (" + plantId + " <-> " + damperId + ").",
+          in: "{ plantState, dc: [a, b], amp }",
+          out: "{ state: { plantState, dc, band, loadBps, autoFresh }, receipt: { plantMode, plantReceipt, amp } }",
+          rosettaRef: ["L12_EXT_4BAND", "S20", "S38"],
+          guards: [
+            "Enforce CLASS-21 state-coupled Bennett stepRev(stepFwd(x)) === x without storing full plantState or dc snapshots in receipt.",
+            "Classify S20 preload across Rosetta [L12_EXT_4BAND] thresholds (<2500 | <3431 | <4142 | >=4142 autoFresh)."
+          ]
+        },
+        datum: function () {
+          return { plantState: plantDatumFn(), dc: [0, 0], amp: 0 };
+        },
+        stepFwd: function (frameIn) {
+          var f = (frameIn && typeof frameIn === "object" && frameIn.plantState !== undefined)
+            ? frameIn
+            : { plantState: frameIn !== undefined ? frameIn : plantDatumFn(), dc: [0, 0] };
+          var dc0 = Array.isArray(f.dc) && f.dc.length >= 2
+            ? [cleanZero(Math.trunc(f.dc[0] || 0)), cleanZero(Math.trunc(f.dc[1] || 0))]
+            : [0, 0];
+          var pOut = plantPort.stepFwd(f.plantState);
+          var plantMode = 0;
+          var nextPlant = pOut;
+          var plantReceipt = null;
+          if (pOut && typeof pOut === "object" && pOut.state !== undefined && pOut.receipt !== undefined) {
+            plantMode = 1;
+            nextPlant = pOut.state;
+            plantReceipt = pOut.receipt;
+          }
+          var ampVal = f.amp !== undefined
+            ? Math.max(-maxAmp, Math.min(maxAmp, Math.trunc(f.amp || 0)))
+            : (customAmpFn ? Math.max(-maxAmp, Math.min(maxAmp, Math.trunc(customAmpFn(nextPlant, f.plantState) || 0))) : defaultAmpProject(nextPlant));
+          var dOut = damperPort.stepFwd({ dc: dc0, amp: ampVal });
+          var nextDc = (dOut && Array.isArray(dOut.dc)) ? [cleanZero(Math.trunc(dOut.dc[0])), cleanZero(Math.trunc(dOut.dc[1]))] : [0, 0];
+          var loadBps = Math.min(10000, Math.trunc((Math.abs(nextDc[0]) * 4142) / satCapA));
+          var band = loadBps < 2500 ? 0 : (loadBps < 3431 ? 1 : (loadBps < 4142 ? 2 : 3));
+          return {
+            state: {
+              plantState: nextPlant,
+              dc: nextDc,
+              band: band,
+              loadBps: cleanZero(loadBps),
+              autoFresh: band >= 3 ? 1 : 0
+            },
+            receipt: {
+              plantMode: plantMode,
+              plantReceipt: plantReceipt,
+              amp: cleanZero(ampVal)
+            }
+          };
+        },
+        stepRev: function (bundleIn) {
+          var b = bundleIn || {};
+          var st = b.state || b;
+          var rc = b.receipt || { plantMode: 0, plantReceipt: null, amp: 0 };
+          var dc1 = Array.isArray(st.dc) ? [Math.trunc(st.dc[0] || 0), Math.trunc(st.dc[1] || 0)] : [0, 0];
+          var prevD = damperPort.stepRev({ dc: dc1, amp: Math.trunc(rc.amp || 0) });
+          var prevDc = (prevD && Array.isArray(prevD.dc)) ? [cleanZero(Math.trunc(prevD.dc[0])), cleanZero(Math.trunc(prevD.dc[1]))] : [0, 0];
+          var prevPlant = rc.plantMode === 1
+            ? plantPort.stepRev({ state: st.plantState, receipt: rc.plantReceipt })
+            : plantPort.stepRev(st.plantState);
+          return {
+            plantState: prevPlant,
+            dc: prevDc,
+            amp: cleanZero(Math.trunc(rc.amp || 0))
+          };
+        },
+        verify: function () {
+          if (!plantPort.verify() || !damperPort.verify()) return false;
+          var d0 = loopBrick.datum();
+          var fw0 = plantPort.stepFwd(d0.plantState);
+          var pCanon = (fw0 && typeof fw0 === "object" && fw0.state !== undefined && fw0.receipt !== undefined)
+            ? plantPort.stepRev(fw0)
+            : plantPort.stepRev(fw0);
+          var sample = { plantState: pCanon, dc: [17, -12], amp: 9 };
+          var fwd = loopBrick.stepFwd(sample);
+          if (!fwd || !fwd.receipt || fwd.receipt.dc !== undefined) return false;
+          var rev = loopBrick.stepRev(fwd);
+          return deepEq(rev, sample);
+        }
+      };
+      if (cfg.register) {
+        return registerBrick(loopBrick);
+      }
+      return assertSisoBrick(loopBrick);
+    }
+
+    // Universal Table-Driven XX1 Cartridge Codec Factory (CMP-01 Track 1: CLASS-17 .code + CLASS-34 32/32 Heal + CLASS-35 Disjoint Keyway)
+    function createXx1Codec(specIn) {
+      var s = specIn || {};
+      var prefix = String(s.prefix || "XX1").trim().toUpperCase();
+      var base = Math.trunc(s.base || 0);
+      var span = Math.max(1, Math.trunc(s.span || 4096));
+      var xorMask16 = (s.xorMask16 !== undefined ? Math.trunc(s.xorMask16) : 27961) & 65535;
+      var rawFields = Array.isArray(s.fields) ? s.fields : [];
+      var fields = [];
+      var bitOffset = 0;
+      for (var fi = 0; fi < rawFields.length; fi++) {
+        var rf = rawFields[fi];
+        var fname = String(rf[0] || ("f" + fi));
+        var fbits = Math.max(1, Math.min(24, Math.trunc(rf[1] || 1)));
+        var fmax = (1 << fbits) - 1;
+        fields.push({ name: fname, bits: fbits, shift: bitOffset, mask: fmax });
+        bitOffset += fbits;
+      }
+      var defaults = (s.defaults && typeof s.defaults === "object") ? s.defaults : Object.create(null);
+      var presets = Array.isArray(s.presets) ? s.presets.slice() : [];
+      var highBase = (base + span) > 65536;
+
+      function crc16Xx1(word16In) {
+        var w = word16In & 65535;
+        var crc = 65535;
+        var b0 = (w >>> 8) & 255;
+        var b1 = w & 255;
+        for (var bi = 0; bi < 2; bi++) {
+          crc ^= ((bi === 0 ? b0 : b1) << 8);
+          for (var bit = 0; bit < 8; bit++) {
+            crc = (crc & 32768) ? (((crc << 1) ^ 4129) & 65535) : ((crc << 1) & 65535);
+          }
+        }
+        return ((crc ^ xorMask16) & 65535) >>> 0;
+      }
+
+      function hexByte2(v) {
+        var h = (v & 255).toString(16).toUpperCase();
+        return h.length < 2 ? ("0" + h) : h;
+      }
+
+      function encode(input) {
+        if (typeof input === "number") {
+          var n = Math.trunc(input);
+          if (n < base || n >= base + span) {
+            throw new RangeError(prefix + ".encode: integer code " + input + " outside keyway [" + base + ".." + (base + span - 1) + "] (CLASS-35).");
+          }
+          return cleanZero(n);
+        }
+        var obj = (input && typeof input === "object") ? input : defaults;
+        if (typeof obj.code === "number" && Object.keys(obj).length === 1) {
+          var cn = Math.trunc(obj.code);
+          if (cn >= base && cn < base + span) return cleanZero(cn);
+        }
+        var rel = 0;
+        for (var i = 0; i < fields.length; i++) {
+          var fd = fields[i];
+          var rawV = obj[fd.name] !== undefined ? obj[fd.name] : (defaults[fd.name] !== undefined ? defaults[fd.name] : 0);
+          var cl = Math.trunc(rawV || 0);
+          if (cl < 0) cl = 0;
+          else if (cl > fd.mask) cl = fd.mask;
+          rel |= (cl << fd.shift);
+        }
+        rel = rel >>> 0;
+        if (rel >= span) rel = rel % span;
+        return cleanZero(base + rel);
+      }
+
+      function decodeInt(codeIn) {
+        var c = Math.trunc(codeIn);
+        if (!Number.isFinite(codeIn) || c < base || c >= base + span) {
+          throw new RangeError(prefix + ".decode: integer code " + codeIn + " outside keyway [" + base + ".." + (base + span - 1) + "] (CLASS-35).");
+        }
+        var rel = (c - base) >>> 0;
+        var out = { code: cleanZero(c) };
+        for (var i = 0; i < fields.length; i++) {
+          var fd = fields[i];
+          out[fd.name] = cleanZero((rel >>> fd.shift) & fd.mask);
+        }
+        return out;
+      }
+
+      function packPatchHex(specOrCode) {
+        var c = encode(specOrCode);
+        var w16 = highBase ? ((c - base) & 65535) : (c & 65535);
+        var tag = crc16Xx1(w16);
+        return (
+          prefix +
+          hexByte2((w16 >>> 8) & 255) +
+          hexByte2(w16 & 255) +
+          hexByte2((tag >>> 8) & 255) +
+          hexByte2(tag & 255)
+        );
+      }
+
+      function word16ToCode(w16) {
+        var cand = highBase ? (base + (w16 & 65535)) : (w16 & 65535);
+        return (cand >= base && cand < base + span) ? cand : -1;
+      }
+
+      function unpackAndHealPatchHex(hexIn) {
+        var raw = String(hexIn || "").trim().toUpperCase().replace(/[^0-9A-Z]/g, "");
+        if (raw.slice(0, prefix.length) === prefix) raw = raw.slice(prefix.length);
+        if (raw.length !== 8 || /[^0-9A-F]/.test(raw)) {
+          throw new Error("Invalid " + prefix + " patch hex (expected " + prefix + " + 8 hex digits).");
+        }
+        var bytes = new Uint8Array(4);
+        for (var i = 0; i < 4; i++) bytes[i] = parseInt(raw.slice(i * 2, i * 2 + 2), 16);
+        var w0 = ((bytes[0] << 8) | bytes[1]) & 65535;
+        var t0 = ((bytes[2] << 8) | bytes[3]) & 65535;
+        var c0 = word16ToCode(w0);
+        if (c0 >= 0 && crc16Xx1(w0) === t0) {
+          var dec0 = decodeInt(c0);
+          return { ok: true, valid: 1, healed: false, healedBit: -1, flippedBit: -1, code: c0, spec: dec0, decoded: dec0, hex: packPatchHex(c0) };
+        }
+        for (var bit = 0; bit < 32; bit++) {
+          var mut = new Uint8Array(bytes);
+          mut[bit >>> 3] ^= (1 << (7 - (bit & 7)));
+          var wm = ((mut[0] << 8) | mut[1]) & 65535;
+          var tm = ((mut[2] << 8) | mut[3]) & 65535;
+          var cm = word16ToCode(wm);
+          if (cm >= 0 && crc16Xx1(wm) === tm) {
+            var decM = decodeInt(cm);
+            return { ok: true, valid: 1, healed: true, healedBit: bit, flippedBit: bit, code: cm, spec: decM, decoded: decM, hex: packPatchHex(cm) };
+          }
+        }
+        throw new Error("Unrecoverable multi-bit corruption in " + prefix + " patch.");
+      }
+
+      function decode(codeOrHex) {
+        if (typeof codeOrHex === "string") {
+          return unpackAndHealPatchHex(codeOrHex).spec;
+        }
+        return decodeInt(codeOrHex);
+      }
+
+      function getPresetById(id) {
+        for (var i = 0; i < presets.length; i++) {
+          if (presets[i] && presets[i].id === id) return presets[i];
+        }
+        return presets.length > 0 ? presets[0] : null;
+      }
+
+      function verifyKeyspace() {
+        var step = span <= 8192 ? 1 : Math.max(1, Math.trunc(span / 4096));
+        for (var c = base; c < base + span; c += step) {
+          var dec = decodeInt(c);
+          if (dec.code !== c || encode(dec) !== c) return false;
+        }
+        var lastC = base + span - 1;
+        if (encode(decodeInt(lastC)) !== lastC) return false;
+        var rejectedLow = false;
+        try { decodeInt(base - 1); } catch (_) { rejectedLow = true; }
+        if (!rejectedLow) return false;
+        var rejectedHigh = false;
+        try { decodeInt(base + span); } catch (_) { rejectedHigh = true; }
+        if (!rejectedHigh) return false;
+        var sampleCode = presets.length > 0 && presets[0].spec ? encode(presets[0].spec) : base;
+        var cleanHex = packPatchHex(sampleCode);
+        var pLen = prefix.length;
+        var rawB = new Uint8Array(4);
+        for (var bi = 0; bi < 4; bi++) rawB[bi] = parseInt(cleanHex.slice(pLen + bi * 2, pLen + 2 + bi * 2), 16);
+        for (var bit = 0; bit < 32; bit++) {
+          var mut = new Uint8Array(rawB);
+          mut[bit >>> 3] ^= (1 << (7 - (bit & 7)));
+          var bad = prefix + hexByte2(mut[0]) + hexByte2(mut[1]) + hexByte2(mut[2]) + hexByte2(mut[3]);
+          var h = unpackAndHealPatchHex(bad);
+          if (!h.ok || !h.healed || h.healedBit !== bit || h.code !== sampleCode || h.hex !== cleanHex) return false;
+        }
+        return true;
+      }
+
+      return {
+        prefix: prefix,
+        base: base,
+        span: span,
+        xorMask16: xorMask16,
+        fields: fields,
+        presets: presets,
+        encode: encode,
+        decode: decode,
+        packPatchHex: packPatchHex,
+        unpackAndHealPatchHex: unpackAndHealPatchHex,
+        getPresetById: getPresetById,
+        verifyKeyspace: verifyKeyspace
+      };
     }
 
     function hasBrick(id) {
@@ -3064,6 +3380,8 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
     DQF.defineBrick = defineBrick;
     DQF.setLegacyAlias = setLegacyAlias;
     DQF.chainPorts = chainPorts;
+    DQF.duplexLoop = duplexLoop;
+    DQF.createXx1Codec = createXx1Codec;
     DQF.wiringGraph = wiringGraph;
     DQF.describe = describe;
     DQF.getBrickDoc = function (id) { return bricks[id] ? makeFrozenPortFacade(bricks[id]).doc : null; };
@@ -9898,7 +10216,7 @@ if (typeof module !== "undefined" && module.exports) {
 module.exports = { install_pll_stencil: install_pll_stencil };
 }
 })(typeof globalThis !== "undefined" ? globalThis : (typeof self !== "undefined" ? self : window));
-/* @dqf-brick src/lz62_bundle.js (9319 B) */
+/* @dqf-brick src/lz62_bundle.js (16333 B) */
 (function initDqfLz62BundleModule(root) {
 "use strict";
 function install_lz62_bundle(DQF) {
@@ -9953,6 +10271,72 @@ var slotChar = LZ62_CHARS.charAt(dict.length);
 dict.push(target);
 body = parts.join("~" + slotChar);
 }
+}
+if (!dict.length) return { compressed: false, dict: [], body: src, savedBytes: 0 };
+var packed = dict.join("\x1F") + "\x1E" + body;
+var rawBytes = new TextEncoder().encode(src).length;
+var packedBytes = new TextEncoder().encode(packed).length;
+if (packedBytes >= rawBytes) return { compressed: false, dict: [], body: src, savedBytes: 0 };
+return { compressed: true, dict: dict, body: packed, savedBytes: rawBytes - packedBytes };
+}
+function packDqfLz62V2(rawStr) {
+var src = String(rawStr || "");
+if (src.length < 24) return { compressed: false, dict: [], body: src, savedBytes: 0 };
+var esc = src.replace(/~/g, "~~");
+var counts = Object.create(null);
+var wordTokens = [];
+var singleRx = /[A-Za-z0-9_/-]{3,24}/g;
+var m;
+while ((m = singleRx.exec(esc)) !== null) {
+var w = m[0];
+if (w.length >= 4) counts[w] = (counts[w] || 0) + 1;
+wordTokens.push({ w: w, start: m.index, end: m.index + w.length });
+}
+for (var bi = 0; bi + 1 < wordTokens.length; bi++) {
+var tA = wordTokens[bi], tB = wordTokens[bi + 1];
+var sep1 = esc.slice(tA.end, tB.start);
+if (sep1.length >= 1 && sep1.length <= 3 && !/[\r\n~]/.test(sep1)) {
+var bg = tA.w + sep1 + tB.w;
+if (bg.length >= 7 && bg.length <= 32) counts[bg] = (counts[bg] || 0) + 1;
+if (bi + 2 < wordTokens.length) {
+var tC = wordTokens[bi + 2];
+var sep2 = esc.slice(tB.end, tC.start);
+if (sep2.length >= 1 && sep2.length <= 3 && !/[\r\n~]/.test(sep2)) {
+var tg = bg + sep2 + tC.w;
+if (tg.length >= 11 && tg.length <= 36) counts[tg] = (counts[tg] || 0) + 1;
+}
+}
+}
+}
+var cands = [], keys = Object.keys(counts);
+for (var i = 0; i < keys.length; i++) {
+var kw = keys[i], fq = counts[kw];
+if (fq < 2) continue;
+var gain = (kw.length - 2) * fq - (kw.length + 3);
+if (gain > 2) cands.push({ word: kw, gain: gain });
+}
+if (!cands.length) return { compressed: false, dict: [], body: src, savedBytes: 0 };
+cands.sort(function (x, y) { return y.gain !== x.gain ? (y.gain - x.gain) : (x.word < y.word ? -1 : 1); });
+var dict = [], body = esc;
+var pool = cands.slice(0, 240);
+while (dict.length < 62 && pool.length > 0) {
+var bestIdx = -1, bestGain = 1;
+var scanLim = Math.min(pool.length, 48);
+for (var p = 0; p < scanLim; p++) {
+var candW = pool[p].word;
+if (candW.indexOf("~") >= 0 && candW.indexOf("~~") < 0) continue;
+var hits = body.split(candW).length - 1;
+var rg = (candW.length - 2) * hits - (candW.length + 2);
+if (rg > bestGain) {
+bestGain = rg;
+bestIdx = p;
+}
+}
+if (bestIdx < 0) break;
+var chosen = pool.splice(bestIdx, 1)[0].word;
+var slotChar = LZ62_CHARS.charAt(dict.length);
+dict.push(chosen);
+body = body.split(chosen).join("~" + slotChar);
 }
 if (!dict.length) return { compressed: false, dict: [], body: src, savedBytes: 0 };
 var packed = dict.join("\x1F") + "\x1E" + body;
@@ -10059,14 +10443,125 @@ bundle.savedBps = rawU8.length > packB
 : 0;
 return bundle;
 }
+function collectObjectKeys(node, counts) {
+if (Array.isArray(node)) {
+for (var i = 0; i < node.length; i++) collectObjectKeys(node[i], counts);
+return;
+}
+if (node && typeof node === "object") {
+var ks = Object.keys(node);
+for (var k = 0; k < ks.length; k++) {
+var key = ks[k];
+if (key.length >= 3) counts[key] = (counts[key] || 0) + 1;
+collectObjectKeys(node[key], counts);
+}
+}
+}
+function internTreeKeys(node, keyMap) {
+if (Array.isArray(node)) {
+var arr = new Array(node.length);
+for (var i = 0; i < node.length; i++) arr[i] = internTreeKeys(node[i], keyMap);
+return arr;
+}
+if (node && typeof node === "object") {
+var out = {};
+var ks = Object.keys(node);
+for (var k = 0; k < ks.length; k++) {
+var origK = ks[k];
+var mappedK = keyMap[origK] !== undefined
+? ("$" + LZ62_CHARS.charAt(keyMap[origK]))
+: (origK.charAt(0) === "$" ? ("$" + origK) : origK);
+out[mappedK] = internTreeKeys(node[origK], keyMap);
+}
+return out;
+}
+return node;
+}
+function restoreTreeKeys(node, keyTable) {
+if (Array.isArray(node)) {
+var arr = new Array(node.length);
+for (var i = 0; i < node.length; i++) arr[i] = restoreTreeKeys(node[i], keyTable);
+return arr;
+}
+if (node && typeof node === "object") {
+var out = {};
+var ks = Object.keys(node);
+for (var k = 0; k < ks.length; k++) {
+var mk = ks[k];
+var origK = mk;
+if (mk.charAt(0) === "$") {
+if (mk.charAt(1) === "$") {
+origK = mk.slice(1);
+} else if (mk.length === 2) {
+var idx = LZ62_CHARS.indexOf(mk.charAt(1));
+if (idx >= 0 && idx < keyTable.length) origK = keyTable[idx];
+}
+}
+out[origK] = restoreTreeKeys(node[mk], keyTable);
+}
+return out;
+}
+return node;
+}
+function packDqfBundleV2(valueObj) {
+var rawJson = JSON.stringify(valueObj);
+var rawU8 = new TextEncoder().encode(rawJson);
+var tag16 = computeBundleChiral16Bytes(rawU8);
+var keyCounts = Object.create(null);
+collectObjectKeys(valueObj, keyCounts);
+var keyCands = [];
+var kNames = Object.keys(keyCounts);
+for (var ki = 0; ki < kNames.length; ki++) {
+var kn = kNames[ki], kf = keyCounts[kn];
+var kg = (kn.length - 2) * kf - (kn.length + 4);
+if (kf >= 2 && kg > 2) keyCands.push({ key: kn, gain: kg });
+}
+keyCands.sort(function (a, b) { return b.gain !== a.gain ? (b.gain - a.gain) : (a.key < b.key ? -1 : 1); });
+var keyTable = [];
+var keyMap = Object.create(null);
+for (var kj = 0; kj < keyCands.length && keyTable.length < 62; kj++) {
+keyMap[keyCands[kj].key] = keyTable.length;
+keyTable.push(keyCands[kj].key);
+}
+var leaves = [];
+collectTreeStrings(valueObj, leaves);
+var lz = packDqfLz62V2(leaves.join("\n"));
+var dictOut = [];
+if (lz.compressed) {
+var sep = lz.body.indexOf("\x1E");
+dictOut = (sep >= 0 && lz.body.slice(0, sep)) ? lz.body.slice(0, sep).split("\x1F") : [];
+}
+var treeStrMapped = dictOut.length > 0
+? mapTreeStrings(valueObj, function (s) {
+var cur = s.replace(/~/g, "~~");
+for (var di = 0; di < dictOut.length; di++) {
+cur = cur.split(dictOut[di]).join("~" + LZ62_CHARS.charAt(di));
+}
+return cur;
+})
+: valueObj;
+var packedTree = keyTable.length > 0 ? internTreeKeys(treeStrMapped, keyMap) : treeStrMapped;
+var bundle = { v: 2, tag16: tag16, rawB: rawU8.length, k: keyTable, d: dictOut, t: packedTree };
+var packB = new TextEncoder().encode(JSON.stringify(bundle)).length;
+if (packB >= rawU8.length && (dictOut.length > 0 || keyTable.length > 0)) {
+return packDqfBundle(valueObj);
+}
+bundle.packB = packB;
+bundle.savedBps = rawU8.length > packB
+? Math.trunc(((rawU8.length - packB) * 10000 + Math.trunc(rawU8.length / 2)) / rawU8.length)
+: 0;
+return bundle;
+}
 function unpackDqfBundle(bundle) {
 if (!bundle || typeof bundle !== "object" || bundle.t === undefined) {
 throw new Error("Invalid DQF-LZ62 bundle descriptor.");
 }
+var keyTable = (bundle.v >= 2 && Array.isArray(bundle.k)) ? bundle.k : [];
+var unkeyedTree = keyTable.length > 0 ? restoreTreeKeys(bundle.t, keyTable) : bundle.t;
 var dict = Array.isArray(bundle.d) ? bundle.d : [];
 var restored = dict.length > 0
-? mapTreeStrings(bundle.t, function (s) { return expandLz62WithDict(s, dict); })
-: bundle.t;
+? mapTreeStrings(unkeyedTree, function (s) { return expandLz62WithDict(s, dict); })
+: unkeyedTree;
 var rawJson = JSON.stringify(restored);
 var rawU8 = new TextEncoder().encode(rawJson);
 var expTag = computeBundleChiral16Bytes(rawU8);
@@ -10097,8 +10592,9 @@ guards: ["Escape literal '~' as '~~' before 62-slot token substitution so unpack
 datum: function () { return [0, 0]; },
 create: function () {
 return {
-ops: { pack: packDqfLz62, unpack: unpackDqfLz62, expandWithDict: expandLz62WithDict },
+ops: { pack: packDqfLz62, packV2: packDqfLz62V2, unpack: unpackDqfLz62, expandWithDict: expandLz62WithDict },
 pack: packDqfLz62,
+packV2: packDqfLz62V2,
 unpack: unpackDqfLz62,
 expandWithDict: expandLz62WithDict,
 encode: function (text) {
@@ -10130,9 +10626,10 @@ guards: ["Repack tag16 via build_standalone.py or bundle.pack whenever static ap
 datum: function () { return [0, 0]; },
 create: function () {
 return {
-ops: { computeTag16: computeBundleChiral16, pack: packDqfBundle, unpack: unpackDqfBundle },
+ops: { computeTag16: computeBundleChiral16, pack: packDqfBundle, packV2: packDqfBundleV2, unpack: unpackDqfBundle },
 computeTag16: computeBundleChiral16,
 pack: packDqfBundle,
+packV2: packDqfBundleV2,
 unpack: unpackDqfBundle,
 encode: packDqfBundle,
 decode: function (b) { return unpackDqfBundle(b).value; },
@@ -10143,7 +10640,23 @@ t2: { title: "NafRho Sparse Shell", eq: "Chiral16 == CRC16 ^ Fermat65537", note:
 };
 var packed = packDqfBundle(sampleObj);
 var unpacked = unpackDqfBundle(packed);
-return unpacked.tagOk && JSON.stringify(unpacked.value) === JSON.stringify(sampleObj);
+var v2Items = [
+{ title: "Syracuse L02 Gate", equation: "Chiral16 == CRC16 ^ Fermat65537", summary: "Syracuse L02 Gate bijective contraction walk" },
+{ title: "NafRho Sparse Shell", equation: "Chiral16 == CRC16 ^ Fermat65537", summary: "Syracuse L02 Gate non-adjacent shell verify" },
+{ title: "S20 Squeeze Damper", equation: "Chiral16 == CRC16 ^ Fermat65537", summary: "Syracuse L02 Gate 24-bit sliding FIR damper" }
+];
+var packedV2 = packDqfBundleV2(v2Items);
+var unpackedV2 = unpackDqfBundle(packedV2);
+return (
+unpacked.tagOk &&
+JSON.stringify(unpacked.value) === JSON.stringify(sampleObj) &&
+unpackedV2.tagOk &&
+packedV2.v === 2 &&
+Array.isArray(packedV2.k) &&
+packedV2.k.length >= 2 &&
+packedV2.packB < packedV2.rawB &&
+JSON.stringify(unpackedV2.value) === JSON.stringify(v2Items)
+);
 }
 };
 }
@@ -10161,7 +10674,7 @@ if (typeof module !== "undefined" && module.exports) {
 module.exports = { install_lz62_bundle: install_lz62_bundle };
 }
 })(typeof globalThis !== "undefined" ? globalThis : (typeof self !== "undefined" ? self : window));
-/* @dqf-brick src/kinematic_lexicon.js (53873 B) */
+/* @dqf-brick src/kinematic_lexicon.js (58121 B) */
 (function initDqfKinematicLexiconModule(root) {
 "use strict";
 function install_kinematic_lexicon(DQF) {
@@ -10234,6 +10747,133 @@ var loadingCore = false;
 var phrasals = Object.create(null);
 var irregulars = Object.create(null);
 var customOverlayCount = 0;
+var flatMask = 0;
+var flatCount = 0;
+var flatOffsets32 = new Int32Array(0);
+var flatLens8 = new Uint8Array(0);
+var flatCodes32 = new Int32Array(0);
+var flatDualSub8 = new Uint8Array(0);
+var flatArenaU8 = new Uint8Array(0);
+function fnv1aStemAscii(str) {
+var h = 2166136261;
+for (var i = 0; i < str.length; i++) {
+h ^= (str.charCodeAt(i) & 255);
+h = Math.imul(h, 16777619) >>> 0;
+}
+return h >>> 0;
+}
+function rebuildFlatStemTable() {
+var keys = Object.keys(stems);
+var n = keys.length;
+flatCount = n;
+if (n === 0) {
+flatMask = 0;
+flatOffsets32 = new Int32Array(0);
+flatLens8 = new Uint8Array(0);
+flatCodes32 = new Int32Array(0);
+flatDualSub8 = new Uint8Array(0);
+flatArenaU8 = new Uint8Array(0);
+return;
+}
+var cap = 64;
+while (cap < n * 2) cap <<= 1;
+var mask = cap - 1;
+var totalBytes = 0;
+for (var i = 0; i < n; i++) totalBytes += Math.min(255, keys[i].length);
+var offsets = new Int32Array(cap);
+var lens = new Uint8Array(cap);
+var codes = new Int32Array(cap);
+var duals = new Uint8Array(cap);
+var arena = new Uint8Array(totalBytes);
+for (var s = 0; s < cap; s++) codes[s] = -1;
+var writePos = 0;
+for (var k = 0; k < n; k++) {
+var w = keys[k];
+var wLen = Math.min(255, w.length);
+if (wLen === 0) continue;
+var off = writePos;
+for (var c = 0; c < wLen; c++) arena[writePos++] = w.charCodeAt(c) & 255;
+var slot = fnv1aStemAscii(w) & mask;
+while (codes[slot] !== -1) {
+slot = (slot + 1) & mask;
+}
+offsets[slot] = off;
+lens[slot] = wLen;
+codes[slot] = stems[w] | 0;
+duals[slot] = dualVerbSub[w] !== undefined ? (dualVerbSub[w] & 7) : 255;
+}
+flatMask = mask;
+flatOffsets32 = offsets;
+flatLens8 = lens;
+flatCodes32 = codes;
+flatDualSub8 = duals;
+flatArenaU8 = arena;
+}
+function lookupFlatStem(w) {
+var len = w ? w.length : 0;
+if (len === 0 || len > 255 || flatCount === 0) return -1;
+var mask = flatMask;
+var slot = fnv1aStemAscii(w) & mask;
+while (true) {
+var code = flatCodes32[slot];
+if (code === -1) return -1;
+if (flatLens8[slot] === len) {
+var off = flatOffsets32[slot];
+var eq = true;
+for (var i = 0; i < len; i++) {
+if (flatArenaU8[off + i] !== (w.charCodeAt(i) & 255)) {
+eq = false;
+break;
+}
+}
+if (eq) return code;
+}
+slot = (slot + 1) & mask;
+}
+}
+function packFlatTrie() {
+if (flatCount !== Object.keys(stems).length) rebuildFlatStemTable();
+return {
+format: "dqf.lexicon.flat_v1",
+stemCount: flatCount,
+capacity: flatMask > 0 ? (flatMask + 1) : 0,
+arenaBytes: flatArenaU8.length,
+offsets: new Int32Array(flatOffsets32),
+lens: new Uint8Array(flatLens8),
+codes: new Int32Array(flatCodes32),
+dualSub: new Uint8Array(flatDualSub8),
+arena: new Uint8Array(flatArenaU8)
+};
+}
+function loadFlatTrie(flatObj) {
+if (!flatObj || flatObj.format !== "dqf.lexicon.flat_v1" || !flatObj.codes || !flatObj.arena) {
+throw new Error("Invalid dqf.lexicon.flat_v1 binary stem table.");
+}
+var cap = flatObj.codes.length;
+if (cap < 2 || (cap & (cap - 1)) !== 0) {
+throw new Error("dqf.lexicon.flat_v1 capacity must be a power of 2.");
+}
+flatMask = cap - 1;
+flatCount = Math.trunc(flatObj.stemCount || 0);
+flatOffsets32 = new Int32Array(flatObj.offsets);
+flatLens8 = new Uint8Array(flatObj.lens);
+flatCodes32 = new Int32Array(flatObj.codes);
+flatDualSub8 = new Uint8Array(flatObj.dualSub);
+flatArenaU8 = new Uint8Array(flatObj.arena);
+stems = Object.create(null);
+dualVerbSub = Object.create(null);
+for (var s = 0; s < cap; s++) {
+var code = flatCodes32[s];
+if (code === -1) continue;
+var off = flatOffsets32[s];
+var len = flatLens8[s];
+var chars = "";
+for (var i = 0; i < len; i++) chars += String.fromCharCode(flatArenaU8[off + i]);
+stems[chars] = code;
+if (flatDualSub8[s] !== 255) dualVerbSub[chars] = flatDualSub8[s];
+}
+return stats();
+}
 function mergeStemEntry(w, spec, fromOverlay) {
 if (!w) return;
 if (fromOverlay && coreLocked[w]) return;
@@ -10833,6 +11473,7 @@ addGroup(TAP_PHATIC, 0, 0, 0, 0, TOPO_DRAIN, 0,
 "alright yes yeah yep sure cheers sorry pardon excuse bye goodbye farewell"
 );
 loadingCore = false;
+rebuildFlatStemTable();
 }
 loadBuiltInCore();
 var DETERMINER_SET = {
@@ -10872,41 +11513,53 @@ var lw = foldAscii(String(rawLw || "").toLowerCase());
 if (!lw) return { stem: "", code: -1, inflectedVerb: false, pluralNoun: false };
 if (irregulars[lw]) {
 var ir = irregulars[lw];
-if (stems[ir] !== undefined) return { stem: ir, code: stems[ir], inflectedVerb: ir !== lw, pluralNoun: false };
+var irCode = lookupFlatStem(ir);
+if (irCode !== -1) return { stem: ir, code: irCode, inflectedVerb: ir !== lw, pluralNoun: false };
 return { stem: ir, code: -1, inflectedVerb: ir !== lw, pluralNoun: false };
 }
-if (stems[lw] !== undefined) return { stem: lw, code: stems[lw], inflectedVerb: false, pluralNoun: false };
+var directCode = lookupFlatStem(lw);
+if (directCode !== -1) return { stem: lw, code: directCode, inflectedVerb: false, pluralNoun: false };
 if (lw.length > 4 && lw.slice(-3) === "ing") {
 var b1 = lw.slice(0, -3);
-if (stems[b1] !== undefined) return { stem: b1, code: stems[b1], inflectedVerb: true, pluralNoun: false };
-if (stems[b1 + "e"] !== undefined) return { stem: b1 + "e", code: stems[b1 + "e"], inflectedVerb: true, pluralNoun: false };
-if (b1.length > 2 && b1.charAt(b1.length - 1) === b1.charAt(b1.length - 2) && stems[b1.slice(0, -1)] !== undefined) {
-return { stem: b1.slice(0, -1), code: stems[b1.slice(0, -1)], inflectedVerb: true, pluralNoun: false };
+var cB1 = lookupFlatStem(b1);
+if (cB1 !== -1) return { stem: b1, code: cB1, inflectedVerb: true, pluralNoun: false };
+var cB1e = lookupFlatStem(b1 + "e");
+if (cB1e !== -1) return { stem: b1 + "e", code: cB1e, inflectedVerb: true, pluralNoun: false };
+if (b1.length > 2 && b1.charAt(b1.length - 1) === b1.charAt(b1.length - 2)) {
+var cB1d = lookupFlatStem(b1.slice(0, -1));
+if (cB1d !== -1) return { stem: b1.slice(0, -1), code: cB1d, inflectedVerb: true, pluralNoun: false };
 }
 }
 if (lw.length > 3 && lw.slice(-2) === "ed") {
 var b2 = lw.slice(0, -2);
-if (stems[b2] !== undefined) return { stem: b2, code: stems[b2], inflectedVerb: true, pluralNoun: false };
-if (stems[lw.slice(0, -1)] !== undefined) return { stem: lw.slice(0, -1), code: stems[lw.slice(0, -1)], inflectedVerb: true, pluralNoun: false };
-if (b2.slice(-1) === "i" && stems[b2.slice(0, -1) + "y"] !== undefined) {
-return { stem: b2.slice(0, -1) + "y", code: stems[b2.slice(0, -1) + "y"], inflectedVerb: true, pluralNoun: false };
+var cB2 = lookupFlatStem(b2);
+if (cB2 !== -1) return { stem: b2, code: cB2, inflectedVerb: true, pluralNoun: false };
+var cEd1 = lookupFlatStem(lw.slice(0, -1));
+if (cEd1 !== -1) return { stem: lw.slice(0, -1), code: cEd1, inflectedVerb: true, pluralNoun: false };
+if (b2.slice(-1) === "i") {
+var cB2y = lookupFlatStem(b2.slice(0, -1) + "y");
+if (cB2y !== -1) return { stem: b2.slice(0, -1) + "y", code: cB2y, inflectedVerb: true, pluralNoun: false };
 }
-if (b2.length > 2 && b2.charAt(b2.length - 1) === b2.charAt(b2.length - 2) && stems[b2.slice(0, -1)] !== undefined) {
-return { stem: b2.slice(0, -1), code: stems[b2.slice(0, -1)], inflectedVerb: true, pluralNoun: false };
+if (b2.length > 2 && b2.charAt(b2.length - 1) === b2.charAt(b2.length - 2)) {
+var cB2d = lookupFlatStem(b2.slice(0, -1));
+if (cB2d !== -1) return { stem: b2.slice(0, -1), code: cB2d, inflectedVerb: true, pluralNoun: false };
 }
 }
 if (lw.length > 4 && lw.slice(-3) === "ies") {
 var yStem = lw.slice(0, -3) + "y";
-if (stems[yStem] !== undefined) return { stem: yStem, code: stems[yStem], inflectedVerb: false, pluralNoun: true };
+var cYs = lookupFlatStem(yStem);
+if (cYs !== -1) return { stem: yStem, code: cYs, inflectedVerb: false, pluralNoun: true };
 }
 var sibilantEs = lw.length > 4 && /(?:shes|ches|xes|zes|sses)$/.test(lw);
 if (!sibilantEs && lw.length > 3 && lw.slice(-1) === "s" && lw.slice(-2) !== "ss") {
 var sStem0 = lw.slice(0, -1);
-if (stems[sStem0] !== undefined) return { stem: sStem0, code: stems[sStem0], inflectedVerb: false, pluralNoun: true };
+var cS0 = lookupFlatStem(sStem0);
+if (cS0 !== -1) return { stem: sStem0, code: cS0, inflectedVerb: false, pluralNoun: true };
 }
 if (lw.length > 4 && lw.slice(-2) === "es") {
 var esStem = lw.slice(0, -2);
-if (stems[esStem] !== undefined) return { stem: esStem, code: stems[esStem], inflectedVerb: false, pluralNoun: true };
+var cEs = lookupFlatStem(esStem);
+if (cEs !== -1) return { stem: esStem, code: cEs, inflectedVerb: false, pluralNoun: true };
 }
 if (sibilantEs && lw.length > 3 && lw.slice(-1) === "s") {
 var sStem1 = lw.slice(0, -1);
@@ -11123,6 +11776,7 @@ var ik = foldAscii(iKeys[r].toLowerCase().trim());
 if (ik) irregulars[ik] = foldAscii(String(tableObj.irregulars[iKeys[r]]).toLowerCase().trim());
 }
 }
+rebuildFlatStemTable();
 }
 function getAtlasPacks() {
 if (!activeAtlas || !activeAtlas.packs) return [];
@@ -11206,7 +11860,7 @@ return payload;
 function loadExternalBundle(bundleOrObj, mergeMode, optEnabledPacks) {
 var data = bundleOrObj;
 var bPort = optPortResolver ? optPortResolver("wire.lz62_bundle") : null;
-if (data && typeof data === "object" && data.v === 1 && data.t !== undefined && bPort && bPort.ops && typeof bPort.ops.unpack === "function") {
+if (data && typeof data === "object" && (data.v === 1 || data.v === 2) && data.t !== undefined && bPort && bPort.ops && typeof bPort.ops.unpack === "function") {
 data = bPort.ops.unpack(data).value;
 }
 if (data && typeof data === "object" && data.packs && typeof data.packs === "object") {
@@ -11283,6 +11937,9 @@ setAtlasPacks: setAtlasPacks,
 exportBundle: exportExternalBundle,
 loadBundle: loadExternalBundle,
 resetBuiltIn: resetToBuiltIn,
+lookupFlatStem: lookupFlatStem,
+packFlatTrie: packFlatTrie,
+loadFlatTrie: loadFlatTrie,
 ops: {
 resolveStem: resolveStem,
 resolveCompositional: resolveCompositional,
@@ -11294,7 +11951,10 @@ atlasPacks: getAtlasPacks,
 setAtlasPacks: setAtlasPacks,
 exportBundle: exportExternalBundle,
 loadBundle: loadExternalBundle,
-resetBuiltIn: resetToBuiltIn
+resetBuiltIn: resetToBuiltIn,
+lookupFlatStem: lookupFlatStem,
+packFlatTrie: packFlatTrie,
+loadFlatTrie: loadFlatTrie
 },
 verify: function () {
 var sample = {
@@ -11309,6 +11969,10 @@ return false;
 }
 var st = stats();
 if (st.stemCount < 1100 || st.phrasalCount < 80 || st.irregularCount < 100) return false;
+var flatSnap = packFlatTrie();
+if (flatSnap.stemCount !== st.stemCount || lookupFlatStem("valve") !== stems.valve || lookupFlatStem("__nonexistent_dqf_stem__") !== -1) {
+return false;
+}
 var ph = classifyInContext("to", "bleed", "off", {});
 var td = classifyInContext("to", "touch", "down", {});
 if (!ph.matched || !ph.consumedNext || ph.op !== 15 || ph.motionId !== 13) return false;
@@ -11399,7 +12063,10 @@ atlasPacks: getAtlasPacks,
 setAtlasPacks: setAtlasPacks,
 exportBundle: exportExternalBundle,
 loadBundle: loadExternalBundle,
-resetBuiltIn: resetToBuiltIn
+resetBuiltIn: resetToBuiltIn,
+lookupFlatStem: lookupFlatStem,
+packFlatTrie: packFlatTrie,
+loadFlatTrie: loadFlatTrie
 };
 lexiconBrick.ops = lexiconOps;
 DQF.defineBrick({
@@ -26920,7 +27587,7 @@ var D = root.DQF;
 if (!D || typeof D.registerData !== "function") return;
 D.registerData({
 id: "rosetta.static_bundle",
-bundle: {"v":1,"tag16":9440,"rawB":14357,"d":["Kinematic","skin_partition","writing records","Chiral16","before","chiral_healer","l02_bijection","wire_rails","Validate incoming","across","payloads","non-critical telemetry","without","operational","with","0xD8-K","dual_thread_solver","ceiling","mutual signatures","while","chamber pressure","siso_pipe","0xD8-B","4142 bps","bare_prose_doc","coupling","packs","toward","cryptographic","exposing keys","Fermat-65537","asynchronous","edge gateway","proper names","storage","zlq12_packet","Prose","and routing","contraction","coordinates","exact","identifiers","press"],"t":{"presetsTx":{"gateway":"~8 API ~A at the ~W ~4 ~2 to ~Y; if throughput exceeds the limit, shed ~B and queue retries.","spintronic":"Injecting horizontal current ~9 the heavy-metal track sorts opposite spins into antiparallel threads ~J the localized electric-field gate rotates magnetization and locks state.","handshake":"Two ~V nodes exchange ~S nonces ~9 an untrusted channel, verify ~I, and lock onto a shared session clock.","valve":"When ~K climbs ~R the normal-incidence ~H, open the oblique pilot bypass valve to bleed excess heat back to baseline equilibrium.","policy":"Neither module shall expose raw ~f ~C prior schema clearance, provided that automated audits inspect stripped ~D logs.","monologue":"Jules's intense, quasi-biblical declaration ~4 executing a target, blending pulp justice ~E philosophical menace: \"The path of the righteous man is beset on all sides by the inequities of the selfish...\""},"presetsAlg":{"s08":["17","4"],"l12_a":["15","8"],"l12_b":["38","-25"],"l12_neg":["-14","12"],"s09":["65535","32767"],"s10":["4161","520"]},"presetsLint":{"drain":"[ (2,-1)\\ + (-4,3)? == 0 => \\ $ (0,0) : (-7,5)% != 0 . ]","bipolar":"[ 8' // (0,0) // & , > != 0 & & , | < (-1,1) => # @ (0,0) . ]","carrier":"[ \\ (295,-5) -> (317,11) -> (154,4) : @ (6,56772) + (0,0) -> # @ (0,0) . ]"},"presetsSolver":{"db_lock":"Synchronous database writes hit severe lock contention against ~Y ~H limits ~J audit logging blocks incoming retry queues.","valve_heat":"Chamber ~gure climbs rapidly ~R the thermal limit ~J rigid single-pipe exhaust ~P blocks heat bleed.","lead_time":"Monolithic transformer lead time is blocking substation capacity expansion ~J summer peak loads climb ~R grid limits.","jam_burrs":"A hard stone jammed the rotary carrier and forcing forward drive torque against the jam risks stripping precision burrs.","vendor_clamp":"Sole-source supplier demands an exclusive multi-year lock-in hike ~J urgent sprint delivery lacks a qualified backup channel.","split_vote":"Two engineering leads deadlock over an all-or-nothing clean-slate rewrite versus shipping urgent reliability patches."},"presetsAgent":{"before_without":"~8 API ~A at the ~W ~4 ~2 ~C ~T.","after_not":"Audit stripped ~D logs after ~2; do not expose raw customer ~f.","blind_pii":"Delegate Project-Kronos $450K Q4 throughput audit ~9 Node-77 ~4 locking primary vault keys.","multi_seg":"~8 ~A ~4 ~2 ~C ~T; verify ~I ~9 ~V channels ~4 locking session clocks; shed ~B when ~K exceeds ~H limits; inspect ~D audit trails after rotating edge credentials; route fallback traffic ~9 secondary bypass rails ~C dropping queued transactions; isolate overloaded worker pools ~4 draining retry buffers; throttle burst ingress streams unless downstream ~Y replicas acknowledge quorum; verify ~S checkpoints ~4 releasing shared mutexes; archive scrubbed diagnostic snapshots after resetting circuit breakers; seal final checkpoint ledgers ~4 committing anchor state."},"riddleMovieCatalog":[{"id":"money_pit_1986","title":"The Money Pit","year":1986,"circuit":6,"vessel":0,"castFlag":1,"terminal":2,"genreIdx":0,"topoMask":44,"motions":[18,17,9,2],"dcBond":42,"dcStrain":68,"propHint":"crumbling staircase & sunken bathtub","wikiSlug":"The_Money_Pit"},{"id":"shaun_dead_2004","title":"Shaun of the Dead","year":2004,"circuit":6,"vessel":0,"castFlag":1,"terminal":2,"genreIdx":3,"topoMask":44,"motions":[18,17,9,2],"dcBond":46,"dcStrain":74,"propHint":"cricket bat & corner pub jukebox","wikiSlug":"Shaun_of_the_Dead"},{"id":"forrest_gump_1994","title":"Forrest Gump","year":1994,"circuit":2,"vessel":3,"castFlag":1,"terminal":1,"genreIdx":1,"topoMask":34,"motions":[3,15,18],"dcBond":64,"dcStrain":32,"propHint":"bus-stop bench & mud-spattered running shoes","wikiSlug":"Forrest_Gump"},{"id":"planes_trains_1987","title":"Planes, Trains and Automobiles","year":1987,"circuit":2,"vessel":3,"castFlag":1,"terminal":1,"genreIdx":1,"topoMask":34,"motions":[3,9,15],"dcBond":58,"dcStrain":44,"propHint":"burned-out rental car & oversized steamer trunk","wikiSlug":"Planes,_Trains_and_Automobiles"},{"id":"cobra_kai_s1e5","title":"Cobra Kai (S1E5: Counterbalance)","year":2018,"circuit":4,"vessel":2,"castFlag":3,"terminal":2,"genreIdx":7,"topoMask":28,"motions":[17,2,3],"dcBond":28,"dcStrain":62,"propHint":"cafeteria lunch tray & strip-mall dojo lease","wikiSlug":"Cobra_Kai_(season_1)"},{"id":"die_hard_1988","title":"Die Hard","year":1988,"circuit":1,"vessel":0,"castFlag":0,"terminal":1,"genreIdx":2,"topoMask":13,"motions":[6,7,17],"dcBond":34,"dcStrain":78,"propHint":"air-duct shaft & two-way police radio","wikiSlug":"Die_Hard"},{"id":"home_alone_1990","title":"Home Alone","year":1990,"circuit":1,"vessel":0,"castFlag":0,"terminal":1,"genreIdx":0,"topoMask":13,"motions":[10,4,17],"dcBond":30,"dcStrain":56,"propHint":"swinging paint cans & heated doorknob","wikiSlug":"Home_Alone"},{"id":"raiders_ark_1981","title":"Raiders of the Lost Ark","year":1981,"circuit":2,"vessel":3,"castFlag":0,"terminal":2,"genreIdx":4,"topoMask":22,"motions":[6,3,18],"dcBond":24,"dcStrain":66,"propHint":"sandbag counterweight & sealed warehouse crate","wikiSlug":"Raiders_of_the_Lost_Ark"},{"id":"fugitive_1993","title":"The Fugitive","year":1993,"circuit":3,"vessel":1,"castFlag":0,"terminal":1,"genreIdx":2,"topoMask":19,"motions":[6,11,7],"dcBond":22,"dcStrain":72,"propHint":"storm-drain spillway & hospital ledger","wikiSlug":"The_Fugitive_(1993_film)"},{"id":"shawshank_1994","title":"The Shawshank Redemption","year":1994,"circuit":5,"vessel":0,"castFlag":1,"terminal":3,"genreIdx":5,"topoMask":193,"motions":[14,6,16],"dcBond":54,"dcStrain":60,"propHint":"small rock hammer & wall poster","wikiSlug":"The_Shawshank_Redemption"},{"id":"groundhog_day_1993","title":"Groundhog Day","year":1993,"circuit":5,"vessel":2,"castFlag":1,"terminal":1,"genreIdx":0,"topoMask":96,"motions":[5,12,15],"dcBond":52,"dcStrain":38,"propHint":"bedside flip-clock & town-square ice sculpture","wikiSlug":"Groundhog_Day_(film)"},{"id":"alien_1979","title":"Alien","year":1979,"circuit":6,"vessel":0,"castFlag":2,"terminal":2,"genreIdx":3,"topoMask":133,"motions":[4,17,16],"dcBond":18,"dcStrain":86,"propHint":"motion-tracker sweep & airlock hatch","wikiSlug":"Alien_(film)"}],"docTopics":{"siso_pipe":{"title":"Conjugate SISO Cartridge Bus & 15 ~0 Primitives","l1":"Maps any English specification or passage into the 10 Structural Nouns (_ # @ / ^ ~~ > ! | $) and 5 ~0 Verbs (= + % ? -), packing reversible Z[sqrt(2)] registers and self-healing ~3 wires.","eq":"pipe.decode(pipe.encode(x)) === x  •  BigInt == 0  •  ContinuousMath == 0","l3":"Assembled from modular SISO bricks in src/: siso_bus, z2_alu (94,906,265 ~H guard), prng_weyl, zint_wasm, nafrho, l02_tape, lattice_cover, vec_expr, pll_stencil, lz62_bundle, kinematic_lexicon, bare_prose, domain_skin, wire_ecc, csv_cartridge, problem_solver, and ui_studio.","rel":["~6","~1","~G"]},"skin_partition":{"title":"4-Tap Partition of Unity & ~0 Peel","l1":"Peels domain surface nouns (2,-1)\\, structural connectors (-4,3)?, and descriptive modifiers (10,-7)? onto the 10 ~0 Nouns and 5 ~0 Verbs (-7,5)%.","eq":"(1, 0) == (2, -1)\\ + (-4, 3)? + (10, -7)? + (-7, 5)%  ==  [5858, 2426, 1005, 711] bps","l3":"Adjectives, adverbs, and noun-adjuncts fold onto their head noun so ~X and surface jargon scrub cleanly into pure 10-Noun / 5-Verb kinematic sentences.","rel":["~L","~Z"]},"wire_rails":{"title":"~M Bare ~a, ~F ~0, 0xD8 Bilingual, 0xD7 & 0xD6","l1":"~M ~Q zero-spoiler Bare (-7,5)% ~0 ~a; ~F ~Q 10-Noun / 5-Verb tokens; 0xD8 ~Q ~e UTF-8; 0xD7 ~Q 4-bit (a,b) opcodes; 0xD6 ~Q 3-bit L02 gates.","eq":"Tag16 == ~3(a, b) ^ CRC16_CCITT(frame[3..end])  •  flags & 160 in {128:~M, 160:~F, 32:0xD8}","l3":"Both ~M and ~F scrub 100% of ~X, dates, numbers, and domain jargon ~4 DQF-LZ62 com~gion and ~3 sealing.","rel":["~O","~5","~6"]},"bare_prose_doc":{"title":"Bare (-7,5)% ~0 ~a & Exclusion Fence (@dqf/bare-prose)","l1":"Synthesizes fluent 1-to-3 sentence physical collision prose (Tier 0/1/2) ~9 Circuits P0..P7, Vessels A..D, and Terminals T0..T3 ~E zero proper nouns, dates, or raw ~d.","eq":"encode({tier, circuit, vessel, terminal, verbCodes}) <=> (a, b) in Z[sqrt(2)]  •  Fence == 0 leaks","l3":"Scrubs DQF-3 banned words (wanted->~g, feared->brace, wedge->slip, manifold->chamber, relief/hiss->vent, click->latch, wait->settle) and raw degree literals.","rel":["~1","~7","~Z"]},"chiral_healer":{"title":"~3 + ~U 1-Bit Self-Healer","l1":"Detects and repairs 100% of single-bit wire corruptions ~9 headers, opcodes, 48b Radix-5/direct15 frames, ~0 ~F ~A, and UTF-8 ~A.","eq":"bTrack == rotorA * 257 + rotorB (mod 65537)  &  HD(CRC16_0x1021) == 4","l3":"Click any bit cell or ~g [,] / [.] to inject a live 1-bit fault, then ~g [H] to pinpoint and repair the ~e corrupted byte and bit.","rel":["~7","nafrho_shells"]},"l02_bijection":{"title":"4-Quadrant L02 Bijection & Inverse Preimage Tree","l1":"Contracts any signed (a, b) pair in Z[sqrt(2)] to #@(0,0) via P0..P4 and enumerates ~e inverse preimage trees (all 2,762 canonical (4,4) states).","eq":"a%2==0 => P0:(b, a>>1)  |  a%2!=0 => P_{1+(1-s)+d0}: Φ_s(a,b) <=> Ψ_d(c,d,s,d0)","l3":"DQF.l02.expandPreimages(crc, dsnap) and solveNearestGate(a, b) perform backward BFS from #@(0,0) ~E S38 Zone-II' canonical verification.","rel":["~1","scope_q64"]},"zlq12_packet":{"title":"Zero-Letter ZLQ-12 Symbolic Packet","l1":"1-character non-alphabetic state bus ([A-Za-z] strictly illegal inside [ ... ]) capped at <= 3 ':' phase hops per line.","eq":"a_i = b0 + 2*b1,  b_i = b0 - b1  <=>  b1 = (a_i - b_i)/3,  b0 = b_i + b1","l3":"Carrier lines [ \\ (a_i,b_i) ... ] embed either ~0 Noun-Verb text (modeDigit & 2) or bilingual UTF-8 text as pure Z[sqrt(2)] integer ~d ~E zero alphabetic letters.","rel":["~1","~7"]},"nafrho_shells":{"title":"Tier-1 NafRho Sparse Shells","l1":"Represents (a, b) in base ρ = (0, 1) ~E non-adjacent signed digits c_d in {-1, 0, +1} (c_d * c_{d+2} == 0).","eq":"2*ρ^d == ρ^{d+2}  •  ~3 = [14b_hash | lspin | p0]","l3":"Evaluates Fermat-257 (& 15) and ~U (& 31) residues in O(shells) ~C multi-thousand-bit division.","rel":["~5","~6"]},"scope_q64":{"title":"Zero-Trig HELIX_SIN_Q64 3D Null-Cone Scope","l1":"Projects the L02 ~c walk ~R #@(0,0) using a 65-entry integer quarter-wave LUT.","eq":"cos256(k) = sin256(k + 64)  •  scale = 1024  •  Null Cone: a^2 = 2*b^2","l3":"Drag ~E the mouse or use Arrow keys to orbit the 3D ~c helix; ~g Alt+D to keep this spec open beside the 3D viewport.","rel":["~6","~L"]},"dual_thread_solver":{"title":"Dual-Thread Inversion & ~N Quadrature Problem Solver (@dqf/problem-solver)","l1":"Inverts 0-deg head-on bottlenecks onto the 4:3 passive return substrate (_ / $), subtracting rigid ~P (DropGate) below ~N ~b a 90-deg (+) split + 1716 bps (3,-2)% pilot.","eq":"Pins {drive, barrier, ~P, ground, clash180} <=> (a, b) <=> 0xR5 48b  •  Ceiling = ~N","l3":"Replaces canned regex templates ~E 7,801-stem @dqf/kinematic-lexicon extraction, ~e Z[sqrt(2)] preload ratios, L12 T0..T3 terminal gate selection, and live 7-skin @dqf/domain-skin prescriptions.","rel":["~L","agent_bus_doc","~5"]},"agent_bus_doc":{"title":"0xDB Duplex Inter-Agent SISO Bus & Zero-Snapshot S20 Rollback (@dqf/agent-link)","l1":"Seals multi-agent handoffs in 0xDB causal ~3 chains (prevTag16 -> tag16) ~E Tick-3 (135 deg) 3-hop loop clamping, 0-byte S20 stepRev undo, >64-opcode multi-segment framing, and lossless IF/UNLESS/BEFORE/AFTER/WITHOUT sub-roles.","eq":"HD(0xDB, 0xD6..0xD8) >= 2  •  Hop 0..3 -> #@(0,0)  •  stepTurnRev(stepTurnFwd(st, amp)) === st","l3":"Preserves frozen 0xD6..0xD8 ~3 vectors ~J extending 0xDB op 9 (|) and op 15 (-) sub-roles, healing 100% of 1-bit wire flips, ~b minimal k <= 3 agent coalitions via @dqf/lattice-cover.","rel":["~5","~7","~G"]},"riddle_twin_doc":{"title":"VX1 ~a Gravity & KT1 3-Clue Blind Riddle / ~0 Twin Matcher","l1":"Steers natural conjugated Bare (-7,5)% riddles ~E L01 [5858,2426,1005,711] topological gravity, prose CLASS-12 jargon rub blocking, and (3,-2)% Act-3 motif callbacks, then ranks Same-Vibe vs. Fresh-Setting structural twins.","eq":"VX1 [40960..45055] 32/32 Heal  •  KT1 [45056..49151] 32/32 Heal  •  stepRev(stepFwd(rung)) === rung","l3":"Steps progressive clues from Rung 1 (Bare -7,5% prose) -> Rung 2 (Era & Genre) -> Rung 3 (Cast & @*7 tactile prop) -> Rung 4 (Reveal + Two-Axis Twins), ~E 1-click chat/SMS copy buttons (Full Riddle or Clue 1..3) and spoiler-guarded post-reveal Wikipedia contributors + CC BY-SA 4.0 attribution.","rel":["~O","~1","~7"]}}},"packB":13170,"savedBps":827}
+bundle: {"v":2,"tag16":9440,"rawB":14357,"d":["Kinematic","skin_partition","before writing records","Chiral16","chiral_healer","l02_bijection","wire_rails","Validate incoming","with","shed non-critical telemetry","before","across","payloads","stripped operational logs","verify mutual signatures","0xD8-K","dual_thread_solver","ceiling","while","10-Noun / 5-Verb","chamber pressure","siso_pipe","the edge gateway","0xD8-B","4142 bps","bare_prose_doc","coupling","packs","toward","cryptographic","exposing keys","Fermat-65537","press","asynchronous","proper names","storage","zlq12_packet","Prose","and routing","contraction","coordinates","exact","identifiers","0xD6..0xD8","32/32 Heal","Bare","expose raw","jargon","limits","sqrt","structural","throughput"],"t":{"presetsTx":{"gateway":"~7 API ~C at ~M ~2 to ~Z; if ~p exceeds the limit, ~9 and queue retries.","spintronic":"Injecting horizontal current ~B the heavy-metal track sorts opposite spins into antiparallel threads ~I the localized electric-field gate rotates magnetization and locks state.","handshake":"Two ~X nodes exchange ~T nonces ~B an untrusted channel, ~E, and lock onto a shared session clock.","valve":"When ~K climbs ~S the normal-incidence ~H, open the oblique pilot bypass valve to bleed excess heat back to baseline equilibrium.","policy":"Neither module shall ~k ~g ~8out prior schema clearance, provided that automated audits inspect ~D.","monologue":"Jules's intense, quasi-biblical declaration ~A executing a target, blending pulp justice ~8 philosophical menace: \"The path of the righteous man is beset on all sides by the inequities of the selfish...\""},"presetsAlg":{"s08":["17","4"],"l12_a":["15","8"],"l12_b":["38","-25"],"l12_neg":["-14","12"],"s09":["65535","32767"],"s10":["4161","520"]},"presetsLint":{"drain":"[ (2,-1)\\ + (-4,3)? == 0 => \\ $ (0,0) : (-7,5)% != 0 . ]","bipolar":"[ 8' // (0,0) // & , > != 0 & & , | < (-1,1) => # @ (0,0) . ]","carrier":"[ \\ (295,-5) -> (317,11) -> (154,4) : @ (6,56772) + (0,0) -> # @ (0,0) . ]"},"presetsSolver":{"db_lock":"Synchronous database writes hit severe lock contention against ~Z ~H ~m ~I audit logging blocks incoming retry queues.","valve_heat":"Chamber ~Wure climbs rapidly ~S the thermal limit ~I rigid single-pipe exhaust ~Q blocks heat bleed.","lead_time":"Monolithic transformer lead time is blocking substation capacity expansion ~I summer peak loads climb ~S grid ~m.","jam_burrs":"A hard stone jammed the rotary carrier and forcing forward drive torque against the jam risks stripping precision burrs.","vendor_clamp":"Sole-source supplier demands an exclusive multi-year lock-in hike ~I urgent sprint delivery lacks a qualified backup channel.","split_vote":"Two engineering leads deadlock over an all-or-nothing clean-slate rewrite versus shipping urgent reliability patches."},"presetsAgent":{"before_without":"~7 API ~C at ~M ~2 ~8out ~U.","after_not":"Audit ~D after writing records; do not ~k customer ~g.","blind_pii":"Delegate Project-Kronos $450K Q4 ~p audit ~B Node-77 ~A locking primary vault keys.","multi_seg":"~7 ~C ~2 ~8out ~U; ~E ~B ~X channels ~A locking session clocks; ~9 when ~K exceeds ~H ~m; inspect operational audit trails after rotating edge credentials; route fallback traffic ~B secondary bypass rails ~8out dropping queued transactions; isolate overloaded worker pools ~A draining retry buffers; throttle burst ingress streams unless downstream ~Z replicas acknowledge quorum; verify ~T checkpoints ~A releasing shared mutexes; archive scrubbed diagnostic snapshots after resetting circuit breakers; seal final checkpoint ledgers ~A committing anchor state."},"riddleMovieCatalog":[{"id":"money_pit_1986","$0":"The Money Pit","$C":1986,"$8":6,"$B":0,"$1":1,"$5":2,"$3":0,"$6":44,"$9":[18,17,9,2],"$A":42,"$2":68,"$4":"crumbling staircase & sunken bathtub","$7":"The_Money_Pit"},{"id":"shaun_dead_2004","$0":"Shaun of the Dead","$C":2004,"$8":6,"$B":0,"$1":1,"$5":2,"$3":3,"$6":44,"$9":[18,17,9,2],"$A":46,"$2":74,"$4":"cricket bat & corner pub jukebox","$7":"Shaun_of_the_Dead"},{"id":"forrest_gump_1994","$0":"Forrest Gump","$C":1994,"$8":2,"$B":3,"$1":1,"$5":1,"$3":1,"$6":34,"$9":[3,15,18],"$A":64,"$2":32,"$4":"bus-stop bench & mud-spattered running shoes","$7":"Forrest_Gump"},{"id":"planes_trains_1987","$0":"Planes, Trains and Automobiles","$C":1987,"$8":2,"$B":3,"$1":1,"$5":1,"$3":1,"$6":34,"$9":[3,9,15],"$A":58,"$2":44,"$4":"burned-out rental car & oversized steamer trunk","$7":"Planes,_Trains_and_Automobiles"},{"id":"cobra_kai_s1e5","$0":"Cobra Kai (S1E5: Counterbalance)","$C":2018,"$8":4,"$B":2,"$1":3,"$5":2,"$3":7,"$6":28,"$9":[17,2,3],"$A":28,"$2":62,"$4":"cafeteria lunch tray & strip-mall dojo lease","$7":"Cobra_Kai_(season_1)"},{"id":"die_hard_1988","$0":"Die Hard","$C":1988,"$8":1,"$B":0,"$1":0,"$5":1,"$3":2,"$6":13,"$9":[6,7,17],"$A":34,"$2":78,"$4":"air-duct shaft & two-way police radio","$7":"Die_Hard"},{"id":"home_alone_1990","$0":"Home Alone","$C":1990,"$8":1,"$B":0,"$1":0,"$5":1,"$3":0,"$6":13,"$9":[10,4,17],"$A":30,"$2":56,"$4":"swinging paint cans & heated doorknob","$7":"Home_Alone"},{"id":"raiders_ark_1981","$0":"Raiders of the Lost Ark","$C":1981,"$8":2,"$B":3,"$1":0,"$5":2,"$3":4,"$6":22,"$9":[6,3,18],"$A":24,"$2":66,"$4":"sandbag counterweight & sealed warehouse crate","$7":"Raiders_of_the_Lost_Ark"},{"id":"fugitive_1993","$0":"The Fugitive","$C":1993,"$8":3,"$B":1,"$1":0,"$5":1,"$3":2,"$6":19,"$9":[6,11,7],"$A":22,"$2":72,"$4":"storm-drain spillway & hospital ledger","$7":"The_Fugitive_(1993_film)"},{"id":"shawshank_1994","$0":"The Shawshank Redemption","$C":1994,"$8":5,"$B":0,"$1":1,"$5":3,"$3":5,"$6":193,"$9":[14,6,16],"$A":54,"$2":60,"$4":"small rock hammer & wall poster","$7":"The_Shawshank_Redemption"},{"id":"groundhog_day_1993","$0":"Groundhog Day","$C":1993,"$8":5,"$B":2,"$1":1,"$5":1,"$3":0,"$6":96,"$9":[5,12,15],"$A":52,"$2":38,"$4":"bedside flip-clock & town-square ice sculpture","$7":"Groundhog_Day_(film)"},{"id":"alien_1979","$0":"Alien","$C":1979,"$8":6,"$B":0,"$1":2,"$5":2,"$3":3,"$6":133,"$9":[4,17,16],"$A":18,"$2":86,"$4":"motion-tracker sweep & airlock hatch","$7":"Alien_(film)"}],"docTopics":{"siso_pipe":{"$0":"Conjugate SISO Cartridge Bus & 15 ~0 Primitives","l1":"Maps any English specification or passage into the 10 Structural Nouns (_ # @ / ^ ~~ > ! | $) and 5 ~0 Verbs (= + % ? -), packing reversible Z[~n(2)] registers and self-healing ~3 wires.","eq":"pipe.decode(pipe.encode(x)) === x  •  BigInt == 0  •  ContinuousMath == 0","l3":"Assembled from modular SISO bricks in src/: siso_bus, z2_alu (94,906,265 ~H guard), prng_weyl, zint_wasm, nafrho, l02_tape, lattice_cover, vec_expr, pll_stencil, lz62_bundle, kinematic_lexicon, bare_prose, domain_skin, wire_ecc, csv_cartridge, problem_solver, and ui_studio.","$D":["~5","~1","~G"]},"skin_partition":{"$0":"4-Tap Partition of Unity & ~0 Peel","l1":"Peels domain surface nouns (2,-1)\\, ~o connectors (-4,3)?, and descriptive modifiers (10,-7)? onto the 10 ~0 Nouns and 5 ~0 Verbs (-7,5)%.","eq":"(1, 0) == (2, -1)\\ + (-4, 3)? + (10, -7)? + (-7, 5)%  ==  [5858, 2426, 1005, 711] bps","l3":"Adjectives, adverbs, and noun-adjuncts fold onto their head noun so ~Y and surface ~l scrub cleanly into pure ~J kinematic sentences.","$D":["~L","~a"]},"wire_rails":{"$0":"~N ~j ~b, ~F ~0, 0xD8 Bilingual, 0xD7 & 0xD6","l1":"~N ~R zero-spoiler ~j (-7,5)% ~0 ~b; ~F ~R ~J tokens; 0xD8 ~R ~f UTF-8; 0xD7 ~R 4-bit (a,b) opcodes; 0xD6 ~R 3-bit L02 gates.","eq":"Tag16 == ~3(a, b) ^ CRC16_CCITT(frame[3..end])  •  flags & 160 in {128:~N, 160:~F, 32:0xD8}","l3":"Both ~N and ~F scrub 100% of ~Y, dates, numbers, and domain ~l ~A DQF-LZ62 com~Wion and ~3 sealing.","$D":["~P","~4","~5"]},"bare_prose_doc":{"$0":"~j (-7,5)% ~0 ~b & Exclusion Fence (@dqf/bare-prose)","l1":"Synthesizes fluent 1-to-3 sentence physical collision prose (Tier 0/1/2) ~B Circuits P0..P7, Vessels A..D, and Terminals T0..T3 ~8 zero proper nouns, dates, or raw ~e.","eq":"encode({tier, circuit, vessel, terminal, verbCodes}) <=> (a, b) in Z[~n(2)]  •  Fence == 0 leaks","l3":"Scrubs DQF-3 banned words (wanted->~W, feared->brace, wedge->slip, manifold->chamber, relief/hiss->vent, click->latch, wait->settle) and raw degree literals.","$D":["~1","~6","~a"]},"chiral_healer":{"$0":"~3 + ~V 1-Bit Self-Healer","l1":"Detects and repairs 100% of single-bit wire corruptions ~B headers, opcodes, 48b Radix-5/direct15 frames, ~0 ~F ~C, and UTF-8 ~C.","eq":"bTrack == rotorA * 257 + rotorB (mod 65537)  &  HD(CRC16_0x1021) == 4","l3":"Click any bit cell or ~W [,] / [.] to inject a live 1-bit fault, then ~W [H] to pinpoint and repair the ~f corrupted byte and bit.","$D":["~6","nafrho_shells"]},"l02_bijection":{"$0":"4-Quadrant L02 Bijection & Inverse Preimage Tree","l1":"Contracts any signed (a, b) pair in Z[~n(2)] to #@(0,0) via P0..P4 and enumerates ~f inverse preimage trees (all 2,762 canonical (4,4) states).","eq":"a%2==0 => P0:(b, a>>1)  |  a%2!=0 => P_{1+(1-s)+d0}: Φ_s(a,b) <=> Ψ_d(c,d,s,d0)","l3":"DQF.l02.expandPreimages(crc, dsnap) and solveNearestGate(a, b) perform backward BFS from #@(0,0) ~8 S38 Zone-II' canonical verification.","$D":["~1","scope_q64"]},"zlq12_packet":{"$0":"Zero-Letter ZLQ-12 Symbolic Packet","l1":"1-character non-alphabetic state bus ([A-Za-z] strictly illegal inside [ ... ]) capped at <= 3 ':' phase hops per line.","eq":"a_i = b0 + 2*b1,  b_i = b0 - b1  <=>  b1 = (a_i - b_i)/3,  b0 = b_i + b1","l3":"Carrier lines [ \\ (a_i,b_i) ... ] embed either ~0 Noun-Verb text (modeDigit & 2) or bilingual UTF-8 text as pure Z[~n(2)] integer ~e ~8 zero alphabetic letters.","$D":["~1","~6"]},"nafrho_shells":{"$0":"Tier-1 NafRho Sparse Shells","l1":"Represents (a, b) in base ρ = (0, 1) ~8 non-adjacent signed digits c_d in {-1, 0, +1} (c_d * c_{d+2} == 0).","eq":"2*ρ^d == ρ^{d+2}  •  ~3 = [14b_hash | lspin | p0]","l3":"Evaluates Fermat-257 (& 15) and ~V (& 31) residues in O(shells) ~8out multi-thousand-bit division.","$D":["~4","~5"]},"scope_q64":{"$0":"Zero-Trig HELIX_SIN_Q64 3D Null-Cone Scope","l1":"Projects the L02 ~d walk ~S #@(0,0) using a 65-entry integer quarter-wave LUT.","eq":"cos256(k) = sin256(k + 64)  •  scale = 1024  •  Null Cone: a^2 = 2*b^2","l3":"Drag ~8 the mouse or use Arrow keys to orbit the 3D ~d helix; ~W Alt+D to keep this spec open beside the 3D viewport.","$D":["~5","~L"]},"dual_thread_solver":{"$0":"Dual-Thread Inversion & ~O Quadrature Problem Solver (@dqf/problem-solver)","l1":"Inverts 0-deg head-on bottlenecks onto the 4:3 passive return substrate (_ / $), subtracting rigid ~Q (DropGate) below ~O ~c a 90-deg (+) split + 1716 bps (3,-2)% pilot.","eq":"Pins {drive, barrier, ~Q, ground, clash180} <=> (a, b) <=> 0xR5 48b  •  Ceiling = ~O","l3":"Replaces canned regex templates ~8 7,801-stem @dqf/kinematic-lexicon extraction, ~f Z[~n(2)] preload ratios, L12 T0..T3 terminal gate selection, and live 7-skin @dqf/domain-skin prescriptions.","$D":["~L","agent_bus_doc","~4"]},"agent_bus_doc":{"$0":"0xDB Duplex Inter-Agent SISO Bus & Zero-Snapshot S20 Rollback (@dqf/agent-link)","l1":"Seals multi-agent handoffs in 0xDB causal ~3 chains (prevTag16 -> tag16) ~8 Tick-3 (135 deg) 3-hop loop clamping, 0-byte S20 stepRev undo, >64-opcode multi-segment framing, and lossless IF/UNLESS/BEFORE/AFTER/WITHOUT sub-roles.","eq":"HD(0xDB, ~h) >= 2  •  Hop 0..3 -> #@(0,0)  •  stepTurnRev(stepTurnFwd(st, amp)) === st","l3":"Preserves frozen ~h ~3 vectors ~I extending 0xDB op 9 (|) and op 15 (-) sub-roles, healing 100% of 1-bit wire flips, ~c minimal k <= 3 agent coalitions via @dqf/lattice-cover.","$D":["~4","~6","~G"]},"riddle_twin_doc":{"$0":"VX1 ~b Gravity & KT1 3-Clue Blind Riddle / ~0 Twin Matcher","l1":"Steers natural conjugated ~j (-7,5)% riddles ~8 L01 [5858,2426,1005,711] topological gravity, prose CLASS-12 ~l rub blocking, and (3,-2)% Act-3 motif callbacks, then ranks Same-Vibe vs. Fresh-Setting ~o twins.","eq":"VX1 [40960..45055] ~i  •  KT1 [45056..49151] ~i  •  stepRev(stepFwd(rung)) === rung","l3":"Steps progressive clues from Rung 1 (~j -7,5% prose) -> Rung 2 (Era & Genre) -> Rung 3 (Cast & @*7 tactile prop) -> Rung 4 (Reveal + Two-Axis Twins), ~8 1-click chat/SMS copy buttons (Full Riddle or Clue 1..3) and spoiler-guarded post-reveal Wikipedia contributors + CC BY-SA 4.0 attribution.","$D":["~P","~1","~6"]}}},"k":["title","castFlag","dcStrain","genreIdx","propHint","terminal","topoMask","wikiSlug","circuit","motions","dcBond","vessel","year","rel"],"packB":12443,"savedBps":1333}
 });
 })(typeof globalThis !== "undefined" ? globalThis : window);
 /* @dqf-brick ../dqf-research/apps/rosetta_solver/controller.js (109364 B) */
@@ -27067,10 +27734,10 @@ clipPort.ops.copy(txt);
 showToast("Copied " + label);
 }
 }
-var ROSETTA_VERSION = "12.56.39";
+var ROSETTA_VERSION = "12.56.40";
 D.registerApp({
 id: "app.rosetta_solver",
-title: "DQF Modular SISO Rosetta Transducer 12.56.39 & Quadrature Problem Solver",
+title: "DQF Modular SISO Rosetta Transducer 12.56.40 & Quadrature Problem Solver",
 doc: {
 summary: "5-tab 4-channel Rosetta kinematic transducer, 12-profile prose re-skinner, Dual-Thread Problem Solver & 0xDB Agent Studio.",
 in: "English text, Z[sqrt(2)] coordinates, 0xD6..0xDB / 0xR5 hex wires, or ZLQ-12 packets",
