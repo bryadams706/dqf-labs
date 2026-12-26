@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="DQF Rosetta" />
   <meta name="theme-color" content="#050912" />
-  <title>DQF Modular SISO Rosetta Transducer 12.56.40 &amp; Quadrature Problem Solver</title>
+  <title>DQF Modular SISO Rosetta Transducer 12.56.41 &amp; Quadrature Problem Solver</title>
   <meta name="description" content="4-Channel Modular DQF SISO Cartridge (@dqf/siso-bus..@dqf/problem-solver + @dqf/ui-studio v2). Zero-float, zero-BigInt Kinematic Noun-Verb Transducer &amp; Dual-Thread Problem Solver." />
   <style>
 /* @dqf-skin src/skins/workbench.css (32628 B) */
@@ -616,7 +616,7 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
         <button type="button" id="btnRunSelfCheck" class="cmd-brand" data-pin="02" data-key="B" data-cmd="Verify All SISO Bricks &amp; Seams" data-doc="siso_pipe" aria-label="Verify all registered SISO bricks &amp; composite DQF.pipe seams (Key: B)">
           <span id="hdrStatusDot" class="status-dot"></span>
           <span><span class="hide-xs">_dqf </span>Rosetta</span>
-          <span style="color:var(--amber);font-size:10px;">12.56.40</span>
+          <span style="color:var(--amber);font-size:10px;">12.56.41</span>
           <span id="hdrChiralBadge" class="hide-xs" style="color:var(--violet);font-size:10px;">#0000</span>
         </button>
 
@@ -1515,7 +1515,7 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
 
   <!-- 0-deg SISO Kernel Bricks -->
   <script>
-/* @dqf-brick src/siso_bus.js (80115 B) */
+/* @dqf-brick src/siso_bus.js (82639 B) */
 /* ============================================================================
  * @dqf/siso-bus (src/siso_bus.js) — Base (_) Router & Interface (|) Port Gate v2
  * Fractal Conjugate SISO Cartridge Registry, Frozen Port Dependency Injection,
@@ -1630,6 +1630,12 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
       "dqf.vocal_coach": ["KERNEL", "L01", "L02", "L12", "S20", "S23"],
       "dqf.tone_forge": ["KERNEL", "L01", "L02", "S20", "S23"],
       "dqf.fourier_synth": ["KERNEL", "L01", "L04_EXT_PROTH_Z2", "S17", "S23", "S27", "S35", "S36"],
+      "dqf.voice_foundry": ["KERNEL", "L01", "L12", "S17", "S20", "S36"],
+      "dqf.rosetta_synth": ["KERNEL", "L01", "L02", "L10_EXT_QUAD4", "L12", "L12_EXT_4BAND", "S17", "S20", "S27", "S36", "S38"],
+      "dqf.osc_rotor": ["KERNEL", "S27", "S36", "S38"],
+      "dqf.env_s20": ["KERNEL", "L01", "S19", "S20", "S38"],
+      "dqf.air_s17": ["KERNEL", "S17"],
+      "dqf.galois_dac": ["KERNEL", "L01", "L10_EXT_QUAD4", "L12"],
       "dqf.ref_amp": ["KERNEL", "L01", "L12", "S20", "S23"],
       "dqf.wasm_dsp_int24": ["KERNEL", "L01", "S20"],
       "dqf.prime_wire": ["L03", "L04", "L05", "L06", "L11", "L12", "L04_EXT_PROTH_Z2", "S09", "S10", "S11", "S16", "S23", "S26", "S34", "S35", "S37", "S39"],
@@ -1737,6 +1743,12 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
       "dqf.vocal_coach": { in: "xx1_spec", out: "xx1_code" },
       "dqf.tone_forge": { in: "xx1_spec", out: "xx1_code" },
       "dqf.fourier_synth": { in: "xx1_spec", out: "xx1_code" },
+      "dqf.voice_foundry": { in: "xx1_spec", out: "xx1_code" },
+      "dqf.rosetta_synth": { in: "xx1_spec", out: "xx1_code" },
+      "dqf.osc_rotor": { in: "rotor_state_frame", out: "rotor_state_frame" },
+      "dqf.env_s20": { in: "env_s20_frame", out: "env_s20_frame" },
+      "dqf.air_s17": { in: "air_s17_frame", out: "air_s17_frame" },
+      "dqf.galois_dac": { in: "z2_rail_bus", out: "pcm_int24_48k" },
       "dqf.ref_amp": { in: "xx1_spec", out: "xx1_code" },
       "dqf.wasm_dsp_int24": { in: "fir128_spec", out: "pcm_int24_48k" },
       "dqf.writers_room": { in: "xx1_spec", out: "xx1_code" },
@@ -1774,6 +1786,33 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
         );
       }
       return true;
+    }
+
+    // Typed SISO Frame & Key-Whitelist Ingress Firewall (CLASS-35 / CLASS-37: rejects foreign instrument/bus keys at ingress)
+    function assertFrameContract(brickId, frameObj, expectedTag, allowedKeys) {
+      var bId = String(brickId || "dqf.brick");
+      var expTag = String(expectedTag || "SISO_FRAME");
+      if (!frameObj || typeof frameObj !== "object" || Array.isArray(frameObj)) {
+        throw new TypeError("SISO Frame Ingress Fault at '" + bId + "': expected [" + expTag + "] object frame (CLASS-35).");
+      }
+      if (frameObj.frameTag !== undefined && frameObj.frameTag !== expTag) {
+        throw new TypeError(
+          "SISO Frame Tag Mismatch at '" + bId + "': expected [" + expTag + "], got [" + String(frameObj.frameTag) + "] (CLASS-35)."
+        );
+      }
+      if (Array.isArray(allowedKeys)) {
+        var fKeys = Object.keys(frameObj);
+        for (var i = 0; i < fKeys.length; i++) {
+          var k = fKeys[i];
+          if (k === "frameTag") continue;
+          if (allowedKeys.indexOf(k) < 0) {
+            throw new TypeError(
+              "SISO Ingress Firewall at '" + bId + "': rejected foreign key '" + k + "' outside [" + expTag + "] schema (CLASS-35)."
+            );
+          }
+        }
+      }
+      return frameObj;
     }
 
     function assertValidCallerId(callerId) {
@@ -2618,10 +2657,16 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
       return Boolean(id && bricks[id]);
     }
 
+    function isVerifyPass(res) {
+      if (res === true) return true;
+      if (res && typeof res === "object") return res.ok === true;
+      return false;
+    }
+
     function verifyBrick(id) {
       var b = id ? bricks[id] : null;
       if (!b || typeof b.verify !== "function") return false;
-      return Boolean(b.verify());
+      return isVerifyPass(b.verify());
     }
 
     function verifyAll() {
@@ -2635,7 +2680,11 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
         var errMsg = "";
         var bt0 = Date.now();
         try {
-          ok = Boolean(b.verify());
+          var vRes = b.verify();
+          ok = isVerifyPass(vRes);
+          if (!ok && vRes && typeof vRes === "object" && vRes.reason) {
+            errMsg = String(vRes.reason);
+          }
         } catch (err) {
           ok = false;
           errMsg = err && err.message ? err.message : String(err);
@@ -3377,7 +3426,9 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
     DQF.deepEq = deepEq;
     DQF.assertSisoBrick = assertSisoBrick;
     DQF.assertKeyedSeam = assertKeyedSeam;
+    DQF.assertFrameContract = assertFrameContract;
     DQF.assertValidCallerId = assertValidCallerId;
+    DQF.isVerifyPass = isVerifyPass;
     DQF.registerBrick = registerBrick;
     DQF.bindPort = bindPort;
     DQF.port = function (targetId) { return bindPort("dqf.bus", targetId, false); };
@@ -27738,10 +27789,10 @@ clipPort.ops.copy(txt);
 showToast("Copied " + label);
 }
 }
-var ROSETTA_VERSION = "12.56.40";
+var ROSETTA_VERSION = "12.56.41";
 D.registerApp({
 id: "app.rosetta_solver",
-title: "DQF Modular SISO Rosetta Transducer 12.56.40 & Quadrature Problem Solver",
+title: "DQF Modular SISO Rosetta Transducer 12.56.41 & Quadrature Problem Solver",
 doc: {
 summary: "5-tab 4-channel Rosetta kinematic transducer, 12-profile prose re-skinner, Dual-Thread Problem Solver & 0xDB Agent Studio.",
 in: "English text, Z[sqrt(2)] coordinates, 0xD6..0xDB / 0xR5 hex wires, or ZLQ-12 packets",
