@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="DQF UI Lab" />
   <meta name="theme-color" content="#050912" />
-  <title>DQF UI Playground 2.1.77 &amp; SISO Socket Bench — @dqf/ui-studio v2, PG1 Page Cartridge &amp; workbench.css Tuner</title>
+  <title>DQF UI Playground 2.1.78 &amp; SISO Socket Bench — @dqf/ui-studio v2, PG1 Page Cartridge &amp; workbench.css Tuner</title>
   <meta name="description" content="4-Channel Modular DQF UI Playground &amp; Live Zero-Float CSS Token Tuner (@dqf/ui-studio v2 + workbench.css)." />
   <style>
 /* @dqf-skin src/skins/workbench.css (32628 B) */
@@ -622,7 +622,7 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
         <button type="button" id="btnRunSelfCheck" class="cmd-brand" data-pin="02" data-key="B" data-cmd="Verify All SISO Bricks &amp; UI Audit" data-doc="ui_lab_overview" aria-label="Verify registered SISO bricks &amp; UI geometry audit (Key: B)">
           <span id="hdrStatusDot" class="status-dot"></span>
           <span><span class="hide-xs">_dqf </span>UI Lab</span>
-          <span style="color:var(--amber);font-size:10px;">2.1.77</span>
+          <span style="color:var(--amber);font-size:10px;">2.1.78</span>
           <span id="hdrWireBadge" class="hide-xs" style="color:var(--violet);font-size:10px;">0xR5</span>
         </button>
 
@@ -1200,7 +1200,7 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
 
   <!-- 0-deg SISO Kernel Bricks (CMP-01 Track 4 Transitive @dqf-slice-dag Closure) -->
   <script>
-/* @dqf-brick src/siso_bus.js (92512 B) */
+/* @dqf-brick src/siso_bus.js (94438 B) */
 /* ============================================================================
  * @dqf/siso-bus (src/siso_bus.js) — Base (_) Router & Interface (|) Port Gate v2
  * Fractal Conjugate SISO Cartridge Registry, Frozen Port Dependency Injection,
@@ -1733,9 +1733,16 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
               var rs = rc.stages[s];
               if (!rs || typeof rs !== "object") continue;
               var sRole = String(rs.role || "transform");
+              var oRoles = [];
+              if (Array.isArray(rs.ownsRoles)) {
+                for (var orIdx = 0; orIdx < rs.ownsRoles.length; orIdx++) {
+                  if (rs.ownsRoles[orIdx]) oRoles.push(String(rs.ownsRoles[orIdx]));
+                }
+              }
               stages.push(freezeShallow({
                 id: String(rs.id || ("s" + (s + 1))),
                 role: sRole,
+                ownsRoles: freezeShallow(oRoles),
                 port: String(rs.port || ""),
                 optionalPort: rs.optionalPort ? 1 : 0,
                 exclusive: (rs.exclusive || EXCLUSIVE_WIRING_ROLES[sRole]) ? 1 : 0,
@@ -3030,6 +3037,7 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
           forbidSet[ch.forbidRoles[fr]] = 1;
         }
         var exclSeen = Object.create(null);
+        var roleSeen = Object.create(null);
         var preClipUnattenBp = 0;
         var clipSeen = 0;
         if (ch.stages.length === 0) {
@@ -3052,18 +3060,49 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
               detail: "Chain '" + ch.id + "' forbids role '" + st.role + "' at stage '" + st.id + "' (CLASS-31)"
             });
           }
-          if (st.exclusive === 1) {
-            if (exclSeen[st.role]) {
+          if (exclSeen[st.role] && exclSeen[st.role] !== st.id) {
+            faults.push({
+              entityId: eid,
+              chainId: ch.id,
+              code: "DUPLICATE_EXCLUSIVE_STAGE",
+              detail: "Exclusive/owned stage role '" + st.role + "' duplicated in chain '" + ch.id + "' ('" + exclSeen[st.role] + "' vs '" + st.id + "', CLASS-31)"
+            });
+          } else if (st.exclusive === 1) {
+            if (roleSeen[st.role] && roleSeen[st.role] !== st.id) {
               faults.push({
                 entityId: eid,
                 chainId: ch.id,
                 code: "DUPLICATE_EXCLUSIVE_STAGE",
-                detail: "Exclusive stage role '" + st.role + "' duplicated in chain '" + ch.id + "' ('" + exclSeen[st.role] + "' vs '" + st.id + "', CLASS-31)"
+                detail: "Exclusive stage role '" + st.role + "' duplicated in chain '" + ch.id + "' ('" + roleSeen[st.role] + "' vs '" + st.id + "', CLASS-31)"
               });
-            } else {
-              exclSeen[st.role] = st.id;
+            }
+            exclSeen[st.role] = st.id;
+          }
+          if (Array.isArray(st.ownsRoles)) {
+            for (var owIdx = 0; owIdx < st.ownsRoles.length; owIdx++) {
+              var ownedR = st.ownsRoles[owIdx];
+              if (forbidSet[ownedR]) {
+                faults.push({
+                  entityId: eid,
+                  chainId: ch.id,
+                  code: "FORBIDDEN_STAGE_ROLE",
+                  detail: "Chain '" + ch.id + "' forbids owned role '" + ownedR + "' inside composite stage '" + st.id + "' (CLASS-31)"
+                });
+              }
+              var priorOwner = exclSeen[ownedR] || roleSeen[ownedR];
+              if (priorOwner && priorOwner !== st.id) {
+                faults.push({
+                  entityId: eid,
+                  chainId: ch.id,
+                  code: "DUPLICATE_EXCLUSIVE_STAGE",
+                  detail: "Composite stage '" + st.id + "' already owns role '" + ownedR + "' internally; collides with '" + priorOwner + "' in chain '" + ch.id + "' (CLASS-31)"
+                });
+              } else {
+                exclSeen[ownedR] = st.id;
+              }
             }
           }
+          if (!roleSeen[st.role]) roleSeen[st.role] = st.id;
           if (s > 0 && ch.stages[s - 1].outPin && st.inPin && ch.stages[s - 1].outPin !== st.inPin) {
             faults.push({
               entityId: eid,
@@ -50516,7 +50555,7 @@ paper: cloneMap(b.paperPalette || {})
 }
 D.registerApp({
 id: "app.ui_playground",
-title: "DQF UI Playground 2.1.77, SISO Socket Bench, PG1 Hot-Swap Slots, Gate 3S Seam Probe & Zero-Float CSS Tuner",
+title: "DQF UI Playground 2.1.78, SISO Socket Bench, PG1 Hot-Swap Slots, Gate 3S Seam Probe & Zero-Float CSS Tuner",
 doc: {
 summary: "4-tab workbench.css integer geometry tuner, SISO widget bench, 390/768/1380 px stage auditor & isolated SISO cartridge / DSP signal probe.",
 in: "integer px CSS sliders, Paper/Obsidian presets, or isolated SISO brick payloads & DSP test stimuli",

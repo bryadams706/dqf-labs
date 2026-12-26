@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="DQF Rosetta" />
   <meta name="theme-color" content="#050912" />
-  <title>DQF Modular SISO Rosetta Transducer 12.56.46 &amp; Quadrature Problem Solver</title>
+  <title>DQF Modular SISO Rosetta Transducer 12.56.47 &amp; Quadrature Problem Solver</title>
   <meta name="description" content="4-Channel Modular DQF SISO Cartridge (@dqf/siso-bus..@dqf/problem-solver + @dqf/ui-studio v2). Zero-float, zero-BigInt Kinematic Noun-Verb Transducer &amp; Dual-Thread Problem Solver." />
   <style>
 /* @dqf-skin src/skins/workbench.css (32628 B) */
@@ -616,7 +616,7 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
         <button type="button" id="btnRunSelfCheck" class="cmd-brand" data-pin="02" data-key="B" data-cmd="Verify All SISO Bricks &amp; Seams" data-doc="siso_pipe" aria-label="Verify all registered SISO bricks &amp; composite DQF.pipe seams (Key: B)">
           <span id="hdrStatusDot" class="status-dot"></span>
           <span><span class="hide-xs">_dqf </span>Rosetta</span>
-          <span style="color:var(--amber);font-size:10px;">12.56.46</span>
+          <span style="color:var(--amber);font-size:10px;">12.56.47</span>
           <span id="hdrChiralBadge" class="hide-xs" style="color:var(--violet);font-size:10px;">#0000</span>
         </button>
 
@@ -1515,7 +1515,7 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
 
   <!-- 0-deg SISO Kernel Bricks -->
   <script>
-/* @dqf-brick src/siso_bus.js (92512 B) */
+/* @dqf-brick src/siso_bus.js (94438 B) */
 /* ============================================================================
  * @dqf/siso-bus (src/siso_bus.js) — Base (_) Router & Interface (|) Port Gate v2
  * Fractal Conjugate SISO Cartridge Registry, Frozen Port Dependency Injection,
@@ -2048,9 +2048,16 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
               var rs = rc.stages[s];
               if (!rs || typeof rs !== "object") continue;
               var sRole = String(rs.role || "transform");
+              var oRoles = [];
+              if (Array.isArray(rs.ownsRoles)) {
+                for (var orIdx = 0; orIdx < rs.ownsRoles.length; orIdx++) {
+                  if (rs.ownsRoles[orIdx]) oRoles.push(String(rs.ownsRoles[orIdx]));
+                }
+              }
               stages.push(freezeShallow({
                 id: String(rs.id || ("s" + (s + 1))),
                 role: sRole,
+                ownsRoles: freezeShallow(oRoles),
                 port: String(rs.port || ""),
                 optionalPort: rs.optionalPort ? 1 : 0,
                 exclusive: (rs.exclusive || EXCLUSIVE_WIRING_ROLES[sRole]) ? 1 : 0,
@@ -3345,6 +3352,7 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
           forbidSet[ch.forbidRoles[fr]] = 1;
         }
         var exclSeen = Object.create(null);
+        var roleSeen = Object.create(null);
         var preClipUnattenBp = 0;
         var clipSeen = 0;
         if (ch.stages.length === 0) {
@@ -3367,18 +3375,49 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
               detail: "Chain '" + ch.id + "' forbids role '" + st.role + "' at stage '" + st.id + "' (CLASS-31)"
             });
           }
-          if (st.exclusive === 1) {
-            if (exclSeen[st.role]) {
+          if (exclSeen[st.role] && exclSeen[st.role] !== st.id) {
+            faults.push({
+              entityId: eid,
+              chainId: ch.id,
+              code: "DUPLICATE_EXCLUSIVE_STAGE",
+              detail: "Exclusive/owned stage role '" + st.role + "' duplicated in chain '" + ch.id + "' ('" + exclSeen[st.role] + "' vs '" + st.id + "', CLASS-31)"
+            });
+          } else if (st.exclusive === 1) {
+            if (roleSeen[st.role] && roleSeen[st.role] !== st.id) {
               faults.push({
                 entityId: eid,
                 chainId: ch.id,
                 code: "DUPLICATE_EXCLUSIVE_STAGE",
-                detail: "Exclusive stage role '" + st.role + "' duplicated in chain '" + ch.id + "' ('" + exclSeen[st.role] + "' vs '" + st.id + "', CLASS-31)"
+                detail: "Exclusive stage role '" + st.role + "' duplicated in chain '" + ch.id + "' ('" + roleSeen[st.role] + "' vs '" + st.id + "', CLASS-31)"
               });
-            } else {
-              exclSeen[st.role] = st.id;
+            }
+            exclSeen[st.role] = st.id;
+          }
+          if (Array.isArray(st.ownsRoles)) {
+            for (var owIdx = 0; owIdx < st.ownsRoles.length; owIdx++) {
+              var ownedR = st.ownsRoles[owIdx];
+              if (forbidSet[ownedR]) {
+                faults.push({
+                  entityId: eid,
+                  chainId: ch.id,
+                  code: "FORBIDDEN_STAGE_ROLE",
+                  detail: "Chain '" + ch.id + "' forbids owned role '" + ownedR + "' inside composite stage '" + st.id + "' (CLASS-31)"
+                });
+              }
+              var priorOwner = exclSeen[ownedR] || roleSeen[ownedR];
+              if (priorOwner && priorOwner !== st.id) {
+                faults.push({
+                  entityId: eid,
+                  chainId: ch.id,
+                  code: "DUPLICATE_EXCLUSIVE_STAGE",
+                  detail: "Composite stage '" + st.id + "' already owns role '" + ownedR + "' internally; collides with '" + priorOwner + "' in chain '" + ch.id + "' (CLASS-31)"
+                });
+              } else {
+                exclSeen[ownedR] = st.id;
+              }
             }
           }
+          if (!roleSeen[st.role]) roleSeen[st.role] = st.id;
           if (s > 0 && ch.stages[s - 1].outPin && st.inPin && ch.stages[s - 1].outPin !== st.inPin) {
             faults.push({
               entityId: eid,
@@ -27960,10 +27999,10 @@ clipPort.ops.copy(txt);
 showToast("Copied " + label);
 }
 }
-var ROSETTA_VERSION = "12.56.46";
+var ROSETTA_VERSION = "12.56.47";
 D.registerApp({
 id: "app.rosetta_solver",
-title: "DQF Modular SISO Rosetta Transducer 12.56.46 & Quadrature Problem Solver",
+title: "DQF Modular SISO Rosetta Transducer 12.56.47 & Quadrature Problem Solver",
 doc: {
 summary: "5-tab 4-channel Rosetta kinematic transducer, 12-profile prose re-skinner, Dual-Thread Problem Solver & 0xDB Agent Studio.",
 in: "English text, Z[sqrt(2)] coordinates, 0xD6..0xDB / 0xR5 hex wires, or ZLQ-12 packets",
