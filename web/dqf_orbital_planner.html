@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="DQF Planner" />
   <meta name="theme-color" content="#1e3a8a" />
-  <title>DQF Orbital Planner 3.1.1 — 3-Lobe Rotor Balance, Adaptive S20 Check-In &amp; 64x15m Stretch Engine</title>
+  <title>DQF Orbital Planner 3.1.2 — 3-Lobe Rotor Balance, Adaptive S20 Check-In &amp; 64x15m Stretch Engine</title>
   <style>
     :root {
       --bg: #f6f6f1;
@@ -486,7 +486,7 @@
   <div class="topbar">
     <div class="topbar-row">
       <div>
-        <div class="title-main">DQF <span class="mono">Z2RegisterALU</span> Orbital Planner 3.1.1 &mdash; <code class="zlq-tok mono">[1 | 8' | &amp;,]</code> 3-Lobe Rotor, <span class="mono">64&times;15m</span> Stretch &amp; Adaptive S20 Check-In</div>
+        <div class="title-main">DQF <span class="mono">Z2RegisterALU</span> Orbital Planner 3.1.2 &mdash; <code class="zlq-tok mono">[1 | 8' | &amp;,]</code> 3-Lobe Rotor, <span class="mono">64&times;15m</span> Stretch &amp; Adaptive S20 Check-In</div>
         <div class="muted" style="font-size: 12px;">
           100% Discrete Integer Math (<span class="mono">ContinuousMath == 0</span> &middot; Body <code class="zlq-tok mono">[1]</code> / Brain <code class="zlq-tok mono">[8']</code> / External <code class="zlq-tok mono">[&amp;,]</code> &middot; <span class="mono">2500..4142 bps</span> Float &middot; Canonical <span class="mono">L02 Wire48</span>)
         </div>
@@ -1835,6 +1835,129 @@
       return { anchorYmd: anchorYmd, fir: fir, fatigueBps: fatigueBps, int24Pass: fir.int24Pass, dailyBps: dailyBps };
     }
 
+    // Inverse-S20 Morning Block-Budget Solver: exact max safe drive blocks today before crossing ceilBps (default 4142 bps)
+    function solveMaxSafeTodayBlocks(allTasks, anchorYmd, optCeilBps) {
+      var ceilBps = (optCeilBps !== undefined && Number.isFinite(optCeilBps))
+        ? Math.max(625, Math.min(10000, Math.trunc(optCeilBps)))
+        : SILVER_HINGE_BPS;
+      var list = [];
+      var todayList = [];
+      for (var i = 0; i < allTasks.length; i++) {
+        var nt = normalizeTask(allTasks[i]);
+        list.push(nt);
+        if (nt.dateYmd === anchorYmd) todayList.push(nt);
+      }
+      var baseToday = evaluateDayPressure(todayList, anchorYmd);
+      var baseRoll = computeRollingS20(list, anchorYmd);
+      var tailTicks8 = [[0, 0]];
+      for (var k = 1; k < 8; k++) {
+        var dYmd = addDaysYmd(anchorYmd, -k);
+        var histDay = [];
+        for (var h = 0; h < list.length; h++) {
+          if (list[h].dateYmd === dYmd) histDay.push(list[h]);
+        }
+        var hSt = evaluateDayPressure(histDay, dYmd);
+        var hAmp20 = Math.min(20, Math.trunc((hSt.effectiveDriveBps * 20 + 5000) / 10000));
+        tailTicks8.push([hAmp20, 0]);
+      }
+      var maxAddable = 0;
+      var rollingLimited = false;
+      for (var addBlk = 0; addBlk <= DAY_BLOCKS_64; addBlk++) {
+        var candDriveBps = baseToday.effectiveDriveBps + blocksToBps(addBlk);
+        if (candDriveBps > ceilBps || (baseToday.totalBlocks + addBlk) > DAY_BLOCKS_64) break;
+        tailTicks8[0] = [Math.min(20, Math.trunc((candDriveBps * 20 + 5000) / 10000)), 0];
+        var candFir = evalFir8TickZ2(tailTicks8);
+        var candFatigueBps = Math.min(10000, Math.trunc((candFir.maxAbs * 10000) / 1124385));
+        if (candFatigueBps > ceilBps) {
+          rollingLimited = true;
+          break;
+        }
+        maxAddable = addBlk;
+      }
+      return {
+        anchorYmd: anchorYmd,
+        ceilBps: ceilBps,
+        currentDriveBlocks: baseToday.rawActiveDriveBlocks,
+        currentDriveBps: baseToday.effectiveDriveBps,
+        currentFatigueBps: baseRoll.fatigueBps,
+        addableDriveBlocks: maxAddable,
+        maxTotalDriveBlocks: baseToday.rawActiveDriveBlocks + maxAddable,
+        rollingLimited: rollingLimited
+      };
+    }
+
+    function applyMorningCheckIn(tasks, anchorYmd, profileId) {
+      var pv = String(profileId || "wfh");
+      var list = [];
+      var activeToday = [];
+      for (var i = 0; i < tasks.length; i++) {
+        var nt = normalizeTask(tasks[i]);
+        list.push(nt);
+        if (nt.dateYmd === anchorYmd && nt.zone !== "conjugate_rail") activeToday.push(nt);
+      }
+      var added = 0;
+      var hasBody = activeToday.some(function (t) { return t.nodeAxis === "body"; });
+      if (!hasBody) {
+        list.push(normalizeTask({
+          id: nextUniqueTaskId(list),
+          dateYmd: anchorYmd,
+          sector: pv === "office" ? 5 : 1,
+          noun: "$",
+          zone: "damper_m4_3",
+          nodeAxis: "body",
+          blocks15: 2,
+          done: 0,
+          locked: 0,
+          cushionBuf: 1,
+          physVent: 1,
+          title: pv === "office" ? "Post-Commute Body [1] Training + Walk" : "Morning Body [1] Anchor & Mobility"
+        }));
+        added++;
+      }
+      if (pv === "office" && !activeToday.some(function (t) { return t.title.indexOf("Commute Damper") >= 0; })) {
+        list.push(normalizeTask({
+          id: nextUniqueTaskId(list),
+          dateYmd: anchorYmd,
+          sector: 0,
+          noun: "~",
+          zone: "damper_m4_3",
+          nodeAxis: "external",
+          blocks15: 3,
+          done: 0,
+          locked: 1,
+          cushionBuf: 1,
+          physVent: 0,
+          title: "AM + PM 45m Commute Damper Buffer"
+        }));
+        added++;
+      }
+      return { tasks: list, added: added, headroom: solveMaxSafeTodayBlocks(list, anchorYmd, SILVER_HINGE_BPS) };
+    }
+
+    function applyEveningCheckIn(tasks, anchorYmd, profileId) {
+      var pv = String(profileId || "wfh");
+      var capBlk = pv === "recovery" ? 18 : (pv === "sunday_off" ? 8 : 26);
+      var list = [];
+      var activeSum = 0;
+      var parked = 0;
+      for (var i = 0; i < tasks.length; i++) {
+        var tk = normalizeTask(tasks[i]);
+        if (tk.dateYmd !== anchorYmd || tk.zone === "conjugate_rail") {
+          list.push(tk);
+          continue;
+        }
+        var b = Math.max(1, Math.trunc(tk.blocks15 || 1));
+        if (!tk.done && (activeSum + b > capBlk) && tk.noun !== "$" && tk.nodeAxis !== "body") {
+          list.push(normalizeTask(Object.assign({}, tk, { zone: "conjugate_rail", locked: 0 })));
+          parked++;
+        } else {
+          activeSum += b;
+          list.push(tk);
+        }
+      }
+      return { tasks: list, parked: parked, capBlk: capBlk, headroom: solveMaxSafeTodayBlocks(list, anchorYmd, SILVER_HINGE_BPS) };
+    }
+
     // 360-deg Radial Manifold Relief (forwards excess blocks across open upcoming days in Week Manifold)
     function equalizeWeekManifold(tasks, poppedYmd) {
       var list = [];
@@ -2393,7 +2516,23 @@
       }
       var wireOk = (rpMax[0] === 19707 && rpMax[0] <= 44754 && healed48 === 48);
 
-      var pass = Boolean(slotsOk && floatBandOk && sizzleOk && osmoticOk && rotorOk && eqOk && wireOk);
+      // 6. ORB-01 v3 Morning/Evening Check-In & Inverse-S20 Safe Today Block-Budget Solver
+      var amCheck = applyMorningCheckIn([normalizeTask({ id: "BRAIN1", dateYmd: 20261217, noun: ">", zone: "pilot_3_m2", nodeAxis: "brain", blocks15: 10 })], 20261217, "office");
+      var pmSource = [
+        normalizeTask({ id: "BD1", dateYmd: 20261217, noun: "$", zone: "damper_m4_3", nodeAxis: "body", blocks15: 2 }),
+        normalizeTask({ id: "OV1", dateYmd: 20261217, noun: ">", zone: "pilot_3_m2", nodeAxis: "brain", blocks15: 16 }),
+        normalizeTask({ id: "OV2", dateYmd: 20261217, noun: ">", zone: "pilot_3_m2", nodeAxis: "brain", blocks15: 14 })
+      ];
+      var pmCheck = applyEveningCheckIn(pmSource, 20261217, "wfh");
+      var orbCheckOk = (
+        amCheck.added === 2 &&
+        amCheck.tasks.some(function (t) { return t.dateYmd === 20261217 && t.nodeAxis === "body" && t.wireHex.indexOf("0x") === 0; }) &&
+        amCheck.headroom.addableDriveBlocks === 16 &&
+        pmCheck.parked === 1 &&
+        pmCheck.tasks[2].zone === "conjugate_rail"
+      );
+
+      var pass = Boolean(slotsOk && floatBandOk && sizzleOk && osmoticOk && rotorOk && eqOk && wireOk && orbCheckOk);
       return {
         pass: pass,
         slotsOk: slotsOk,
@@ -2403,6 +2542,7 @@
         rotorOk: rotorOk,
         eqOk: eqOk,
         wireOk: wireOk,
+        orbCheckOk: orbCheckOk,
         healed48: healed48
       };
     }
@@ -2462,6 +2602,9 @@
       evaluateDayPressure: evaluateDayPressure,
       checkOrbitPop: evaluateDayPressure,
       computeRollingS20: computeRollingS20,
+      solveMaxSafeTodayBlocks: solveMaxSafeTodayBlocks,
+      applyMorningCheckIn: applyMorningCheckIn,
+      applyEveningCheckIn: applyEveningCheckIn,
       equalizeWeekManifold: equalizeWeekManifold,
       applyVerbToSchedule: applyVerbToSchedule,
       exportPlannerCsv: exportPlannerCsv,
@@ -4125,7 +4268,9 @@
     if (!orbBadge || !orbProfSel) return;
     var pv = orbProfSel.value;
     var cap = pv === "recovery" ? 18 : (pv === "sunday_off" ? 8 : 26);
-    orbBadge.textContent = (noteOpt ? (noteOpt + " · ") : "") + "Cap <= " + cap + " Drive Blk (" + CORE.blocksToBps(cap) + " bps)";
+    var ymd = state.selectedYmd || hostTodayYmd;
+    var hr = CORE.solveMaxSafeTodayBlocks(state.tasks, ymd, CORE.blocksToBps(cap));
+    orbBadge.textContent = (noteOpt ? (noteOpt + " · ") : "") + "Cap <= " + cap + " Blk · Safe +" + hr.addableDriveBlocks + " Drive Blk (" + hr.currentFatigueBps + " bps S20)";
     try { localStorage.setItem("dqf_orb01_profile_v1", pv); } catch (_sp) {}
   }
   if (orbProfSel) orbProfSel.addEventListener("change", function () { syncOrb01Badge("Profile Updated"); });
@@ -4134,35 +4279,9 @@
   if (document.getElementById("btn-orb01-morning")) {
     document.getElementById("btn-orb01-morning").addEventListener("click", function () {
       var pv = orbProfSel ? orbProfSel.value : "wfh";
-      var ymd = state.selectedDate || hostTodayYmd;
-      var dayTasks = state.tasks.filter(function (t) { return t.date === ymd; });
-      var hasBody = dayTasks.some(function (t) { return t.node === "body"; });
-      if (!hasBody) {
-        state.tasks.push({
-          id: "orb01_b_" + Date.now(),
-          date: ymd,
-          title: pv === "office" ? "5:45 PM Post-Commute Body [1] Training + Walk" : "Morning Body [1] Anchor & Mobility",
-          noun: "$",
-          verb: "=",
-          node: "body",
-          sector: pv === "office" ? 5 : 1,
-          blocks15: 2,
-          done: false
-        });
-      }
-      if (pv === "office" && !dayTasks.some(function (t) { return t.title.indexOf("Commute Damper") >= 0; })) {
-        state.tasks.push({
-          id: "orb01_c_" + (Date.now() + 1),
-          date: ymd,
-          title: "AM + PM 45m Commute Damper Buffer",
-          noun: "~",
-          verb: "?",
-          node: "external",
-          sector: 0,
-          blocks15: 3,
-          done: false
-        });
-      }
+      var ymd = state.selectedYmd || hostTodayYmd;
+      var res = CORE.applyMorningCheckIn(state.tasks, ymd, pv);
+      state.tasks = res.tasks;
       saveState();
       renderAll();
       syncOrb01Badge("Morning Body [1] Seated ✓");
@@ -4172,24 +4291,12 @@
   if (document.getElementById("btn-orb01-evening")) {
     document.getElementById("btn-orb01-evening").addEventListener("click", function () {
       var pv = orbProfSel ? orbProfSel.value : "wfh";
-      var capBlk = pv === "recovery" ? 18 : (pv === "sunday_off" ? 8 : 26);
-      var ymd = state.selectedDate || hostTodayYmd;
-      var activeSum = 0, parked = 0;
-      for (var i = 0; i < state.tasks.length; i++) {
-        var tk = state.tasks[i];
-        if (tk.date !== ymd || tk.sector < 0) continue;
-        var b = Math.max(1, Math.trunc(tk.blocks15 || 1));
-        if (activeSum + b > capBlk && tk.noun !== "$") {
-          tk.sector = -1;
-          tk.verb = "-";
-          parked++;
-        } else {
-          activeSum += b;
-        }
-      }
+      var ymd = state.selectedYmd || hostTodayYmd;
+      var res = CORE.applyEveningCheckIn(state.tasks, ymd, pv);
+      state.tasks = res.tasks;
       saveState();
       renderAll();
-      syncOrb01Badge(parked > 0 ? ("Parked " + parked + " overflow task(s) to Standby ✓") : "S20 Envelope Balanced ✓");
+      syncOrb01Badge(res.parked > 0 ? ("Parked " + res.parked + " overflow task(s) to Conjugate Rail ✓") : "S20 Envelope Balanced ✓");
     });
   }
 
@@ -4253,7 +4360,7 @@
     document.getElementById("fbk1-orb-copy").addEventListener("click", function () {
       var nt = document.getElementById("fbk1-orb-note") ? document.getElementById("fbk1-orb-note").value.trim() : "";
       var sl = encodeOrbFbk1(orbFbkVotes, Boolean(nt));
-      var pkt = "[FBK-ORBITAL] DQF Orbital Planner 3.1.1 (" + sl + ")\nFeature / Idea: " + (nt || "None");
+      var pkt = "[FBK-ORBITAL] DQF Orbital Planner 3.1.2 (" + sl + ")\nFeature / Idea: " + (nt || "None");
       if (navigator.clipboard) navigator.clipboard.writeText(pkt);
       var b = document.getElementById("fbk1-orb-copy");
       b.textContent = "Copied " + sl + "!";
@@ -4269,7 +4376,7 @@
   }
   renderOrbFbk1();
   window.__DQF_APP_VERIFY__ = function () {
-    return { allOk: Boolean(sc && sc.pass && encodeOrbFbk1([0, 0, 0, 0, 0, 0], false).indexOf("FBK1") === 0), count: 2, appId: "app.dqf_orbital_planner_3_1_1" };
+    return { allOk: Boolean(sc && sc.pass && encodeOrbFbk1([0, 0, 0, 0, 0, 0], false).indexOf("FBK1") === 0), count: 2, appId: "app.dqf_orbital_planner_3_1_2" };
   };
 })();
 </script>
