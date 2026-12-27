@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="DQF UI Lab" />
   <meta name="theme-color" content="#050912" />
-  <title>DQF UI Playground 2.1.80 &amp; SISO Socket Bench — @dqf/ui-studio v2, PG1 Page Cartridge &amp; workbench.css Tuner</title>
+  <title>DQF UI Playground 2.1.81 &amp; SISO Socket Bench — @dqf/ui-studio v2, PG1 Page Cartridge &amp; workbench.css Tuner</title>
   <meta name="description" content="4-Channel Modular DQF UI Playground &amp; Live Zero-Float CSS Token Tuner (@dqf/ui-studio v2 + workbench.css)." />
   <style>
 /* @dqf-skin src/skins/workbench.css (32628 B) */
@@ -622,7 +622,7 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
         <button type="button" id="btnRunSelfCheck" class="cmd-brand" data-pin="02" data-key="B" data-cmd="Verify All SISO Bricks &amp; UI Audit" data-doc="ui_lab_overview" aria-label="Verify registered SISO bricks &amp; UI geometry audit (Key: B)">
           <span id="hdrStatusDot" class="status-dot"></span>
           <span><span class="hide-xs">_dqf </span>UI Lab</span>
-          <span style="color:var(--amber);font-size:10px;">2.1.80</span>
+          <span style="color:var(--amber);font-size:10px;">2.1.81</span>
           <span id="hdrWireBadge" class="hide-xs" style="color:var(--violet);font-size:10px;">0xR5</span>
         </button>
 
@@ -44649,7 +44649,7 @@ if (typeof module !== "undefined" && module.exports) {
 module.exports = { install_music_lattice: install_music_lattice };
 }
 })(typeof globalThis !== "undefined" ? globalThis : (typeof self !== "undefined" ? self : window));
-/* @dqf-brick src/ui_studio.js (281433 B) */
+/* @dqf-brick src/ui_studio.js (281521 B) */
 /* ============================================================================
  * @dqf/ui-studio (src/ui_studio.js) — Brick 5B
  * 90° Read-Only Telemetry & Ergonomics Kit (Zero Kernel Coupling):
@@ -50644,7 +50644,7 @@ module.exports = { install_music_lattice: install_music_lattice };
         loopCurrentR = bufR;
         var n = bufL.length;
         var guardPumps = 0;
-        while ((loopStream.isHeadless ? (guardPumps < 2) : (loopStream.queuedAheadMs() < 220)) && guardPumps < 4) {
+        while ((loopStream.isHeadless ? (guardPumps < 2) : (loopStream.queuedAheadMs() < (loopNeedsHotSplice === 1 ? 340 : 220))) && guardPumps < 4) {
           guardPumps += 1;
           var slabL = new Int32Array(slabSamples);
           var slabR = new Int32Array(slabSamples);
@@ -50674,6 +50674,7 @@ module.exports = { install_music_lattice: install_music_lattice };
           slabsPushed += 1;
           if (loopStream.isHeadless) break;
         }
+        if (guardPumps > 0) emitState("pump", null);
         return slabsPushed;
       }
 
@@ -52292,7 +52293,7 @@ paper: cloneMap(b.paperPalette || {})
 }
 D.registerApp({
 id: "app.ui_playground",
-title: "DQF UI Playground 2.1.80, SISO Socket Bench, PG1 Hot-Swap Slots, Gate 3S Seam Probe & Zero-Float CSS Tuner",
+title: "DQF UI Playground 2.1.81, SISO Socket Bench, PG1 Hot-Swap Slots, Gate 3S Seam Probe & Zero-Float CSS Tuner",
 doc: {
 summary: "4-tab workbench.css integer geometry tuner, SISO widget bench, 390/768/1380 px stage auditor & isolated SISO cartridge / DSP signal probe.",
 in: "integer px CSS sliders, Paper/Obsidian presets, or isolated SISO brick payloads & DSP test stimuli",
