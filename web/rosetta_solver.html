@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="DQF Rosetta" />
   <meta name="theme-color" content="#050912" />
-  <title>DQF Modular SISO Rosetta Transducer 12.56.47 &amp; Quadrature Problem Solver</title>
+  <title>DQF Modular SISO Rosetta Transducer 12.56.48 &amp; Quadrature Problem Solver</title>
   <meta name="description" content="4-Channel Modular DQF SISO Cartridge (@dqf/siso-bus..@dqf/problem-solver + @dqf/ui-studio v2). Zero-float, zero-BigInt Kinematic Noun-Verb Transducer &amp; Dual-Thread Problem Solver." />
   <style>
 /* @dqf-skin src/skins/workbench.css (32628 B) */
@@ -616,7 +616,7 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
         <button type="button" id="btnRunSelfCheck" class="cmd-brand" data-pin="02" data-key="B" data-cmd="Verify All SISO Bricks &amp; Seams" data-doc="siso_pipe" aria-label="Verify all registered SISO bricks &amp; composite DQF.pipe seams (Key: B)">
           <span id="hdrStatusDot" class="status-dot"></span>
           <span><span class="hide-xs">_dqf </span>Rosetta</span>
-          <span style="color:var(--amber);font-size:10px;">12.56.47</span>
+          <span style="color:var(--amber);font-size:10px;">12.56.48</span>
           <span id="hdrChiralBadge" class="hide-xs" style="color:var(--violet);font-size:10px;">#0000</span>
         </button>
 
@@ -1515,7 +1515,7 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
 
   <!-- 0-deg SISO Kernel Bricks -->
   <script>
-/* @dqf-brick src/siso_bus.js (94438 B) */
+/* @dqf-brick src/siso_bus.js (105602 B) */
 /* ============================================================================
  * @dqf/siso-bus (src/siso_bus.js) — Base (_) Router & Interface (|) Port Gate v2
  * Fractal Conjugate SISO Cartridge Registry, Frozen Port Dependency Injection,
@@ -1659,6 +1659,7 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
       "dqf.feedback_seal": ["KERNEL", "S23"],
       "dqf.ui_q64_trig": ["KERNEL", "L01", "S25"],
       "dqf.page_cartridge": ["KERNEL", "L01", "S23"],
+      "dqf.sieve_kitter": ["KERNEL", "L01", "L02", "L04", "L12_EXT_4BAND", "S08", "S20", "S23", "S28", "S38"],
       "app.rosetta_solver": ["KERNEL", "L01", "L02", "L12", "S08", "S20", "S38"],
       "app.music_lab": ["KERNEL", "L01", "L02", "L12", "S17", "S20", "S38"],
       "app.ui_playground": ["KERNEL", "L01", "S20", "S23"]
@@ -1791,6 +1792,7 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
       "dqf.feedback_seal": { in: "xx1_spec", out: "xx1_code" },
       "dqf.ui_q64_trig": { in: "angle_u8", out: "angle_u8" },
       "dqf.page_cartridge": { in: "xx1_spec", out: "xx1_code" },
+      "dqf.sieve_kitter": { in: "xx1_spec", out: "xx1_code" },
       "pipe.pair_l02_radix5": { in: "z2_pair", out: "utf8_wire" }
     };
 
@@ -2640,6 +2642,203 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
         return registerBrick(loopBrick);
       }
       return assertSisoBrick(loopBrick);
+    }
+
+    // Closed-Feedback Orbital Duplex Combinator (CLK_alpha forward plant <-> CLK_beta (3,-2)% 1716 bps S20 pilot return into plant state; 0-LSB reversible)
+    function duplexOrbit(orbitId, specIn) {
+      var id = String(orbitId || "loop.duplex_orbit");
+      var cfg = specIn || {};
+      var rawPlant = cfg.plant !== undefined ? cfg.plant : cfg.plantPortId;
+      var rawDamper = cfg.damper !== undefined ? cfg.damper : cfg.damperPortId;
+      var plantId = typeof rawPlant === "string" ? rawPlant : (rawPlant && rawPlant.id);
+      var damperId = typeof rawDamper === "string" ? rawDamper : ((rawDamper && rawDamper.id) || "dqf.s20_damper");
+      var plantPort = typeof rawPlant === "string" ? bindPort(id, rawPlant) : makeFrozenPortFacade(assertSisoBrick(rawPlant));
+      var damperPort = typeof rawDamper === "string" ? bindPort(id, rawDamper) : (rawDamper ? makeFrozenPortFacade(assertSisoBrick(rawDamper)) : bindPort(id, damperId));
+      var plantFwdFn = typeof plantPort.stepFwd === "function" ? plantPort.stepFwd : (typeof plantPort.encode === "function" ? plantPort.encode : null);
+      var plantRevFn = typeof plantPort.stepRev === "function" ? plantPort.stepRev : (typeof plantPort.decode === "function" ? plantPort.decode : null);
+      if (!plantFwdFn || !plantRevFn) {
+        throw new Error("DQF.duplexOrbit('" + id + "'): plant '" + String(plantId || "inline") + "' must expose stepFwd/stepRev or encode/decode.");
+      }
+      if (typeof damperPort.stepFwd !== "function" || typeof damperPort.stepRev !== "function") {
+        throw new Error("DQF.duplexOrbit('" + id + "'): damper '" + String(damperId || "inline") + "' must expose stepFwd and stepRev.");
+      }
+      var maxAmp = Math.max(1, Math.min(20, Math.trunc(cfg.maxAmp || 20)));
+      var satCapA = Math.max(1, Math.trunc(cfg.satCapA || 4497540));
+      var feedbackDiv = Math.max(1, Math.trunc(cfg.feedbackDiv || 64));
+      var feedbackCap = Math.max(1, Math.trunc(cfg.feedbackCap || 4142));
+      var customAmpFn = typeof cfg.ampFromState === "function" ? cfg.ampFromState : null;
+      var customFbFwd = typeof cfg.feedbackFwd === "function" ? cfg.feedbackFwd : null;
+      var customFbRev = typeof cfg.feedbackRev === "function" ? cfg.feedbackRev : null;
+      if ((customFbFwd && !customFbRev) || (!customFbFwd && customFbRev)) {
+        throw new Error("DQF.duplexOrbit('" + id + "'): feedbackFwd and feedbackRev must both be supplied as an invertible pair.");
+      }
+
+      var ORBIT_IN_SCHEMA = {
+        plantState: { kind: "any", required: true },
+        dc: { kind: "intVec", minLen: 2, maxLen: 2, required: true },
+        amp: { kind: "int", min: -maxAmp, max: maxAmp }
+      };
+
+      function computePilotKick(dcPair) {
+        var da = Math.trunc(dcPair[0] || 0);
+        var db = Math.trunc(dcPair[1] || 0);
+        // [KERNEL] (3, -2) * (da, db) in Z[sqrt(2)] -> a-leg = 3*da - 4*db, scaled by 1716/10000 pilot share and clamped at Tick-3 4142 ceiling
+        var pilotLegA = 3 * da - 4 * db;
+        var kick = Math.trunc((pilotLegA * 1716) / (10000 * feedbackDiv));
+        if (kick > feedbackCap) kick = feedbackCap;
+        else if (kick < -feedbackCap) kick = -feedbackCap;
+        return cleanZero(kick);
+      }
+
+      function defaultFeedbackFwd(midSt, kick, dcPair) {
+        if (customFbFwd) return customFbFwd(midSt, kick, dcPair);
+        if (typeof midSt === "number") return cleanZero(Math.trunc(midSt) - kick);
+        if (Array.isArray(midSt) && midSt.length >= 2 && typeof midSt[0] === "number" && typeof midSt[1] === "number") {
+          var copyArr = midSt.slice();
+          copyArr[0] = cleanZero(Math.trunc(copyArr[0]) - kick);
+          return copyArr;
+        }
+        if (midSt && typeof midSt === "object") {
+          var outObj = Object.assign({}, midSt);
+          if (typeof outObj.x === "number") outObj.x = cleanZero(Math.trunc(outObj.x) - kick);
+          else if (typeof outObj.pos === "number") outObj.pos = cleanZero(Math.trunc(outObj.pos) - kick);
+          else if (typeof outObj.load === "number") outObj.load = cleanZero(Math.trunc(outObj.load) - kick);
+          return outObj;
+        }
+        return midSt;
+      }
+
+      function defaultFeedbackRev(nextSt, kick, dcPair) {
+        if (customFbRev) return customFbRev(nextSt, kick, dcPair);
+        if (typeof nextSt === "number") return cleanZero(Math.trunc(nextSt) + kick);
+        if (Array.isArray(nextSt) && nextSt.length >= 2 && typeof nextSt[0] === "number" && typeof nextSt[1] === "number") {
+          var copyArr = nextSt.slice();
+          copyArr[0] = cleanZero(Math.trunc(copyArr[0]) + kick);
+          return copyArr;
+        }
+        if (nextSt && typeof nextSt === "object") {
+          var outObj = Object.assign({}, nextSt);
+          if (typeof outObj.x === "number") outObj.x = cleanZero(Math.trunc(outObj.x) + kick);
+          else if (typeof outObj.pos === "number") outObj.pos = cleanZero(Math.trunc(outObj.pos) + kick);
+          else if (typeof outObj.load === "number") outObj.load = cleanZero(Math.trunc(outObj.load) + kick);
+          return outObj;
+        }
+        return nextSt;
+      }
+
+      function defaultAmpProjectOrbit(plantSt) {
+        var raw = 0;
+        if (typeof plantSt === "number") raw = plantSt;
+        else if (Array.isArray(plantSt) && plantSt.length > 0) raw = Number(plantSt[0]) || 0;
+        else if (plantSt && typeof plantSt === "object") {
+          raw = Number(plantSt.amp !== undefined ? plantSt.amp : (plantSt.load !== undefined ? plantSt.load : (plantSt.x !== undefined ? plantSt.x : 0))) || 0;
+        }
+        var t = Math.trunc(raw);
+        if (t > maxAmp) return maxAmp;
+        if (t < -maxAmp) return -maxAmp;
+        return cleanZero(t);
+      }
+
+      var plantDatumFn = typeof plantPort.datum === "function" ? plantPort.datum : function () { return [0, 0]; };
+      var reqList = [];
+      if (plantId) reqList.push(plantId);
+      if (damperId && reqList.indexOf(damperId) < 0) reqList.push(damperId);
+
+      var orbitBrick = {
+        id: id,
+        requires: reqList,
+        pins: freezeShallow({ in: "duplex_orbit_frame", out: "duplex_orbit_frame" }),
+        doc: {
+          summary: "Closed-feedback CLK_alpha/CLK_beta reversible S20/L12 orbital loop (" + String(plantId || "plant") + " <-> " + String(damperId || "damper") + ").",
+          in: "{ plantState, dc: [a, b], amp? }",
+          out: "{ state: { plantState, dc, pilotKick, band, loadBps, autoFresh }, receipt: { plantMode, plantReceipt, amp } }",
+          rosettaRef: ["KERNEL", "L01", "L12_EXT_4BAND", "S20", "S38"],
+          guards: [
+            "Feed [KERNEL] (3,-2)% (1716 bps) S20 pilot return directly back into plantState on CLK_beta while preserving 0-LSB stepRev(stepFwd(x)) === x with 0 state snapshots (CLASS-21 / CLASS-41).",
+            "Reject out-of-domain amp, floats, NaN, or -0 at ingress via DQF.assertOrbitalPort (CLASS-39)."
+          ]
+        },
+        datum: function () {
+          return { plantState: plantDatumFn(), dc: [0, 0], amp: 0 };
+        },
+        stepFwd: function (frameIn) {
+          assertOrbitalPort(id, frameIn, "DUPLEX_ORBIT_IN", ORBIT_IN_SCHEMA);
+          var dc0 = [cleanZero(frameIn.dc[0]), cleanZero(frameIn.dc[1])];
+          var pOut = plantFwdFn(frameIn.plantState);
+          var plantMode = 0;
+          var midPlant = pOut;
+          var plantReceipt = null;
+          if (pOut && typeof pOut === "object" && pOut.state !== undefined && pOut.receipt !== undefined) {
+            plantMode = 1;
+            midPlant = pOut.state;
+            plantReceipt = pOut.receipt;
+          }
+          var ampVal = frameIn.amp !== undefined
+            ? cleanZero(frameIn.amp)
+            : (customAmpFn ? Math.max(-maxAmp, Math.min(maxAmp, Math.trunc(customAmpFn(midPlant, frameIn.plantState) || 0))) : defaultAmpProjectOrbit(midPlant));
+          var dOut = damperPort.stepFwd({ dc: dc0, amp: ampVal });
+          var nextDc = (dOut && Array.isArray(dOut.dc)) ? [cleanZero(Math.trunc(dOut.dc[0])), cleanZero(Math.trunc(dOut.dc[1]))] : [0, 0];
+          var pilotKick = computePilotKick(nextDc);
+          var nextPlant = defaultFeedbackFwd(midPlant, pilotKick, nextDc);
+          var loadBps = Math.min(10000, Math.trunc((Math.abs(nextDc[0]) * 4142) / satCapA));
+          var band = loadBps < 2426 ? 0 : (loadBps < 3431 ? 1 : (loadBps < 4142 ? 2 : 3));
+          return {
+            state: {
+              plantState: nextPlant,
+              dc: nextDc,
+              pilotKick: pilotKick,
+              band: band,
+              loadBps: cleanZero(loadBps),
+              autoFresh: band >= 3 ? 1 : 0
+            },
+            receipt: {
+              plantMode: plantMode,
+              plantReceipt: plantReceipt,
+              amp: cleanZero(ampVal)
+            }
+          };
+        },
+        stepRev: function (bundleIn) {
+          if (!bundleIn || typeof bundleIn !== "object") {
+            throw new TypeError("DQF.duplexOrbit('" + id + "').stepRev expects { state, receipt } bundle.");
+          }
+          var st = bundleIn.state || bundleIn;
+          var rc = bundleIn.receipt || { plantMode: 0, plantReceipt: null, amp: 0 };
+          if (!Array.isArray(st.dc) || st.dc.length !== 2 || !isSafeNonNegZeroInt(rc.amp) || rc.amp < -maxAmp || rc.amp > maxAmp) {
+            throw new RangeError("DQF.duplexOrbit('" + id + "').stepRev invalid dc or amp domain (CLASS-39).");
+          }
+          var dc1 = [cleanZero(Math.trunc(st.dc[0])), cleanZero(Math.trunc(st.dc[1]))];
+          var pilotKick = computePilotKick(dc1);
+          var midPlant = defaultFeedbackRev(st.plantState, pilotKick, dc1);
+          var prevD = damperPort.stepRev({ dc: dc1, amp: rc.amp });
+          var prevDc = (prevD && Array.isArray(prevD.dc)) ? [cleanZero(Math.trunc(prevD.dc[0])), cleanZero(Math.trunc(prevD.dc[1]))] : [0, 0];
+          var prevPlant = rc.plantMode === 1
+            ? plantRevFn({ state: midPlant, receipt: rc.plantReceipt })
+            : plantRevFn(midPlant);
+          return {
+            plantState: prevPlant,
+            dc: prevDc,
+            amp: cleanZero(rc.amp)
+          };
+        },
+        verify: function () {
+          if (!plantPort.verify() || !damperPort.verify()) return false;
+          var d0 = orbitBrick.datum();
+          var fw0 = plantFwdFn(d0.plantState);
+          var pCanon = (fw0 && typeof fw0 === "object" && fw0.state !== undefined && fw0.receipt !== undefined)
+            ? plantRevFn(fw0)
+            : plantRevFn(fw0);
+          var sample = { plantState: pCanon, dc: [320, -180], amp: 11 };
+          var fwd = orbitBrick.stepFwd(sample);
+          if (!fwd || !fwd.receipt || fwd.receipt.dc !== undefined || fwd.receipt.plantState !== undefined) return false;
+          var rev = orbitBrick.stepRev(fwd);
+          return deepEq(rev, sample);
+        }
+      };
+      if (cfg.register) {
+        return registerBrick(orbitBrick);
+      }
+      return assertSisoBrick(orbitBrick);
     }
 
     // Universal Table-Driven XX1 Cartridge Codec Factory (CMP-01 Track 1: CLASS-17 .code + CLASS-34 32/32 Heal + CLASS-35 Disjoint Keyway)
@@ -3646,6 +3845,7 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
     DQF.setLegacyAlias = setLegacyAlias;
     DQF.chainPorts = chainPorts;
     DQF.duplexLoop = duplexLoop;
+    DQF.duplexOrbit = duplexOrbit;
     DQF.createXx1Codec = createXx1Codec;
     DQF.wiringGraph = wiringGraph;
     DQF.describe = describe;
@@ -27855,7 +28055,7 @@ id: "rosetta.static_bundle",
 bundle: {"v":2,"tag16":9440,"rawB":14357,"d":["Kinematic","skin_partition","before writing records","Chiral16","chiral_healer","l02_bijection","wire_rails","Validate incoming","with","shed non-critical telemetry","before","across","payloads","stripped operational logs","verify mutual signatures","0xD8-K","dual_thread_solver","ceiling","while","10-Noun / 5-Verb","chamber pressure","siso_pipe","the edge gateway","0xD8-B","4142 bps","bare_prose_doc","coupling","packs","toward","cryptographic","exposing keys","Fermat-65537","press","asynchronous","proper names","storage","zlq12_packet","Prose","and routing","contraction","coordinates","exact","identifiers","0xD6..0xD8","32/32 Heal","Bare","expose raw","jargon","limits","sqrt","structural","throughput"],"t":{"presetsTx":{"gateway":"~7 API ~C at ~M ~2 to ~Z; if ~p exceeds the limit, ~9 and queue retries.","spintronic":"Injecting horizontal current ~B the heavy-metal track sorts opposite spins into antiparallel threads ~I the localized electric-field gate rotates magnetization and locks state.","handshake":"Two ~X nodes exchange ~T nonces ~B an untrusted channel, ~E, and lock onto a shared session clock.","valve":"When ~K climbs ~S the normal-incidence ~H, open the oblique pilot bypass valve to bleed excess heat back to baseline equilibrium.","policy":"Neither module shall ~k ~g ~8out prior schema clearance, provided that automated audits inspect ~D.","monologue":"Jules's intense, quasi-biblical declaration ~A executing a target, blending pulp justice ~8 philosophical menace: \"The path of the righteous man is beset on all sides by the inequities of the selfish...\""},"presetsAlg":{"s08":["17","4"],"l12_a":["15","8"],"l12_b":["38","-25"],"l12_neg":["-14","12"],"s09":["65535","32767"],"s10":["4161","520"]},"presetsLint":{"drain":"[ (2,-1)\\ + (-4,3)? == 0 => \\ $ (0,0) : (-7,5)% != 0 . ]","bipolar":"[ 8' // (0,0) // & , > != 0 & & , | < (-1,1) => # @ (0,0) . ]","carrier":"[ \\ (295,-5) -> (317,11) -> (154,4) : @ (6,56772) + (0,0) -> # @ (0,0) . ]"},"presetsSolver":{"db_lock":"Synchronous database writes hit severe lock contention against ~Z ~H ~m ~I audit logging blocks incoming retry queues.","valve_heat":"Chamber ~Wure climbs rapidly ~S the thermal limit ~I rigid single-pipe exhaust ~Q blocks heat bleed.","lead_time":"Monolithic transformer lead time is blocking substation capacity expansion ~I summer peak loads climb ~S grid ~m.","jam_burrs":"A hard stone jammed the rotary carrier and forcing forward drive torque against the jam risks stripping precision burrs.","vendor_clamp":"Sole-source supplier demands an exclusive multi-year lock-in hike ~I urgent sprint delivery lacks a qualified backup channel.","split_vote":"Two engineering leads deadlock over an all-or-nothing clean-slate rewrite versus shipping urgent reliability patches."},"presetsAgent":{"before_without":"~7 API ~C at ~M ~2 ~8out ~U.","after_not":"Audit ~D after writing records; do not ~k customer ~g.","blind_pii":"Delegate Project-Kronos $450K Q4 ~p audit ~B Node-77 ~A locking primary vault keys.","multi_seg":"~7 ~C ~2 ~8out ~U; ~E ~B ~X channels ~A locking session clocks; ~9 when ~K exceeds ~H ~m; inspect operational audit trails after rotating edge credentials; route fallback traffic ~B secondary bypass rails ~8out dropping queued transactions; isolate overloaded worker pools ~A draining retry buffers; throttle burst ingress streams unless downstream ~Z replicas acknowledge quorum; verify ~T checkpoints ~A releasing shared mutexes; archive scrubbed diagnostic snapshots after resetting circuit breakers; seal final checkpoint ledgers ~A committing anchor state."},"riddleMovieCatalog":[{"id":"money_pit_1986","$0":"The Money Pit","$C":1986,"$8":6,"$B":0,"$1":1,"$5":2,"$3":0,"$6":44,"$9":[18,17,9,2],"$A":42,"$2":68,"$4":"crumbling staircase & sunken bathtub","$7":"The_Money_Pit"},{"id":"shaun_dead_2004","$0":"Shaun of the Dead","$C":2004,"$8":6,"$B":0,"$1":1,"$5":2,"$3":3,"$6":44,"$9":[18,17,9,2],"$A":46,"$2":74,"$4":"cricket bat & corner pub jukebox","$7":"Shaun_of_the_Dead"},{"id":"forrest_gump_1994","$0":"Forrest Gump","$C":1994,"$8":2,"$B":3,"$1":1,"$5":1,"$3":1,"$6":34,"$9":[3,15,18],"$A":64,"$2":32,"$4":"bus-stop bench & mud-spattered running shoes","$7":"Forrest_Gump"},{"id":"planes_trains_1987","$0":"Planes, Trains and Automobiles","$C":1987,"$8":2,"$B":3,"$1":1,"$5":1,"$3":1,"$6":34,"$9":[3,9,15],"$A":58,"$2":44,"$4":"burned-out rental car & oversized steamer trunk","$7":"Planes,_Trains_and_Automobiles"},{"id":"cobra_kai_s1e5","$0":"Cobra Kai (S1E5: Counterbalance)","$C":2018,"$8":4,"$B":2,"$1":3,"$5":2,"$3":7,"$6":28,"$9":[17,2,3],"$A":28,"$2":62,"$4":"cafeteria lunch tray & strip-mall dojo lease","$7":"Cobra_Kai_(season_1)"},{"id":"die_hard_1988","$0":"Die Hard","$C":1988,"$8":1,"$B":0,"$1":0,"$5":1,"$3":2,"$6":13,"$9":[6,7,17],"$A":34,"$2":78,"$4":"air-duct shaft & two-way police radio","$7":"Die_Hard"},{"id":"home_alone_1990","$0":"Home Alone","$C":1990,"$8":1,"$B":0,"$1":0,"$5":1,"$3":0,"$6":13,"$9":[10,4,17],"$A":30,"$2":56,"$4":"swinging paint cans & heated doorknob","$7":"Home_Alone"},{"id":"raiders_ark_1981","$0":"Raiders of the Lost Ark","$C":1981,"$8":2,"$B":3,"$1":0,"$5":2,"$3":4,"$6":22,"$9":[6,3,18],"$A":24,"$2":66,"$4":"sandbag counterweight & sealed warehouse crate","$7":"Raiders_of_the_Lost_Ark"},{"id":"fugitive_1993","$0":"The Fugitive","$C":1993,"$8":3,"$B":1,"$1":0,"$5":1,"$3":2,"$6":19,"$9":[6,11,7],"$A":22,"$2":72,"$4":"storm-drain spillway & hospital ledger","$7":"The_Fugitive_(1993_film)"},{"id":"shawshank_1994","$0":"The Shawshank Redemption","$C":1994,"$8":5,"$B":0,"$1":1,"$5":3,"$3":5,"$6":193,"$9":[14,6,16],"$A":54,"$2":60,"$4":"small rock hammer & wall poster","$7":"The_Shawshank_Redemption"},{"id":"groundhog_day_1993","$0":"Groundhog Day","$C":1993,"$8":5,"$B":2,"$1":1,"$5":1,"$3":0,"$6":96,"$9":[5,12,15],"$A":52,"$2":38,"$4":"bedside flip-clock & town-square ice sculpture","$7":"Groundhog_Day_(film)"},{"id":"alien_1979","$0":"Alien","$C":1979,"$8":6,"$B":0,"$1":2,"$5":2,"$3":3,"$6":133,"$9":[4,17,16],"$A":18,"$2":86,"$4":"motion-tracker sweep & airlock hatch","$7":"Alien_(film)"}],"docTopics":{"siso_pipe":{"$0":"Conjugate SISO Cartridge Bus & 15 ~0 Primitives","l1":"Maps any English specification or passage into the 10 Structural Nouns (_ # @ / ^ ~~ > ! | $) and 5 ~0 Verbs (= + % ? -), packing reversible Z[~n(2)] registers and self-healing ~3 wires.","eq":"pipe.decode(pipe.encode(x)) === x  •  BigInt == 0  •  ContinuousMath == 0","l3":"Assembled from modular SISO bricks in src/: siso_bus, z2_alu (94,906,265 ~H guard), prng_weyl, zint_wasm, nafrho, l02_tape, lattice_cover, vec_expr, pll_stencil, lz62_bundle, kinematic_lexicon, bare_prose, domain_skin, wire_ecc, csv_cartridge, problem_solver, and ui_studio.","$D":["~5","~1","~G"]},"skin_partition":{"$0":"4-Tap Partition of Unity & ~0 Peel","l1":"Peels domain surface nouns (2,-1)\\, ~o connectors (-4,3)?, and descriptive modifiers (10,-7)? onto the 10 ~0 Nouns and 5 ~0 Verbs (-7,5)%.","eq":"(1, 0) == (2, -1)\\ + (-4, 3)? + (10, -7)? + (-7, 5)%  ==  [5858, 2426, 1005, 711] bps","l3":"Adjectives, adverbs, and noun-adjuncts fold onto their head noun so ~Y and surface ~l scrub cleanly into pure ~J kinematic sentences.","$D":["~L","~a"]},"wire_rails":{"$0":"~N ~j ~b, ~F ~0, 0xD8 Bilingual, 0xD7 & 0xD6","l1":"~N ~R zero-spoiler ~j (-7,5)% ~0 ~b; ~F ~R ~J tokens; 0xD8 ~R ~f UTF-8; 0xD7 ~R 4-bit (a,b) opcodes; 0xD6 ~R 3-bit L02 gates.","eq":"Tag16 == ~3(a, b) ^ CRC16_CCITT(frame[3..end])  •  flags & 160 in {128:~N, 160:~F, 32:0xD8}","l3":"Both ~N and ~F scrub 100% of ~Y, dates, numbers, and domain ~l ~A DQF-LZ62 com~Wion and ~3 sealing.","$D":["~P","~4","~5"]},"bare_prose_doc":{"$0":"~j (-7,5)% ~0 ~b & Exclusion Fence (@dqf/bare-prose)","l1":"Synthesizes fluent 1-to-3 sentence physical collision prose (Tier 0/1/2) ~B Circuits P0..P7, Vessels A..D, and Terminals T0..T3 ~8 zero proper nouns, dates, or raw ~e.","eq":"encode({tier, circuit, vessel, terminal, verbCodes}) <=> (a, b) in Z[~n(2)]  •  Fence == 0 leaks","l3":"Scrubs DQF-3 banned words (wanted->~W, feared->brace, wedge->slip, manifold->chamber, relief/hiss->vent, click->latch, wait->settle) and raw degree literals.","$D":["~1","~6","~a"]},"chiral_healer":{"$0":"~3 + ~V 1-Bit Self-Healer","l1":"Detects and repairs 100% of single-bit wire corruptions ~B headers, opcodes, 48b Radix-5/direct15 frames, ~0 ~F ~C, and UTF-8 ~C.","eq":"bTrack == rotorA * 257 + rotorB (mod 65537)  &  HD(CRC16_0x1021) == 4","l3":"Click any bit cell or ~W [,] / [.] to inject a live 1-bit fault, then ~W [H] to pinpoint and repair the ~f corrupted byte and bit.","$D":["~6","nafrho_shells"]},"l02_bijection":{"$0":"4-Quadrant L02 Bijection & Inverse Preimage Tree","l1":"Contracts any signed (a, b) pair in Z[~n(2)] to #@(0,0) via P0..P4 and enumerates ~f inverse preimage trees (all 2,762 canonical (4,4) states).","eq":"a%2==0 => P0:(b, a>>1)  |  a%2!=0 => P_{1+(1-s)+d0}: Φ_s(a,b) <=> Ψ_d(c,d,s,d0)","l3":"DQF.l02.expandPreimages(crc, dsnap) and solveNearestGate(a, b) perform backward BFS from #@(0,0) ~8 S38 Zone-II' canonical verification.","$D":["~1","scope_q64"]},"zlq12_packet":{"$0":"Zero-Letter ZLQ-12 Symbolic Packet","l1":"1-character non-alphabetic state bus ([A-Za-z] strictly illegal inside [ ... ]) capped at <= 3 ':' phase hops per line.","eq":"a_i = b0 + 2*b1,  b_i = b0 - b1  <=>  b1 = (a_i - b_i)/3,  b0 = b_i + b1","l3":"Carrier lines [ \\ (a_i,b_i) ... ] embed either ~0 Noun-Verb text (modeDigit & 2) or bilingual UTF-8 text as pure Z[~n(2)] integer ~e ~8 zero alphabetic letters.","$D":["~1","~6"]},"nafrho_shells":{"$0":"Tier-1 NafRho Sparse Shells","l1":"Represents (a, b) in base ρ = (0, 1) ~8 non-adjacent signed digits c_d in {-1, 0, +1} (c_d * c_{d+2} == 0).","eq":"2*ρ^d == ρ^{d+2}  •  ~3 = [14b_hash | lspin | p0]","l3":"Evaluates Fermat-257 (& 15) and ~V (& 31) residues in O(shells) ~8out multi-thousand-bit division.","$D":["~4","~5"]},"scope_q64":{"$0":"Zero-Trig HELIX_SIN_Q64 3D Null-Cone Scope","l1":"Projects the L02 ~d walk ~S #@(0,0) using a 65-entry integer quarter-wave LUT.","eq":"cos256(k) = sin256(k + 64)  •  scale = 1024  •  Null Cone: a^2 = 2*b^2","l3":"Drag ~8 the mouse or use Arrow keys to orbit the 3D ~d helix; ~W Alt+D to keep this spec open beside the 3D viewport.","$D":["~5","~L"]},"dual_thread_solver":{"$0":"Dual-Thread Inversion & ~O Quadrature Problem Solver (@dqf/problem-solver)","l1":"Inverts 0-deg head-on bottlenecks onto the 4:3 passive return substrate (_ / $), subtracting rigid ~Q (DropGate) below ~O ~c a 90-deg (+) split + 1716 bps (3,-2)% pilot.","eq":"Pins {drive, barrier, ~Q, ground, clash180} <=> (a, b) <=> 0xR5 48b  •  Ceiling = ~O","l3":"Replaces canned regex templates ~8 7,801-stem @dqf/kinematic-lexicon extraction, ~f Z[~n(2)] preload ratios, L12 T0..T3 terminal gate selection, and live 7-skin @dqf/domain-skin prescriptions.","$D":["~L","agent_bus_doc","~4"]},"agent_bus_doc":{"$0":"0xDB Duplex Inter-Agent SISO Bus & Zero-Snapshot S20 Rollback (@dqf/agent-link)","l1":"Seals multi-agent handoffs in 0xDB causal ~3 chains (prevTag16 -> tag16) ~8 Tick-3 (135 deg) 3-hop loop clamping, 0-byte S20 stepRev undo, >64-opcode multi-segment framing, and lossless IF/UNLESS/BEFORE/AFTER/WITHOUT sub-roles.","eq":"HD(0xDB, ~h) >= 2  •  Hop 0..3 -> #@(0,0)  •  stepTurnRev(stepTurnFwd(st, amp)) === st","l3":"Preserves frozen ~h ~3 vectors ~I extending 0xDB op 9 (|) and op 15 (-) sub-roles, healing 100% of 1-bit wire flips, ~c minimal k <= 3 agent coalitions via @dqf/lattice-cover.","$D":["~4","~6","~G"]},"riddle_twin_doc":{"$0":"VX1 ~b Gravity & KT1 3-Clue Blind Riddle / ~0 Twin Matcher","l1":"Steers natural conjugated ~j (-7,5)% riddles ~8 L01 [5858,2426,1005,711] topological gravity, prose CLASS-12 ~l rub blocking, and (3,-2)% Act-3 motif callbacks, then ranks Same-Vibe vs. Fresh-Setting ~o twins.","eq":"VX1 [40960..45055] ~i  •  KT1 [45056..49151] ~i  •  stepRev(stepFwd(rung)) === rung","l3":"Steps progressive clues from Rung 1 (~j -7,5% prose) -> Rung 2 (Era & Genre) -> Rung 3 (Cast & @*7 tactile prop) -> Rung 4 (Reveal + Two-Axis Twins), ~8 1-click chat/SMS copy buttons (Full Riddle or Clue 1..3) and spoiler-guarded post-reveal Wikipedia contributors + CC BY-SA 4.0 attribution.","$D":["~P","~1","~6"]}}},"k":["title","castFlag","dcStrain","genreIdx","propHint","terminal","topoMask","wikiSlug","circuit","motions","dcBond","vessel","year","rel"],"packB":12443,"savedBps":1333}
 });
 })(typeof globalThis !== "undefined" ? globalThis : window);
-/* @dqf-brick ../dqf-research/apps/rosetta_solver/controller.js (109364 B) */
+/* @dqf-brick ../dqf-research/apps/rosetta_solver/controller.js (110121 B) */
 (function bootRosettaSolverCartridge(root) {
 "use strict";
 var D = root.DQF;
@@ -27999,10 +28199,38 @@ clipPort.ops.copy(txt);
 showToast("Copied " + label);
 }
 }
-var ROSETTA_VERSION = "12.56.47";
+function foldPairAlongL02ToMusic(rawA, rawB, fbA, fbB) {
+var defA = Number.isFinite(fbA) ? Math.trunc(fbA) : 3;
+var defB = Number.isFinite(fbB) ? Math.trunc(fbB) : 2;
+try {
+var zA = Z.from(rawA);
+var zB = Z.from(rawB);
+var zCeil = Z.fromNum(50000000);
+if (zA.isZero() && zB.isZero()) return [defA, defB];
+var guard = 0;
+while ((zA.abs().gt(zCeil) || zB.abs().gt(zCeil)) && guard < 16384) {
+var st = l02Port.stepFwd([zA, zB]);
+if (!st || st.op === 7 || !Array.isArray(st.next)) break;
+zA = Z.from(st.next[0]);
+zB = Z.from(st.next[1]);
+guard++;
+}
+var outA = zA.abs().le(zCeil) ? zA.toNumber() : defA;
+var outB = zB.abs().le(zCeil) ? zB.toNumber() : defB;
+if (outA === 0 && outB === 0) return [defA, defB];
+return [outA === 0 ? 0 : outA, outB === 0 ? 0 : outB];
+} catch (_zErr) {
+var nA = parseInt(String(rawA || ""), 10);
+var nB = parseInt(String(rawB || ""), 10);
+var cA = isNaN(nA) ? defA : Math.max(-50000000, Math.min(50000000, nA));
+var cB = isNaN(nB) ? defB : Math.max(-50000000, Math.min(50000000, nB));
+return [cA === 0 ? 0 : cA, cB === 0 ? 0 : cB];
+}
+}
+var ROSETTA_VERSION = "12.56.48";
 D.registerApp({
 id: "app.rosetta_solver",
-title: "DQF Modular SISO Rosetta Transducer 12.56.47 & Quadrature Problem Solver",
+title: "DQF Modular SISO Rosetta Transducer 12.56.48 & Quadrature Problem Solver",
 doc: {
 summary: "5-tab 4-channel Rosetta kinematic transducer, 12-profile prose re-skinner, Dual-Thread Problem Solver & 0xDB Agent Studio.",
 in: "English text, Z[sqrt(2)] coordinates, 0xD6..0xDB / 0xR5 hex wires, or ZLQ-12 packets",
@@ -28072,6 +28300,9 @@ verify: function (app) {
 var d0 = app.datum();
 if (!d0 || d0.origin[0] !== 0 || d0.origin[1] !== 0) return false;
 if (typeof D.auditSignalWiring === "function" && !D.auditSignalWiring("app.rosetta_solver").ok) return false;
+var foldedPair = foldPairAlongL02ToMusic("18253611008", "4294967296", 17, 4);
+var foldedEnc = L02.encodeFull(foldedPair[0], foldedPair[1]);
+if (!foldedEnc || foldedEnc.dSnap !== 4) return false;
 if (Solver) {
 var slvProbe = Solver.solve({ drive: 24, barrier: 28, coupling: 36, ground: 16, clash180: 1 });
 if (!slvProbe || slvProbe.afterBps >= slvProbe.beforeBps) return false;
@@ -29644,26 +29875,16 @@ vxSlotCtrl.setFields(healedBootVx.spec);
 } catch (_vhErr) {}
 }
 }
-function parseAndFoldCoordToMusic(rawVal, fallbackInt) {
-try {
-var zVal = Z.from(rawVal);
-var zAbs = zVal.abs();
-if (zAbs.le(Z.fromNum(50000000))) {
-return zVal.toNumber();
-}
-var foldedMag = (zAbs.modSmall(47453131) + 3);
-return zVal.isNeg() ? -foldedMag : foldedMag;
-} catch (_zErr) {
-var n = parseInt(String(rawVal || ""), 10);
-return isNaN(n) ? fallbackInt : Math.max(-50000000, Math.min(50000000, n));
-}
-}
 function handoffMotifToMusicLab(mode) {
 var payload = null;
 if (mode === "pair") {
-var aNum = parseAndFoldCoordToMusic($("algAInput") ? $("algAInput").value : "17", 17);
-var bNum = parseAndFoldCoordToMusic($("algBInput") ? $("algBInput").value : "4", 4);
-payload = { kind: "pair", text: "", pair: [aNum, bNum], source: "rosetta_tab2", ts: Date.now() };
+var abFold = foldPairAlongL02ToMusic(
+$("algAInput") ? $("algAInput").value : "17",
+$("algBInput") ? $("algBInput").value : "4",
+17,
+4
+);
+payload = { kind: "pair", text: "", pair: abFold, source: "rosetta_tab2", ts: Date.now() };
 } else {
 var curTxInput = String(($("txInput") && $("txInput").value) || "");
 if (!state.lastTx || String(state.lastTx.rawText || "").trim() !== curTxInput.trim()) {
@@ -29673,9 +29894,10 @@ var srcTxt = (state.kinViewMode === "bare_prose" && state.lastTx)
 ? activeKinematicViewText(state.lastTx)
 : curTxInput;
 if (!srcTxt.trim() && state.lastTx) srcTxt = activeKinematicViewText(state.lastTx);
-var pa = state.lastTx ? parseAndFoldCoordToMusic(state.lastTx.aTrack, 3) : 3;
-var pb = state.lastTx ? parseAndFoldCoordToMusic(state.lastTx.bTrack, 2) : 2;
-payload = { kind: "passage", text: srcTxt.slice(0, 1200), pair: [pa, pb], source: "rosetta_tab1", ts: Date.now() };
+var txFold = state.lastTx
+? foldPairAlongL02ToMusic(state.lastTx.aTrack, state.lastTx.bTrack, 3, 2)
+: [3, 2];
+payload = { kind: "passage", text: srcTxt.slice(0, 1200), pair: txFold, source: "rosetta_tab1", ts: Date.now() };
 }
 if (storagePort && storagePort.ops && typeof storagePort.ops.set === "function") {
 storagePort.ops.set(CROSS_APP_MOTIF_KEY, payload);

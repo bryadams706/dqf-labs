@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="DQF Trainer" />
   <meta name="theme-color" content="#1e3a8a" />
-  <title>DQF Z2RegisterALU Kinematic Trainer 1.1.1 — 10 Nouns, 5 Verbs &amp; 24-System Cross-Domain Isomorphism Workshop</title>
+  <title>DQF Z2RegisterALU Kinematic Trainer 1.1.2 — 10 Nouns, 5 Verbs &amp; 24-System Cross-Domain Isomorphism Workshop</title>
   <style>
     :root {
       --bg: #f6f6f1;
@@ -268,7 +268,7 @@
   <div class="topbar">
     <div class="topbar-row-a">
       <div>
-        <div class="title-main">DQF <span class="mono">Z2RegisterALU</span> Kinematic Trainer 1.1.1 &mdash; 10 Nouns, 5 Verbs &amp; 24-System Isomorphism Workshop</div>
+        <div class="title-main">DQF <span class="mono">Z2RegisterALU</span> Kinematic Trainer 1.1.2 &mdash; 10 Nouns, 5 Verbs &amp; 24-System Isomorphism Workshop</div>
         <div class="muted" style="font-size: 12px;">
           100% Discrete Integer Math (<span class="mono">ContinuousMath == 0</span> &middot; 4 Core Mechanical Labs + 2 Number-Theory Stretch Labs &middot; Empirical Fit Scorecard)
         </div>
@@ -466,55 +466,66 @@
     }
     function z2Norm(a, b) { return cleanZero(a * a - 2 * b * b); }
 
-    // Reversible L02 Forward & Reverse Operators (P0..P4)
+    // Canonical Reversible L02 Forward & Reverse Operators (P0..P4, P7)
+    function floorShr1L02(n) {
+      var v = Math.trunc(n);
+      return cleanZero((v & 1) === 0 ? Math.trunc(v / 2) : Math.trunc((v - 1) / 2));
+    }
+
     function stepForwardL02(a, b) {
       var ia = cleanZero(Math.trunc(a));
       var ib = cleanZero(Math.trunc(b));
+      if (ia === 0 && ib === 0) return { op: "P7", a: 0, b: 0 };
       if ((ia & 1) === 0) {
-        return { op: "P0", a: ib, b: cleanZero(Math.trunc(ia / 2)) };
+        return { op: "P0", a: ib, b: floorShr1L02(ia) };
       }
-      var cands = [
-        { op: "P1", a: ia - 1, b: ib },
-        { op: "P2", a: ia + 1, b: ib },
-        { op: "P3", a: ia - 1, b: ib - 1 },
-        { op: "P4", a: ia + 1, b: ib + 1 }
-      ];
-      var best = cands[0];
-      var bestScore = Math.abs(best.a) * 2 + Math.abs(best.b) * 3 + ((best.a & 1) !== 0 ? 1000 : 0) + ((best.b & 1) !== 0 ? 4 : 0);
-      for (var i = 1; i < cands.length; i++) {
-        var c = cands[i];
-        var sc = Math.abs(c.a) * 2 + Math.abs(c.b) * 3 + ((c.a & 1) !== 0 ? 1000 : 0) + ((c.b & 1) !== 0 ? 4 : 0);
-        if (sc < bestScore) { best = c; bestScore = sc; }
-      }
-      return { op: best.op, a: cleanZero(best.a), b: cleanZero(best.b) };
+      var aNeg = ia < 0 ? 1 : 0;
+      var bLe0 = ib <= 0 ? 1 : 0;
+      var s = 1 - 2 * (aNeg ^ bLe0);
+      var d0 = 1 ^ (ib & 1);
+      var opIdx = 1 + (1 - s) + d0;
+      var c = cleanZero(s * ib - floorShr1L02(ia));
+      var d = floorShr1L02(s * ia - ib + 1);
+      return { op: "P" + opIdx, a: c, b: d };
     }
 
-    function stepReverseL02(op, a, b) {
-      var ia = cleanZero(Math.trunc(a));
-      var ib = cleanZero(Math.trunc(b));
-      if (op === "P0") return [cleanZero(2 * ib), ia];
-      if (op === "P1") return [cleanZero(ia + 1), ib];
-      if (op === "P2") return [cleanZero(ia - 1), ib];
-      if (op === "P3") return [cleanZero(ia + 1), cleanZero(ib + 1)];
-      if (op === "P4") return [cleanZero(ia - 1), cleanZero(ib - 1)];
-      return [ia, ib];
+    function stepReverseL02(op, c, d) {
+      var ic = cleanZero(Math.trunc(c));
+      var id = cleanZero(Math.trunc(d));
+      if (op === "P7") return [0, 0];
+      if (op === "P0") return [cleanZero(2 * id), ic];
+      if (op === "P1" || op === "P2" || op === "P3" || op === "P4") {
+        var idx = (op.charCodeAt(1) - 48) - 1;
+        var s = idx < 2 ? 1 : -1;
+        var d0 = idx & 1;
+        var u = 2 * ic - 1;
+        var v = 2 * id - d0;
+        return [cleanZero(u + 2 * v * s), cleanZero(u * s + v)];
+      }
+      return [ic, id];
     }
 
     function reduceL02(a, b) {
       var ca = cleanZero(Math.trunc(Number(a) || 0));
       var cb = cleanZero(Math.trunc(Number(b) || 0));
-      var crc = 0, dsnap = 0;
+      var crc = 0, leadP0 = 0, dsnap = 0;
       var tape = [];
       var states = [[ca, cb]];
       var coreLatched = false;
       var core = [ca, cb];
       var guard = 0;
-      while ((ca !== 0 || cb !== 0) && guard < 96) {
+      while ((ca !== 0 || cb !== 0) && guard < 128) {
         if (!coreLatched && (ca & 1) !== 0) { core = [ca, cb]; coreLatched = true; }
         var st = stepForwardL02(ca, cb);
+        if (st.op === "P7") break;
         tape.push(st.op);
-        if (st.op === "P0") { if (!coreLatched) crc++; }
-        else { coreLatched = true; dsnap++; }
+        if (st.op === "P0") {
+          crc++;
+          if (!coreLatched) leadP0++;
+        } else {
+          coreLatched = true;
+          dsnap++;
+        }
         ca = st.a; cb = st.b;
         states.push([ca, cb]);
         guard++;
@@ -531,6 +542,7 @@
         a: ia0,
         b: ib0,
         crc: crc,
+        leadP0: leadP0,
         dsnap: dsnap,
         core: core,
         norm: z2Norm(ia0, ib0),
@@ -876,7 +888,8 @@
       var zE0 = zeta8EnergyPair(zSeed);
       var zAfter8 = stepZeta8Rotor(zSeed, 1, 8);
       var z8Ok = (zAfter8[0] === 15 && zAfter8[1] === 8 && zAfter8[2] === 3 && zAfter8[3] === -2 && zeta8EnergyPair(zAfter8)[0] === zE0[0]);
-      var redOk = reduceL02(172, 120).rewindOk && reduceL02(22, 3).rewindOk && reduceL02(15, 8).rewindOk;
+      var r172 = reduceL02(172, 120);
+      var redOk = r172.rewindOk && r172.crc === 5 && r172.leadP0 === 4 && r172.dsnap === 4 && r172.tape.length === 9 && reduceL02(22, 3).rewindOk && reduceL02(15, 8).rewindOk;
 
       // 5. Lab 5 Pocklington F > R true prime lock vs under-leveraged vs composite kickout
       var p97 = evalPocklingtonBeam(3, 5, 5);   // N = 97, F = 32 > R = 3, prime
@@ -2152,7 +2165,7 @@
     document.getElementById("fbk1-kin-copy").addEventListener("click", function () {
       var nt = document.getElementById("fbk1-kin-note") ? document.getElementById("fbk1-kin-note").value.trim() : "";
       var sl = encodeKinFbk1(kinFbkVotes, Boolean(nt));
-      var pkt = "[FBK-KINEMATIC] DQF Kinematic Trainer 1.1.1 (" + sl + ")\nFeature / Idea: " + (nt || "None");
+      var pkt = "[FBK-KINEMATIC] DQF Kinematic Trainer 1.1.2 (" + sl + ")\nFeature / Idea: " + (nt || "None");
       if (navigator.clipboard) navigator.clipboard.writeText(pkt);
       var b = document.getElementById("fbk1-kin-copy");
       b.textContent = "Copied " + sl + "!";
@@ -2168,7 +2181,7 @@
   }
   renderKinFbk1();
   window.__DQF_APP_VERIFY__ = function () {
-    return { allOk: Boolean(BOOT && BOOT.pass && SYSTEMS_24.length === 24), count: 2, appId: "app.dqf_kinematic_trainer_1_1_1" };
+    return { allOk: Boolean(BOOT && BOOT.pass && SYSTEMS_24.length === 24), count: 2, appId: "app.dqf_kinematic_trainer_1_1_2" };
   };
 })();
 </script>
