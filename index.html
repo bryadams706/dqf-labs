@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -7,8 +8,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="DQF Labs" />
   <meta name="theme-color" content="#050912" />
-  <title>DQF Interactive Labs &amp; Zero-Float Studios — Music 3.8.48, Unified SISO Deck 1.4.132, Chess 1.9.2 &amp; Rosetta 12.56.65</title>
-  <meta name="description" content="Zero-float, zero-dependency interactive studios built on Z[sqrt(2)] discrete quadrature arithmetic: 48 kHz int24 Music Lab 3.8.48 (Unified 24-Bit Ideal Guitar FS1/RS1 + Dispersive Sitka Unplugged YX1 + Studio v4 VF1 Voice Foundry Sync across Guitar &amp; Bass Buses with Miked 4x12 RA1 Staging, 24-Bit Elliptic/Quasicrystal Modal Kit, 24-Bit Formant Vocals LV1/LX1, TF1 Tone Forge, TB1 DP Tablature, VC1 Vocal Dojo, Live Double-Buffered Rolling 8-Bus Console, Format-1 Multi-Track MIDI), Unified SISO Deck 1.4.132 (104/104 Rosetta-Cited Pin-Keyed Bricks), Chess 1.9.2, Rosetta 12.56.65, UI Playground 2.1.115, Orbital Planner 3.1.2 &amp; Kinematic Trainer 1.1.2." />
+  <title>DQF Interactive Labs &amp; Zero-Float Studios — Music 3.8.49, Unified SISO Deck 1.4.133, Chess 1.9.2 &amp;
+    Rosetta 12.56.65</title>
+  <meta name="description"
+    content="Zero-float, zero-dependency interactive studios built on Z[sqrt(2)] discrete quadrature arithmetic: 48 kHz int24 Music Lab 3.8.49 (Keyed pcm_source_int24 Guitar Socket FS1/GW1/RS1+TX1 + [S38]/[S49] DX1 Topologies 6-7 + [S44] Householder Plate + Dispersive Sitka Unplugged YX1 + Studio v4 VF1 Voice Foundry Sync across Guitar &amp; Bass Buses, 24-Bit Elliptic/Quasicrystal Modal Kit, 24-Bit Formant Vocals LV1/LX1, TF1 Tone Forge, TB1 DP Tablature, VC1 Vocal Dojo, Live Double-Buffered Rolling 8-Bus Console, Format-1 Multi-Track MIDI), Unified SISO Deck 1.4.133 (104/104 Rosetta-Cited Pin-Keyed Bricks), Chess 1.9.2, Rosetta 12.56.65, UI Playground 2.1.116, Orbital Planner 3.1.2 &amp; Kinematic Trainer 1.1.2." />
   <style>
     :root {
       --bg: #050912;
@@ -29,6 +32,7 @@
       --pri-bg: #0284c7;
       --pri-ink: #ffffff;
     }
+
     body.theme-paper {
       --bg: #f6f7f9;
       --panel: #ffffff;
@@ -48,8 +52,15 @@
       --pri-bg: #1e3a8a;
       --pri-ink: #ffffff;
     }
-    *, *::before, *::after { box-sizing: border-box; }
-    html, body {
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
       margin: 0;
       padding: 0;
       background: var(--bg);
@@ -59,15 +70,19 @@
       line-height: 150%;
       -webkit-font-smoothing: antialiased;
     }
-    .mono, code {
+
+    .mono,
+    code {
       font-family: ui-monospace, "JetBrains Mono", SFMono-Regular, Menlo, Consolas, monospace;
       font-variant-numeric: tabular-nums;
     }
+
     .wrap {
       max-width: 1160px;
       margin: 0 auto;
       padding: 16px 14px 48px;
     }
+
     .topbar {
       display: flex;
       flex-wrap: wrap;
@@ -80,40 +95,54 @@
       border-radius: 12px;
       margin-bottom: 16px;
     }
+
     h1 {
       font-size: 17px;
       line-height: 130%;
       color: var(--strong);
       margin: 0;
     }
+
     .sub-hdr {
       color: var(--muted);
       font-size: 12px;
       margin-top: 2px;
     }
+
     .top-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
       align-items: center;
     }
+
     .hero-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
       margin-bottom: 14px;
     }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 12px;
     }
+
     @media (max-width: 960px) {
-      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
+
     @media (max-width: 720px) {
-      .hero-grid, .grid { grid-template-columns: 1fr; }
+
+      .hero-grid,
+      .grid {
+        grid-template-columns: 1fr;
+      }
     }
+
     .card {
       background: var(--panel);
       border: 1px solid var(--line);
@@ -124,14 +153,17 @@
       justify-content: space-between;
       gap: 12px;
     }
+
     .card-hero {
       border-width: 2px;
       border-color: var(--cyan);
     }
+
     .card-hero-em {
       border-width: 2px;
       border-color: var(--emerald);
     }
+
     .card-top {
       display: flex;
       justify-content: space-between;
@@ -139,6 +171,7 @@
       gap: 8px;
       flex-wrap: wrap;
     }
+
     .tag {
       display: inline-block;
       font-size: 11px;
@@ -148,9 +181,22 @@
       background: var(--cyan-bg);
       color: var(--cyan);
     }
-    .tag-em { background: var(--emerald-bg); color: var(--emerald); }
-    .tag-amb { background: var(--amber-bg); color: var(--amber); }
-    .tag-vio { background: var(--violet-bg); color: var(--violet); }
+
+    .tag-em {
+      background: var(--emerald-bg);
+      color: var(--emerald);
+    }
+
+    .tag-amb {
+      background: var(--amber-bg);
+      color: var(--amber);
+    }
+
+    .tag-vio {
+      background: var(--violet-bg);
+      color: var(--violet);
+    }
+
     .kbd {
       display: inline-block;
       font-size: 10px;
@@ -160,6 +206,7 @@
       border: 1px solid var(--line);
       color: var(--muted);
     }
+
     .card-title {
       font-weight: 700;
       font-size: 15px;
@@ -167,19 +214,23 @@
       margin-top: 6px;
       line-height: 135%;
     }
+
     .card-desc {
       color: var(--muted);
       font-size: 12px;
       margin-top: 5px;
       line-height: 150%;
     }
+
     .links {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       align-items: center;
     }
-    a.btn, button.btn {
+
+    a.btn,
+    button.btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -193,19 +244,24 @@
       color: var(--strong);
       cursor: pointer;
     }
-    a.btn:hover, button.btn:hover {
+
+    a.btn:hover,
+    button.btn:hover {
       border-color: var(--cyan);
     }
+
     a.btn-pri {
       background: var(--pri-bg);
       color: var(--pri-ink);
       border-color: var(--pri-bg);
     }
+
     a.btn-em {
       background: #059669;
       color: #ffffff;
       border-color: #059669;
     }
+
     .sec-lbl {
       font-size: 12px;
       font-weight: 700;
@@ -214,6 +270,7 @@
       text-transform: uppercase;
       margin: 18px 0 10px;
     }
+
     .ftr {
       margin-top: 26px;
       padding-top: 14px;
@@ -225,20 +282,31 @@
       font-size: 11px;
       color: var(--muted);
     }
-    .ftr a { color: var(--cyan); text-decoration: none; }
-    .ftr a:hover { text-decoration: underline; }
+
+    .ftr a {
+      color: var(--cyan);
+      text-decoration: none;
+    }
+
+    .ftr a:hover {
+      text-decoration: underline;
+    }
   </style>
 </head>
+
 <body>
   <div class="wrap">
     <header class="topbar">
       <div>
         <h1>DQF Interactive Labs &amp; Zero-Float Studios</h1>
-        <div class="sub-hdr">100% Discrete Integer Math (<span class="mono">ContinuousMath == 0</span> &middot; <span class="mono">FloatLiteral == 0</span> &middot; <span class="mono">ExternalDeps == 0</span>) &middot; Mobile &amp; Desktop</div>
+        <div class="sub-hdr">100% Discrete Integer Math (<span class="mono">ContinuousMath == 0</span> &middot; <span
+            class="mono">FloatLiteral == 0</span> &middot; <span class="mono">ExternalDeps == 0</span>) &middot; Mobile
+          &amp; Desktop</div>
       </div>
       <div class="top-actions">
         <span class="tag tag-em mono">104/104 Self-Guarded SISO Bricks</span>
-        <button type="button" id="btn-theme" class="btn mono" title="Toggle Obsidian / Paper Theme (Alt+M)">Theme: Obsidian (Alt+M)</button>
+        <button type="button" id="btn-theme" class="btn mono" title="Toggle Obsidian / Paper Theme (Alt+M)">Theme:
+          Obsidian (Alt+M)</button>
       </div>
     </header>
 
@@ -247,16 +315,22 @@
       <article class="card card-hero">
         <div>
           <div class="card-top">
-            <span class="tag tag-amb mono">Music Lab 3.8.48 &middot; 24-Bit Ideal Guitar (FS1/RS1) + Dispersive Sitka Unplugged (YX1) + Miked 4x12 (RA1)</span>
+            <span class="tag tag-amb mono">Music Lab 3.8.49 &middot; Keyed Guitar Socket (FS1/GW1/RS1+TX1) + [S38]/[S49]
+              DX1 + [S44] Plate</span>
             <span class="kbd mono">Key 1</span>
           </div>
-          <div class="card-title">Unified 24-Bit Ideal Guitar Across All Guitar Buses, 24-Bit Modal Kit, Formant Vocals, TB1 Tab &amp; Live 8-Bus Console</div>
+          <div class="card-title">Unified 24-Bit Keyed Guitar Socket Across All Guitar Buses, 24-Bit Modal Kit, Formant
+            Vocals, TB1 Tab &amp; Live 8-Bus Console</div>
           <div class="card-desc">
-            6-tab acoustic &amp; electric studio: unified 24-bit Ideal Guitar (<code>FS101008D03</code>) across Ch 1/2/5/6 with dedicated 4x12 mic axes (<code>RA1</code>), 24-bit elliptic &amp; quasicrystal modal kit, 24-bit formant vocals (<code>LV1</code>/<code>LX1</code>), DP Tablature (<code>TB1</code>), real-time 8-stem rolling console, 8-Stem 24-bit DAW <code>.wav</code> export &amp; <code>VC1</code> Vocal Dojo.
+            6-tab acoustic &amp; electric studio: keyed <code>pcm_source_int24</code> guitar socket
+            (<code>FS1 | GW1 | RS1 + TX1</code>) across Ch 1/2/5/6 with dedicated 4x12 mic axes (<code>RA1</code>),
+            <code>[S38]/[S49]</code> DX1 topologies 6-7, <code>[S44]</code> Householder plate, 24-bit modal kit, formant
+            vocals (<code>LV1</code>/<code>LX1</code>), DP Tablature (<code>TB1</code>) &amp; <code>VC1</code> Vocal
+            Dojo.
           </div>
         </div>
         <div class="links">
-          <a id="lnk-1" class="btn btn-pri" href="./web/dqf_music_lab.html">Launch Music Lab 3.8.48</a>
+          <a id="lnk-1" class="btn btn-pri" href="./web/dqf_music_lab.html">Launch Music Lab 3.8.49</a>
           <a class="btn mono" href="./music/">Short Link (/music/)</a>
         </div>
       </article>
@@ -264,16 +338,20 @@
       <article class="card card-hero-em">
         <div>
           <div class="card-top">
-            <span class="tag tag-em mono">Unified SISO Cartridge Deck 1.4.132</span>
+            <span class="tag tag-em mono">Unified SISO Cartridge Deck 1.4.133</span>
             <span class="kbd mono">Key 2</span>
           </div>
           <div class="card-title">Shared Base (_) Kernel &amp; Instant 3-App Hot-Swap Shell</div>
           <div class="card-desc">
-            Mounts one shared zero-float <code>WasmALU</code> kernel, <code>workbench.css</code> skin, and 147 KB <code>#5B91</code> Master Lexicon Atlas, letting you hot-swap live between <strong>Rosetta 12.56.65</strong>, <strong>Music Lab 3.8.48</strong>, and <strong>UI Playground 2.1.115</strong> in <code>&lt; 5 ms</code> (<code>Alt+C</code>) with 1-click Rosetta→Music Motif bridge &amp; <code>Alt+F</code> visual 31-seam probe.
+            Mounts one shared zero-float <code>WasmALU</code> kernel, <code>workbench.css</code> skin, and 147 KB
+            <code>#5B91</code> Master Lexicon Atlas, letting you hot-swap live between <strong>Rosetta
+              12.56.65</strong>, <strong>Music Lab 3.8.49</strong>, and <strong>UI Playground 2.1.116</strong> in
+            <code>&lt; 5 ms</code> (<code>Alt+C</code>) with 1-click Rosetta→Music Motif bridge &amp; <code>Alt+F</code>
+            visual 31-seam probe.
           </div>
         </div>
         <div class="links">
-          <a id="lnk-2" class="btn btn-em" href="./web/dqf_deck.html">Open Unified Deck 1.4.132</a>
+          <a id="lnk-2" class="btn btn-em" href="./web/dqf_deck.html">Open Unified Deck 1.4.133</a>
           <a class="btn mono" href="./deck/">Short Link (/deck/)</a>
         </div>
       </article>
@@ -287,9 +365,13 @@
             <span class="tag tag-em mono">DQF Chess 1.9.2 &middot; Apex 1600k + S20 Coach</span>
             <span class="kbd mono">Key 3</span>
           </div>
-          <div class="card-title">Zero-Alloc Apex Chess Engine, Post-Mortem S20 Blunder-Rewind Coach, Ranked Seal &amp; 3D Arena</div>
+          <div class="card-title">Zero-Alloc Apex Chess Engine, Post-Mortem S20 Blunder-Rewind Coach, Ranked Seal &amp;
+            3D Arena</div>
           <div class="card-desc">
-            1-tap <strong>White / Black / 2-Player</strong> modes, 7 strength tiers (<code>Rookie</code> ~750 Elo up to <code>Titan [6]</code> 750k default &amp; <code>Apex [7]</code> 1,600k-node Boss + Worker Pondering), <strong>S20 Review [W]</strong> post-game blunder-rewind coach, <strong>Ranked [D]</strong> Fair-Play Lock w/ 16-bit <code>Chiral16</code> Victory Seal, and <code>FBK1</code> feedback.
+            1-tap <strong>White / Black / 2-Player</strong> modes, 7 strength tiers (<code>Rookie</code> ~750 Elo up to
+            <code>Titan [6]</code> 750k default &amp; <code>Apex [7]</code> 1,600k-node Boss + Worker Pondering),
+            <strong>S20 Review [W]</strong> post-game blunder-rewind coach, <strong>Ranked [D]</strong> Fair-Play Lock
+            w/ 16-bit <code>Chiral16</code> Victory Seal, and <code>FBK1</code> feedback.
           </div>
         </div>
         <div class="links">
@@ -306,7 +388,9 @@
           </div>
           <div class="card-title">10-Noun / 5-Verb SISO Codec, Solver &amp; Agent Bus</div>
           <div class="card-desc">
-            5-tab workbench featuring the 7,801-stem 6-subset Master Atlas (<code>Alt+L</code>), 9 audience skins (<code>Alt+S</code>), 12-profile fluent prose re-skinner, 5-rail 1-bit wire healer, <code>4142 bps</code> Problem Solver, and <code>0xDB</code> Inter-Agent SISO Bus with <code>S20</code> rollback.
+            5-tab workbench featuring the 7,801-stem 6-subset Master Atlas (<code>Alt+L</code>), 9 audience skins
+            (<code>Alt+S</code>), 12-profile fluent prose re-skinner, 5-rail 1-bit wire healer, <code>4142 bps</code>
+            Problem Solver, and <code>0xDB</code> Inter-Agent SISO Bus with <code>S20</code> rollback.
           </div>
         </div>
         <div class="links">
@@ -317,12 +401,14 @@
       <article class="card">
         <div>
           <div class="card-top">
-            <span class="tag mono">UI Playground 2.1.115 &amp; Socket Bench</span>
+            <span class="tag mono">UI Playground 2.1.116 &amp; Socket Bench</span>
             <span class="kbd mono">Key 5</span>
           </div>
           <div class="card-title">Zero-Float Design Kitchen-Sink, Isolated SISO Socket Bench &amp; Live CSS Tuner</div>
           <div class="card-desc">
-            Interactive specimen &amp; isolated cartridge bench for <code>@dqf/ui-studio</code> v2: Tab 4 SISO Socket &amp; DSP Signal Probe, <code>Alt+F</code> default-diff &amp; wiring inspector, integer <code>px</code> geometry sliders, <code>390 / 768 / 1380 px</code> stage simulator, and 24-bit WAV tactile SFX.
+            Interactive specimen &amp; isolated cartridge bench for <code>@dqf/ui-studio</code> v2: Tab 4 SISO Socket
+            &amp; DSP Signal Probe, <code>Alt+F</code> default-diff &amp; wiring inspector, integer <code>px</code>
+            geometry sliders, <code>390 / 768 / 1380 px</code> stage simulator, and 24-bit WAV tactile SFX.
           </div>
         </div>
         <div class="links">
@@ -338,7 +424,9 @@
           </div>
           <div class="card-title">Nested-Orbit, Adaptive S20 Check-In &amp; 3-Lobe Hydrostatic Day Planner</div>
           <div class="card-desc">
-            4-tier Year / Month / Week / Day Orrery with <code>64x15m</code> stretch blocks, Body / Brain / External rotor balance, adaptive Morning/Evening <code>S20</code> check-in &amp; WFH/Office context profiles, RFC-4180 CSV + <code>Wire48</code> export, and <code>FBK1</code> seal.
+            4-tier Year / Month / Week / Day Orrery with <code>64x15m</code> stretch blocks, Body / Brain / External
+            rotor balance, adaptive Morning/Evening <code>S20</code> check-in &amp; WFH/Office context profiles,
+            RFC-4180 CSV + <code>Wire48</code> export, and <code>FBK1</code> seal.
           </div>
         </div>
         <div class="links">
@@ -352,9 +440,11 @@
             <span class="tag mono">Kinematic Trainer 1.1.2 &amp; 24-System Atlas</span>
             <span class="kbd mono">Key 7</span>
           </div>
-          <div class="card-title">10-Noun / 5-Verb 6-Lab SVG Bench &amp; 24-System Cross-Domain Isomorphism Workshop</div>
+          <div class="card-title">10-Noun / 5-Verb 6-Lab SVG Bench &amp; 24-System Cross-Domain Isomorphism Workshop
+          </div>
           <div class="card-desc">
-            Hands-on mechanical &amp; number-theory SVG labs plus the 24-system 6-discipline Kinematic Isomorphism Workshop, Blind <code>0xD8-B</code> Twin Quiz, Empirical Fit Scorecard, and <code>FBK1</code> feedback seal.
+            Hands-on mechanical &amp; number-theory SVG labs plus the 24-system 6-discipline Kinematic Isomorphism
+            Workshop, Blind <code>0xD8-B</code> Twin Quiz, Empirical Fit Scorecard, and <code>FBK1</code> feedback seal.
           </div>
         </div>
         <div class="links">
@@ -364,43 +454,47 @@
     </div>
 
     <footer class="ftr mono">
-      <div>Tip: Add any studio to your iOS/Android Home Screen for full-screen standalone launch &middot; Keys <code>1..7</code> launch studios &middot; <code>Alt+M</code> toggles theme &middot; Patent Pending: USPTO App. Nos. <code>64/109,394</code> &amp; <code>64/228,166</code>.</div>
-      <div><a href="https://bryadams706.github.io/dqf/">Hardware RTL &amp; IEEE Application Notes (AN-01..AN-03) &nearr;</a></div>
+      <div>Tip: Add any studio to your iOS/Android Home Screen for full-screen standalone launch &middot; Keys
+        <code>1..7</code> launch studios &middot; <code>Alt+M</code> toggles theme &middot; Patent Pending: USPTO App.
+        Nos. <code>64/109,394</code> &amp; <code>64/228,166</code>.</div>
+      <div><a href="https://bryadams706.github.io/dqf/">Hardware RTL &amp; IEEE Application Notes (AN-01..AN-03)
+          &nearr;</a></div>
     </footer>
   </div>
 
   <script>
-  (function () {
-    "use strict";
-    var THEME_KEY = "dqf_workbench_theme_v1";
-    var btn = document.getElementById("btn-theme");
-    function applyTheme(mode) {
-      var isPaper = (mode === "paper");
-      document.body.classList.toggle("theme-paper", isPaper);
-      if (btn) btn.textContent = isPaper ? "Theme: Paper (Alt+M)" : "Theme: Obsidian (Alt+M)";
-    }
-    var saved = "obsidian";
-    try { saved = localStorage.getItem(THEME_KEY) || "obsidian"; } catch (_) {}
-    applyTheme(saved);
-    function toggleTheme() {
-      var next = document.body.classList.contains("theme-paper") ? "obsidian" : "paper";
-      try { localStorage.setItem(THEME_KEY, next); } catch (_) {}
-      applyTheme(next);
-    }
-    if (btn) btn.addEventListener("click", toggleTheme);
-    window.addEventListener("keydown", function (e) {
-      if (e.altKey && (e.key === "m" || e.key === "M")) {
-        e.preventDefault();
-        toggleTheme();
-        return;
+    (function () {
+      "use strict";
+      var THEME_KEY = "dqf_workbench_theme_v1";
+      var btn = document.getElementById("btn-theme");
+      function applyTheme(mode) {
+        var isPaper = (mode === "paper");
+        document.body.classList.toggle("theme-paper", isPaper);
+        if (btn) btn.textContent = isPaper ? "Theme: Paper (Alt+M)" : "Theme: Obsidian (Alt+M)";
       }
-      if (e.ctrlKey || e.metaKey || e.altKey) return;
-      if (e.key >= "1" && e.key <= "7") {
-        var lnk = document.getElementById("lnk-" + e.key);
-        if (lnk && lnk.href) window.location.href = lnk.href;
+      var saved = "obsidian";
+      try { saved = localStorage.getItem(THEME_KEY) || "obsidian"; } catch (_) { }
+      applyTheme(saved);
+      function toggleTheme() {
+        var next = document.body.classList.contains("theme-paper") ? "obsidian" : "paper";
+        try { localStorage.setItem(THEME_KEY, next); } catch (_) { }
+        applyTheme(next);
       }
-    });
-  })();
+      if (btn) btn.addEventListener("click", toggleTheme);
+      window.addEventListener("keydown", function (e) {
+        if (e.altKey && (e.key === "m" || e.key === "M")) {
+          e.preventDefault();
+          toggleTheme();
+          return;
+        }
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        if (e.key >= "1" && e.key <= "7") {
+          var lnk = document.getElementById("lnk-" + e.key);
+          if (lnk && lnk.href) window.location.href = lnk.href;
+        }
+      });
+    })();
   </script>
 </body>
+
 </html>
