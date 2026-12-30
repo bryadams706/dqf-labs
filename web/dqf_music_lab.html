@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="DQF Music" />
   <meta name="theme-color" content="#050912" />
-  <title>DQF Music Lab 3.8.50 — Keyed Guitar Source Socket (FS1/GW1/RS1+TX1), [S38]/[S49] DX1 Topologies 6-7 &amp; [S44] Householder Plate</title>
+  <title>DQF Music Lab 3.8.51 — Keyed Guitar Source Socket (FS1/GW1/RS1+TX1), [S38]/[S49] DX1 Topologies 6-7 &amp; [S44] Householder Plate</title>
   <meta name="description" content="8-Channel Modular Zero-Float 48 kHz Stereo int24 Audio: Unified 24-Bit Analytical Fourier Guitar across all Guitar Buses with Dedicated 4x12 Mic Staging, 24-Bit Splice-Harvested Modal Drum Kit, 24-Bit Fourier-Formant Vocals, Format-1 JI .mid &amp; Live 8-Bus Console." />
   <style>
 /* @dqf-skin src/skins/workbench.css (32628 B) */
@@ -617,10 +617,10 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
         <button type="button" id="btnOpenAudit" class="cmd-brand" data-pin="02" data-key="B" data-cmd="Verify All SISO Bricks &amp; Zero-Float Audio Audit" data-doc="music_overview">
           <span id="hdrStatusDot" class="status-dot"></span>
           <span><span class="hide-xs">_dqf </span>Music</span>
-          <span style="color:var(--amber);font-size:10px;">3.8.50</span>
+          <span style="color:var(--amber);font-size:10px;">3.8.51</span>
         </button>
 
-        <nav class="cmd-tabs" aria-label="DQF Music Lab 3.8.50 Workbenches">
+        <nav class="cmd-tabs" aria-label="DQF Music Lab 3.8.51 Workbenches">
           <button type="button" class="tab-btn active" data-tab="songs" data-pin="08" data-key="1" data-cmd="Tab 1: Guitar Band Song Studio &amp; Composer" style="color:var(--amber);">1. Songs</button>
           <button type="button" class="tab-btn" data-tab="clave" data-pin="06" data-key="2" data-cmd="Tab 2: 9-Piece B20 Drum &amp; Beatmaker">2. Drums</button>
           <button type="button" class="tab-btn" data-tab="rosetta" data-pin="07" data-key="3" data-cmd="Tab 3: Lyrics, Vocal Dojo &amp; Rosetta Score">3. Lyrics &amp; Dojo</button>
@@ -1329,6 +1329,7 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
             <button type="button" id="btnRosTransduceOnly" class="btn-sec mono">Transduce Only</button>
             <button type="button" id="btnRosRenderWav" class="btn-sec mono" data-pin="57" data-cmd="Render Full Rosetta Score Motif (.wav Ready)" style="color:var(--emerald);border-color:#34d39975;">Render Motif (.wav)</button>
             <button type="button" id="btnRosToSong" class="btn-sec mono" data-pin="75" data-cmd="Pipe Transduced Rosetta Lyric Contour into Tab 1 Song &amp; Riff Studio" style="color:var(--amber);border-color:#fbbf2480;">Build Song From Lyric →</button>
+            <button type="button" id="btnSongToRosettaStory" class="btn-sec mono" data-pin="195" data-cmd="Send Active Song Hook, GX1 Gravity &amp; WX1 Contour Back to Rosetta Studio Story Synthesis" style="color:var(--violet);border-color:#c084fc80;">Story in Rosetta →</button>
           </div>
 
           <div class="sub" style="border-color:#22d3ee75;">
@@ -5774,11 +5775,11 @@ if (typeof module !== "undefined" && module.exports) {
 module.exports = { install_siso_bus: install_siso_bus, createDQF: createDQF };
 }
 })(typeof globalThis !== "undefined" ? globalThis : (typeof self !== "undefined" ? self : window));
-/* @dqf-brick src/host_bridge.js (76042 B) */
+/* @dqf-brick src/host_bridge.js (84335 B) */
 /* @dqf-generated-from src/dqf/edges/host_bridge.edge.dqf — DO NOT EDIT DIRECTLY (re-compile via: python tools/dqfc.py compile src/dqf/edges/host_bridge.edge.dqf) */
 /* ============================================================================
 * Auto-compiled by tools/dqfc.py (v3 Compiled Bedrock EDGE) from src/dqf/edges/host_bridge.edge.dqf
-* Bricks (7): host.storage, host.clipboard, host.file_io, host.pcm_int24, host.mic_int16, host.entropy, host.ext_chat_bridge
+* Bricks (8): host.storage, host.clipboard, host.file_io, host.pcm_int24, host.mic_int16, host.entropy, host.ext_chat_bridge, host.vision_peel
 * Invariants: BigInt == 0, ContinuousMath == 0, FloatLiteral == 0, Closures == 0, RAW_BLOCK == 0.
 * ============================================================================ */
 (function initCompiledDqfModule(root) {
@@ -5955,7 +5956,25 @@ return globalThis.__dqfExtChatInbox.shift();
 }
 return null;
 }
-/* @dqf-extern-host L87 ALLOW [window] */
+/* @dqf-extern-host L87 ALLOW [Uint8Array] */
+function hostZeroByteBuffer(u8Buf) {
+if (u8Buf && typeof u8Buf.fill === "function") {
+u8Buf.fill(0);
+return 1;
+}
+return 0;
+}
+/* @dqf-extern-host L95 ALLOW [URL] */
+function hostRevokeBlobUri(uriStr) {
+try {
+if (typeof URL !== "undefined" && typeof URL.revokeObjectURL === "function" && uriStr) {
+URL.revokeObjectURL(uriStr);
+return 1;
+}
+} catch (_e) {}
+return 0;
+}
+/* @dqf-extern-host L105 ALLOW [window] */
 function hostHistoryReplaceHash(nextHash) {
 try {
 if (typeof window !== "undefined" && window.history && typeof window.history.replaceState === "function") {
@@ -5965,14 +5984,14 @@ return 1;
 } catch (_e) {}
 return 0;
 }
-/* @dqf-extern-host L97 ALLOW [window] */
+/* @dqf-extern-host L115 ALLOW [window] */
 function hostReadWindowHash(fallbackHash) {
 if (typeof window !== "undefined" && window.location && typeof window.location.hash === "string" && window.location.hash.length > 1) {
 return window.location.hash;
 }
 return fallbackHash;
 }
-/* @dqf-extern-host L104 ALLOW [window] */
+/* @dqf-extern-host L122 ALLOW [window] */
 function hostSetWindowHref(uri) {
 try {
 if (typeof window !== "undefined" && window.location) {
@@ -5982,22 +6001,22 @@ return 1;
 } catch (_e) {}
 return 0;
 }
-/* @dqf-extern-host L114 ALLOW [document] */
+/* @dqf-extern-host L132 ALLOW [document] */
 function hostHasDocument() {
 return typeof document !== "undefined" && Boolean(document);
 }
-/* @dqf-extern-host L118 ALLOW [document] */
+/* @dqf-extern-host L136 ALLOW [document] */
 function hostGetDocumentScope(rootEl) {
 if (typeof document === "undefined" || !document) return null;
 return rootEl || document;
 }
-/* @dqf-extern-host L123 ALLOW [document] */
+/* @dqf-extern-host L141 ALLOW [document] */
 function hostSetBodyAttr(attrName, attrVal) {
 if (typeof document !== "undefined" && document && document.body && typeof document.body.setAttribute === "function") {
 document.body.setAttribute(attrName, attrVal);
 }
 }
-/* @dqf-extern-host L129 ALLOW [document] */
+/* @dqf-extern-host L147 ALLOW [document] */
 function hostCreateOptionEl(valStr, lblStr) {
 if (typeof document === "undefined" || !document) return null;
 var opt = document.createElement("option");
@@ -6005,7 +6024,7 @@ opt.value = valStr;
 opt.textContent = lblStr;
 return opt;
 }
-/* @dqf-extern-host L137 ALLOW [window] */
+/* @dqf-extern-host L155 ALLOW [window] */
 function hostAddWindowKeyListener(fn) {
 if (typeof window !== "undefined" && window && typeof window.addEventListener === "function") {
 window.addEventListener("keydown", fn);
@@ -6013,7 +6032,7 @@ return 1;
 }
 return 0;
 }
-/* @dqf-extern-host L145 ALLOW [window] */
+/* @dqf-extern-host L163 ALLOW [window] */
 function hostRemoveWindowKeyListener(fn) {
 if (typeof window !== "undefined" && window && typeof window.removeEventListener === "function") {
 window.removeEventListener("keydown", fn);
@@ -6021,7 +6040,7 @@ return 1;
 }
 return 0;
 }
-/* @dqf-extern-host L153 ALLOW [navigator, document] */
+/* @dqf-extern-host L171 ALLOW [navigator, document] */
 function hostWriteClipboard(txt, noopFn) {
 if (typeof navigator !== "undefined" && navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
 try { var pr = navigator.clipboard.writeText(txt); if (pr && typeof pr.catch === "function") pr.catch(noopFn); return 1; } catch (_e) {}
@@ -6034,18 +6053,18 @@ document.body.appendChild(ta); ta.select(); document.execCommand("copy"); docume
 }
 return 0;
 }
-/* @dqf-extern-host L166 ALLOW [Blob, URL] */
+/* @dqf-extern-host L184 ALLOW [Blob, URL] */
 function hostCreateBlobUrl(contentOrBytes, mime) {
 if (typeof Blob === "undefined" || typeof URL === "undefined" || !URL.createObjectURL) return "";
 var blob = new Blob([contentOrBytes], { type: mime || "application/octet-stream" });
 return URL.createObjectURL(blob);
 }
-/* @dqf-extern-host L172 ALLOW [URL] */
+/* @dqf-extern-host L190 ALLOW [URL] */
 function hostRevokeBlobUrl(url) {
 if (!url || typeof URL === "undefined" || typeof URL.revokeObjectURL !== "function") return false;
 try { URL.revokeObjectURL(url); return true; } catch (_e) { return false; }
 }
-/* @dqf-extern-host L177 ALLOW [document] */
+/* @dqf-extern-host L195 ALLOW [document] */
 function hostClickDownloadLink(url, filename) {
 if (typeof document === "undefined" || !document || !document.body) return false;
 var a = document.createElement("a");
@@ -6056,7 +6075,7 @@ a.click();
 document.body.removeChild(a);
 return true;
 }
-/* @dqf-extern-host L188 ALLOW [setTimeout] */
+/* @dqf-extern-host L206 ALLOW [setTimeout] */
 function hostSetTimeout(fn, delayMs) {
 if (typeof setTimeout === "function") {
 setTimeout(fn, delayMs);
@@ -6064,12 +6083,12 @@ return 1;
 }
 return 0;
 }
-/* @dqf-extern-host L196 ALLOW [FileReader] */
+/* @dqf-extern-host L214 ALLOW [FileReader] */
 function hostNewFileReader() {
 if (typeof FileReader === "undefined") return null;
 return new FileReader();
 }
-/* @dqf-extern-host L201 ALLOW [navigator] */
+/* @dqf-extern-host L219 ALLOW [navigator] */
 function hostTryNavigatorShare(titleStr, textStr, onFallbackFn) {
 if (typeof navigator === "undefined" || !navigator || typeof navigator.share !== "function") return false;
 try {
@@ -6078,17 +6097,17 @@ if (pr && typeof pr.catch === "function") pr.catch(onFallbackFn);
 return true;
 } catch (_e) { return false; }
 }
-/* @dqf-extern-host L210 ALLOW [location, fetch] */
+/* @dqf-extern-host L228 ALLOW [location, fetch] */
 function hostCanFetchHttp() {
 if (typeof location === "undefined" || !location || !location.protocol || location.protocol === "file:") return false;
 return typeof fetch === "function";
 }
-/* @dqf-extern-host L215 ALLOW [fetch] */
+/* @dqf-extern-host L233 ALLOW [fetch] */
 function hostFetchStart(urlStr, onRespFn, onErrFn) {
 fetch(urlStr).then(onRespFn).catch(onErrFn);
 return true;
 }
-/* @dqf-extern-host L220 ALLOW [globalThis] */
+/* @dqf-extern-host L238 ALLOW [globalThis] */
 function hostEnsureAudioCtx(curCtx) {
 var ctx = curCtx;
 if (!ctx) {
@@ -6098,35 +6117,35 @@ if (AC) { try { ctx = new AC(); } catch (_e) { ctx = null; } }
 if (ctx && ctx.state === "suspended") { try { ctx.resume(); } catch (_e2) {} }
 return ctx;
 }
-/* @dqf-extern-host L230 ALLOW [globalThis] */
+/* @dqf-extern-host L248 ALLOW [globalThis] */
 function hostHasAudioCtxCtor() {
 return Boolean(typeof globalThis !== "undefined" && (globalThis.AudioContext || globalThis.webkitAudioContext));
 }
-/* @dqf-extern-host L234 ALLOW [globalThis] */
+/* @dqf-extern-host L252 ALLOW [globalThis] */
 function hostAudioAnchorBaseSec(nowSec, curBaseSec, anchored, startFrame, sr) {
 if (!anchored || (curBaseSec + (startFrame / sr)) < nowSec) {
 return nowSec + (3600 / sr) - (startFrame / sr);
 }
 return curBaseSec;
 }
-/* @dqf-extern-host L241 ALLOW [globalThis] */
+/* @dqf-extern-host L259 ALLOW [globalThis] */
 function hostAudioStartAt(src, baseTimeSec, startFrame, sr) {
 src.start(baseTimeSec + (startFrame / sr));
 }
-/* @dqf-extern-host L245 ALLOW [globalThis] */
+/* @dqf-extern-host L263 ALLOW [globalThis] */
 function hostAudioQueuedAheadMs(ctx, baseTimeSec, scheduledFrames, sr) {
 var endSec = baseTimeSec + (scheduledFrames / sr);
 var remMs = Math.trunc((endSec - ctx.currentTime) * 1000);
 return remMs > 0 ? remMs : 0;
 }
-/* @dqf-extern-host L251 ALLOW [globalThis] */
+/* @dqf-extern-host L269 ALLOW [globalThis] */
 function hostAudioPlayedFrames(ctx, baseTimeSec, scheduledFrames, sr) {
 var elapSec = ctx.currentTime - baseTimeSec;
 if (elapSec <= 0) return 0;
 var est = Math.trunc(elapSec * sr);
 return est > scheduledFrames ? scheduledFrames : est;
 }
-/* @dqf-extern-host L258 ALLOW [globalThis] */
+/* @dqf-extern-host L276 ALLOW [globalThis] */
 function hostRequestUserMediaAudio(onStreamFn, onErrFn) {
 var nav = (typeof globalThis !== "undefined" && globalThis.navigator) ? globalThis.navigator : null;
 var AC = (typeof globalThis !== "undefined" && (globalThis.AudioContext || globalThis.webkitAudioContext)) || null;
@@ -6134,25 +6153,25 @@ if (!nav || !nav.mediaDevices || typeof nav.mediaDevices.getUserMedia !== "funct
 nav.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }).then(onStreamFn).catch(onErrFn);
 return true;
 }
-/* @dqf-extern-host L266 ALLOW [globalThis] */
+/* @dqf-extern-host L284 ALLOW [globalThis] */
 function hostQuantizeAudioSample16(ch0, idx) {
 return Math.trunc(ch0[idx] * 32767);
 }
-/* @dqf-extern-host L270 ALLOW [crypto] */
+/* @dqf-extern-host L288 ALLOW [crypto] */
 function hostCryptoRandomU32() {
 if (typeof crypto !== "undefined" && crypto && typeof crypto.getRandomValues === "function") {
 try { var buf = new Uint32Array(1); crypto.getRandomValues(buf); return buf[0]; } catch (_e) {}
 }
 return 0;
 }
-/* @dqf-extern-host L277 ALLOW [globalThis] */
+/* @dqf-extern-host L295 ALLOW [globalThis] */
 function hostSafeStopObj(obj) {
 if (obj && typeof obj.stop === "function") {
 try { obj.stop(); return 1; } catch (_e) {}
 }
 return 0;
 }
-/* @dqf-extern-host L284 ALLOW [globalThis] */
+/* @dqf-extern-host L302 ALLOW [globalThis] */
 function hostSafeDisconnectObj(obj, clearProc) {
 if (!obj) return 0;
 try {
@@ -7895,6 +7914,178 @@ return _built;
 }, install_host_bridge);
 if (!Object.prototype.hasOwnProperty.call(DQF, "host") && typeof DQF.setLegacyAlias === "function") DQF.setLegacyAlias("host", {});
 if (DQF["host"]) DQF["host"]["extChatBridge"] = _registeredBrick;
+})();
+(function registerCartridgeScope_7() {
+var _compiledOpsRef = null;
+var _registeredBrick = DQF.defineBrick({
+id: "host.vision_peel",
+kind: "codec",
+requires: [],
+optional: ["dqf.env_persona"],
+pins: { in: "vision_frame_packet", out: "vision_peel_wire" },
+doc: {
+summary: "Quarantined ephemeral JPEG APP1..APP15/COM EXIF/GPS stripper & Exclusion-Fenced tag-to-15-Op capability peeler; zeroes raw image Uint8Array buffers immediately after peel.",
+in: "{ frameId, detectedTags, strippedByteCount } or peelAndWipeFrame({ imageBytes, objectUri, detectedTags, prevState })",
+out: "Chiral16-sealed vision peel receipt JSON (decode verifies seal16; raw image bytes are wiped to 0 in memory and never persisted)",
+rosettaRef: ["KERNEL", "L01", "S20", "S23"],
+guards: ["Strip JPEG APP1..APP15 (0xFFE1..0xFFEF) and COM (0xFFFE) metadata segments in pure integer byte logic and zero raw Uint8Array buffers via leaf hostZeroByteBuffer before returning (CLASS-19 / ESSENCE-01)."]
+},
+create: function (ports) {
+var _optRef_personaOpt = null;
+function _getOpt_personaOpt() {
+if (_optRef_personaOpt !== null) return _optRef_personaOpt;
+_optRef_personaOpt = ports.optional("dqf.env_persona");
+return _optRef_personaOpt;
+}
+var personaOpt = {
+get: _getOpt_personaOpt,
+get ops() { var p = _getOpt_personaOpt(); return p ? p.ops : null; },
+get encode() { var p = _getOpt_personaOpt(); return p ? p.encode : null; },
+get decode() { var p = _getOpt_personaOpt(); return p ? p.decode : null; },
+get stepFwd() { var p = _getOpt_personaOpt(); return p ? p.stepFwd : null; },
+get stepRev() { var p = _getOpt_personaOpt(); return p ? p.stepRev : null; }
+};
+function crc16VisionPeelStr(sIn) {
+var s = String((sIn || ""));
+var crc = 32897;
+for (var i = 0; i < s.length; i++) {
+var b = (s.charCodeAt(i) & 255);
+crc = (crc ^ (((b) | 0) << (8)));
+for (var bit = 0; bit < 8; bit++) {
+if (((crc & 32768) !== 0)) {
+crc = (((((crc) | 0) << (1)) ^ 4129) & 65535);
+} else {
+crc = ((((crc) | 0) << (1)) & 65535);
+}
+}
+}
+return (((crc & 65535)) >>> 0);
+}
+function makeVisionPeelDatum(frameIn) {
+return { "frameId": 0, "strippedByteCount": 0, "fencedDropped": 0, "ex1Code": 124522, "unionCapMask": 0 };
+}
+function normalizeVisionReceiptSpec(specIn) {
+if ((((!specIn) || ((typeof (specIn)) !== "object")) || Array.isArray(specIn))) {
+throw new TypeError("host.vision_peel.encode expects a peel receipt object.");
+}
+var frameId = ((specIn.frameId !== undefined) ? assertSafeNonNegZeroInt(specIn.frameId, "vision_peel.frameId") : 0);
+var strippedByteCount = ((specIn.strippedByteCount !== undefined) ? assertSafeNonNegZeroInt(specIn.strippedByteCount, "vision_peel.strippedByteCount") : 0);
+var fencedDropped = ((specIn.fencedDropped !== undefined) ? assertSafeNonNegZeroInt(specIn.fencedDropped, "vision_peel.fencedDropped") : 0);
+var ex1Code = ((specIn.ex1Code !== undefined) ? assertSafeNonNegZeroInt(specIn.ex1Code, "vision_peel.ex1Code") : 124522);
+var unionCapMask = ((specIn.unionCapMask !== undefined) ? assertSafeNonNegZeroInt(specIn.unionCapMask, "vision_peel.unionCapMask") : 0);
+if ((((((((frameId < 0) || (strippedByteCount < 0)) || (fencedDropped < 0)) || (ex1Code < 122880)) || (ex1Code > 126975)) || (unionCapMask < 0)) || (unionCapMask > 1023))) {
+throw new RangeError("host.vision_peel: receipt field out of domain bounds.");
+}
+var bodyKey = [frameId, strippedByteCount, fencedDropped, ex1Code, unionCapMask].join("|");
+var seal16 = crc16VisionPeelStr(bodyKey);
+return { "channel": "DQF_VISION_PEEL_V1", "frameId": frameId, "strippedByteCount": strippedByteCount, "fencedDropped": fencedDropped, "ex1Code": ex1Code, "unionCapMask": unionCapMask, "seal16": seal16 };
+}
+function encodeVisionReceipt(specIn) {
+return JSON.stringify(normalizeVisionReceiptSpec(specIn));
+}
+function decodeVisionReceipt(wireIn) {
+var obj = (((typeof (wireIn)) === "string") ? JSON.parse(wireIn) : wireIn);
+if ((((!obj) || ((typeof (obj)) !== "object")) || (obj.channel !== "DQF_VISION_PEEL_V1"))) {
+throw new RangeError("host.vision_peel.decode: invalid channel or receipt JSON.");
+}
+var norm = normalizeVisionReceiptSpec(obj);
+if (((obj.seal16 !== undefined) && (assertSafeNonNegZeroInt(obj.seal16, "vision_peel.seal16") !== norm.seal16))) {
+throw new RangeError("host.vision_peel.decode: Chiral16 receipt seal mismatch.");
+}
+return { "frameId": norm.frameId, "strippedByteCount": norm.strippedByteCount, "fencedDropped": norm.fencedDropped, "ex1Code": norm.ex1Code, "unionCapMask": norm.unionCapMask, "seal16": norm.seal16 };
+}
+function stripJpegExifBytesEdge(srcIn) {
+if ((((!srcIn) || ((typeof (srcIn.length)) !== "number")) || (srcIn.length < 4))) {
+return new Uint8Array(0);
+}
+if ((((srcIn[0] & 255) !== 255) || ((srcIn[1] & 255) !== 216))) {
+return Uint8Array.from(srcIn);
+}
+var out = [255, 216];
+var n = srcIn.length;
+var pos = 2;
+var _wbCap_1 = 16777216, _wbCnt_1 = 0;
+while (((pos + 1) < n)) {
+if (++_wbCnt_1 > _wbCap_1) { throw new RangeError("host.vision_peel: WHILE_BOUNDED exceeded cap " + _wbCap_1); }
+if (((srcIn[pos] & 255) !== 255)) {
+for (var rest = pos; rest < n; rest++) {
+out.push((srcIn[rest] & 255));
+}
+break;
+}
+var marker = (srcIn[(pos + 1)] & 255);
+if (((marker === 217) || (marker === 218))) {
+for (var scan = pos; scan < n; scan++) {
+out.push((srcIn[scan] & 255));
+}
+break;
+}
+if (((pos + 3) >= n)) {
+break;
+}
+var segLen = (((((srcIn[(pos + 2)] & 255)) | 0) << (8)) | (srcIn[(pos + 3)] & 255));
+if (((segLen < 2) || (((pos + 2) + segLen) > n))) {
+break;
+}
+if ((!(((marker >= 225) && (marker <= 239)) || (marker === 254)))) {
+for (var k = pos; k < ((pos + 2) + segLen); k++) {
+out.push((srcIn[k] & 255));
+}
+}
+pos = ((pos + 2) + segLen);
+}
+return new Uint8Array(out);
+}
+function peelAndWipeFrameEdge(framePacket) {
+var pkt = (framePacket || {});
+var rawBytes = (pkt.imageBytes || null);
+var stripped = (rawBytes ? stripJpegExifBytesEdge(rawBytes) : new Uint8Array(0));
+var strippedLen = stripped.length;
+var wipedRaw = (rawBytes ? hostZeroByteBuffer(rawBytes) : 0);
+var wipedStrip = hostZeroByteBuffer(stripped);
+if (pkt.objectUri) {
+hostRevokeBlobUri(String(pkt.objectUri));
+}
+var tags = (Array.isArray(pkt.detectedTags) ? pkt.detectedTags : []);
+var pOps = personaOpt.ops;
+var harvested = ((pOps && ((typeof (pOps.harvestObservations)) === "function")) ? pOps.harvestObservations(tags, pkt.prevState) : { "ex1Code": 124522, "ex1Hex": "", "unionCapMask": 0, "fencedDropped": 0, "inventory": [] });
+return { "wipedRaw": wipedRaw, "wipedStrip": wipedStrip, "strippedByteCount": strippedLen, "harvested": harvested };
+}
+function verifyCompiledBrick() {
+var d0 = makeVisionPeelDatum();
+var w0 = encodeVisionReceipt(d0);
+var r0 = decodeVisionReceipt(w0);
+if ((r0.ex1Code !== 124522)) {
+return false;
+}
+var jpg = new Uint8Array([255, 216, 255, 225, 0, 6, 71, 80, 83, 49, 255, 224, 0, 4, 74, 70, 255, 217]);
+var cleanJpg = stripJpegExifBytesEdge(jpg);
+if ((((cleanJpg.length !== 10) || (cleanJpg[2] !== 255)) || (cleanJpg[3] !== 224))) {
+return false;
+}
+var peelRes = peelAndWipeFrameEdge({ "imageBytes": jpg, "detectedTags": [{ "stem": "locking-cord", "op": 7, "capMask": 1, "reachTier": 0, "modularFlag": 1 }] });
+return Boolean((((((peelRes.wipedRaw === 1) && (peelRes.wipedStrip === 1)) && (jpg[0] === 0)) && (jpg[6] === 0)) && (peelRes.strippedByteCount === 10)));
+return true;
+}
+var _opsObj = {
+stripJpegExifBytesEdge: stripJpegExifBytesEdge,
+peelAndWipeFrameEdge: peelAndWipeFrameEdge,
+stripJpegExifBytes: stripJpegExifBytesEdge,
+peelAndWipeFrame: peelAndWipeFrameEdge
+};
+_compiledOpsRef = _opsObj;
+var _built = {
+datum: makeVisionPeelDatum,
+encode: encodeVisionReceipt,
+decode: decodeVisionReceipt,
+verify: verifyCompiledBrick,
+ops: _opsObj
+};
+return _built;
+}
+}, install_host_bridge);
+if (!Object.prototype.hasOwnProperty.call(DQF, "host") && typeof DQF.setLegacyAlias === "function") DQF.setLegacyAlias("host", {});
+if (DQF["host"]) DQF["host"]["visionPeel"] = _registeredBrick;
 })();
 return DQF;
 }
@@ -18520,7 +18711,7 @@ if (typeof module !== "undefined" && module.exports) {
 module.exports = { install_kinematic_lexicon: install_kinematic_lexicon };
 }
 })(typeof globalThis !== "undefined" ? globalThis : (typeof self !== "undefined" ? self : window));
-/* @dqf-brick src/variation_gravity.js (29497 B) */
+/* @dqf-brick src/variation_gravity.js (39868 B) */
 /* @dqf-generated-from src/dqf/variation_gravity.cart.dqf — DO NOT EDIT DIRECTLY (re-compile via: python tools/dqfc.py compile src/dqf/variation_gravity.cart.dqf) */
 (function initCompiledDqfModule(root) {
 "use strict";
@@ -18641,14 +18832,14 @@ requires: ["z2.p0_quadrature", "dqf.prng_weyl"],
 legacyAlias: "variationGravity",
 pins: { in: "xx1_spec", out: "xx1_code" },
 doc: {
-summary: "Bijective 12-bit VX1 Variation, Gravity & Prose Consonance Brick (40960..45055): steers phrase selection via L01 [5858,2426,1005,711] topological gravity, blocks bench-jargon rubs on human cast narratives, damps verbatim repeats, and stabilizes 3-act engagement in [2426..4142 bps].",
+summary: "Bijective 12-bit VX1 Variation, Gravity & Consonance Brick (40960..45055): steers candidate selection via L01 [5858,2426,1005,711] gravity, blocks register/genre rubs, damps hinge-bridged spoiler spikes, synthesizes O(1) [S56]+[S75] 3^K Iso-L_rad siblings, and runs Take A..D tournaments in [2426..4142 bps].",
 in: "12-bit VX1 spec {freedomLevel, gravityPull, cadenceMode, rubGuard, delayEcho, limiterLook} or {beats, context, vxCode12, seedU32}",
-out: "Stabilized candidate selections, engagementBps receipt, reversible Weyl take state & 32-bit 1-bit self-healing VX1 patch hex",
-rosettaRef: ["KERNEL", "L01", "L12", "S17", "S23", "S38"],
-title: "12-Bit Bounded-Creativity, Topological Gravity & Prose Consonance Engine (VX1)",
+out: "Stabilized candidate selections, Take A..D tournament finalists, O(1) [S56] Iso-L_rad sibling pools, reversible Weyl take state & 32-bit VX1 patch hex",
+rosettaRef: ["KERNEL", "L01", "L12", "S17", "S23", "S38", "S56", "S75"],
+title: "12-Bit Bounded-Creativity, Topological Gravity, Iso-L_rad Funnel & Prose Consonance Engine (VX1)",
 specRef: "PROC-02",
 patch: {"prefix": "VX1", "base": 40960, "span": 4096, "fields": [["freedomLevel", 2], ["gravityPull", 2], ["cadenceMode", 3], ["rubGuard", 2], ["delayEcho", 2], ["limiterLook", 1]]},
-guards: ["BigInt == 0, ContinuousMath == 0, FloatLiteral == 0, Closures == 0, Extended_Pictographic == 0.", "Echo code: c on decodeVx12 (CLASS-17), maintain 4096-state bijection across [40960..45055], and repair all 32/32 MSB-first 1-bit VX1 flips.", "Block bench-telemetry jargon rubs on human-cast narratives when rubGuard >= 1 (prose CLASS-12 equivalent) and preserve stepRev(stepFwd(s)) === s (CLASS-21)."]
+guards: ["BigInt == 0, ContinuousMath == 0, FloatLiteral == 0, Closures == 0, RAW_BLOCK == 0, Extended_Pictographic == 0.", "Reject out-of-range integers, floats, -0, NaN, and unknown keys via RangeError/TypeError (CLASS-35 / CLASS-39) while echoing code: c on decodeVx12 (CLASS-17).", "Block bench-telemetry jargon rubs on human-cast narratives when rubGuard >= 1 (prose CLASS-12), carry prevClueBps across structural hinges, and preserve stepRev(stepFwd(s)) === s (CLASS-21)."]
 },
 uiSpec: {"socketKind": "prose_shaper", "title": "VX1 Natural Prose & Creativity Shaper", "patchPrefix": "VX1", "controls": [{"key": "freedomLevel", "label": "Roam Freedom", "kind": "select", "offset": 0, "min": 0, "max": 3, "def": 2, "options": [[0, "0 - Top Lock"], [1, "1 - Top-2 Tight"], [2, "2 - Top-3 Balanced"], [3, "3 - Top-5 Wide"]]}, {"key": "gravityPull", "label": "Topology Pull", "kind": "range", "offset": 1, "min": 0, "max": 3, "def": 2}, {"key": "cadenceMode", "label": "Clause Cadence", "kind": "select", "offset": 2, "min": 0, "max": 7, "def": 1, "options": [[0, "0 - Short-Long-Short"], [1, "1 - Ammann-239"], [2, "2 - Odyssey Sweep"], [3, "3 - Crisp Noir"], [4, "4 - Flowing Stride"], [5, "5 - Ammann-Inv"], [6, "6 - Rising Build"], [7, "7 - Hook-Pivot-Close"]]}, {"key": "rubGuard", "label": "Jargon Rub Guard", "kind": "select", "offset": 3, "min": 0, "max": 3, "def": 2, "options": [[0, "0 - Off (Bench OK)"], [1, "1 - Cast-Gated"], [2, "2 - Strict Physical"], [3, "3 - Genre-Strict"]]}, {"key": "delayEcho", "label": "Act-3 Callback", "kind": "select", "offset": 4, "min": 0, "max": 3, "def": 1, "options": [[0, "0 - Dry"], [1, "1 - (3,-2)% Motif Echo"], [2, "2 - Wide Conjugate"], [3, "3 - Strong Anchor"]]}, {"key": "limiterLook", "label": "Clue-Spike Limiter", "kind": "select", "offset": 5, "min": 0, "max": 1, "def": 1, "options": [[0, "0 - Bypass"], [1, "1 - Guard Back-to-Back"]]}]},
 datum: function () { return {"freedomLevel": 2, "gravityPull": 2, "cadenceMode": 1, "rubGuard": 2, "delayEcho": 1, "limiterLook": 1}; },
@@ -18656,12 +18847,18 @@ create: function (ports) {
 var z2Port = ports["z2.p0_quadrature"];
 var prngPort = ports["dqf.prng_weyl"];
 var CEIL_SQ53 = 94906265;
+var CEIL_FUNNEL_SUM = 11863283;
 var VX1_BASE = 40960;
 var VX1_SPAN = 4096;
 var VX1_LIMIT = 45056;
 var FLOOR_BPS = 2426;
+var SPOILER_KNEE_BPS = 2500;
+var CUSHION_TARGET_BPS = 3431;
 var CEILING_BPS = 4142;
 var WEYL_STRIDE_U32 = 2654435769;
+var TAKE_LABELS_4 = ["Take A", "Take B", "Take C", "Take D"];
+var VX_CACHE = {"ammann": null};
+var VX1_ALLOWED_KEYS = {"code": 1, "__brickId": 1, "freedomLevel": 1, "gravityPull": 1, "cadenceMode": 1, "rubGuard": 1, "delayEcho": 1, "limiterLook": 1};
 var PRESETS = [{"id": "natural_riddle_studio", "label": "Natural Riddle Studio (Balanced Gravity + Human Consonance + Damped Act-3 Callback + Clue Limiter)", "spec": {"freedomLevel": 2, "gravityPull": 2, "cadenceMode": 1, "rubGuard": 2, "delayEcho": 1, "limiterLook": 1}}, {"id": "noir_thriller_tight", "label": "Tight Noir / Heist (High Root Pull + Crisp Short Cadence + Zero-Spoiler Clamp)", "spec": {"freedomLevel": 1, "gravityPull": 3, "cadenceMode": 3, "rubGuard": 2, "delayEcho": 0, "limiterLook": 1}}, {"id": "sweeping_odyssey_arc", "label": "Sweeping Odyssey Arc (Wide Roam + Let-Ring Subject Carry + Conjugate Callback)", "spec": {"freedomLevel": 3, "gravityPull": 3, "cadenceMode": 2, "rubGuard": 2, "delayEcho": 2, "limiterLook": 1}}, {"id": "ece_bench_literal", "label": "Raw Engineering Bench (Locked Canonical + Technical Register Allowed)", "spec": {"freedomLevel": 0, "gravityPull": 0, "cadenceMode": 0, "rubGuard": 0, "delayEcho": 0, "limiterLook": 0}}];
 function clampInt(v, lo, hi) {
 var n = cleanZero(Math.trunc((v || 0)));
@@ -18694,7 +18891,13 @@ function byteToHex2(bv) {
 var h = (bv & 255).toString(16).toUpperCase();
 return ((h.length < 2) ? ("0" + h) : h);
 }
-function buildLocalAmmann239(frameIn) {
+function getAmmann239Vx(frameIn) {
+if ((prngPort.ops && prngPort.ops.AMMANN_239)) {
+return prngPort.ops.AMMANN_239;
+}
+if (VX_CACHE.ammann) {
+return VX_CACHE.ammann;
+}
 var word = [1];
 for (var it = 0; it < 6; it++) {
 var nxt = [];
@@ -18707,21 +18910,54 @@ nxt.push(1);
 }
 word = nxt;
 }
-return new Uint8Array(word);
+VX_CACHE.ammann = new Uint8Array(word);
+return VX_CACHE.ammann;
+}
+function checkVxFieldInt(s, key, defVal, maxVal) {
+if (((!Object.prototype.hasOwnProperty.call(s, key)) || (s[key] === undefined))) {
+return defVal;
+}
+var n = assertSafeNonNegZeroInt(s[key], ("VX1." + key));
+if (((n < 0) || (n > maxVal))) {
+throw new RangeError((((((("dqf.variation_gravity.encode: " + key) + "=") + n) + " outside [0..") + maxVal) + "]"));
+}
+return cleanZero(n);
 }
 function encodeVx12(specIn) {
-if (((((typeof (specIn)) === "number") && (specIn >= VX1_BASE)) && (specIn < VX1_LIMIT))) {
-return cleanZero(Math.trunc(specIn));
+if (((typeof (specIn)) === "number")) {
+var cNum = assertSafeNonNegZeroInt(specIn, "VX1.encode");
+if (((cNum < VX1_BASE) || (cNum >= VX1_LIMIT))) {
+throw new RangeError((("dqf.variation_gravity.encode: out-of-keyway VX1 code " + specIn) + " (expected 40960..45055)"));
 }
-var s = (specIn || {});
-var free = clampInt(((s.freedomLevel === undefined) ? 2 : s.freedomLevel), 0, 3);
-var grav = clampInt(((s.gravityPull === undefined) ? 2 : s.gravityPull), 0, 3);
-var cad = clampInt(((s.cadenceMode === undefined) ? 1 : s.cadenceMode), 0, 7);
-var rub = clampInt(((s.rubGuard === undefined) ? 2 : s.rubGuard), 0, 3);
-var dly = clampInt(((s.delayEcho === undefined) ? 1 : s.delayEcho), 0, 3);
-var lim = clampInt(((s.limiterLook === undefined) ? 1 : s.limiterLook), 0, 1);
+return cleanZero(cNum);
+}
+if (((specIn === undefined) || (specIn === null))) {
+return 43802;
+}
+if ((((typeof (specIn)) !== "object") || Array.isArray(specIn))) {
+throw new TypeError("dqf.variation_gravity.encode: expected VX1 spec object or integer code");
+}
+var ks = Object.keys(specIn);
+for (var ki = 0; ki < ks.length; ki++) {
+if ((!Object.prototype.hasOwnProperty.call(VX1_ALLOWED_KEYS, ks[ki]))) {
+throw new TypeError((("dqf.variation_gravity.encode: unknown VX1 field '" + ks[ki]) + "'"));
+}
+}
+if ((Object.prototype.hasOwnProperty.call(specIn, "code") && (ks.length === 1))) {
+var cOnly = assertSafeNonNegZeroInt(specIn.code, "VX1.encode.code");
+if (((cOnly < VX1_BASE) || (cOnly >= VX1_LIMIT))) {
+throw new RangeError(("dqf.variation_gravity.encode: out-of-keyway VX1 code " + cOnly));
+}
+return cleanZero(cOnly);
+}
+var free = checkVxFieldInt(specIn, "freedomLevel", 2, 3);
+var grav = checkVxFieldInt(specIn, "gravityPull", 2, 3);
+var cad = checkVxFieldInt(specIn, "cadenceMode", 1, 7);
+var rub = checkVxFieldInt(specIn, "rubGuard", 2, 3);
+var dly = checkVxFieldInt(specIn, "delayEcho", 1, 3);
+var lim = checkVxFieldInt(specIn, "limiterLook", 1, 1);
 var off12 = ((((((free & 3) | ((((grav & 3)) | 0) << (2))) | ((((cad & 7)) | 0) << (4))) | ((((rub & 3)) | 0) << (7))) | ((((dly & 3)) | 0) << (9))) | ((((lim & 1)) | 0) << (11)));
-return (VX1_BASE + off12);
+return cleanZero((VX1_BASE + off12));
 }
 function extractCleanPatchHex8(patchStr, pfxUpper) {
 var s = String((patchStr || "")).trim();
@@ -18738,10 +18974,7 @@ out += s.charAt(i);
 return out;
 }
 function decodeVx12(codeIn) {
-if ((((typeof (codeIn)) !== "number") || (!isSafeIntV3(codeIn)))) {
-throw new RangeError(("VX1 descriptor must be an integer in [40960..45055]: " + String(codeIn)));
-}
-var c = cleanZero(Math.trunc(codeIn));
+var c = assertSafeNonNegZeroInt(codeIn, "VX1.decode");
 if ((((c < VX1_BASE) || (c >= VX1_LIMIT)) || (c > CEIL_SQ53))) {
 throw new RangeError(("VX1 descriptor out of [40960..45055] range: " + c));
 }
@@ -18749,7 +18982,7 @@ var off = (c - VX1_BASE);
 return { "code": c, "freedomLevel": (off & 3), "gravityPull": ((((off) >>> 0) >>> (2)) & 3), "cadenceMode": ((((off) >>> 0) >>> (4)) & 7), "rubGuard": ((((off) >>> 0) >>> (7)) & 3), "delayEcho": ((((off) >>> 0) >>> (9)) & 3), "limiterLook": ((((off) >>> 0) >>> (11)) & 1) };
 }
 function packVx1Hex(code12In) {
-var c = ((((typeof (code12In)) === "object") && (code12In !== null)) ? encodeVx12(code12In) : cleanZero(Math.trunc(code12In)));
+var c = ((((typeof (code12In)) === "object") && (code12In !== null)) ? encodeVx12(code12In) : assertSafeNonNegZeroInt(code12In, "VX1.packVx1Hex"));
 if (((c < VX1_BASE) || (c >= VX1_LIMIT))) {
 throw new RangeError("packVx1Hex expects code in [40960..45055].");
 }
@@ -18762,10 +18995,14 @@ var t = (((((b[2]) | 0) << (8)) | b[3]) & 65535);
 return (((w >= VX1_BASE) && (w < VX1_LIMIT)) && (crc16Vx1(w) === t));
 }
 function healVx1Hex(patchStr) {
+if (((typeof (patchStr)) !== "string")) {
+throw new TypeError("VX1.healVx1Hex: expected string patch wire (CLASS-39).");
+}
 var _ctx_healVx1Hex = {};
 var clean = extractCleanPatchHex8(patchStr, "VX1");
 if ((clean.length !== 8)) {
-return { "ok": false, "code": VX1_BASE, "decoded": decodeVx12(VX1_BASE), "healedBit": (-1), "hex": "" };
+var dVx0 = decodeVx12(VX1_BASE);
+return { "ok": false, "valid": 0, "healed": false, "code": VX1_BASE, "spec": dVx0, "decoded": dVx0, "healedBit": (-1), "flippedBit": (-1), "hex": "" };
 }
 var buf = new Uint8Array(4);
 for (var i = 0; i < 4; i++) {
@@ -18812,7 +19049,8 @@ return mixLocalU32((folded ^ WEYL_STRIDE_U32));
 }
 function stepTakeFwd(stateIn) {
 if (((typeof (stateIn)) === "number")) {
-return (((typeof (prngPort.stepFwd)) === "function") ? prngPort.stepFwd(((stateIn) >>> 0)) : (((((stateIn) >>> 0) + WEYL_STRIDE_U32)) >>> 0));
+var rawN = assertSafeNonNegZeroInt(stateIn, "VX1.stepFwd");
+return (((typeof (prngPort.stepFwd)) === "function") ? prngPort.stepFwd(((rawN) >>> 0)) : (((((rawN) >>> 0) + WEYL_STRIDE_U32)) >>> 0));
 }
 var s = (stateIn || { "seedU32": WEYL_STRIDE_U32, "step": 0 });
 var nxt = (((typeof (prngPort.stepFwd)) === "function") ? prngPort.stepFwd(((s.seedU32) >>> 0)) : (((((s.seedU32) >>> 0) + WEYL_STRIDE_U32)) >>> 0));
@@ -18820,11 +19058,78 @@ return { "seedU32": nxt, "step": cleanZero((cleanZero(Math.trunc((s.step || 0)))
 }
 function stepTakeRev(stateIn) {
 if (((typeof (stateIn)) === "number")) {
-return (((typeof (prngPort.stepRev)) === "function") ? prngPort.stepRev(((stateIn) >>> 0)) : (((((stateIn) >>> 0) - WEYL_STRIDE_U32)) >>> 0));
+var rawR = assertSafeNonNegZeroInt(stateIn, "VX1.stepRev");
+return (((typeof (prngPort.stepRev)) === "function") ? prngPort.stepRev(((rawR) >>> 0)) : (((((rawR) >>> 0) - WEYL_STRIDE_U32)) >>> 0));
 }
 var s = (stateIn || { "seedU32": WEYL_STRIDE_U32, "step": 0 });
 var prv = (((typeof (prngPort.stepRev)) === "function") ? prngPort.stepRev(((s.seedU32) >>> 0)) : (((((s.seedU32) >>> 0) - WEYL_STRIDE_U32)) >>> 0));
 return { "seedU32": prv, "step": cleanZero((cleanZero(Math.trunc((s.step || 0))) - 1)) };
+}
+function isoFunnelFwd(pairIn, tritIn) {
+if (((!Array.isArray(pairIn)) || (pairIn.length !== 2))) {
+throw new TypeError("dqf.variation_gravity.isoFunnelFwd: expected [c, d] coordinate pair.");
+}
+var c = assertSafeNonNegZeroInt(pairIn[0], "VX1.isoFunnelFwd.c");
+var d = assertSafeNonNegZeroInt(pairIn[1], "VX1.isoFunnelFwd.d");
+var tau = assertSafeNonNegZeroInt(tritIn, "VX1.isoFunnelFwd.trit");
+if ((((c < 1) || (d < 1)) || ((c + d) > CEIL_FUNNEL_SUM))) {
+throw new RangeError("dqf.variation_gravity.isoFunnelFwd: require c>=1, d>=1, c+d<=11863283 (CLASS-10).");
+}
+if (((tau < (-1)) || (tau > 1))) {
+throw new RangeError("dqf.variation_gravity.isoFunnelFwd: trit must be -1, 0, or 1.");
+}
+return [cleanZero(((((8 * c) + (8 * d)) - 3) + tau)), cleanZero((((4 * c) + (8 * d)) - 2))];
+}
+function isoFunnelRev(pairIn) {
+if (((!Array.isArray(pairIn)) || (pairIn.length !== 2))) {
+throw new TypeError("dqf.variation_gravity.isoFunnelRev: expected [A, B] coordinate pair.");
+}
+var a = assertSafeNonNegZeroInt(pairIn[0], "VX1.isoFunnelRev.a");
+var b = assertSafeNonNegZeroInt(pairIn[1], "VX1.isoFunnelRev.b");
+if (((((a < 12) || (b < 10)) || (a > CEIL_SQ53)) || (b > CEIL_SQ53))) {
+throw new RangeError("dqf.variation_gravity.isoFunnelRev: [A, B] outside valid [S56] funnel range.");
+}
+var remA = (a % 8);
+if ((((remA < 4) || (remA > 6)) || ((b % 4) !== 2))) {
+throw new RangeError("dqf.variation_gravity.isoFunnelRev: [A, B] residue mismatch (not an F_tau image).");
+}
+var tau = cleanZero((remA - 5));
+var numC = (((a - tau) - b) + 1);
+if (((numC < 4) || ((numC % 4) !== 0))) {
+throw new RangeError("dqf.variation_gravity.isoFunnelRev: c-limb non-integral.");
+}
+var c = cleanZero(Math.trunc((numC) / 4));
+var numD = ((b + 2) - (4 * c));
+if (((numD < 8) || ((numD % 8) !== 0))) {
+throw new RangeError("dqf.variation_gravity.isoFunnelRev: d-limb non-integral.");
+}
+var d = cleanZero(Math.trunc((numD) / 8));
+return { "pair": [cleanZero(c), cleanZero(d)], "trit": tau };
+}
+function expandIsoLradPool(seedPairIn, depthKIn) {
+if (((!Array.isArray(seedPairIn)) || (seedPairIn.length !== 2))) {
+throw new TypeError("dqf.variation_gravity.expandIsoLradPool: expected [a, b] seed pair.");
+}
+var depthK = ((depthKIn === undefined) ? 2 : assertSafeNonNegZeroInt(depthKIn, "VX1.expandIsoLradPool.depthK"));
+if (((depthK < 1) || (depthK > 3))) {
+throw new RangeError("dqf.variation_gravity.expandIsoLradPool: depthK must be in [1..3].");
+}
+var rawA = assertSafeNonNegZeroInt(seedPairIn[0], "VX1.expandIsoLradPool.a");
+var rawB = assertSafeNonNegZeroInt(seedPairIn[1], "VX1.expandIsoLradPool.b");
+var c0 = Math.max(1, Math.abs(rawA));
+var d0 = Math.max(1, Math.abs(rawB));
+var curList = [[c0, d0]];
+for (var lv = 0; lv < depthK; lv++) {
+var nxtList = [];
+for (var idx = 0; idx < curList.length; idx++) {
+var basePair = curList[idx];
+nxtList.push(isoFunnelFwd(basePair, (-1)));
+nxtList.push(isoFunnelFwd(basePair, 0));
+nxtList.push(isoFunnelFwd(basePair, 1));
+}
+curList = nxtList;
+}
+return curList;
 }
 function hasRegisterRub(cand, ctx, rubGuard) {
 if ((rubGuard <= 0)) {
@@ -18843,37 +19148,58 @@ return true;
 }
 return false;
 }
-function preferredClausePulse(cfg, seedU32, beatIdx) {
+function slotToActIdx(beatIdx, totalBeats) {
+var tot = Math.max(1, cleanZero(Math.trunc((totalBeats || 3))));
+var b = clampInt(beatIdx, 0, (tot - 1));
+if ((tot <= 3)) {
+return clampInt(b, 0, 2);
+}
+if ((b < 2)) {
+return 0;
+}
+if ((b >= (tot - 1))) {
+return 2;
+}
+return 1;
+}
+function preferredClausePulse(cfg, seedU32, beatIdx, totalBeats) {
 var m = cfg.cadenceMode;
+var actIdx = slotToActIdx(beatIdx, totalBeats);
+if ((m === 0)) {
+return ((actIdx === 1) ? 1 : 0);
+}
+if ((m === 2)) {
+return ((actIdx <= 1) ? 1 : 0);
+}
 if ((m === 3)) {
 return 0;
 }
 if ((m === 4)) {
 return 1;
 }
-if ((m === 0)) {
-return ((beatIdx === 1) ? 1 : 0);
-}
 if ((m === 6)) {
-return ((beatIdx >= 1) ? 1 : 0);
+return ((actIdx >= 1) ? 1 : 0);
 }
 if ((m === 7)) {
-return ((beatIdx === 1) ? 0 : 1);
+return ((actIdx === 1) ? 0 : 1);
 }
-var aIdx = ((((seedU32) >>> 0) + (beatIdx * 17)) % prngPort.ops.AMMANN_239.length);
-return ((m === 5) ? ((prngPort.ops.AMMANN_239[aIdx] === 1) ? 0 : 1) : ((prngPort.ops.AMMANN_239[aIdx] === 1) ? 1 : 0));
+var amm = getAmmann239Vx();
+var aIdx = ((((seedU32) >>> 0) + (beatIdx * 17)) % amm.length);
+return ((m === 5) ? ((amm[aIdx] === 1) ? 0 : 1) : ((amm[aIdx] === 1) ? 1 : 0));
 }
 function selectWeightedSlot(candidates, contextIn, vxCode12In, seedU32In, beatIdxIn) {
 if (((!Array.isArray(candidates)) || (candidates.length === 0))) {
 return null;
 }
-var cfg = (((((typeof (vxCode12In)) === "number") && (vxCode12In >= VX1_BASE)) && (vxCode12In < VX1_LIMIT)) ? decodeVx12(vxCode12In) : decodeVx12(encodeVx12({})));
+var cfg = (((((typeof (vxCode12In)) === "number") && (vxCode12In >= VX1_BASE)) && (vxCode12In < VX1_LIMIT)) ? decodeVx12(vxCode12In) : decodeVx12(encodeVx12(vxCode12In)));
 var ctx = (contextIn || {});
 var beatIdx = clampInt((beatIdxIn || 0), 0, 15);
+var totalBeats = Math.max((beatIdx + 1), cleanZero(Math.trunc((ctx.totalBeats || 3))));
+var actIdx = slotToActIdx(beatIdx, totalBeats);
 var seed = mixLocalU32((((((seedU32In) >>> 0) + Math.imul((beatIdx + 1), 1640531527))) >>> 0));
 var wL01 = ((z2Port.ops && z2Port.ops.L01_WEIGHTS_BPS) ? z2Port.ops.L01_WEIGHTS_BPS : [5858, 2426, 1005, 711]);
 var pullScale = (1 + cfg.gravityPull);
-var wantLong = preferredClausePulse(cfg, seed, beatIdx);
+var wantLong = preferredClausePulse(cfg, seed, beatIdx, totalBeats);
 var usedSigs = (Array.isArray(ctx.usedSigs) ? ctx.usedSigs : []);
 var usedRoots = (Array.isArray(ctx.usedRoots) ? ctx.usedRoots : []);
 var act1Motif = String((ctx.act1Motif || ""));
@@ -18912,11 +19238,11 @@ var vRoot = (c.verbRoot ? String(c.verbRoot) : "");
 var hasRootEcho = Boolean((vRoot && (usedRoots.indexOf(vRoot) >= 0)));
 if (((usedSigs.indexOf(sig) >= 0) || hasRootEcho)) {
 gravScore = Math.max(100, (gravScore - 5858));
-} else if (((((cfg.delayEcho >= 1) && (beatIdx >= 2)) && act1Motif) && (c.motifFamily === act1Motif))) {
+} else if (((((cfg.delayEcho >= 1) && (actIdx >= 2)) && act1Motif) && (c.motifFamily === act1Motif))) {
 gravScore += (1716 * cfg.delayEcho);
 }
 var clueBps = clampInt((c.clueBps || 1600), 200, 6000);
-if ((((cfg.limiterLook === 1) && (prevClueBps >= 2500)) && (clueBps >= 2500))) {
+if ((((cfg.limiterLook === 1) && (prevClueBps >= SPOILER_KNEE_BPS)) && (clueBps >= SPOILER_KNEE_BPS))) {
 gravScore = Math.max(120, (gravScore - 3431));
 }
 scored.push({ "idx": item.idx, "cand": c, "weight": Math.max(64, gravScore), "sig": sig, "verbRoot": vRoot, "clueBps": clueBps });
@@ -18989,14 +19315,19 @@ contourMoves += 1;
 var rhythmBps = Math.min(3900, (2100 + (contourMoves * 850)));
 var spoilerSpike = 0;
 var peakClue = 0;
+var prevActiveClue = 0;
 for (var c = 0; c < clues.length; c++) {
-var cb = cleanZero(Math.trunc((clues[c] || 1600)));
-if ((cb > peakClue)) {
-peakClue = cb;
+var rawCb = cleanZero(Math.trunc(((clues[c] === undefined) ? 1600 : clues[c])));
+if ((rawCb <= 0)) {
+continue;
 }
-if ((((c > 0) && (cb >= 2600)) && (cleanZero(Math.trunc((clues[(c - 1)] || 0))) >= 2600))) {
+if ((rawCb > peakClue)) {
+peakClue = rawCb;
+}
+if (((prevActiveClue >= SPOILER_KNEE_BPS) && (rawCb >= SPOILER_KNEE_BPS))) {
 spoilerSpike += 1;
 }
+prevActiveClue = rawCb;
 }
 var clueContourBps = ((spoilerSpike > 0) ? 4800 : clampInt((peakClue + 900), 1800, 3800));
 var cadenceBps = ((n >= 3) ? 3400 : 2400);
@@ -19008,12 +19339,22 @@ rawScore = Math.max(rawScore, (CEILING_BPS + 450));
 var scoreBps = clampInt(rawScore, 0, 10000);
 return { "scoreBps": scoreBps, "cloneHits": cloneHits, "spoilerSpike": spoilerSpike, "inBand": ((((scoreBps >= FLOOR_BPS) && (scoreBps <= CEILING_BPS)) && (cloneHits === 0)) && (spoilerSpike === 0)) };
 }
+function isStructuralHingeSlot(slotPick, beatIdx, totalBeats) {
+if ((!slotPick)) {
+return false;
+}
+if ((slotPick.cand && (slotPick.cand.isHinge === 1))) {
+return true;
+}
+return ((((totalBeats >= 5) && (beatIdx === 2)) && (!slotPick.verbRoot)) && (slotPick.clueBps < 2000));
+}
 function stabilizeRiddlePlan(planSpec, vxCode12In, seedU32In) {
 var beats = ((planSpec && Array.isArray(planSpec.beats)) ? planSpec.beats : []);
 var baseCtx = ((planSpec && planSpec.context) || {});
-var vxCode = (((((typeof (vxCode12In)) === "number") && (vxCode12In >= VX1_BASE)) && (vxCode12In < VX1_LIMIT)) ? cleanZero(Math.trunc(vxCode12In)) : encodeVx12((vxCode12In || {})));
+var vxCode = encodeVx12(vxCode12In);
 var curState = { "seedU32": ((seedU32In === undefined) ? WEYL_STRIDE_U32 : ((seedU32In) >>> 0)), "step": 0 };
 var bestOut = null;
+var totalBeats = beats.length;
 for (var attempt = 0; attempt < 8; attempt++) {
 var picks = [];
 var sigs = [];
@@ -19022,18 +19363,22 @@ var lens = [];
 var clues = [];
 var act1Motif = "";
 var prevClue = 0;
-for (var b = 0; b < beats.length; b++) {
-var slotPick = selectWeightedSlot(beats[b], { "topoMask": (baseCtx.topoMask || 0), "castFlag": (baseCtx.castFlag || 0), "genreTag": (baseCtx.genreTag || ""), "usedSigs": sigs, "usedRoots": roots, "act1Motif": act1Motif, "prevClueBps": prevClue }, vxCode, curState.seedU32, b);
+for (var b = 0; b < totalBeats; b++) {
+var slotPick = selectWeightedSlot(beats[b], { "topoMask": (baseCtx.topoMask || 0), "castFlag": (baseCtx.castFlag || 0), "genreTag": (baseCtx.genreTag || ""), "totalBeats": totalBeats, "usedSigs": sigs, "usedRoots": roots, "act1Motif": act1Motif, "prevClueBps": prevClue }, vxCode, curState.seedU32, b);
 if (slotPick) {
 picks.push(slotPick.idx);
 sigs.push(slotPick.sig);
 roots.push((slotPick.verbRoot || ""));
 lens.push(cleanZero(Math.trunc(((slotPick.cand && slotPick.cand.wordCount) || ((b === 1) ? 10 : 7)))));
+if (isStructuralHingeSlot(slotPick, b, totalBeats)) {
+clues.push(0);
+} else {
 clues.push(slotPick.clueBps);
-if ((((b === 0) && slotPick.cand) && slotPick.cand.motifFamily)) {
+prevClue = slotPick.clueBps;
+}
+if (((((b <= 1) && (!act1Motif)) && slotPick.cand) && slotPick.cand.motifFamily)) {
 act1Motif = String(slotPick.cand.motifFamily);
 }
-prevClue = slotPick.clueBps;
 } else {
 picks.push(0);
 }
@@ -19043,12 +19388,55 @@ var candidateOut = { "picks": picks, "seedU32": curState.seedU32, "attemptsUsed"
 if (audit.inBand) {
 return candidateOut;
 }
-if (((!bestOut) || (audit.cloneHits < bestOut.audit.cloneHits))) {
+if (((!bestOut) || ((audit.cloneHits + audit.spoilerSpike) < (bestOut.audit.cloneHits + bestOut.audit.spoilerSpike)))) {
 bestOut = candidateOut;
 }
 curState = stepTakeFwd(curState);
 }
 return bestOut;
+}
+function auditionTakes(planSpec, vxCode12In, seedU32In, takeCountIn) {
+var wantTakes = ((takeCountIn === undefined) ? 4 : assertSafeNonNegZeroInt(takeCountIn, "VX1.auditionTakes.takeCount"));
+if (((wantTakes < 1) || (wantTakes > 4))) {
+throw new RangeError("dqf.variation_gravity.auditionTakes: takeCount must be in [1..4].");
+}
+var vxCode = encodeVx12(vxCode12In);
+var curState = { "seedU32": ((seedU32In === undefined) ? WEYL_STRIDE_U32 : ((seedU32In) >>> 0)), "step": 0 };
+var seenPicks = Object.create(null);
+var pool = [];
+for (var trial = 0; trial < 16; trial++) {
+if ((pool.length >= wantTakes)) {
+break;
+}
+var cand = stabilizeRiddlePlan(planSpec, vxCode, curState.seedU32);
+if ((cand && cand.picks)) {
+var pKey = cand.picks.join(",");
+if ((!seenPicks[pKey])) {
+seenPicks[pKey] = 1;
+var sBps = (cand.audit ? cand.audit.scoreBps : 3000);
+var fit = (((cand.audit && cand.audit.inBand) ? 5000 : 1000) - Math.abs((sBps - CUSHION_TARGET_BPS)));
+pool.push({ "plan": cand, "fitness": fit, "trialIdx": trial });
+}
+}
+curState = stepTakeFwd(curState);
+}
+for (var si = 1; si < pool.length; si++) {
+var curT = pool[si];
+var sj = (si - 1);
+var _wbCap_3 = 1024, _wbCnt_3 = 0;
+while (((sj >= 0) && ((pool[sj].fitness < curT.fitness) || ((pool[sj].fitness === curT.fitness) && (pool[sj].trialIdx > curT.trialIdx))))) {
+if (++_wbCnt_3 > _wbCap_3) { throw new RangeError("dqf.variation_gravity: WHILE_BOUNDED exceeded cap " + _wbCap_3); }
+pool[(sj + 1)] = pool[sj];
+sj -= 1;
+}
+pool[(sj + 1)] = curT;
+}
+var takes = [];
+for (var ti = 0; ti < pool.length; ti++) {
+var pl = pool[ti].plan;
+takes.push({ "takeIdx": ti, "takeLabel": TAKE_LABELS_4[ti], "picks": pl.picks, "seedU32": pl.seedU32, "scoreBps": (pl.audit ? pl.audit.scoreBps : 0), "inBand": Boolean((pl.audit && pl.audit.inBand)), "audit": pl.audit });
+}
+return { "vxCode12": vxCode, "vxHex": packVx1Hex(vxCode), "takeCount": takes.length, "activeTake": ((takes.length > 0) ? takes[0] : null), "takes": takes };
 }
 function decodeVx12OrHex(codeOrHex) {
 if (((typeof (codeOrHex)) === "string")) {
@@ -19065,6 +19453,8 @@ for (var c = VX1_BASE; c < VX1_LIMIT; c++) {
 var dec = decodeVx12(c);
 if (!((!((dec.code !== c) || (encodeVx12(dec) !== c))))) return false;
 }
+if (!((packVx1Hex({}) === "VX1AB1ABA1E"))) return false;
+if (!((encodeVx12({ "__brickId": "dqf.variation_gravity", "freedomLevel": 2, "gravityPull": 2, "cadenceMode": 1, "rubGuard": 2, "delayEcho": 1, "limiterLook": 1 }) === 43802))) return false;
 var refCode = (VX1_BASE + 2202);
 var refHex = packVx1Hex(refCode);
 var raw4 = new Uint8Array(4);
@@ -19087,39 +19477,80 @@ for (var r = 0; r < 16; r++) {
 cur = stepTakeRev(cur);
 }
 if (!((!((cur.seedU32 !== st0.seedU32) || (cur.step !== 0))))) return false;
+var cfgOdyssey = decodeVx12(encodeVx12({ "cadenceMode": 2 }));
+var cfgBuild = decodeVx12(encodeVx12({ "cadenceMode": 6 }));
+if (!(((preferredClausePulse(cfgOdyssey, st0.seedU32, 0, 5) === 1) && (preferredClausePulse(cfgOdyssey, st0.seedU32, 4, 5) === 0)))) return false;
+if (!(((preferredClausePulse(cfgBuild, st0.seedU32, 0, 5) === 0) && (preferredClausePulse(cfgBuild, st0.seedU32, 4, 5) === 1)))) return false;
+var hingeSpec = { "context": { "topoMask": 2, "castFlag": 1, "genreTag": "sci_fi" }, "beats": [[{ "id": "op", "sig": "op", "wordCount": 7, "clueBps": 1700, "genreTag": "sci_fi" }], [{ "id": "v1_hot", "sig": "v1_hot", "verbRoot": "press", "wordCount": 8, "clueBps": 2900, "genreTag": "sci_fi" }], [{ "id": "h_mid", "sig": "h_mid", "wordCount": 5, "clueBps": 1500 }], [{ "id": "v2_hot", "sig": "v2_hot", "verbRoot": "clamp", "topoMask": 2, "wordCount": 9, "clueBps": 2900, "genreTag": "sci_fi" }, { "id": "v2_safe", "sig": "v2_safe", "verbRoot": "pivot", "topoMask": 2, "wordCount": 9, "clueBps": 1800, "genreTag": "sci_fi" }], [{ "id": "tl", "sig": "tl", "verbRoot": "settle", "wordCount": 8, "clueBps": 1750, "genreTag": "sci_fi" }]] };
+var limPlan = stabilizeRiddlePlan(hingeSpec, encodeVx12({ "freedomLevel": 0, "rubGuard": 3, "limiterLook": 1 }), st0.seedU32);
+if (!((((limPlan.picks[3] === 1) && (limPlan.audit.spoilerSpike === 0)) && limPlan.audit.inBand))) return false;
+for (var tr = (-1); tr <= 1; tr++) {
+var fImg = isoFunnelFwd([7, 5], tr);
+var fUnw = isoFunnelRev(fImg);
+if (!((((fUnw.pair[0] === 7) && (fUnw.pair[1] === 5)) && (fUnw.trit === tr)))) return false;
+}
+var sib9 = expandIsoLradPool([7, 5], 2);
+if (!((sib9.length === 9))) return false;
+for (var sk = 0; sk < sib9.length; sk++) {
+var u1 = isoFunnelRev(sib9[sk]);
+var u0 = isoFunnelRev(u1.pair);
+if (!(((u0.pair[0] === 7) && (u0.pair[1] === 5)))) return false;
+}
 var rubPick = selectWeightedSlot([{ "id": "bench_vec", "sig": "vec", "registerTag": "bench", "topoMask": 2, "castMask": 2, "wordCount": 8, "clueBps": 1800 }, { "id": "human_path", "sig": "path", "registerTag": "physical", "topoMask": 2, "castMask": 2, "wordCount": 8, "clueBps": 1800 }], { "topoMask": 2, "castFlag": 1 }, encodeVx12({ "rubGuard": 2, "freedomLevel": 0 }), st0.seedU32, 0);
 if (!((!((!rubPick) || (rubPick.cand.id !== "human_path"))))) return false;
 var sampleSpec = { "context": { "topoMask": 2, "castFlag": 1 }, "beats": [[{ "id": "a0", "sig": "dup_open", "registerTag": "physical", "topoMask": 2, "wordCount": 7, "motifFamily": "road", "clueBps": 1700 }, { "id": "a1", "sig": "stride_open", "registerTag": "physical", "topoMask": 2, "wordCount": 7, "motifFamily": "road", "clueBps": 1700 }, { "id": "a2", "sig": "trail_open", "registerTag": "physical", "topoMask": 2, "wordCount": 6, "motifFamily": "road", "clueBps": 1650 }], [{ "id": "b0", "sig": "dup_open", "registerTag": "physical", "topoMask": 2, "wordCount": 11, "clueBps": 1900 }, { "id": "b1", "sig": "turn_mid", "registerTag": "physical", "topoMask": 2, "wordCount": 11, "clueBps": 1900 }, { "id": "b2", "sig": "miles_mid", "registerTag": "physical", "topoMask": 2, "wordCount": 10, "clueBps": 1850 }], [{ "id": "c0", "sig": "home_close", "registerTag": "physical", "topoMask": 34, "wordCount": 8, "motifFamily": "road", "clueBps": 1800 }, { "id": "c1", "sig": "horizon_close", "registerTag": "physical", "topoMask": 34, "wordCount": 9, "motifFamily": "road", "clueBps": 1750 }]] };
 var wideCode = encodeVx12({ "freedomLevel": 3, "gravityPull": 2, "cadenceMode": 1, "rubGuard": 2, "delayEcho": 1, "limiterLook": 1 });
-var planA = stabilizeRiddlePlan(sampleSpec, wideCode, st0.seedU32);
-if (!((!((((!planA) || (!planA.audit)) || (!planA.audit.inBand)) || (planA.audit.cloneHits !== 0))))) return false;
-var diverged = false;
-var walk = st0;
-for (var w = 0; w < 6; w++) {
-walk = stepTakeFwd(walk);
-var planB = stabilizeRiddlePlan(sampleSpec, wideCode, walk.seedU32);
-if (!((!(((!planB) || (!planB.audit)) || (!planB.audit.inBand))))) return false;
-if ((planB.picks.join(",") !== planA.picks.join(","))) {
-diverged = true;
-}
-}
+var trn = auditionTakes(sampleSpec, wideCode, st0.seedU32, 4);
+if (!((((trn.takeCount >= 2) && trn.activeTake) && trn.activeTake.inBand))) return false;
 var rootGuardPick = selectWeightedSlot([{ "id": "t2_dig", "sig": "t2_dig", "verbRoot": "dig_in", "registerTag": "physical", "topoMask": 12, "wordCount": 16, "clueBps": 1800 }, { "id": "t2_hold", "sig": "t2_hold", "verbRoot": "stand_locked", "registerTag": "physical", "topoMask": 12, "wordCount": 16, "clueBps": 1800 }], { "topoMask": 12, "castFlag": 3, "usedSigs": ["v02_rv"], "usedRoots": ["dig_in"] }, encodeVx12({ "freedomLevel": 0, "gravityPull": 2, "rubGuard": 2 }), st0.seedU32, 2);
 if (!((!((!rootGuardPick) || (rootGuardPick.cand.id !== "t2_hold"))))) return false;
-if (!(diverged)) return false;
+var badRange = false;
+try {
+encodeVx12(45056);
+} catch (e1) {
+badRange = (e1 instanceof RangeError);
+}
+if (!(badRange)) return false;
+var badField = false;
+try {
+encodeVx12({ "freedomLevel": 9 });
+} catch (e2) {
+badField = (e2 instanceof RangeError);
+}
+if (!(badField)) return false;
+var badForeign = false;
+try {
+encodeVx12({ "unknownDial": 1 });
+} catch (e3) {
+badForeign = (e3 instanceof TypeError);
+}
+if (!(badForeign)) return false;
+var badNegZ = false;
+try {
+decodeVx12((-1 * 0));
+} catch (e4) {
+badNegZ = (e4 instanceof RangeError);
+}
+if (!(badNegZ)) return false;
 return true;
 }
 var _opsObj = {
 VX1_BASE: VX1_BASE,
 VX1_SPAN: VX1_SPAN,
+TAKE_LABELS_4: TAKE_LABELS_4,
 PRESETS: PRESETS,
 encodeVx12: encodeVx12,
 decodeVx12: decodeVx12,
 packVx1Hex: packVx1Hex,
 healVx1Hex: healVx1Hex,
 deriveSeedU32: deriveSeedU32,
+isoFunnelFwd: isoFunnelFwd,
+isoFunnelRev: isoFunnelRev,
+expandIsoLradPool: expandIsoLradPool,
 selectWeightedSlot: selectWeightedSlot,
 scoreProseWindowBps: scoreProseWindowBps,
 stabilizeRiddlePlan: stabilizeRiddlePlan,
+auditionTakes: auditionTakes,
 packPatchHex: packVx1Hex,
 unpackAndHealPatchHex: healVx1Hex
 };
@@ -19149,7 +19580,7 @@ if (typeof module !== "undefined" && module.exports) {
 module.exports = { install_variation_gravity: install_variation_gravity };
 }
 })(typeof globalThis !== "undefined" ? globalThis : (typeof self !== "undefined" ? self : window));
-/* @dqf-brick src/bare_prose.js (134652 B) */
+/* @dqf-brick src/bare_prose.js (135684 B) */
 /* @dqf-generated-from src/dqf/bare_prose.cart.dqf — DO NOT EDIT DIRECTLY (re-compile via: python tools/dqfc.py compile src/dqf/bare_prose.cart.dqf) */
 (function initCompiledDqfModule(root) {
 "use strict";
@@ -19274,7 +19705,7 @@ doc: {
 summary: "Zero-echo Bare (-7,5)% kinematic narrative & 10-profile conjugate *(2,-1)\\ Domain/Genre prose synthesizer.",
 in: "15-opcode kinematic token stream (or raw passage)",
 out: "zero-echo Vessel A..D narrative prose & re-skinned domain/genre sentences",
-rosettaRef: ["KERNEL", "L01", "L02", "S17", "S20", "S23", "S38"],
+rosettaRef: ["KERNEL", "L01", "L02", "S17", "S20", "S23", "S38", "S71"],
 guards: ["Guarantee zero source-stem lexical echo in Bare (-7,5)% mode while preserving exact 15-opcode + T0..T3 kinematic circuit topology.", "Consume 180-deg Chiral16-sealed data.bare_prose Native Pack with zero closures and zero regexes."]
 },
 datum: function () { return [0, 0]; },
@@ -19427,7 +19858,7 @@ function evalComposeVxTakeEnv(env, optVxCode12, optSeedU32) {
 if ((env.tier === 0)) {
 return { "prose": env.cleanProse, "vxCode12": cleanZero(Math.trunc((optVxCode12 || 0))), "vxHex": "", "seedU32": ((optSeedU32 === undefined) ? ((env.seed16) >>> 0) : ((optSeedU32) >>> 0)), "engagementBps": 0 };
 }
-var rawVx = composeVxBareProse(BP_CACHE.data.VX_PROSE_BANKS, getVxOps(), { "tier": env.tier, "isQuestion": env.isQuestion, "vessel": env.vessel, "terminal": env.terminal, "t3Mode": env.t3Mode, "motionCodes": env.vxActCodes, "topoMask": env.topoMaskNum, "castFlag": env.castFlagNum, "midCastShift": env.midCastShift, "isIndoor": env.isIndoor, "hasTactileProp": env.hasTactileProp, "pursuitHits": env.pursuitHits, "vxCode12": ((optVxCode12 !== undefined) ? optVxCode12 : env.ctx.vxCode12), "seedU32": ((optSeedU32 !== undefined) ? optSeedU32 : env.ctx.seedU32), "regA": (((typeof (env.topoPair[0])) === "number") ? env.topoPair[0] : ((env.topoPair[0] && env.topoPair[0].toNumber) ? env.topoPair[0].toNumber() : env.seed16)), "regB": (((typeof (env.topoPair[1])) === "number") ? env.topoPair[1] : ((env.topoPair[1] && env.topoPair[1].toNumber) ? env.topoPair[1].toNumber() : env.seed16)), "tag16": env.seed16 });
+var rawVx = composeVxBareProse(BP_CACHE.data.VX_PROSE_BANKS, getVxOps(), { "tier": env.tier, "isQuestion": env.isQuestion, "vessel": env.vessel, "terminal": env.terminal, "t3Mode": env.t3Mode, "motionCodes": env.vxActCodes, "topoMask": env.topoMaskNum, "castFlag": env.castFlagNum, "midCastShift": env.midCastShift, "isIndoor": env.isIndoor, "hasTactileProp": env.hasTactileProp, "pursuitHits": env.pursuitHits, "genreTag": ((env.ctx && env.ctx.genreTag) ? String(env.ctx.genreTag) : ""), "vxCode12": ((optVxCode12 !== undefined) ? optVxCode12 : env.ctx.vxCode12), "seedU32": ((optSeedU32 !== undefined) ? optSeedU32 : env.ctx.seedU32), "regA": (((typeof (env.topoPair[0])) === "number") ? env.topoPair[0] : ((env.topoPair[0] && env.topoPair[0].toNumber) ? env.topoPair[0].toNumber() : env.seed16)), "regB": (((typeof (env.topoPair[1])) === "number") ? env.topoPair[1] : ((env.topoPair[1] && env.topoPair[1].toNumber) ? env.topoPair[1].toNumber() : env.seed16)), "tag16": env.seed16 });
 rawVx.prose = scrubBannedProse(dedupeSentences(rawVx.prose));
 return rawVx;
 }
@@ -20620,8 +21051,10 @@ i += 1;
 return { "tier": tier, "circuitIdx": cIdx, "vesselIdx": vIdx, "terminalIdx": tIdx, "circuit": CIRCUITS[cIdx], "vessel": VESSELS[vIdx], "terminal": TERMINALS[tIdx], "verbCodes": codes, "verbNames": verbNamesForCodes(codes) };
 }
 function stepRotor65537(rA, rB, g0, g1) {
-var nA = (((((rA * g0) + ((2 * rB) * g1)) % 65537) + 65537) % 65537);
-var nB = (((((rA * g1) + (rB * g0)) % 65537) + 65537) % 65537);
+var pA = ((rA + 1) % 65537);
+var pB = ((65537 - ((rB + 1) % 65537)) % 65537);
+var nA = (((((pA * g0) + ((2 * pB) * g1)) % 65537) + 65537) % 65537);
+var nB = (((((pA * g1) + (pB * g0)) % 65537) + 65537) % 65537);
 return [cleanZero(nA), cleanZero(nB)];
 }
 function encodeTopologySpec(specIn) {
@@ -20638,7 +21071,7 @@ rB = hStep[1];
 for (var i = 0; i < ns.verbCodes.length; i++) {
 var vc = ns.verbCodes[i];
 var gv = BP_CACHE.data.VERB_GENS[vc];
-var st = stepRotor65537(rA, rB, gv[0], gv[1]);
+var st = stepRotor65537(rA, rB, (gv[0] + vc), gv[1]);
 rA = st[0];
 rB = st[1];
 }
@@ -20726,8 +21159,9 @@ var hStep = stepRotor65537(rA, rB, ((hdr9 % 31) + 3), (((cIdx + 1) * 2) + vIdx))
 rA = hStep[0];
 rB = hStep[1];
 for (var i = 0; i < codesRev.length; i++) {
-var gv = BP_CACHE.data.VERB_GENS[codesRev[i]];
-var st = stepRotor65537(rA, rB, gv[0], gv[1]);
+var vcr = codesRev[i];
+var gv = BP_CACHE.data.VERB_GENS[vcr];
+var st = stepRotor65537(rA, rB, (gv[0] + vcr), gv[1]);
 rA = st[0];
 rB = st[1];
 }
@@ -21309,7 +21743,7 @@ return { "prose": (((((((((op0.lead + " ") + p1) + ". ") + hingePool[0].lead) + 
 }
 var baseSeed = ((s.seedU32 !== undefined) ? ((s.seedU32) >>> 0) : vxOps.deriveSeedU32((s.regA || 0), (s.regB || 0), (s.tag16 || 0)));
 var beatList = (v3 ? [openerPool, v1, hingePool, v2, v3, tailPool] : [openerPool, v1, hingePool, v2, tailPool]);
-var plan = vxOps.stabilizeRiddlePlan({ "context": { "topoMask": topoMask, "castFlag": effectiveCastFlag }, "beats": beatList }, ((vxCode12 > 0) ? vxCode12 : vxOps.encodeVx12({})), baseSeed);
+var plan = vxOps.stabilizeRiddlePlan({ "context": { "topoMask": topoMask, "castFlag": effectiveCastFlag, "genreTag": String((s.genreTag || "")) }, "beats": beatList }, ((vxCode12 > 0) ? vxCode12 : vxOps.encodeVx12({})), baseSeed);
 var picks = plan.picks;
 var op = openerPool[(picks[0] % openerPool.length)];
 var isPl = (op.plural === 1);
@@ -21470,6 +21904,20 @@ var encPair = encodeTopologySpec(s);
 var dec = decodeTopologyPair(encPair);
 if (!((!((((dec.tier !== s.tier) || (dec.circuit !== s.circuit)) || (dec.vessel !== s.vessel)) || (dec.terminal !== s.terminal))))) return false;
 if (!((!(dec.verbCodes.join(",") !== s.verbCodes.join(","))))) return false;
+}
+var seenSingleW = Object.create(null);
+for (var vc1 = 1; vc1 <= 18; vc1++) {
+var p1 = encodeTopologySpec({ "tier": 1, "circuit": "P0", "vessel": "A", "terminal": "T0", "verbCodes": [vc1] });
+var w1 = (((typeof (p1[1])) === "number") ? p1[1] : p1[1].toNumber());
+if (!((!seenSingleW[w1]))) return false;
+seenSingleW[w1] = 1;
+for (var vc2 = (vc1 + 1); vc2 <= 18; vc2++) {
+var pab = encodeTopologySpec({ "tier": 1, "circuit": "P0", "vessel": "A", "terminal": "T0", "verbCodes": [vc1, vc2] });
+var pba = encodeTopologySpec({ "tier": 1, "circuit": "P0", "vessel": "A", "terminal": "T0", "verbCodes": [vc2, vc1] });
+var wab = (((typeof (pab[1])) === "number") ? pab[1] : pab[1].toNumber());
+var wba = (((typeof (pba[1])) === "number") ? pba[1] : pba[1].toNumber());
+if (!((wab !== wba))) return false;
+}
 }
 var dirty = "He wanted a 90 degrees wedge and feared the manifold click hiss relief at 180 degrees.";
 var scrubbed = scrubBannedProse(dirty);
@@ -58267,7 +58715,7 @@ if (typeof module !== "undefined" && module.exports) {
 module.exports = { install_music_lattice: install_music_lattice };
 }
 })(typeof globalThis !== "undefined" ? globalThis : (typeof self !== "undefined" ? self : window));
-/* @dqf-brick src/music_gravity.js (31180 B) */
+/* @dqf-brick src/music_gravity.js (31527 B) */
 /* @dqf-generated-from src/dqf/music_gravity.cart.dqf — DO NOT EDIT DIRECTLY (re-compile via: python tools/dqfc.py compile src/dqf/music_gravity.cart.dqf) */
 (function initCompiledDqfModule(root) {
 "use strict";
@@ -58409,7 +58857,7 @@ var PULL_Q10_4 = [256, 512, 768, 1024];
 var BAL_WEIGHTS_4 = [[5858, 4142], [5000, 5000], [7500, 2500], [2500, 7500]];
 var GRAVITY_WELLS_8 = [{"id": 0, "key": "neutral", "title": "0 - Neutral L02 (Raw Orbit)"}, {"id": 1, "key": "anthem_hook", "title": "1 - Anthem Hook (3rd/5th + Sustain)"}, {"id": 2, "key": "pedal_drone", "title": "2 - Pedal Drone (1:1 / 3:2 Anchor)"}, {"id": 3, "key": "dream_add9", "title": "3 - Dream Add9 / Sus (9:8 & 5:3)"}, {"id": 4, "key": "phrygian_dark", "title": "4 - Phrygian Tension (16:15 & #11)"}, {"id": 5, "key": "pell_arch", "title": "5 - Climbing Pell Arch (*(1,1) Lift)"}, {"id": 6, "key": "sync_push", "title": "6 - Syncopated Push (1p Early Lean)"}, {"id": 7, "key": "sparse_breath", "title": "7 - Sparse Breathing (Open Space)"}];
 var GRAVITY_PRESETS_8 = [{"id": "seattle_quiet_loud", "title": "Seattle Quiet/Loud (Verse Drone | Chorus Hook + Stop-Time)", "spec": {"wellA": 2, "pullA": 2, "wellB": 1, "pullB": 3, "topology": 3, "balance": 0, "transitionMode": 0}}, {"id": "siamese_dream_swell", "title": "Siamese Dream Swell (Add9 || Pell Arch + Psi_d Rev Cymbal)", "spec": {"wellA": 3, "pullA": 3, "wellB": 5, "pullB": 2, "topology": 1, "balance": 0, "transitionMode": 1}}, {"id": "ammann_hemiola_shear", "title": "Polyrhythm Shear (Drone || Phrygian + AMMANN 3:2 Stabs)", "spec": {"wellA": 2, "pullA": 3, "wellB": 4, "pullB": 2, "topology": 1, "balance": 2, "transitionMode": 2}}, {"id": "cascade_push_hook", "title": "Series Push -> Hook (Sync Push -> Anthem + L01 Accel Slide)", "spec": {"wellA": 6, "pullA": 2, "wellB": 1, "pullB": 3, "topology": 2, "balance": 0, "transitionMode": 3}}, {"id": "sludge_phrygian_well", "title": "Dark Sludge Cascade (Phrygian -> Drone + AMMANN 3:2 Stabs)", "spec": {"wellA": 4, "pullA": 3, "wellB": 2, "pullB": 2, "topology": 2, "balance": 0, "transitionMode": 2}}, {"id": "unplugged_ballad_air", "title": "Unplugged Air (Sparse Verse | Add9 Chorus + Psi_d Rev Swell)", "spec": {"wellA": 7, "pullA": 3, "wellB": 3, "pullB": 2, "topology": 3, "balance": 1, "transitionMode": 1}}, {"id": "outrun_riser_arch", "title": "Horizon Riser (Sync Push || Pell Arch + L01 Geometric Roll)", "spec": {"wellA": 6, "pullA": 2, "wellB": 5, "pullB": 3, "topology": 1, "balance": 1, "transitionMode": 3}}, {"id": "neutral_raw_l02", "title": "Bypass / Neutral Raw L02 (#@(0,0) Zero Extra Gravity)", "spec": {"wellA": 0, "pullA": 0, "wellB": 0, "pullB": 0, "topology": 0, "balance": 0, "transitionMode": 0}}];
-var GX1_ALLOWED_KEYS = {"code": 1, "wellA": 1, "pullA": 1, "wellB": 1, "pullB": 1, "topology": 1, "balance": 1, "transitionMode": 1};
+var GX1_ALLOWED_KEYS = {"code": 1, "__brickId": 1, "wellA": 1, "pullA": 1, "wellB": 1, "pullB": 1, "topology": 1, "balance": 1, "transitionMode": 1};
 function fromPayload16(u16) {
 return cleanZero((GX1_BASE + (cleanZero(Math.trunc((u16 || 0))) & 65535)));
 }
@@ -58685,6 +59133,7 @@ return out;
 }
 if ((f.mode === "series")) {
 applySinglePocketBias(out, f.wellA, f.pullA10, barInCycle, barLen, isFillBar, seedA, seedB);
+applySinglePocketBias(out, f.wellB, f.pullB10, barInCycle, barLen, isFillBar, seedA, seedB);
 return out;
 }
 if ((f.mode === "parallel")) {
@@ -58918,12 +59367,15 @@ var pBA = resolveActiveField({ "wellA": 3, "pullA": 3, "wellB": 2, "pullB": 3, "
 for (var pd = 0; pd < mockDegs.length; pd++) {
 if (!((pullScaleDegreeStep(mockDegs, pd, 0, 1, 8, 0, chMaj, pAB) === pullScaleDegreeStep(mockDegs, pd, 0, 1, 8, 0, chMaj, pBA)))) return false;
 }
-var sPushFirst = resolveActiveField({ "wellA": 6, "pullA": 3, "wellB": 1, "pullB": 3, "topology": 2, "balance": 0, "transitionMode": 0 }, "verse1", false);
-var sHookFirst = resolveActiveField({ "wellA": 1, "pullA": 3, "wellB": 6, "pullB": 3, "topology": 2, "balance": 0, "transitionMode": 0 }, "verse1", false);
-var basePock = [1, 1, 0, 0, 1, 0, 1, 0];
-var pockA = biasRhythmPocket(basePock, sPushFirst, 0, 8, false, 7, 5);
-var pockB = biasRhythmPocket(basePock, sHookFirst, 0, 8, false, 7, 5);
+var sPedalPush = resolveActiveField({ "wellA": 2, "pullA": 3, "wellB": 6, "pullB": 3, "topology": 2, "balance": 0, "transitionMode": 0 }, "verse1", false);
+var sPushPedal = resolveActiveField({ "wellA": 6, "pullA": 3, "wellB": 2, "pullB": 3, "topology": 2, "balance": 0, "transitionMode": 0 }, "verse1", false);
+var basePock = [1, 1, 0, 0, 0, 0, 1, 0];
+var pockA = biasRhythmPocket(basePock, sPedalPush, 0, 8, false, 7, 5);
+var pockB = biasRhythmPocket(basePock, sPushPedal, 0, 8, false, 7, 5);
 if (!((pockA.join(",") !== pockB.join(",")))) return false;
+var fSludge = resolveActiveField(GRAVITY_PRESETS_8[4].spec, "verse1", false);
+var pockSludge = biasRhythmPocket([0, 0, 1, 0, 0, 0, 1, 0], fSludge, 0, 8, false, 7, 5);
+if (!(((pockSludge[0] === 1) && (pockSludge[4] === 1)))) return false;
 if (!((getAmmannHemiolaMask(8).join(",") === "1,0,0,1,0,0,1,0"))) return false;
 var badCode = false;
 try {
@@ -70888,7 +71340,7 @@ if (typeof module !== "undefined" && module.exports) {
 module.exports = { install_music_tone_forge: install_music_tone_forge };
 }
 })(typeof globalThis !== "undefined" ? globalThis : (typeof self !== "undefined" ? self : window));
-/* @dqf-brick src/music_writers_room.js (42396 B) */
+/* @dqf-brick src/music_writers_room.js (47035 B) */
 /* @dqf-generated-from src/dqf/music_writers_room.cart.dqf — DO NOT EDIT DIRECTLY (re-compile via: python tools/dqfc.py compile src/dqf/music_writers_room.cart.dqf) */
 (function initCompiledDqfModule(root) {
 "use strict";
@@ -71012,7 +71464,7 @@ doc: {
 summary: "Symbolic < 2 ms Z[sqrt(2)] riff/melody tournament engine (WX1 36864..40959): auditions 4..16 candidate hooks via 4-role Band Coalition voting, harmonizes CX1 chords & call-and-response rhythm pockets around a winning top-line melody, derives Verse DNA via L02 contraction, and exposes Take A..D finalists + Hook/Verse locks.",
 in: "12-bit WX1 descriptor (36864..40959), spec { writingMode, poolSizeIdx, activeTakeIdx, contrastStrictness, melodyContourBias, lockMask2 }, or tournament request { seedU32, writersRoomCode12, genreCode29, barLen, ... }",
 out: "Bijective WX1 descriptor / 32-bit 1-bit self-healing WX1XXXXXXXX patch hex & WritersRoomPlan { takes, chorusSeed, verseSeed, prechorusSeed, bridgeSeed, melodyProgCode16, verseProgCode16, pocketMask8, summary }",
-rosettaRef: ["KERNEL", "L01", "L02", "S17", "S23", "S38"],
+rosettaRef: ["KERNEL", "L01", "L02", "S17", "S23", "S38", "S56"],
 title: "12-Bit Songwriters' Room, 4-Role Band Jam & Melody-First Harmonizer (WX1)",
 specRef: "PROC-02",
 patch: {"prefix": "WX1", "base": 36864, "span": 4096, "fields": [["writingMode", 2], ["poolSizeIdx", 2], ["activeTakeIdx", 2], ["contrastStrictness", 2], ["melodyContourBias", 2], ["lockMask2", 2]]},
@@ -71031,7 +71483,9 @@ var interestPort = ports["dqf.interest_scanner"];
 var CEIL_SQ53 = 94906265;
 var WX_BASE = 36864;
 var WX_SPAN = 4096;
+var WX_LIMIT = 40960;
 var WX_CRC_XOR = 39449;
+var WX1_ALLOWED_KEYS = {"code": 1, "__brickId": 1, "writingMode": 1, "poolSizeIdx": 1, "activeTakeIdx": 1, "contrastStrictness": 1, "melodyContourBias": 1, "lockMask2": 1, "modeName": 1, "modeLabel": 1, "poolSize": 1, "takeLabel": 1, "minContrastBits": 1, "contourName": 1, "lockChorus": 1, "lockVerse": 1};
 var MODE_NAMES_4 = ["off", "band_coalition", "chorus_first", "melody_first"];
 var MODE_LABELS_4 = ["Off (Single Riff Seed)", "4-Role Band Riff Jam", "Chorus-First -> L02 Verse DNA", "Melody-First -> Write Band Around Hook"];
 var POOL_SIZES_4 = [4, 8, 12, 16];
@@ -71051,6 +71505,17 @@ while ((m !== 0)) {
 if (++_wbCnt_1 > _wbCap_1) { throw new RangeError("dqf.writers_room: WHILE_BOUNDED exceeded cap " + _wbCap_1); }
 c += (m & 1);
 m = (((m) >>> 0) >>> (1));
+}
+return c;
+}
+function popcount16(maskIn) {
+var m = (maskIn & 65535);
+var c = 0;
+var _wbCap_2 = 64, _wbCnt_2 = 0;
+while ((m !== 0)) {
+if (++_wbCnt_2 > _wbCap_2) { throw new RangeError("dqf.writers_room: WHILE_BOUNDED exceeded cap " + _wbCap_2); }
+m = (m & (m - 1));
+c = (c + 1);
 }
 return c;
 }
@@ -71093,22 +71558,54 @@ return unpackAndHealPatchHex(codeOrHex).spec;
 }
 return decodeWx12(codeOrHex);
 }
-function encodeWx12(specIn) {
-if ((((((typeof (specIn)) === "number") && isSafeIntV3(specIn)) && (specIn >= WX_BASE)) && (specIn < (WX_BASE + WX_SPAN)))) {
-return specIn;
+function checkWxFieldInt(s, key, defVal, maxVal) {
+if (((!Object.prototype.hasOwnProperty.call(s, key)) || (s[key] === undefined))) {
+return defVal;
 }
-var s = (specIn || {});
-var mode = clampInt(((s.writingMode === undefined) ? 3 : s.writingMode), 0, 3);
-var pool = clampInt(((s.poolSizeIdx === undefined) ? 2 : s.poolSizeIdx), 0, 3);
-var take = clampInt(((s.activeTakeIdx === undefined) ? 0 : s.activeTakeIdx), 0, 3);
-var cont = clampInt(((s.contrastStrictness === undefined) ? 2 : s.contrastStrictness), 0, 3);
-var arch = clampInt(((s.melodyContourBias === undefined) ? 0 : s.melodyContourBias), 0, 3);
-var lock = clampInt(((s.lockMask2 === undefined) ? 0 : s.lockMask2), 0, 3);
-return ((((((WX_BASE | mode) | (((pool) | 0) << (2))) | (((take) | 0) << (4))) | (((cont) | 0) << (6))) | (((arch) | 0) << (8))) | (((lock) | 0) << (10)));
+var n = assertSafeNonNegZeroInt(s[key], ("WX1." + key));
+if (((n < 0) || (n > maxVal))) {
+throw new RangeError((((((("dqf.writers_room.encode: " + key) + "=") + n) + " outside [0..") + maxVal) + "]"));
+}
+return cleanZero(n);
+}
+function encodeWx12(specIn) {
+if (((typeof (specIn)) === "number")) {
+var cNum = assertSafeNonNegZeroInt(specIn, "WX1.encode");
+if (((cNum < WX_BASE) || (cNum >= WX_LIMIT))) {
+throw new RangeError((("dqf.writers_room.encode: out-of-keyway WX1 code " + specIn) + " (expected 36864..40959)"));
+}
+return cleanZero(cNum);
+}
+if (((specIn === undefined) || (specIn === null))) {
+return 37011;
+}
+if ((((typeof (specIn)) !== "object") || Array.isArray(specIn))) {
+throw new TypeError("dqf.writers_room.encode: expected WX1 spec object or integer code");
+}
+var ks = Object.keys(specIn);
+for (var ki = 0; ki < ks.length; ki++) {
+if ((!Object.prototype.hasOwnProperty.call(WX1_ALLOWED_KEYS, ks[ki]))) {
+throw new TypeError((("dqf.writers_room.encode: unknown WX1 field '" + ks[ki]) + "'"));
+}
+}
+if (((ks.length === 1) && Object.prototype.hasOwnProperty.call(specIn, "code"))) {
+var cOnly = assertSafeNonNegZeroInt(specIn.code, "WX1.encode.code");
+if (((cOnly < WX_BASE) || (cOnly >= WX_LIMIT))) {
+throw new RangeError(("dqf.writers_room.encode: out-of-keyway WX1 code " + cOnly));
+}
+return cleanZero(cOnly);
+}
+var mode = checkWxFieldInt(specIn, "writingMode", 3, 3);
+var pool = checkWxFieldInt(specIn, "poolSizeIdx", 2, 3);
+var take = checkWxFieldInt(specIn, "activeTakeIdx", 0, 3);
+var cont = checkWxFieldInt(specIn, "contrastStrictness", 2, 3);
+var arch = checkWxFieldInt(specIn, "melodyContourBias", 0, 3);
+var lock = checkWxFieldInt(specIn, "lockMask2", 0, 3);
+return cleanZero(((((((WX_BASE | mode) | (((pool) | 0) << (2))) | (((take) | 0) << (4))) | (((cont) | 0) << (6))) | (((arch) | 0) << (8))) | (((lock) | 0) << (10))));
 }
 function decodeWx12(codeIn) {
-var w = cleanZero(Math.trunc(codeIn));
-if ((((!isSafeIntV3(w)) || (w < WX_BASE)) || (w >= (WX_BASE + WX_SPAN)))) {
+var w = assertSafeNonNegZeroInt(codeIn, "WX1.decode");
+if ((((w < WX_BASE) || (w >= WX_LIMIT)) || (w > CEIL_SQ53))) {
 throw new RangeError(("Invalid 12-bit WX1 Writers' Room code: " + codeIn));
 }
 var raw = (w - WX_BASE);
@@ -71138,10 +71635,13 @@ var expTag = crc16WxBytes(arr, 2);
 return ((gotTag === expTag) ? code : null);
 }
 function unpackAndHealPatchHex(hexIn) {
+if (((typeof (hexIn)) !== "string")) {
+throw new TypeError("WX1.unpackAndHealPatchHex: expected string wire (CLASS-39).");
+}
 var _ctx_unpackAndHealPatchHex = {};
 var s = String((hexIn || "")).trim().toUpperCase();
 if ((((s.slice(0, 3) !== "WX1") || (s.length !== 11)) || (!isHex8UpperWx(s.slice(3))))) {
-throw new Error(("Malformed WX1 patch hex: " + hexIn));
+throw new RangeError(("Malformed WX1 patch hex: " + hexIn));
 }
 var buf = new Uint8Array(4);
 for (var i = 0; i < 4; i++) {
@@ -71161,7 +71661,34 @@ var dSpecH = decodeWx12(healedCode);
 return { "ok": true, "valid": 1, "healed": true, "code": healedCode, "spec": dSpecH, "decoded": dSpecH, "alreadyValid": false, "healedBit": bit, "flippedBit": bit, "hex": packPatchHex(healedCode) };
 }
 }
-throw new Error(("Unrecoverable multi-bit fault in WX1 patch hex: " + hexIn));
+throw new RangeError(("Unrecoverable multi-bit fault in WX1 patch hex: " + hexIn));
+}
+function expandIsoLradSiblings(seedPairIn, depthKIn) {
+if (((!Array.isArray(seedPairIn)) || (seedPairIn.length < 2))) {
+throw new TypeError("dqf.writers_room.expandIsoLradSiblings: expected [a, b] pair.");
+}
+var depthK = ((depthKIn === undefined) ? 1 : assertSafeNonNegZeroInt(depthKIn, "WX1.expandIsoLradSiblings.depthK"));
+if (((depthK < 1) || (depthK > 3))) {
+throw new RangeError("dqf.writers_room.expandIsoLradSiblings: depthK must be in [1..3].");
+}
+var c0 = Math.max(1, Math.abs(assertSafeNonNegZeroInt(seedPairIn[0], "WX1.isoA")));
+var d0 = Math.max(1, Math.abs(assertSafeNonNegZeroInt(seedPairIn[1], "WX1.isoB")));
+var cur = [[c0, d0]];
+for (var lv = 0; lv < depthK; lv++) {
+var nxt = [];
+for (var idx = 0; idx < cur.length; idx++) {
+var bp = cur[idx];
+var ca = bp[0];
+var cb = bp[1];
+if (((ca + cb) <= 11863283)) {
+nxt.push([cleanZero((((8 * ca) + (8 * cb)) - 4)), cleanZero((((4 * ca) + (8 * cb)) - 2))]);
+nxt.push([cleanZero((((8 * ca) + (8 * cb)) - 3)), cleanZero((((4 * ca) + (8 * cb)) - 2))]);
+nxt.push([cleanZero((((8 * ca) + (8 * cb)) - 2)), cleanZero((((4 * ca) + (8 * cb)) - 2))]);
+}
+}
+cur = nxt;
+}
+return cur;
 }
 function selectHookArchetype(contourBias, barLen, seedU32) {
 if ((barLen === 7)) {
@@ -71227,9 +71754,9 @@ buildCandidatePool__pushUnique(_ctx_buildCandidatePool, z2Port.ops.conj(sanitize
 }
 var cur = ((seedU32In === undefined) ? 2654435769 : ((seedU32In) >>> 0));
 var guard = 0;
-var _wbCap_2 = 1048576, _wbCnt_2 = 0;
+var _wbCap_3 = 1048576, _wbCnt_3 = 0;
 while (((out.length < poolSize) && (guard < 64))) {
-if (++_wbCnt_2 > _wbCap_2) { throw new RangeError("dqf.writers_room: WHILE_BOUNDED exceeded cap " + _wbCap_2); }
+if (++_wbCnt_3 > _wbCap_3) { throw new RangeError("dqf.writers_room: WHILE_BOUNDED exceeded cap " + _wbCap_3); }
 cur = prngPort.stepFwd(cur);
 var h = prngPort.ops.mixU32(cur);
 var magA = (3 + (h % 47));
@@ -71280,16 +71807,17 @@ var bar1 = genrePort.ops.buildRiffBarNotes(seedPair, code29, 1, riffSec, pocket8
 var bar2 = genrePort.ops.buildRiffBarNotes(seedPair, code29, 2, riffSec, pocket8, [8, 5], barLen, grav16, refCh);
 var bar3 = genrePort.ops.buildRiffBarNotes(seedPair, code29, 3, riffSec, pocket8, [1, 1], barLen, grav16, refCh);
 var notes01 = bar0.notes.concat(bar1.notes);
-var gate8 = 0;
+var gate16 = 0;
 var activePulses0 = 0;
 for (var i = 0; i < bar0.notes.length; i++) {
 var rn0 = bar0.notes[i];
-var rp = clampInt((rn0.relPulse || 0), 0, 7);
-gate8 = (gate8 | (((1) | 0) << (rp)));
+var rp16 = clampInt((rn0.relPulse || 0), 0, 15);
+gate16 = (gate16 | (((1) | 0) << (rp16)));
 if ((!rn0.palm)) {
 activePulses0 += Math.max(1, cleanZero(Math.trunc((rn0.durPulses || 1))));
 }
 }
+var gate8 = (gate16 & 255);
 var pitchCents = [];
 var uniqMap = Object.create(null);
 var uniqCount = 0;
@@ -71352,10 +71880,11 @@ var hookArch = (opts.hookArchetype || HARVESTED_HOOK_ARCHETYPES_12[0]);
 var archGateMatch = (8 - popcount8(((gate8 ^ hookArch.gateMask8) & 255)));
 var archFitBonus = Math.min(750, (((archGateMatch * 75) + ((leapCount > 0) ? cleanZero(Math.trunc((hookArch.leapBonus) / 4)) : 0)) + ((stepCount > 0) ? cleanZero(Math.trunc((hookArch.stepBonus) / 4)) : 0)));
 var melodyHookBps = clampInt(((((varietyScore + breathScore) + archScore) + contourBonus) + archFitBonus), 0, 10000);
-var onsets = popcount8(gate8);
-var hasDownbeatOrPush = (((gate8 & 1) !== 0) || ((gate8 & 8) !== 0));
-var backbeatClutter = ((((gate8 & 4) !== 0) && ((gate8 & 64) !== 0)) && (onsets >= 7));
-var pocketOverlap = popcount8((gate8 & pocket8));
+var pocket16 = (((opts.pocketMask16 !== undefined) ? (cleanZero(Math.trunc(opts.pocketMask16)) & 65535) : ((barLen > 8) ? (pocket8 | (((pocket8) | 0) << (8))) : pocket8)) & ((((1) | 0) << (Math.min(16, barLen))) - 1));
+var onsets = ((barLen > 8) ? popcount16(gate16) : popcount8(gate8));
+var hasDownbeatOrPush = (((gate16 & 1) !== 0) || ((gate16 & 8) !== 0));
+var backbeatClutter = ((((gate16 & 4) !== 0) && ((gate16 & 64) !== 0)) && (onsets >= (barLen - 1)));
+var pocketOverlap = ((barLen > 8) ? popcount16((gate16 & pocket16)) : popcount8((gate8 & pocket8)));
 var pocketLockBps = clampInt(((((hasDownbeatOrPush ? 3600 : 1400) + (((onsets >= 3) && (onsets <= 6)) ? 3200 : 1500)) + Math.min(2400, (pocketOverlap * 600))) - (backbeatClutter ? 1600 : 0)), 0, 10000);
 var harmonicColorBps = clampInt(((2400 + (nonRootLong * 1450)) + (Math.min(3, uniqCount) * 950)), 0, 10000);
 var eng0 = interestPort.ops.scanBarEngagementBps({ "pulses": barLen, "isFillBar": false, "loud": (secRole === "chorus") }, bar0.notes, "", (secRole === "chorus"));
@@ -71374,7 +71903,7 @@ var w = (opts.melodyFirst ? [5858, 1716, 1421, 1005] : [2426, 3431, 1717, 2426])
 var hookAdj = Math.max(0, (melodyHookBps + cleanZero(Math.trunc((opts.hookBonusBps || 0)))));
 var pockAdj = Math.max(0, (pocketLockBps + cleanZero(Math.trunc((opts.pocketBonusBps || 0)))));
 var totalBps = cleanZero(Math.trunc((((((hookAdj * w[0]) + (pockAdj * w[1])) + (harmonicColorBps * w[2])) + (sectionEnvelopeBps * w[3]))) / 10000));
-return { "seed": [seedPair[0], seedPair[1]], "totalBps": totalBps, "melodyHookBps": melodyHookBps, "pocketLockBps": pocketLockBps, "harmonicColorBps": harmonicColorBps, "sectionEnvelopeBps": sectionEnvelopeBps, "gateMask8": (gate8 & 255), "anchors4": anchors4 };
+return { "seed": [seedPair[0], seedPair[1]], "totalBps": totalBps, "melodyHookBps": melodyHookBps, "pocketLockBps": pocketLockBps, "harmonicColorBps": harmonicColorBps, "sectionEnvelopeBps": sectionEnvelopeBps, "gateMask8": (gate8 & 255), "gateMask16": (gate16 & 65535), "anchors4": anchors4 };
 }
 function harmonizeMelodyToRoman4(anchors4, scaleMask18, seedU32) {
 var pal = progPort.ops.ROMAN_PALETTE_16;
@@ -71488,11 +72017,12 @@ return (resp & 255);
 }
 function runWritersRoomTournament(optsIn) {
 var o = (optsIn || {});
-var cfg = decodeWx12(((o.writersRoomCode12 !== undefined) ? o.writersRoomCode12 : encodeWx12(o)));
+var cfg = decodeWx12(((o.writersRoomCode12 !== undefined) ? o.writersRoomCode12 : encodeWx12({ "writingMode": o.writingMode, "poolSizeIdx": o.poolSizeIdx, "activeTakeIdx": o.activeTakeIdx, "contrastStrictness": o.contrastStrictness, "melodyContourBias": o.melodyContourBias, "lockMask2": o.lockMask2 })));
 var baseRiff = sanitizeCandidatePair((((o.baseRiffSeed && o.baseRiffSeed[0]) !== undefined) ? o.baseRiffSeed[0] : 7), (((o.baseRiffSeed && o.baseRiffSeed[1]) !== undefined) ? o.baseRiffSeed[1] : 5));
 var basePocket8 = (((o.pocketMask8 === undefined) ? 181 : cleanZero(Math.trunc(o.pocketMask8))) & 255);
 if ((cfg.writingMode === 0)) {
-return { "active": false, "code": cfg.code, "wx1Hex": packPatchHex(cfg.code), "modeName": cfg.modeName, "takes": [{ "takeIdx": 0, "takeLabel": "Take A", "seed": baseRiff, "scoreBps": 0, "gateMask8": basePocket8 }], "activeTakeIdx": 0, "chorusSeed": baseRiff, "verseSeed": baseRiff, "prechorusSeed": baseRiff, "bridgeSeed": sanitizeCandidatePair((baseRiff[0] + baseRiff[1]), (baseRiff[0] + baseRiff[1])), "pocketMask8": basePocket8, "melodyProgCode16": (-1), "melodyProgIndices4": null, "verseProgCode16": (-1), "verseProgIndices4": null, "melodyProgSummary": "", "summary": "Writers' Room Off (Direct Seed)" };
+var pellOff = z2Port.ops.mul(baseRiff, [1, 1]);
+return { "active": false, "code": cfg.code, "wx1Hex": packPatchHex(cfg.code), "modeName": cfg.modeName, "takes": [{ "takeIdx": 0, "takeLabel": "Take A", "seed": baseRiff, "scoreBps": 0, "gateMask8": basePocket8, "gateMask16": basePocket8 }], "activeTakeIdx": 0, "chorusSeed": baseRiff, "verseSeed": baseRiff, "prechorusSeed": baseRiff, "bridgeSeed": sanitizeCandidatePair(pellOff[0], pellOff[1]), "pocketMask8": basePocket8, "melodyProgCode16": (-1), "melodyProgIndices4": null, "verseProgCode16": (-1), "verseProgIndices4": null, "melodyProgSummary": "", "summary": "Writers' Room Off (Direct Seed)" };
 }
 var code29 = cleanZero(Math.trunc((o.genreCode29 || 271092897)));
 var genreCfg = ((code29 > 0) ? genrePort.ops.decodeCartridge29(code29) : { "scaleMask18": 36001, "voicingMode": 1 });
@@ -71516,9 +72046,9 @@ chorusRanked.push(evC);
 for (var cri = 1; cri < chorusRanked.length; cri++) {
 var curCr = chorusRanked[cri];
 var crj = (cri - 1);
-var _wbCap_3 = 1048576, _wbCnt_3 = 0;
+var _wbCap_4 = 1048576, _wbCnt_4 = 0;
 while (((crj >= 0) && ((chorusRanked[crj].totalBps < curCr.totalBps) || ((chorusRanked[crj].totalBps === curCr.totalBps) && (Math.abs(chorusRanked[crj].seed[0]) > Math.abs(curCr.seed[0])))))) {
-if (++_wbCnt_3 > _wbCap_3) { throw new RangeError("dqf.writers_room: WHILE_BOUNDED exceeded cap " + _wbCap_3); }
+if (++_wbCnt_4 > _wbCap_4) { throw new RangeError("dqf.writers_room: WHILE_BOUNDED exceeded cap " + _wbCap_4); }
 chorusRanked[(crj + 1)] = chorusRanked[crj];
 crj -= 1;
 }
@@ -71626,6 +72156,26 @@ var sNext = prngPort.stepFwd(2654435769);
 var codeLockHook = encodeWx12({ "writingMode": 3, "poolSizeIdx": 2, "activeTakeIdx": 0, "contrastStrictness": 2, "melodyContourBias": 0, "lockMask2": 1 });
 var trnLocked = runWritersRoomTournament({ "seedU32": sNext, "writersRoomCode12": codeLockHook, "genreCode29": gCode, "barLen": 8, "lockedChorusSeed": trnA.chorusSeed });
 if (!(Boolean((((((HARVESTED_HOOK_ARCHETYPES_12.length === 12) && Boolean(trnA.hookArchetypeId)) && (trnLocked.chorusSeed[0] === trnA.chorusSeed[0])) && (trnLocked.chorusSeed[1] === trnA.chorusSeed[1])) && (CEIL_SQ53 === 94906265))))) return false;
+var trnOff = runWritersRoomTournament({ "writingMode": 0, "baseRiffSeed": [7, 5] });
+if (!(((trnOff.bridgeSeed[0] === 17) && (trnOff.bridgeSeed[1] === 12)))) return false;
+var trn128 = runWritersRoomTournament({ "seedU32": 2654435769, "writersRoomCode12": sampleCode, "genreCode29": gCode, "barLen": 12, "baseRiffSeed": [7, 5], "pocketMask8": 181 });
+if (!((trn128.active && (trn128.takes.length >= 3)))) return false;
+var isoSibs = expandIsoLradSiblings([3, 2], 1);
+if (!((((((isoSibs.length === 3) && (isoSibs[0][0] === 36)) && (isoSibs[1][0] === 37)) && (isoSibs[2][0] === 38)) && (isoSibs[0][1] === 26)))) return false;
+var badWxRange = false;
+try {
+encodeWx12(40960);
+} catch (ew1) {
+badWxRange = (ew1 instanceof RangeError);
+}
+if (!(badWxRange)) return false;
+var badWxForeign = false;
+try {
+encodeWx12({ "unknownDial": 1 });
+} catch (ew2) {
+badWxForeign = (ew2 instanceof TypeError);
+}
+if (!(badWxForeign)) return false;
 return true;
 }
 var _opsObj = {
@@ -71637,6 +72187,7 @@ encodeWx12: encodeWx12,
 decodeWx12: decodeWx12,
 packPatchHex: packPatchHex,
 unpackAndHealPatchHex: unpackAndHealPatchHex,
+expandIsoLradSiblings: expandIsoLradSiblings,
 getPresetById: getPresetById,
 harmonizeMelodyToRoman4: harmonizeMelodyToRoman4,
 buildCallResponsePocket8: buildCallResponsePocket8,
@@ -83145,18 +83696,18 @@ module.exports = { install_ui_page_layout: install_ui_page_layout };
 "use strict";
 var D = root.DQF;
 if (!D || typeof D.registerData !== "function") return;
-var MUSIC_LAB_BUNDLE = {"v":2,"tag16":43671,"rawB":23337,"d":["32/32 1-Bit Heal","Cartridge (dqf","guitar","32/32 1-Bit Self-Healing","code12","12-Bit","with","Chorus","Call-and-Response","into","4-String SVT Bass","integer","Chiral16","active","Guitar","Synthesizes","Verse","pitch","section","2/Keys, Harmony/Solo, Lead","Chamberlin SVF","across","bell harmonics","while","automatically","Click any","breathing","down/upstroke fret-mute","Bridge","Synthesize & Play Song","through","top-line melodic hooks","Lead","Format-1 Multi-Track","Progression","Whole-Bar Song Forms","electric","strictly","wood thunk, passive","coordinate","Drum","L_rad","Rhythm","Rosetta","fresh composition","shimmer","acoustic","chorus","Vocal","39k Cold-Clipper","5858, 2426, 1005","rhythm","string","New Beat Hi-Hats","Waveguide","excursion","Glue Compressor","Drives Channel","Genre","Harmonic","host.mic_int16","pure"],"t":{"docs":{"music_overview":{"$0":"DQF Music Lab 3.8.50 — Keyed ~E Source Socket (FS1/GW1/RS1+TX1), [S38]/[S49] DX1 Topologies 6-7 & [S44] Householder Plate","l1":"All ~H ratios, cents, ~H-period dispersive steel-~q resonators, dual-polarization V+H pickup apertures, 39k cold-clipper tube triodes, EL34 B+ rail sag, power-chord walls, and 48 kHz stereo int24 waveforms run ~b in Z[sqrt(2)] ~B arithmetic.","l2":"Features ~z DQF monophonic steel-~q synthesis (14 ms tension chirp, 258 Hz body ~c 2.15..2.85 kHz LC coil resonance, dual-mic 4x12 spread, ~R articulation) ~9 C^1 8:5 tube & L12 cushion saturation.","l3":"Press 1..6 to switch workbenches, click ~T for a ~i (or Replay Same to re-hear it), R on Tab 1 to roll a random genre+song, Alt+E for 24-bit .wav, or Alt+J for 15-ch .mid."},"music_lattice":{"$0":"~x Lattice, Audible Galois Dual & L01 Unity Bar","l1":"Same-sign pairs (a*b > 0) fold to Otonal overtone ratios |a|:|b|, ~N opposite-sign pairs (a*b < 0) fold to Utonal subharmonic duals |b|:|a|.","l2":"Clicking Conj (a,-b) Dual flips (3,2) Fifth (702 c) ~9 (3,-2) Fourth (498 c) and (5,4) Major 3rd ~9 (5,-4) Minor 6th.","l3":"Cents are computed to tenths of a cent via 14-step binary shift-and-square ~B log2 ~6 zero Math.log calls."},"music_keystones":{"$0":"8-Keystone Rotary Vernier ~e & Coin-Sorter Strip","l1":"Each concentric Vernier ring corresponds to one of the 8 lower split primes q in {7, 17, 23, 31, 41, 47, 71, 73} (0x10..0x17).","l2":"Pinning multiple rings builds ~z 5-limit, 7-limit Barbershop, and 11-limit spectral stacks over the ~D ~B tonic.","l3":"~P concentric ring on the canvas or any k multiplier button below to audition the collapsed p:q dyad."},"music_cadence":{"$0":"L02 Contraction Cadence, ~f Groove & 0xR5 Wire Healer","l1":"Every (a, b) ~d unwinds down the 3D null cone to #@(0,0) ~6 radical length ~f = CRC_v2 + 2*D_snap.","l2":"With ~f Groove enabled, P0 wire-swaps take 1 pulse, P1..P4 parity snaps take 2 pulses, and P7 holds 3 pulses over the Rhombic ~e.","l3":"Flipping any bit in the 48-bit 0xR5 frame (Radix-5 + Direct15 + Signed-Gap) plays an audible detuned glitch; pressing H heals all 48/48 single-bit faults in O(1)."},"music_clave":{"$0":"AMMANN_239 Quasicrystal & Rhombic 8' // (0,0) // &, ~e","l1":"Six iterations of the 1 -> 1,0,1 and 0 -> 1 substitution rule yield the 239-step Ammann-Beenker sequence (169 hits, 70 rests).","l2":"Rail 1 drives Axial Crest 8' ~N Rail 2 runs an orthogonal coprime counter-stride &, ~6 Tick-3 (135 deg) breaker fills (!).","l3":"Simultaneous 8' and &, hits ring a 3:2 + 7:4 Moire duplex pinch bell."},"music_rosetta":{"$0":"7,801-Stem ~h Motif Transducer, S20 ~s & ZLQ-12 Score","l1":"Maps English technical specs or narrative passages ~U the 7,801-stem @dqf/kinematic-lexicon (~6 3-token homograph disambiguation) ~9 playable 15-opcode motifs.","l2":"The S20 Plucked ~s disperses a 256-slot ~q ring via L01 [~o, 711] taps ~9 the Pell-(19601, 13860) S20 body resonator (zero Galois conjugate blow-up).","l3":"Every motif compiles to a zero-letter ZLQ-12 score packet that can also be decoded back ~9 playable notes."},"music_songs":{"$0":"3-Tier Recursive Studio: 3+1 ~w Riff < Locked Chord ~Y < 14 ~Z & 8-Bus Sparse-Slab Console (15s..5m, 40..800 BPM)","l1":"Tier 1 (~w Riff & Ditty Dice) sieves Z[sqrt(2)] seeds ~U 18-bit scale masks ~9 3+1 riff bars, ~N ~T rolls a ~i inside your ~D ~w & Rig (and Replay Same replays the exact ~D seeds).","l2":"Tier 2 (Chord ~Y) locks any chosen preset or custom (A_c, B_c) ~d ~L genre and song-card switches until explicitly returned to Auto.","l3":"Tier 3 (14 ~Z + 8-Bus stemMask8) quantizes every ~I to ~B bars ~L 14 grunge/post-grunge/alt-metal/blues/groove forms, routing 4 Core Stems + 4 zero-buffer Sparse Overdub Slabs (Gtr ~J ~m, LX1 Choir) ~6 click-to-seek ~I buttons."},"music_writers_room":{"$0":"~5 Songwriters' Room & Melody-First 12-Take Tournament ~1.writers_room • WX1)","l1":"Auditions 12 Z[sqrt(2)] ~V and riff candidates symbolically in < 2 ms, counter-harmonizing CX1 ~G and ~7 progressions around the winning hook.","eq":"~4 = 36864 | mode | (pool << 2) | (take << 4) | (contrast << 6) | (contour << 8) | (locks << 10)  [WX1 ~0]","l3":"Switch between Finalist Takes A, B, and C, lock your favorite ~7 Hook or ~G Riff ~N re-jamming the rest of the band, or adjust Contrast Strictness and Melody Contour in Drawer 2."},"music_genre":{"$0":"29-Bit ~w ~1.genre_cartridge), L02 ~f / Iso-~f Groove Engine & Reversible Riff Dice","l1":"Packs [18b scaleMask18 | 3b voicingMode | 3b ampProfile | 3b drumGroove | 2b flairLevel] ~9 one bijective 29-bit signed Int32 descriptor, pairing ~6 Tab 3 L02 ~f gate grooves (P0 = 1p wire-swap chug, P1..P4 = 2p parity-snap power stab, P7 = #@(0,0) lock) and Iso-~f twin counter-grooves.","eq":"code29 = scaleMask18 | (voicing << 18) | (amp << 21) | (drum << 24) | (flair << 27)","l3":"Use Prev/Next Idea (invertible Weyl stepRev/stepFwd ~6 0-byte history), tap steps 1..8 to sculpt the syncopated pocket, or press A..K to jam ~D scale ratios live."},"music_drumkit":{"$0":"Pre-Cached 9-Piece ~e 505 & Acoustic >3850 Hz 14in ~r (dqf.music_lattice)","l1":"Kick 505 saturates only the 2.5 ms beater snap before relaxing to a ~z 24-bit-phase sine sub-tail, Snare 505 modulates wire rattle by drumhead ~t, and 14in ~r run Bessel-null cross-PM ~U a 2-pole >3850 Hz high-pass (0 boxy 2.6 kHz honk).","l2":"~F B20 bronze cymbals + exact 7:4 (984/1722 Hz) ride bell ~6 mixU32 noise avalanche & L01 open-hat pedal choke (0% ~2/bass ducking), ~N Tick-3 Bar-4 fills cascade Left -> Center -> Right.","l3":"~P cell in the 4-lane matrix to cycle articulations, test Temporal Quasicrystal 5:2 / 7:3 / 3:2 ~Q ratios up to 800 BPM, or lock your beat to Tab 1 songs."},"music_radar":{"$0":"L02 ~x Partner & Basal (4,4) Collision Radar","l1":"Scans the ~D (a, b) register against canonical Just intervals to find shared odd-core rho-octave partners and opposite-sign norm conjugates.","eq":"oddCore(2*b, a) == oddCore(a, b)  |  N(a, -b) == a^2 - 2*b^2","l3":"~P partner chip to load its Z[sqrt(2)] ~d ~9 the harmonic lattice and hear its exact Otonal or Utonal lock."},"music_d7wire":{"$0":"0xD7 Compact Dual-Nibble Musical Wire & ~C Healer","l1":"Packs ~h motifs ~9 19-32 byte 0xD7 frames ([4b op | 4b subRole] + ULEB128 tracks), stripping all raw ASCII words.","eq":"Syndrome16 == ~C(aTrack, bTrack) ^ CRC16_CCITT(payload)","l3":"~P bit cell to corrupt the wire, then press Heal 0xD7 for 0-RTT single-bit repair or Play 0xD7 to synthesize directly from the wire."},"music_midi":{"$0":"Zero-Float ~X 14-Bit Pitch-Bend Microtonal MIDI Codec (dqf.midi_ji)","l1":"Exports any 8-bus Orbital Song as a ~X Standard MIDI File (.mid) ~6 dedicated named DAW tracks (Conductor + ~W Gtr 1, ~g Gtr L, SVT Bass, ~es, Gtr ~J ~m, Backup Choir) and exact Just Intonation ~H bends.","eq":"bend14 = 8192 + round((centsTenths - 1000*midiNote) * 8192 / 2000)","l3":"Shares a global 15-channel dynamic MPE/JI ~H-bend allocator (RPN 00 00 = +-2 semitones) ~L all melodic tracks so polyphonic chords and twin-lead harmonies never collide."},"music_distortion":{"$0":"Karplus Steel-String Pluck, LC Pickup Resonance, JCM800 ~n & EL34 B+ Sag (dqf.distortion_cartridge)","l1":"Feeds one ~z monophonic Karplus triangular steel ~q (~6 14 ms pluck-tension ~H chirp, 258 Hz ~c LC pickup coil peak & ~R choke) ~9 the ~n + EL34 B+ Sag head and dual-mic SM57/R-121 cab.","eq":"code13 = 4096 | topo | (drive << 3) | (mid << 6) | (cab << 8) | (comp << 10)  [DX1 ~C ~3]","l3":"Adjust ~W Mix (-50% Tucked, -38% Balanced default, -25% Forward, or Solo Boost) and ~W Attack (#97/#98) over Grand Piano / Rhodes comping, ~e 505, and 4-~q SVT bass."},"music_style_atlas":{"$0":"Exclusion-Fence Style Harvester (dqf.style_harvester), MX1 Self-Healing Descriptor & Alt+L 6-Pack Style Atlas","l1":"Peels Format-0/Format-1 multi-track .mid files, Roman/Named chord sheets (~G: ... | ~7: ...), or 6-line ASCII ~2 tabs ~b ~9 key-normalized ~B cartridge descriptors ~6 zero melody or artist retention.","l2":"Mines bounded Inverse-L02 preimages (CRC_v2 + D_snap <= 6) alongside distinct ~G/~7 16-bit CX1 progressions, 8-bar AX1 let-ring/chug techniques, GX1 dual-well gravity, BX1 kick-triplet pockets, and 14 whole-bar macro-forms.","l3":"Press Alt+L to toggle 6 ~C-sealed style packs (36 rigs), drop any .mid file or paste a chord/tab sheet to load all 8 studio cartridges in < 5 ms, or merge/export offline harvest_music_atlas.py JSON packs."},"music_fxrack":{"$0":"SSL G-Bus ~u (>135 Hz HPF), 6-Stage Bi-Phase Phaser & Sparse Throw Delay (dqf.fx_rack)","l1":"Combines a >135 Hz sidechain-high-passed SSL VCA Bus ~u (18 ms attack / 112 ms release gluing ~W, Power Chords & Snare ~6out sub-bass pumping), 4/6-stage Bi-Phase phaser, clean-only sparse throw delay, and 256-sample lookahead ceiling.","eq":"code14 = 8192 | ~l | (delaySub << 2) | (delayMix << 5) | (limiter << 7) | (routing << 9)  [FX1 ~C ~3]","l3":"Dynamic pocket ducking tucks repeats down ~N the lead picks and blooms in Bar-2 ~Q rests, ~N the 256-sample (5333 us) O(1) convex-hull lookahead brickwall limiter catches drum spikes ~6 0 overshoot."},"music_cymbal":{"$0":"12-Mode Chladni B20 Bronze Crash & Chaotic Energy-Cascade ~1.cymbal_cartridge)","l1":"Models 12 coprime inharmonic Chladni plate modes (4 flexural bow, 4 cup/bell mid, 4 high ~j) coupled via nonlinear bow-to-edge FM turbulence and 2-stage prime Schroeder allpass diffusers (149/389 & 257/521 samples).","eq":"~4 = 12288 | alloy | (bloom << 3) | (decay << 5) | (~j << 7) | (turb << 9) | (bell << 11)  [CY1 ~C ~3]","l3":"Swelling bloom10 = (envSlow14 - envRise14) >> 4 cascades stick energy ~9 edge ~j over 8..78 ms ~6 crest >= 4x meanAbs, ~N ~7 2 and ~S entries ~O alternate a wider bell-bark partner crash."},"music_gravity":{"$0":"16-Bit Dual-Well Potential-Field Gravity & DQF Transition ~1.gravity_cartridge • GX1)","l1":"Bends L02 melodic and ~pic orbits gently via ~B potential wells (Anthem Hook, Pedal Drone, Dream Add9, Phrygian Tension, Pell Arch, Syncopated Push, Sparse Breathing) ~6out dictating fixed notes, so every seed still composes a unique song.","eq":"code16 = wellA | (pullA << 3) | (wellB << 5) | (pullB << 8) | (topo << 10) | (bal << 12) | (trans << 14)  [GX1 ~0]","l3":"Wire Well A and Well B in Parallel (L01 58:42 superposition), Series (Well A pocket/trajectory -> Well B ~H landing), or ~G <-> ~7 Split, paired ~6 4 DQF Transitions: Stop-Time Vacuum, Psi_d Time-Reversed B20 Cymbal Swell + Chiral Wedge, AMMANN_239 3:2 Metric Shear Stabs, or L01 Geometric Accelerando + Neck Slide."},"music_producer":{"$0":"~5 Staged Multi-Track Song Producer & Pre-Release QA Gate (dqf.song_producer • PX1)","l1":"Builds songs in 3 symbolic studio passes (< 2 ms): Pass 1 tracks Stage 1 ~e+SVT Bass PocketGrid -> Stage 2 ~g/Keys Comping -> Stage 3 ~8 ~W; Pass 2 runs L02 decodeFull (Psi_d) backward from ~I downbeats to stitch dynamic fills and walkups.","eq":"~4 = 16384 | passes | (drumBass << 2) | (~p << 4) | (lead << 6) | (fillArc << 8) | (qa << 10)  [PX1 ~0]","l3":"Pass 3 (Pre-Release QA) enforces the S20 4142 bps ~pic density ceiling (thinning muddy 1-pulse chatter ~9 2-pulse sustains), lifts masked ~7 hooks, smooths accidental cliff jumps, and seals CLASS-12 zero-detune consonance before audio synthesis."},"music_arranger":{"$0":"~5 Polyphonic Let-Ring ~G Arpeggiator, 8-Bar ~E Arc & 8-Mode Fill Engine (dqf.~2_arranger • AX1)","l1":"Replaces static verse block chords ~6 polyphonic let-ring picked ~2 ~qs (Grunge Cross-Pick, CLASS-12-filtered Open 1:1/3:2 Pedal-Drone Shimmer, Pell Rising Roll, Palm 8th, Unplugged Travis, and 3+3+2 Aksak) where each plucked ~q rings ~L the remainder of the chord bar in both .wav and .mid.","eq":"~4 = 20480 | arp | (arc8 << 3) | (fill8 << 5) | (chug << 8) | (flare << 10)  [AX1 ~3]","l3":"Applies an 8-bar ~2ist phrase grammar (Bars 1,3,5,7 Basic Pocket; Bars 2,6 Sus2/Sus4 & Double-Stop Flare; Bar 4 Dyad Walkup; Bar 8 Progressive Low-to-High String-Chug Riser) plus 8 zero-float DQF ~I transitions including Karplus ~S Pick-Scrape Choke, Linear H-H-F Triplets, and Q20 Cabinet-Feedback ~x Bloom."},"music_generators":{"$0":"10-Dim Modular Generators, Twin-Pedal Double-Kick Triplets, ~7 B20 Shimmer & Interest Scanner (BX1)","l1":"Combines dqf.gravity_baseline (BX1 24576..28671 per-part allowed/encouraged rules), dqf.part_generators (~g, Tone+DX1/FX1, Percussive, Arrangement, Fill, Accent, TimeSig, Key, ~Y, Tempo), and dqf.interest_scanner.","eq":"~4 = 24576 | doubleKick | (~lCym << 3) | (freedom << 5) | (floor << 7) | (genMask << 9)  [BX1 ~0]","l3":"Layers dual +23 ms Haas ~7 B20 crashes ~6 sloshy open-hat / 7:4 ride ~j and mid-~l splash/china accents, drives twin-pedal 3-let double-kick triplet bursts (Kick 505 + Kick_R), and lifts static bars whenever engagement dips below the 2426 bps floor."},"music_full_band":{"$0":"~5 Full-Band Stereo Wall, ~e Articulation & Room-Depth ~1.full_band_kit • KX1)","l1":"Coordinates true stereo L/R double-tracked ~p ~2 walls (~~7595 bps width), 15 ms-per-~q staggered chord-rake rolls, focused center-mid riff harmony, 2:1 octave-cleared ~l lead hooks, 680 ms volume swells, and 12th-fret ~M.","eq":"~4 = 49152 | gtrWall | (snareFlam << 2) | (hatArtic << 4) | (rideWash << 6) | (tomKick << 8) | (roomGlue << 10)  [KX1 ~0]","l3":"Drives 15 ms two-stroke snare flams, 480 ms sizzle-thick room snares, snares-off breakdown contrast, 5-articulation hi-hats (pedal chick, heavy bark, 14in open-close foot choke, 15in warm), wild shoulder/bell rides, 562->50 Hz rock kicks, and Q20 big-room toms."},"music_vocal_harmonics":{"$0":"~5 Climax Choir, Gang-~m & Kinetic Formant ~1.vocal_harmonics • LX1)","l1":"~F chest-rich Gospel/Soul Ooh ~l cushions (6634 bps chest tucked cleanly beneath ~2 bite), 5-voice micro-staggered Stadium Gang Ahh shouts, aspirated breath/scoop + 2950 Hz Singer's-Formant hooks, wide Haas chops, and kinetic 16th-note pulse beds.","eq":"~4 = 32768 | vocalRole | (vowelTimbre << 2) | (width << 4) | (breathScoop << 6) | (pulse << 8) | (blend << 10)  [LX1 ~0]","l3":"Steps aside ~O during ~D LV1 ~G lead vocals and answers on the final 2 pulses of LV1 ~7 ~Q bars ~6 ~8 harmony/gang echo tags."},"music_acoustic_unplugged":{"$0":"~5 Acoustic Unplugged Dreadnought, Felt-Noir Piano, Jangle & Mosh-Pit Contrast ~1.~k_unplugged • YX1)","l1":"~F dual-chamber 104 Hz Helmholtz + 218 Hz Sitka spruce top-plate ~k dreadnought strums, chuggy open-5ths rock ~k, fingerpicked steel, nylon ~M, 2:1 12-~q octave jangle, wool-felt noir soft piano, and wide 3781 bps mosh-pit chugs.","eq":"~4 = 53248 | unpluggedRole | (body << 2) | (jangle << 4) | (noirPiano << 6) | (moshContrast << 8) | (micAir << 10)  [YX1 ~0]","l3":"Opens intros and quiet breakdowns on wooden Sitka ~k ~2 + subtle felt piano before slamming ~9 the full KX1 distorted ~a ~2 wall on loud ~les."},"music_chamber_palette":{"$0":"~5 Chamber Cello, Hammond B3 Rotary Organ, Picked Rock Bass & Syncopated Pluck ~1.chamber_rock_palette • ZX1)","l1":"~F 2-part rosin A-~q cello counter-harmony, 4-voice wide L/R bowed quartet & pizzicato plucks, Hammond B3 drawbars ~6 stereo Doppler Leslie horn, midrange-clank picked/palm-muted 8th rock bass (zero < 135 Hz sub ~t boost), and syncopated palm-mute / banjo plucks.","eq":"~4 = 57344 | cello | (hammond << 2) | (bassArtic << 4) | (pluck << 6) | (staging << 8) | (room << 10)  [ZX1 ~0]","l3":"Adds warm B3 midrange ~l glue, soaring bridge/outro cello swells, and audible verse/~l plectrum bass definition ~6out raising sub-bass speaker ~t."},"music_harmony_solo":{"$0":"~5 Twin-~W, Counter-Hook, Swell/Chime & L02 ~S Solo ~1.harmony_solo • HX1)","l1":"~v 6 (Harmony & Solo) ~U a shared S20 BarOccupancyGrid arbiter: keeps ~G 1 uncluttered, enters in ~G 2 ~6 < 2800 bps rest-gap call-and-response licks and 12th-fret ~M / volume-pedal swells, harmonizes ~7 hooks in 6:5/5:4 3rds or 4:3 4ths, and launches an L02 Psi_d ~S Solo.","eq":"~4 = 65536 | role | (interval << 2) | (soloStyle << 4) | (earCandy << 6) | (panStage << 8) | (blend << 10)  [HX1 ~0]","l3":"Tucks Ch 1 down to tight ~p root anchors during ~D ~S solos so two lead ~2s never tangle, and suppresses overdubs inside stop-time vacuums or above the 4142 bps S20 ceiling."},"music_lead_vocal":{"$0":"~5 ~h Prosody ~W ~m, Consonant+Glottal SVF Tract, Talkbox & 2-Bar Breathing ~1.lead_vocal • LV1)","l1":"~v 7 (~W ~m) ~b from Tab 3 ~h 15-opcode Noun/Verb token streams or WX1 ~V (0 raw lyrics/names), preceding stressed syllables ~6 18..30 ms shaped dqf.prng_weyl consonant bursts ~9 a 5-vowel Rosenberg glottal / Talkbox ~K tract + 2950 Hz singer's formant.","eq":"~4 = 69632 | role | (char << 2) | (prosody << 4) | (artic << 6) | (breath << 8) | (presence << 10)  [LV1 ~0]","l3":"Defaults Off on ~z instrumental ~2-band rolls; when ~D, enforces 2-bar/4-bar human ~Q rests (answered by LX1 ~7 ~8 echoes) and carves a clean -2 dB (812/1024) 1.1..2.9 kHz pocket in ~p ~2s."},"music_channel_interest":{"$0":"~5 5-Channel Interest Mixer & S20 Ear-Trainer Learning ~1.channel_interest • IX1)","l1":"Independently dials ~g/Groove, Chord/Tone Motion, Melody/Hook, Section Arrangement/Contrast, and Fill Intensity (0..3 each in < 1 ms) coupled to a live +/- S20 Squeeze-Film listener learning engine.","eq":"~4 = 61440 | rhy | (tone << 2) | (melody << 4) | (arrange << 6) | (fills << 8) | (learn << 10)  [IX1 ~0]","l3":"Auto-tags the live playing ~I (@ ~G 1, @ ~7, etc.) and optional target stem (Band, ~es, Bass, ~g 1, ~W 2), adapts future song rolls via bounded S20 accumulators, and exports TAG16-sealed [DQF-IX1-FEEDBACK] packets via Email or Share to Ingest."},"music_vocal_coach":{"$0":"~5 ~8 ~m Dojo, Zero-Float YIN/AMDF Pitch Strobe & Observability-Gated Delta Coach (dqf.vocal_coach • VC1)","l1":"Implements 'It Shows You, Then You Show It': Bars 1-2 showcase the LV1/LX1 or Class-A ~E top-line phrase, then Bars 3-4 ~O duck the guide vocal to 0% (or 16% ghost cushion) ~N ~y streams ~z Int16Array slabs ~9 a zero-float YIN/AMDF ~H & ~K posture analyzer.","eq":"~4 = 73728 | mode | (octFold << 2) | (strict << 3) | (confGate << 5) | (guide << 7) | (latency << 9)  [VC1 ~0]","l3":"Enforces a 4-bit observabilityMask4 abstain gate (never guessing jaw/mouth posture until SNR, >= 350 ms vowel sustain, and your 3-second 'Ahhh' baseline datum are observed), scores phrases via L01 [~o, 711] == 10000 bps unity weights, and confirms physical improvements via Take-1 -> Take-2 closed-loop delta comparison."},"music_guitar_waveguide":{"$0":"~5 Pitch-Locked Dispersive Steel-String ~E ~s & Clean Alnico Cab ~1.~2_waveguide • GW1)","l1":"Locks fundamental ~a ~2 ~H ~6in <= 0.4 cents ~L 82..880 Hz (CLASS-33) by pairing a symmetric linear-phase 3-tap FIR wooden bridge (b, 1024-2b, b) ~6 a 1st-order Thiran fractional delay loop and zero amplitude-to-~H sag wobble.","eq":"~4 = 77824 | gauge | (pick << 2) | (bridgeWood << 4) | (coilVoicing << 6) | (doubleTrack << 8) | (sympathetic << 10)  [GW1 ~0]","l3":"Excites the ~q ~6 1/n dispersed-phase modal pluck tables calibrated to 11 dry clean ~a ~2 specimens (ESSENCE-01 Fence == 0) and routes clean Class-A tones ~U a dedicated 128-tap Q14 Open-Back American Alnico Combo FIR."},"music_guitar_tab":{"$0":"~5 Dynamic-Programming 6-String ~E & ~A Tablature ~1.~2_tab • TB1)","l1":"Solves biomechanical minimum-hand-shift fret trajectories ~L 7 rock/baritone/bass tunings (Auto ~w, Standard E, Drop-D, Seattle Eb, Drop-C, DADGAD, Baritone B, ~A) using ~z ~B Viterbi dynamic programming.","eq":"~4 = 81920 | tuning | (target << 3) | (neckBox << 5) | (legend << 7) | (density << 9) | (capo2 << 11)  [TB1 ~0]","l3":"Renders printable multi-~I ASCII ~E/Bass Tablature for ~W ~E 1, ~g Power/Arp Chords, Ch 6 Harmony & ~S Solos, or ~A ~6 hammer/pull, slide, vibrato (~~), harmonic (<12>), and PM--- markers plus 1-click Copy Tab, .tab download, and Alt+L round-trip re-peeling."},"music_tone_forge":{"$0":"~5 Tone Forge, Live Electric ~E Jack & .wav Spectral Profiler ~1.tone_forge • TF1)","l1":"Captures a live 2-second ~a ~2 pluck via ~y (or peels any 16/24-bit .wav specimen ~b ~L the ESSENCE-01 Exclusion Fence) ~9 a 4-band ~K [Sub / Body / Bite / Air] 10,000 bps unity signature + decay tau + sub-cent AMDF ~H.","eq":"~4 = 86016 | subThump | (bodyWood << 2) | (midBite << 5) | (fizzCut << 8) | (matchBlend << 10)  [TF1 ~0]","l3":"Press Alt+G to open Tone Forge, capture your ~2 or load a reference pluck, A/B audition Reference vs. Matched GW1 + DX1 + TF1 128-tap Q14 tone-match FIR, and click Apply Rig to Song Studio."}}},"k":["title"],"packB":21438,"savedBps":814};
+var MUSIC_LAB_BUNDLE = {"v":2,"tag16":8919,"rawB":23337,"d":["32/32 1-Bit Heal","Cartridge (dqf","guitar","32/32 1-Bit Self-Healing","code12","12-Bit","with","Chorus","Call-and-Response","into","4-String SVT Bass","integer","Chiral16","active","Guitar","Synthesizes","Verse","pitch","section","2/Keys, Harmony/Solo, Lead","Chamberlin SVF","across","bell harmonics","while","automatically","Click any","breathing","down/upstroke fret-mute","Bridge","Synthesize & Play Song","through","top-line melodic hooks","Lead","Format-1 Multi-Track","Progression","Whole-Bar Song Forms","electric","strictly","wood thunk, passive","coordinate","Drum","L_rad","Rhythm","Rosetta","fresh composition","shimmer","acoustic","chorus","Vocal","39k Cold-Clipper","5858, 2426, 1005","rhythm","string","New Beat Hi-Hats","Waveguide","excursion","Glue Compressor","Drives Channel","Genre","Harmonic","host.mic_int16","pure"],"t":{"docs":{"music_overview":{"$0":"DQF Music Lab 3.8.51 — Keyed ~E Source Socket (FS1/GW1/RS1+TX1), [S38]/[S49] DX1 Topologies 6-7 & [S44] Householder Plate","l1":"All ~H ratios, cents, ~H-period dispersive steel-~q resonators, dual-polarization V+H pickup apertures, 39k cold-clipper tube triodes, EL34 B+ rail sag, power-chord walls, and 48 kHz stereo int24 waveforms run ~b in Z[sqrt(2)] ~B arithmetic.","l2":"Features ~z DQF monophonic steel-~q synthesis (14 ms tension chirp, 258 Hz body ~c 2.15..2.85 kHz LC coil resonance, dual-mic 4x12 spread, ~R articulation) ~9 C^1 8:5 tube & L12 cushion saturation.","l3":"Press 1..6 to switch workbenches, click ~T for a ~i (or Replay Same to re-hear it), R on Tab 1 to roll a random genre+song, Alt+E for 24-bit .wav, or Alt+J for 15-ch .mid."},"music_lattice":{"$0":"~x Lattice, Audible Galois Dual & L01 Unity Bar","l1":"Same-sign pairs (a*b > 0) fold to Otonal overtone ratios |a|:|b|, ~N opposite-sign pairs (a*b < 0) fold to Utonal subharmonic duals |b|:|a|.","l2":"Clicking Conj (a,-b) Dual flips (3,2) Fifth (702 c) ~9 (3,-2) Fourth (498 c) and (5,4) Major 3rd ~9 (5,-4) Minor 6th.","l3":"Cents are computed to tenths of a cent via 14-step binary shift-and-square ~B log2 ~6 zero Math.log calls."},"music_keystones":{"$0":"8-Keystone Rotary Vernier ~e & Coin-Sorter Strip","l1":"Each concentric Vernier ring corresponds to one of the 8 lower split primes q in {7, 17, 23, 31, 41, 47, 71, 73} (0x10..0x17).","l2":"Pinning multiple rings builds ~z 5-limit, 7-limit Barbershop, and 11-limit spectral stacks over the ~D ~B tonic.","l3":"~P concentric ring on the canvas or any k multiplier button below to audition the collapsed p:q dyad."},"music_cadence":{"$0":"L02 Contraction Cadence, ~f Groove & 0xR5 Wire Healer","l1":"Every (a, b) ~d unwinds down the 3D null cone to #@(0,0) ~6 radical length ~f = CRC_v2 + 2*D_snap.","l2":"With ~f Groove enabled, P0 wire-swaps take 1 pulse, P1..P4 parity snaps take 2 pulses, and P7 holds 3 pulses over the Rhombic ~e.","l3":"Flipping any bit in the 48-bit 0xR5 frame (Radix-5 + Direct15 + Signed-Gap) plays an audible detuned glitch; pressing H heals all 48/48 single-bit faults in O(1)."},"music_clave":{"$0":"AMMANN_239 Quasicrystal & Rhombic 8' // (0,0) // &, ~e","l1":"Six iterations of the 1 -> 1,0,1 and 0 -> 1 substitution rule yield the 239-step Ammann-Beenker sequence (169 hits, 70 rests).","l2":"Rail 1 drives Axial Crest 8' ~N Rail 2 runs an orthogonal coprime counter-stride &, ~6 Tick-3 (135 deg) breaker fills (!).","l3":"Simultaneous 8' and &, hits ring a 3:2 + 7:4 Moire duplex pinch bell."},"music_rosetta":{"$0":"7,801-Stem ~h Motif Transducer, S20 ~s & ZLQ-12 Score","l1":"Maps English technical specs or narrative passages ~U the 7,801-stem @dqf/kinematic-lexicon (~6 3-token homograph disambiguation) ~9 playable 15-opcode motifs.","l2":"The S20 Plucked ~s disperses a 256-slot ~q ring via L01 [~o, 711] taps ~9 the Pell-(19601, 13860) S20 body resonator (zero Galois conjugate blow-up).","l3":"Every motif compiles to a zero-letter ZLQ-12 score packet that can also be decoded back ~9 playable notes."},"music_songs":{"$0":"3-Tier Recursive Studio: 3+1 ~w Riff < Locked Chord ~Y < 14 ~Z & 8-Bus Sparse-Slab Console (15s..5m, 40..800 BPM)","l1":"Tier 1 (~w Riff & Ditty Dice) sieves Z[sqrt(2)] seeds ~U 18-bit scale masks ~9 3+1 riff bars, ~N ~T rolls a ~i inside your ~D ~w & Rig (and Replay Same replays the exact ~D seeds).","l2":"Tier 2 (Chord ~Y) locks any chosen preset or custom (A_c, B_c) ~d ~L genre and song-card switches until explicitly returned to Auto.","l3":"Tier 3 (14 ~Z + 8-Bus stemMask8) quantizes every ~I to ~B bars ~L 14 grunge/post-grunge/alt-metal/blues/groove forms, routing 4 Core Stems + 4 zero-buffer Sparse Overdub Slabs (Gtr ~J ~m, LX1 Choir) ~6 click-to-seek ~I buttons."},"music_writers_room":{"$0":"~5 Songwriters' Room & Melody-First 12-Take Tournament ~1.writers_room • WX1)","l1":"Auditions 12 Z[sqrt(2)] ~V and riff candidates symbolically in < 2 ms, counter-harmonizing CX1 ~G and ~7 progressions around the winning hook.","eq":"~4 = 36864 | mode | (pool << 2) | (take << 4) | (contrast << 6) | (contour << 8) | (locks << 10)  [WX1 ~0]","l3":"Switch between Finalist Takes A, B, and C, lock your favorite ~7 Hook or ~G Riff ~N re-jamming the rest of the band, or adjust Contrast Strictness and Melody Contour in Drawer 2."},"music_genre":{"$0":"29-Bit ~w ~1.genre_cartridge), L02 ~f / Iso-~f Groove Engine & Reversible Riff Dice","l1":"Packs [18b scaleMask18 | 3b voicingMode | 3b ampProfile | 3b drumGroove | 2b flairLevel] ~9 one bijective 29-bit signed Int32 descriptor, pairing ~6 Tab 3 L02 ~f gate grooves (P0 = 1p wire-swap chug, P1..P4 = 2p parity-snap power stab, P7 = #@(0,0) lock) and Iso-~f twin counter-grooves.","eq":"code29 = scaleMask18 | (voicing << 18) | (amp << 21) | (drum << 24) | (flair << 27)","l3":"Use Prev/Next Idea (invertible Weyl stepRev/stepFwd ~6 0-byte history), tap steps 1..8 to sculpt the syncopated pocket, or press A..K to jam ~D scale ratios live."},"music_drumkit":{"$0":"Pre-Cached 9-Piece ~e 505 & Acoustic >3850 Hz 14in ~r (dqf.music_lattice)","l1":"Kick 505 saturates only the 2.5 ms beater snap before relaxing to a ~z 24-bit-phase sine sub-tail, Snare 505 modulates wire rattle by drumhead ~t, and 14in ~r run Bessel-null cross-PM ~U a 2-pole >3850 Hz high-pass (0 boxy 2.6 kHz honk).","l2":"~F B20 bronze cymbals + exact 7:4 (984/1722 Hz) ride bell ~6 mixU32 noise avalanche & L01 open-hat pedal choke (0% ~2/bass ducking), ~N Tick-3 Bar-4 fills cascade Left -> Center -> Right.","l3":"~P cell in the 4-lane matrix to cycle articulations, test Temporal Quasicrystal 5:2 / 7:3 / 3:2 ~Q ratios up to 800 BPM, or lock your beat to Tab 1 songs."},"music_radar":{"$0":"L02 ~x Partner & Basal (4,4) Collision Radar","l1":"Scans the ~D (a, b) register against canonical Just intervals to find shared odd-core rho-octave partners and opposite-sign norm conjugates.","eq":"oddCore(2*b, a) == oddCore(a, b)  |  N(a, -b) == a^2 - 2*b^2","l3":"~P partner chip to load its Z[sqrt(2)] ~d ~9 the harmonic lattice and hear its exact Otonal or Utonal lock."},"music_d7wire":{"$0":"0xD7 Compact Dual-Nibble Musical Wire & ~C Healer","l1":"Packs ~h motifs ~9 19-32 byte 0xD7 frames ([4b op | 4b subRole] + ULEB128 tracks), stripping all raw ASCII words.","eq":"Syndrome16 == ~C(aTrack, bTrack) ^ CRC16_CCITT(payload)","l3":"~P bit cell to corrupt the wire, then press Heal 0xD7 for 0-RTT single-bit repair or Play 0xD7 to synthesize directly from the wire."},"music_midi":{"$0":"Zero-Float ~X 14-Bit Pitch-Bend Microtonal MIDI Codec (dqf.midi_ji)","l1":"Exports any 8-bus Orbital Song as a ~X Standard MIDI File (.mid) ~6 dedicated named DAW tracks (Conductor + ~W Gtr 1, ~g Gtr L, SVT Bass, ~es, Gtr ~J ~m, Backup Choir) and exact Just Intonation ~H bends.","eq":"bend14 = 8192 + round((centsTenths - 1000*midiNote) * 8192 / 2000)","l3":"Shares a global 15-channel dynamic MPE/JI ~H-bend allocator (RPN 00 00 = +-2 semitones) ~L all melodic tracks so polyphonic chords and twin-lead harmonies never collide."},"music_distortion":{"$0":"Karplus Steel-String Pluck, LC Pickup Resonance, JCM800 ~n & EL34 B+ Sag (dqf.distortion_cartridge)","l1":"Feeds one ~z monophonic Karplus triangular steel ~q (~6 14 ms pluck-tension ~H chirp, 258 Hz ~c LC pickup coil peak & ~R choke) ~9 the ~n + EL34 B+ Sag head and dual-mic SM57/R-121 cab.","eq":"code13 = 4096 | topo | (drive << 3) | (mid << 6) | (cab << 8) | (comp << 10)  [DX1 ~C ~3]","l3":"Adjust ~W Mix (-50% Tucked, -38% Balanced default, -25% Forward, or Solo Boost) and ~W Attack (#97/#98) over Grand Piano / Rhodes comping, ~e 505, and 4-~q SVT bass."},"music_style_atlas":{"$0":"Exclusion-Fence Style Harvester (dqf.style_harvester), MX1 Self-Healing Descriptor & Alt+L 6-Pack Style Atlas","l1":"Peels Format-0/Format-1 multi-track .mid files, Roman/Named chord sheets (~G: ... | ~7: ...), or 6-line ASCII ~2 tabs ~b ~9 key-normalized ~B cartridge descriptors ~6 zero melody or artist retention.","l2":"Mines bounded Inverse-L02 preimages (CRC_v2 + D_snap <= 6) alongside distinct ~G/~7 16-bit CX1 progressions, 8-bar AX1 let-ring/chug techniques, GX1 dual-well gravity, BX1 kick-triplet pockets, and 14 whole-bar macro-forms.","l3":"Press Alt+L to toggle 6 ~C-sealed style packs (36 rigs), drop any .mid file or paste a chord/tab sheet to load all 8 studio cartridges in < 5 ms, or merge/export offline harvest_music_atlas.py JSON packs."},"music_fxrack":{"$0":"SSL G-Bus ~u (>135 Hz HPF), 6-Stage Bi-Phase Phaser & Sparse Throw Delay (dqf.fx_rack)","l1":"Combines a >135 Hz sidechain-high-passed SSL VCA Bus ~u (18 ms attack / 112 ms release gluing ~W, Power Chords & Snare ~6out sub-bass pumping), 4/6-stage Bi-Phase phaser, clean-only sparse throw delay, and 256-sample lookahead ceiling.","eq":"code14 = 8192 | ~l | (delaySub << 2) | (delayMix << 5) | (limiter << 7) | (routing << 9)  [FX1 ~C ~3]","l3":"Dynamic pocket ducking tucks repeats down ~N the lead picks and blooms in Bar-2 ~Q rests, ~N the 256-sample (5333 us) O(1) convex-hull lookahead brickwall limiter catches drum spikes ~6 0 overshoot."},"music_cymbal":{"$0":"12-Mode Chladni B20 Bronze Crash & Chaotic Energy-Cascade ~1.cymbal_cartridge)","l1":"Models 12 coprime inharmonic Chladni plate modes (4 flexural bow, 4 cup/bell mid, 4 high ~j) coupled via nonlinear bow-to-edge FM turbulence and 2-stage prime Schroeder allpass diffusers (149/389 & 257/521 samples).","eq":"~4 = 12288 | alloy | (bloom << 3) | (decay << 5) | (~j << 7) | (turb << 9) | (bell << 11)  [CY1 ~C ~3]","l3":"Swelling bloom10 = (envSlow14 - envRise14) >> 4 cascades stick energy ~9 edge ~j over 8..78 ms ~6 crest >= 4x meanAbs, ~N ~7 2 and ~S entries ~O alternate a wider bell-bark partner crash."},"music_gravity":{"$0":"16-Bit Dual-Well Potential-Field Gravity & DQF Transition ~1.gravity_cartridge • GX1)","l1":"Bends L02 melodic and ~pic orbits gently via ~B potential wells (Anthem Hook, Pedal Drone, Dream Add9, Phrygian Tension, Pell Arch, Syncopated Push, Sparse Breathing) ~6out dictating fixed notes, so every seed still composes a unique song.","eq":"code16 = wellA | (pullA << 3) | (wellB << 5) | (pullB << 8) | (topo << 10) | (bal << 12) | (trans << 14)  [GX1 ~0]","l3":"Wire Well A and Well B in Parallel (L01 58:42 superposition), Series (Well A pocket/trajectory -> Well B ~H landing), or ~G <-> ~7 Split, paired ~6 4 DQF Transitions: Stop-Time Vacuum, Psi_d Time-Reversed B20 Cymbal Swell + Chiral Wedge, AMMANN_239 3:2 Metric Shear Stabs, or L01 Geometric Accelerando + Neck Slide."},"music_producer":{"$0":"~5 Staged Multi-Track Song Producer & Pre-Release QA Gate (dqf.song_producer • PX1)","l1":"Builds songs in 3 symbolic studio passes (< 2 ms): Pass 1 tracks Stage 1 ~e+SVT Bass PocketGrid -> Stage 2 ~g/Keys Comping -> Stage 3 ~8 ~W; Pass 2 runs L02 decodeFull (Psi_d) backward from ~I downbeats to stitch dynamic fills and walkups.","eq":"~4 = 16384 | passes | (drumBass << 2) | (~p << 4) | (lead << 6) | (fillArc << 8) | (qa << 10)  [PX1 ~0]","l3":"Pass 3 (Pre-Release QA) enforces the S20 4142 bps ~pic density ceiling (thinning muddy 1-pulse chatter ~9 2-pulse sustains), lifts masked ~7 hooks, smooths accidental cliff jumps, and seals CLASS-12 zero-detune consonance before audio synthesis."},"music_arranger":{"$0":"~5 Polyphonic Let-Ring ~G Arpeggiator, 8-Bar ~E Arc & 8-Mode Fill Engine (dqf.~2_arranger • AX1)","l1":"Replaces static verse block chords ~6 polyphonic let-ring picked ~2 ~qs (Grunge Cross-Pick, CLASS-12-filtered Open 1:1/3:2 Pedal-Drone Shimmer, Pell Rising Roll, Palm 8th, Unplugged Travis, and 3+3+2 Aksak) where each plucked ~q rings ~L the remainder of the chord bar in both .wav and .mid.","eq":"~4 = 20480 | arp | (arc8 << 3) | (fill8 << 5) | (chug << 8) | (flare << 10)  [AX1 ~3]","l3":"Applies an 8-bar ~2ist phrase grammar (Bars 1,3,5,7 Basic Pocket; Bars 2,6 Sus2/Sus4 & Double-Stop Flare; Bar 4 Dyad Walkup; Bar 8 Progressive Low-to-High String-Chug Riser) plus 8 zero-float DQF ~I transitions including Karplus ~S Pick-Scrape Choke, Linear H-H-F Triplets, and Q20 Cabinet-Feedback ~x Bloom."},"music_generators":{"$0":"10-Dim Modular Generators, Twin-Pedal Double-Kick Triplets, ~7 B20 Shimmer & Interest Scanner (BX1)","l1":"Combines dqf.gravity_baseline (BX1 24576..28671 per-part allowed/encouraged rules), dqf.part_generators (~g, Tone+DX1/FX1, Percussive, Arrangement, Fill, Accent, TimeSig, Key, ~Y, Tempo), and dqf.interest_scanner.","eq":"~4 = 24576 | doubleKick | (~lCym << 3) | (freedom << 5) | (floor << 7) | (genMask << 9)  [BX1 ~0]","l3":"Layers dual +23 ms Haas ~7 B20 crashes ~6 sloshy open-hat / 7:4 ride ~j and mid-~l splash/china accents, drives twin-pedal 3-let double-kick triplet bursts (Kick 505 + Kick_R), and lifts static bars whenever engagement dips below the 2426 bps floor."},"music_full_band":{"$0":"~5 Full-Band Stereo Wall, ~e Articulation & Room-Depth ~1.full_band_kit • KX1)","l1":"Coordinates true stereo L/R double-tracked ~p ~2 walls (~~7595 bps width), 15 ms-per-~q staggered chord-rake rolls, focused center-mid riff harmony, 2:1 octave-cleared ~l lead hooks, 680 ms volume swells, and 12th-fret ~M.","eq":"~4 = 49152 | gtrWall | (snareFlam << 2) | (hatArtic << 4) | (rideWash << 6) | (tomKick << 8) | (roomGlue << 10)  [KX1 ~0]","l3":"Drives 15 ms two-stroke snare flams, 480 ms sizzle-thick room snares, snares-off breakdown contrast, 5-articulation hi-hats (pedal chick, heavy bark, 14in open-close foot choke, 15in warm), wild shoulder/bell rides, 562->50 Hz rock kicks, and Q20 big-room toms."},"music_vocal_harmonics":{"$0":"~5 Climax Choir, Gang-~m & Kinetic Formant ~1.vocal_harmonics • LX1)","l1":"~F chest-rich Gospel/Soul Ooh ~l cushions (6634 bps chest tucked cleanly beneath ~2 bite), 5-voice micro-staggered Stadium Gang Ahh shouts, aspirated breath/scoop + 2950 Hz Singer's-Formant hooks, wide Haas chops, and kinetic 16th-note pulse beds.","eq":"~4 = 32768 | vocalRole | (vowelTimbre << 2) | (width << 4) | (breathScoop << 6) | (pulse << 8) | (blend << 10)  [LX1 ~0]","l3":"Steps aside ~O during ~D LV1 ~G lead vocals and answers on the final 2 pulses of LV1 ~7 ~Q bars ~6 ~8 harmony/gang echo tags."},"music_acoustic_unplugged":{"$0":"~5 Acoustic Unplugged Dreadnought, Felt-Noir Piano, Jangle & Mosh-Pit Contrast ~1.~k_unplugged • YX1)","l1":"~F dual-chamber 104 Hz Helmholtz + 218 Hz Sitka spruce top-plate ~k dreadnought strums, chuggy open-5ths rock ~k, fingerpicked steel, nylon ~M, 2:1 12-~q octave jangle, wool-felt noir soft piano, and wide 3781 bps mosh-pit chugs.","eq":"~4 = 53248 | unpluggedRole | (body << 2) | (jangle << 4) | (noirPiano << 6) | (moshContrast << 8) | (micAir << 10)  [YX1 ~0]","l3":"Opens intros and quiet breakdowns on wooden Sitka ~k ~2 + subtle felt piano before slamming ~9 the full KX1 distorted ~a ~2 wall on loud ~les."},"music_chamber_palette":{"$0":"~5 Chamber Cello, Hammond B3 Rotary Organ, Picked Rock Bass & Syncopated Pluck ~1.chamber_rock_palette • ZX1)","l1":"~F 2-part rosin A-~q cello counter-harmony, 4-voice wide L/R bowed quartet & pizzicato plucks, Hammond B3 drawbars ~6 stereo Doppler Leslie horn, midrange-clank picked/palm-muted 8th rock bass (zero < 135 Hz sub ~t boost), and syncopated palm-mute / banjo plucks.","eq":"~4 = 57344 | cello | (hammond << 2) | (bassArtic << 4) | (pluck << 6) | (staging << 8) | (room << 10)  [ZX1 ~0]","l3":"Adds warm B3 midrange ~l glue, soaring bridge/outro cello swells, and audible verse/~l plectrum bass definition ~6out raising sub-bass speaker ~t."},"music_harmony_solo":{"$0":"~5 Twin-~W, Counter-Hook, Swell/Chime & L02 ~S Solo ~1.harmony_solo • HX1)","l1":"~v 6 (Harmony & Solo) ~U a shared S20 BarOccupancyGrid arbiter: keeps ~G 1 uncluttered, enters in ~G 2 ~6 < 2800 bps rest-gap call-and-response licks and 12th-fret ~M / volume-pedal swells, harmonizes ~7 hooks in 6:5/5:4 3rds or 4:3 4ths, and launches an L02 Psi_d ~S Solo.","eq":"~4 = 65536 | role | (interval << 2) | (soloStyle << 4) | (earCandy << 6) | (panStage << 8) | (blend << 10)  [HX1 ~0]","l3":"Tucks Ch 1 down to tight ~p root anchors during ~D ~S solos so two lead ~2s never tangle, and suppresses overdubs inside stop-time vacuums or above the 4142 bps S20 ceiling."},"music_lead_vocal":{"$0":"~5 ~h Prosody ~W ~m, Consonant+Glottal SVF Tract, Talkbox & 2-Bar Breathing ~1.lead_vocal • LV1)","l1":"~v 7 (~W ~m) ~b from Tab 3 ~h 15-opcode Noun/Verb token streams or WX1 ~V (0 raw lyrics/names), preceding stressed syllables ~6 18..30 ms shaped dqf.prng_weyl consonant bursts ~9 a 5-vowel Rosenberg glottal / Talkbox ~K tract + 2950 Hz singer's formant.","eq":"~4 = 69632 | role | (char << 2) | (prosody << 4) | (artic << 6) | (breath << 8) | (presence << 10)  [LV1 ~0]","l3":"Defaults Off on ~z instrumental ~2-band rolls; when ~D, enforces 2-bar/4-bar human ~Q rests (answered by LX1 ~7 ~8 echoes) and carves a clean -2 dB (812/1024) 1.1..2.9 kHz pocket in ~p ~2s."},"music_channel_interest":{"$0":"~5 5-Channel Interest Mixer & S20 Ear-Trainer Learning ~1.channel_interest • IX1)","l1":"Independently dials ~g/Groove, Chord/Tone Motion, Melody/Hook, Section Arrangement/Contrast, and Fill Intensity (0..3 each in < 1 ms) coupled to a live +/- S20 Squeeze-Film listener learning engine.","eq":"~4 = 61440 | rhy | (tone << 2) | (melody << 4) | (arrange << 6) | (fills << 8) | (learn << 10)  [IX1 ~0]","l3":"Auto-tags the live playing ~I (@ ~G 1, @ ~7, etc.) and optional target stem (Band, ~es, Bass, ~g 1, ~W 2), adapts future song rolls via bounded S20 accumulators, and exports TAG16-sealed [DQF-IX1-FEEDBACK] packets via Email or Share to Ingest."},"music_vocal_coach":{"$0":"~5 ~8 ~m Dojo, Zero-Float YIN/AMDF Pitch Strobe & Observability-Gated Delta Coach (dqf.vocal_coach • VC1)","l1":"Implements 'It Shows You, Then You Show It': Bars 1-2 showcase the LV1/LX1 or Class-A ~E top-line phrase, then Bars 3-4 ~O duck the guide vocal to 0% (or 16% ghost cushion) ~N ~y streams ~z Int16Array slabs ~9 a zero-float YIN/AMDF ~H & ~K posture analyzer.","eq":"~4 = 73728 | mode | (octFold << 2) | (strict << 3) | (confGate << 5) | (guide << 7) | (latency << 9)  [VC1 ~0]","l3":"Enforces a 4-bit observabilityMask4 abstain gate (never guessing jaw/mouth posture until SNR, >= 350 ms vowel sustain, and your 3-second 'Ahhh' baseline datum are observed), scores phrases via L01 [~o, 711] == 10000 bps unity weights, and confirms physical improvements via Take-1 -> Take-2 closed-loop delta comparison."},"music_guitar_waveguide":{"$0":"~5 Pitch-Locked Dispersive Steel-String ~E ~s & Clean Alnico Cab ~1.~2_waveguide • GW1)","l1":"Locks fundamental ~a ~2 ~H ~6in <= 0.4 cents ~L 82..880 Hz (CLASS-33) by pairing a symmetric linear-phase 3-tap FIR wooden bridge (b, 1024-2b, b) ~6 a 1st-order Thiran fractional delay loop and zero amplitude-to-~H sag wobble.","eq":"~4 = 77824 | gauge | (pick << 2) | (bridgeWood << 4) | (coilVoicing << 6) | (doubleTrack << 8) | (sympathetic << 10)  [GW1 ~0]","l3":"Excites the ~q ~6 1/n dispersed-phase modal pluck tables calibrated to 11 dry clean ~a ~2 specimens (ESSENCE-01 Fence == 0) and routes clean Class-A tones ~U a dedicated 128-tap Q14 Open-Back American Alnico Combo FIR."},"music_guitar_tab":{"$0":"~5 Dynamic-Programming 6-String ~E & ~A Tablature ~1.~2_tab • TB1)","l1":"Solves biomechanical minimum-hand-shift fret trajectories ~L 7 rock/baritone/bass tunings (Auto ~w, Standard E, Drop-D, Seattle Eb, Drop-C, DADGAD, Baritone B, ~A) using ~z ~B Viterbi dynamic programming.","eq":"~4 = 81920 | tuning | (target << 3) | (neckBox << 5) | (legend << 7) | (density << 9) | (capo2 << 11)  [TB1 ~0]","l3":"Renders printable multi-~I ASCII ~E/Bass Tablature for ~W ~E 1, ~g Power/Arp Chords, Ch 6 Harmony & ~S Solos, or ~A ~6 hammer/pull, slide, vibrato (~~), harmonic (<12>), and PM--- markers plus 1-click Copy Tab, .tab download, and Alt+L round-trip re-peeling."},"music_tone_forge":{"$0":"~5 Tone Forge, Live Electric ~E Jack & .wav Spectral Profiler ~1.tone_forge • TF1)","l1":"Captures a live 2-second ~a ~2 pluck via ~y (or peels any 16/24-bit .wav specimen ~b ~L the ESSENCE-01 Exclusion Fence) ~9 a 4-band ~K [Sub / Body / Bite / Air] 10,000 bps unity signature + decay tau + sub-cent AMDF ~H.","eq":"~4 = 86016 | subThump | (bodyWood << 2) | (midBite << 5) | (fizzCut << 8) | (matchBlend << 10)  [TF1 ~0]","l3":"Press Alt+G to open Tone Forge, capture your ~2 or load a reference pluck, A/B audition Reference vs. Matched GW1 + DX1 + TF1 128-tap Q14 tone-match FIR, and click Apply Rig to Song Studio."}}},"k":["title"],"packB":21437,"savedBps":814};
 D.registerData({
 id: "music_lab.static_bundle",
 bundle: MUSIC_LAB_BUNDLE
 });
 })(typeof globalThis !== "undefined" ? globalThis : window);
-/* @dqf-brick ../dqf-research/apps/music_lab/controller.js (382009 B) */
+/* @dqf-brick ../dqf-research/apps/music_lab/controller.js (383811 B) */
 (function bootDqfMusicLabCartridge(root) {
 "use strict";
 var D = root.DQF;
 if (!D || typeof D.registerApp !== "function") return;
-var MUSIC_LAB_VERSION = "3.8.50";
+var MUSIC_LAB_VERSION = "3.8.51";
 function $(id) { return document.getElementById(id); }
 function setText(id, txt) { var n = $(id); if (n) n.textContent = txt; }
 function showToast(msg) {
@@ -83336,7 +83887,7 @@ activePlan: null
 }
 D.registerApp({
 id: "app.music_lab",
-title: "DQF Music Lab 3.8.50 — Keyed Guitar Source Socket (FS1/GW1/RS1+TX1), [S38]/[S49] DX1 Topologies 6-7 & [S44] Householder Plate",
+title: "DQF Music Lab 3.8.51 — Keyed Guitar Source Socket (FS1/GW1/RS1+TX1), [S38]/[S49] DX1 Topologies 6-7 & [S44] Householder Plate",
 doc: {
 summary: "6-tab zero-float 48 kHz stereo int24 harmonic studio: Tone Forge live guitar & .wav spectral profiler (TF1), keyed pcm_source_int24 guitar engine (GW1/FS1/RS1 + TX1 synchro-gearbox), DP 6-string/4-string tablature (TB1), 8-bar rolling live console & Vocal Dojo (VC1).",
 in: "Z[sqrt(2)] interval/riff/progression seeds, 29-bit genre cartridges, 12-bit GW1/FS1/RS1 guitar wave sources + TX1 synchro-gearboxes, 12-bit TF1 tone-match FIRs, 13-bit distortion cartridges (topologies 0..7), 12-bit FX/TB1 descriptors, Keystone pins, AMMANN_239 strides, live mic/guitar PCM slabs, or Rosetta passages",
@@ -89141,6 +89692,31 @@ $("btnRosTransducePlay").addEventListener("click", function () { transduceRosett
 $("btnRosTransduceOnly").addEventListener("click", function () { transduceRosettaMotif(false); });
 $("btnRosRenderWav").addEventListener("click", renderFullMotifToWavBuffer);
 if ($("btnRosToSong")) $("btnRosToSong").addEventListener("click", bridgeRosettaLyricToSong);
+if ($("btnSongToRosettaStory")) {
+$("btnSongToRosettaStory").addEventListener("click", function () {
+var storyPayload = {
+chorusSeed: Array.isArray(st.riffSeed) ? st.riffSeed : [7, 5],
+verseSeed: Array.isArray(st.composeProgSeed) ? st.composeProgSeed : [-27, -17],
+gxCode16: getActiveGravityCode16(),
+wxCode12: getActiveWritersRoomCode12(),
+lyricText: String(($("inpRosPassage") && $("inpRosPassage").value) || "").slice(0, 800),
+source: "music_lab_tab3",
+ts: Date.now()
+};
+if (storePort && storePort.ops && typeof storePort.ops.set === "function") {
+storePort.ops.set("dqf_cross_app_story_v1", storyPayload);
+}
+if (D.deckMode && typeof D.switchDeckApp === "function") {
+D.switchDeckApp("app.rosetta_solver");
+return;
+}
+if (typeof window !== "undefined" && window.location && String(window.location.href || "").indexOf("dqf_music_lab") >= 0) {
+window.location.href = "./rosetta_solver.html";
+return;
+}
+showToast("Staged Song Hook (" + storyPayload.chorusSeed[0] + "," + storyPayload.chorusSeed[1] + ") for Rosetta Story Studio ✓");
+});
+}
 $("btnDecodePlayZ12").addEventListener("click", decodeAndPlayZ12Motif);
 $("rosMotifStream").addEventListener("click", function (e) {
 var btn = e.target.closest("button[data-motif-idx]");
@@ -92312,10 +92888,24 @@ loadTab3CadenceFromPair(ha, hb);
 switchTab("lattice");
 showToast("Loaded (" + ha + ", " + hb + ") from Rosetta Studio ✓");
 } else if (crossMotif.text && String(crossMotif.text).trim()) {
+if (typeof crossMotif.dcBondCenti === "number" || typeof crossMotif.dcStrainCenti === "number") {
+var bondV = typeof crossMotif.dcBondCenti === "number" ? crossMotif.dcBondCenti : 42;
+var strainV = typeof crossMotif.dcStrainCenti === "number" ? crossMotif.dcStrainCenti : 58;
+if ($("selGravTopo")) $("selGravTopo").value = "3";
+if ($("selGravWellA")) $("selGravWellA").value = bondV >= 50 ? "2" : "7";
+if ($("selGravWellB")) $("selGravWellB").value = strainV >= 60 ? "1" : "3";
+getActiveGravityCode16();
+}
+if (typeof crossMotif.circuit === "number") {
+var cBias = Math.abs(Math.trunc(crossMotif.circuit)) & 3;
+st.writersContour = cBias;
+if ($("selWritersContour")) $("selWritersContour").value = String(cBias);
+getActiveWritersRoomCode12();
+}
 if ($("inpRosPassage")) $("inpRosPassage").value = String(crossMotif.text).trim();
 switchTab("rosetta");
 transduceRosettaMotif(true);
-showToast("Transduced Rosetta Motif in Music Lab " + (MUSIC_LAB_VERSION || "3.8.6") + " ✓");
+showToast("Transduced Rosetta Story Motif + GX1/WX1 Arc in Music Lab " + (MUSIC_LAB_VERSION || "3.8.51") + " ✓");
 }
 }
 }
