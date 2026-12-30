@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="DQF UI Lab" />
   <meta name="theme-color" content="#050912" />
-  <title>DQF UI Playground 2.1.114 &amp; SISO Socket Bench — @dqf/ui-studio v2, PG1 Page Cartridge &amp; workbench.css Tuner</title>
+  <title>DQF UI Playground 2.1.115 &amp; SISO Socket Bench — @dqf/ui-studio v2, PG1 Page Cartridge &amp; workbench.css Tuner</title>
   <meta name="description" content="4-Channel Modular DQF UI Playground &amp; Live Zero-Float CSS Token Tuner (@dqf/ui-studio v2 + workbench.css)." />
   <style>
 /* @dqf-skin src/skins/workbench.css (32628 B) */
@@ -622,7 +622,7 @@ button.beat-cell.head { box-shadow:0 0 0 2px #ffffff; }
         <button type="button" id="btnRunSelfCheck" class="cmd-brand" data-pin="02" data-key="B" data-cmd="Verify All SISO Bricks &amp; UI Audit" data-doc="ui_lab_overview" aria-label="Verify registered SISO bricks &amp; UI geometry audit (Key: B)">
           <span id="hdrStatusDot" class="status-dot"></span>
           <span><span class="hide-xs">_dqf </span>UI Lab</span>
-          <span style="color:var(--amber);font-size:10px;">2.1.114</span>
+          <span style="color:var(--amber);font-size:10px;">2.1.115</span>
           <span id="hdrWireBadge" class="hide-xs" style="color:var(--violet);font-size:10px;">0xR5</span>
         </button>
 
@@ -10595,7 +10595,7 @@ if (typeof module !== "undefined" && module.exports) {
 module.exports = { install_zint_wasm: install_zint_wasm };
 }
 })(typeof globalThis !== "undefined" ? globalThis : (typeof self !== "undefined" ? self : window));
-/* @dqf-brick src/nafrho.js (18301 B) */
+/* @dqf-brick src/nafrho.js (21583 B) */
 /* @dqf-generated-from src/dqf/nafrho.cart.dqf — DO NOT EDIT DIRECTLY (re-compile via: python tools/dqfc.py compile src/dqf/nafrho.cart.dqf) */
 (function initCompiledDqfModule(root) {
 "use strict";
@@ -10717,11 +10717,11 @@ optional: ["zint.uleb128"],
 legacyAlias: "nafrho",
 pins: { in: "z2_pair", out: "nafrho_packet" },
 doc: {
-summary: "Bidirectional sparse non-adjacent radix-sqrt(2) NafRho shell codec & canonical Chiral16 tagger.",
+summary: "Bidirectional sparse non-adjacent radix-sqrt(2) NafRho shell codec, O(1) ctz v_rho zero-shell jumper & canonical Chiral16 tagger.",
 in: "[a, b] integer or ZInt pair in Z[sqrt(2)]",
 out: "{ shells: Int32Array, signs: Int8Array } non-adjacent rho=(0,1) expansion",
-rosettaRef: ["KERNEL", "L01", "L02", "L10"],
-guards: ["Enforce non-adjacency (no two consecutive non-zero rho=(0,1) shells) and support both 53-bit Number and optional ZInt pairs."]
+rosettaRef: ["KERNEL", "L01", "L02", "L10", "S49", "S63"],
+guards: ["Enforce non-adjacency (no two consecutive non-zero rho=(0,1) shells) and support both 53-bit Number and optional ZInt pairs.", "Preserve bit-exact Chiral16 tag parity while skipping trailing zero Uint32 limbs and leading rho=(0,1) zero-shells in O(1) via ctz ([S49]/[S63])."]
 },
 datum: function () { return [0, 0]; },
 create: function (ports) {
@@ -10934,6 +10934,9 @@ var sg = z.s;
 var d = z.d;
 for (var i = 0; i < d.length; i++) {
 var w = ((d[i]) >>> 0);
+if ((w === 0)) {
+continue;
+}
 var baseM = (i * 32);
 var _wbCap_10 = 64, _wbCnt_10 = 0;
 while ((w !== 0)) {
@@ -11129,6 +11132,74 @@ return ((((((((h & 16383)) | 0) << (2)) | ((((lspin & 1)) | 0) << (1))) | (p0 & 
 function tag16(aIn, bIn) {
 return chiral16(encode([aIn, bIn]));
 }
+function ctz53Num(valIn) {
+var v = cleanZero(Math.trunc(valIn));
+if ((v === 0)) {
+return 1073741823;
+}
+var mag = ((v < 0) ? (-v) : v);
+if ((mag > MAX_SAFE_INT)) {
+throw new RangeError("53-bit integer range exceeded in ctz53Num \u2014 attach zint_wasm brick.");
+}
+var lo = ((mag) >>> 0);
+if ((lo !== 0)) {
+return (31 - Math.clz32((lo & (-lo))));
+}
+var hi = ((truncDivV3(mag, TWO32)) >>> 0);
+return (32 + (31 - Math.clz32((hi & (-hi)))));
+}
+function vRho(pair) {
+if (((!Array.isArray(pair)) || (pair.length < 2))) {
+throw new TypeError("dqf.nafrho.vRho: expected [a, b] pair.");
+}
+var aIn = pair[0];
+var bIn = pair[1];
+var Z = zintPort.ops;
+if ((Z && (((typeof (aIn)) !== "number") || ((typeof (bIn)) !== "number")))) {
+var az = Z.from(aIn);
+var bz = Z.from(bIn);
+if ((az.isZero() && bz.isZero())) {
+return (-1);
+}
+var va = (az.isZero() ? 1073741823 : (2 * az.ctz()));
+var vb = (bz.isZero() ? 1073741823 : ((2 * bz.ctz()) + 1));
+return Math.min(va, vb);
+}
+if ((((((typeof (aIn)) !== "number") || ((typeof (bIn)) !== "number")) || (!isSafeIntV3(aIn))) || (!isSafeIntV3(bIn)))) {
+throw new RangeError("dqf.nafrho.vRho: non-53-bit input requires zint_wasm brick.");
+}
+if (((aIn === 0) && (bIn === 0))) {
+return (-1);
+}
+var ca = ((aIn === 0) ? 1073741823 : (2 * ctz53Num(aIn)));
+var cb = ((bIn === 0) ? 1073741823 : ((2 * ctz53Num(bIn)) + 1));
+return Math.min(ca, cb);
+}
+function stripZeroShells(pair) {
+var kSkip = vRho(pair);
+var Z = zintPort.ops;
+var aIn = pair[0];
+var bIn = pair[1];
+if ((kSkip <= 0)) {
+if ((Z && (((typeof (aIn)) !== "number") || ((typeof (bIn)) !== "number")))) {
+return { "kSkip": ((kSkip < 0) ? 0 : 0), "core": [Z.from(aIn), Z.from(bIn)] };
+}
+return { "kSkip": 0, "core": [cleanZero(cleanZero(Math.trunc(aIn))), cleanZero(cleanZero(Math.trunc(bIn)))] };
+}
+var m = (((kSkip) >>> 0) >>> (1));
+if ((Z && (((typeof (aIn)) !== "number") || ((typeof (bIn)) !== "number")))) {
+var az = Z.from(aIn);
+var bz = Z.from(bIn);
+var coreZ = (((kSkip & 1) === 0) ? [az.shr(m), bz.shr(m)] : [bz.shr(m), az.shr((m + 1))]);
+return { "kSkip": kSkip, "core": coreZ };
+}
+var p2m = ((m === 0) ? 1 : ((m < 31) ? (((1) | 0) << (m)) : ((((1) | 0) << ((m - 30))) * 1073741824)));
+if (((kSkip & 1) === 0)) {
+return { "kSkip": kSkip, "core": [cleanZero(truncDivV3(aIn, p2m)), cleanZero(truncDivV3(bIn, p2m))] };
+}
+var p2m1 = (((m + 1) < 31) ? (((1) | 0) << ((m + 1))) : ((((1) | 0) << ((m - 29))) * 1073741824));
+return { "kSkip": kSkip, "core": [cleanZero(truncDivV3(bIn, p2m)), cleanZero(truncDivV3(aIn, p2m1))] };
+}
 function format(naf) {
 if (((!naf) || (naf.shells.length === 0))) {
 return "0";
@@ -11166,6 +11237,14 @@ if (!(((rec[0] === 141147) && (rec[1] === (-99806))))) return false;
 }
 var t16 = tag16(17, 4);
 if (!(((t16 >= 0) && (t16 <= 65535)))) return false;
+var j53 = stripZeroShells([24, 16]);
+if (!((((j53.kSkip === 6) && (j53.core[0] === 3)) && (j53.core[1] === 2)))) return false;
+var j53Odd = stripZeroShells([24, 17]);
+if (!((((j53Odd.kSkip === 1) && (j53Odd.core[0] === 17)) && (j53Odd.core[1] === 12)))) return false;
+if (Z) {
+var spZ = stripZeroShells([Z.fromNum(3).shl(250), Z.shl1(120)]);
+if (!((((spZ.kSkip === 241) && spZ.core[0].eq(Z.Z1)) && spZ.core[1].eq(Z.fromNum(3).shl(129))))) return false;
+}
 return true;
 }
 var _opsObj = {
@@ -11174,6 +11253,8 @@ encode: encode,
 decode: decode,
 chiral16: chiral16,
 tag16: tag16,
+vRho: vRho,
+stripZeroShells: stripZeroShells,
 format: format
 };
 _compiledOpsRef = _opsObj;
@@ -11183,6 +11264,8 @@ decode: decode,
 canonicalizePairs: canonicalizePairs,
 chiral16: chiral16,
 tag16: tag16,
+vRho: vRho,
+stripZeroShells: stripZeroShells,
 format: format,
 verify: verifyCompiledBrick,
 ops: _opsObj
@@ -51381,7 +51464,7 @@ if (typeof module !== "undefined" && module.exports) {
 module.exports = { install_music_song_producer: install_music_song_producer };
 }
 })(typeof globalThis !== "undefined" ? globalThis : (typeof self !== "undefined" ? self : window));
-/* @dqf-brick src/music_orbital_song.js (467013 B) */
+/* @dqf-brick src/music_orbital_song.js (467051 B) */
 /* @dqf-generated-from src/dqf/music_orbital_song.cart.dqf — DO NOT EDIT DIRECTLY (re-compile via: python tools/dqfc.py compile src/dqf/music_orbital_song.cart.dqf) */
 (function initCompiledDqfModule(root) {
 "use strict";
@@ -56487,6 +56570,7 @@ var bus8Plan = compileOrbitalSongPlan({ "songIds": ["grunge_seattle_anthem"], "g
 var bus8Opts = { "kxCode12": 52219, "lxCode12": 35395, "yxCode12": 54545, "zxCode12": 59573, "hxCode12": hxVerifyCode, "lvCode12": lvVerifyCode, "tonicHz": 147, "gainBps": 7800, "gtr2MixPct": 115, "harmMixPct": 95, "leadVoxMixPct": 100, "backupVoxMixPct": 110 };
 var bus8Direct = renderSongPlanInt24(bus8Plan, { "kxCode12": 52219, "lxCode12": 35395, "yxCode12": 54545, "zxCode12": 59573, "hxCode12": hxVerifyCode, "lvCode12": lvVerifyCode, "tonicHz": 147, "gainBps": 7800, "gtr2MixPct": 115, "harmMixPct": 95, "leadVoxMixPct": 100, "backupVoxMixPct": 110, "_voiceBank": verifySharedVb });
 var bus8Cache = createStemCache();
+bus8Cache.voiceBank = verifySharedVb;
 var bus8Cached = renderSongPlanWithStemCacheInt24(bus8Plan, bus8Opts, bus8Cache);
 if (!((!((((((!bus8Direct) || (bus8Direct.peak <= 0)) || (!Array.isArray(bus8Cache.gtr2Slabs))) || (bus8Cache.gtr2Slabs.length < 1)) || (!Array.isArray(bus8Cache.backupVoxSlabs))) || (bus8Cache.backupVoxSlabs.length < 1))))) return false;
 if (!((!(hxVerifyOps && (((!Array.isArray(bus8Cache.harmSlabs)) || (bus8Cache.harmSlabs.length < 1)) || (!bus8Plan.occupancyGrid)))))) return false;
@@ -68282,7 +68366,7 @@ paper: cloneMap(b.paperPalette || {})
 }
 D.registerApp({
 id: "app.ui_playground",
-title: "DQF UI Playground 2.1.114, SISO Socket Bench, PG1 Hot-Swap Slots, Gate 3S Seam Probe & Zero-Float CSS Tuner",
+title: "DQF UI Playground 2.1.115, SISO Socket Bench, PG1 Hot-Swap Slots, Gate 3S Seam Probe & Zero-Float CSS Tuner",
 doc: {
 summary: "4-tab workbench.css integer geometry tuner, SISO widget bench, 390/768/1380 px stage auditor & isolated SISO cartridge / DSP signal probe.",
 in: "integer px CSS sliders, Paper/Obsidian presets, or isolated SISO brick payloads & DSP test stimuli",
